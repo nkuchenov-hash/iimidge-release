@@ -40,12 +40,13 @@ function baseProfile(){return {category:'Верх',subtype:'',primary_color:'',c
 async function saveGarment(old,draft,fields){const p={...draft.profile,...fields.profile};if(local){let v={...old,...fields,id:old?.id||uid(),profile:p,asset:draft.asset,wears:old?.wears||0,days_idle:old?.days_idle||0};let i=state.garments.findIndex(g=>g.id===v.id);if(i<0)state.garments.unshift(v);else state.garments[i]=v;await persist();return}if(old){await api('/garments/'+old.id,'PUT',{...old,...fields,profile:p,asset:draft.asset})}else{let v=await api('/garments','POST',{name:fields.name,draft:{...draft,profile:p},price:fields.price,storage_zone_id:fields.storage_zone_id});if(fields.favorite||fields.availability!=='available')await api('/garments/'+v.id,'PUT',{...v,...fields,profile:p})}await load()}
 async function wearGarments(ids,look_id=null){if(local){for(let id of ids){let g=state.garments.find(g=>g.id===id);if(g&&!state.wear.some(w=>w.date===date()&&w.garment_ids.includes(id)))g.wears=(g.wears||0)+1}state.wear.push({id:uid(),date:date(),garment_ids:ids,look_id});await persist()}else{await api('/wear-log','POST',{garment_ids:ids,look_id,date:date(),source:look_id?'look':'manual'});await load()}}
 let suggestionCursor=0;
-function ruleLook(prompt='',currentWeather=null){
+function ruleVariants(prompt='',currentWeather=null){
   const pool=state.garments.filter(g=>g.availability==='available'&&g.asset?.background_removed);
   const temp=Number.isFinite(currentWeather?.temperature_c)?currentWeather.temperature_c:null;
   const neutral=/чёрн|черн|бел|сер|беж|молоч|коричнев|графит|navy|black|white|grey|gray|beige|brown/i;
   const styleSet=new Set((state.preferences.preferred_styles||[]).map(x=>x.toLowerCase()));
   const fit=g=>{const p=g.profile,t=p.temperature_range||{};let score=(g.favorite?1:0)+Math.min(1,(g.days_idle||0)/10)+(p.style_tags||[]).filter(x=>styleSet.has(x.toLowerCase())).length*.5;
+    const formal=/семинар|работ|встреч|ресторан|офис/i.test(prompt),walk=/прогул|спорт/i.test(prompt);if(formal)score+=(p.formality||2)*.5;if(walk)score+=(p.style_tags||[]).some(t=>/casual|спорт/i.test(t))?.8:0;
     if(temp!==null){if(temp<(t.min_c??-30)||temp>(t.max_c??50))score-=2;if(currentWeather?.raining&&!p.rain_suitable&&['Обувь','Верхняя одежда'].includes(p.category))score-=1.5}return score};
   const options=(cat,max=8)=>pool.filter(g=>g.profile.category===cat).sort((a,b)=>fit(b)-fit(a)||a.id.localeCompare(b.id)).slice(0,max);
   const opt=(cat,max=8)=>{let a=options(cat,max);return a.length?a:[null]};
@@ -53,8 +54,8 @@ function ruleLook(prompt='',currentWeather=null){
   const bases=[];for(const t of tops)for(const b of bottoms)for(const sh of shoes)if(t||b||sh)bases.push([t,b,sh].filter(Boolean));for(const d of dress)for(const sh of shoes)bases.push([d,sh].filter(Boolean));
   let variants=[];for(const base of bases){const coats=temp!==null&&temp>20?[null]:(outer.length?outer:[null]);for(const co of coats){const extras=bags.length?bags:acc.length?acc:[null];for(const ex of extras){const items=[...base,co,ex].filter(Boolean);const colored=new Set(items.map(x=>x.profile.primary_color||'').filter(c=>c&&!neutral.test(c)));const score=items.reduce((sum,g)=>sum+fit(g),0)-Math.max(0,colored.size-1)*1.5;variants.push({items,score})}}}
   if(!variants.length&&pool.length)variants=[{items:[pool[0]],score:0}];
-  variants.sort((a,b)=>b.score-a.score);const best=variants[suggestionCursor++%Math.max(1,Math.min(variants.length,24))]?.items||[];
-  const required=best.some(g=>g.profile.category==='Платье / комбинезон')?['Обувь']:['Верх','Низ','Обувь'];const missing=required.filter(cat=>!best.some(g=>g.profile.category===cat));
-  return {title:prompt||'На каждый день',garment_ids:best.map(g=>g.id),note:missing.length?'Не хватает: '+missing.join(', ')+'.':'Сочетание из доступных вещей'+(temp!==null?' с учётом погоды':'')+'. Локальный подбор, без оценки ИИ.'};
+  variants.sort((a,b)=>b.score-a.score);const picked=[];for(const v of variants){if(!v.items.length)continue;const ids=v.items.map(g=>g.id);if(picked.some(p=>ids.filter(x=>p.garment_ids.includes(x)).length>=Math.max(1,ids.length-1)))continue;const missing=(v.items.some(g=>g.profile.category==='Платье / комбинезон')?['Обувь']:['Верх','Низ','Обувь']).filter(c=>!v.items.some(g=>g.profile.category===c));picked.push({title:['Первый вариант','Альтернативный образ','Ещё одно сочетание','Вариант'][Math.min(picked.length,3)],garment_ids:ids,note:missing.length?'Не хватает: '+missing.join(', '):'Подбор по правилам'+(temp!==null?' с учётом прогноза':'')+'. Совместимость и посадка не проверены ИИ.'});if(picked.length>=12)break}
+  return picked;
 }
-async function suggest(prompt,weather){if(local||!state.capabilities.ai_configured)return ruleLook(prompt,weather);return api('/outfits/suggest','POST',{prompt,weather,locked_ids:[],excluded_ids:[]})}
+function ruleLook(prompt='',currentWeather=null){const a=ruleVariants(prompt,currentWeather);return a[suggestionCursor++%Math.max(1,a.length)]||{title:'Нет доступных вещей',garment_ids:[],note:'Добавьте вещи'};}
+async function suggest(prompt,weather){if(local||!(state.capabilities.text_configured||state.capabilities.ai_configured))return ruleLook(prompt,weather);return api('/outfits/suggest','POST',{prompt,weather,locked_ids:[],excluded_ids:[]})}
