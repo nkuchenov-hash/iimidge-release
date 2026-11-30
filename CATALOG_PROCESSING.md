@@ -71,3 +71,6 @@ Black turtleneck regenerated individually, native alpha foreground 993 × 1406, 
 
 ## 0.6.25
 Three individually generated garments accepted after comparison with originals and native alpha foreground normalization without upscaling. Seven accepted total. Other candidates rejected for visible differences; no automatic provider run claimed.
+
+## 0.6.26
+Individual white blouse generation normalized without upscaling, alpha and visual comparison reviewed manually; eight admitted items. An unrelated UI generation was rejected, not included.
