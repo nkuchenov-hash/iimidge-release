@@ -1,12 +1,11 @@
 {
-  "failed": {
-    "skirt": "429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/9/9b/Skirt_wiki.jpg",
-    "scarf": "429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/3/32/Ralph_Lauren_wool_scarf.jpg"
-  },
+  "failed": {},
   "processed": [
+    "scarf",
     "sneakers",
     "tee",
     "jacket",
+    "skirt",
     "loafers",
     "shirt",
     "denim",
