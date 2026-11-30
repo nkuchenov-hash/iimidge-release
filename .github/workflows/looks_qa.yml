@@ -1,0 +1,19 @@
+name: Automatic looks QA
+on:
+  push:
+    branches: [looks-qa-062]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python qa_looks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: looks-qa
+          path: qa-out/
