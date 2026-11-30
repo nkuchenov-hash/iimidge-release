@@ -19,13 +19,14 @@ function recommendationView(){
 }
 function replacePieceForm(id){
  const g=getBy('garments',id);if(!g||!proposal)return;
- const items=state.garments.filter(x=>x.availability==='available'&&x.asset?.background_removed&&x.profile.category===g.profile.category&&x.id!==id&&!proposal.garment_ids.includes(x.id));
+ const items=state.garments.filter(x=>x.availability==='available'&&catalogUsable(x)&&x.profile.category===g.profile.category&&x.id!==id&&!proposal.garment_ids.includes(x.id));
  modal('Заменить вещь',items.length?'<div class="replacement-grid">'+items.map(x=>'<button class="replacement-item" data-action="'+esc('replace-confirm:'+id+':'+x.id)+'">'+photo(x)+'<span>'+esc(x.name)+'</span></button>').join('')+'</div>':empty('Нет альтернатив','Добавьте другие вещи этой категории.'));
 }
 function invalidateRender(){tryonResult=null;if(proposal)delete proposal.rendered}
 async function tryonDialog(garmentId=null){
  const ids=garmentId?[garmentId]:[...(proposal?.garment_ids||[])];
  if(!ids.length){notify('Сначала подберите образ');return}
+ if(!local&&ids.some(id=>!catalogVerified(getBy('garments',id)))){notify('Сначала подтвердите точность всех вещей');return}
  if(local||!state.capabilities.ai_configured){close();modal('Виртуальная примерка','<p>Генерация изображения на человеке пока недоступна в автономном превью. Для неё требуется серверный ИИ. Подбор и замена вещей доступны.</p>');return}
  const caps=await api('/try-on/capabilities');
  if(!caps.configured)throw Error('Генерация не настроена на сервере');
@@ -37,7 +38,7 @@ async function runTryon(form){
  const data=new FormData(form),target=String(data.get('target')||'self'),file=data.get('person'),ctx=tryonContext;
  if(target==='self'&&file?.size)tryonReference=file;
  if(target==='self'&&!tryonReference)throw Error('Добавьте фото в полный рост');
- const ids=ctx.ids,key=outfitKey(ids),body=new FormData();body.set('garment_ids',ids.join(','));body.set('occasion',ctx.title||'');body.set('target',target);
+ const ids=ctx.ids;if(ids.some(id=>!catalogVerified(getBy('garments',id))))throw Error('Требуется проверка точности вещей');const key=outfitKey(ids),body=new FormData();body.set('garment_ids',ids.join(','));body.set('occasion',ctx.title||'');body.set('target',target);
  if(target==='self')body.set('person',tryonReference,tryonReference.name||'person.jpg');
  const submitButton=form.querySelector('button[type=submit]');submitButton.textContent='Создаём изображение…';
  try{const r=await api('/try-on','POST',body,300000);if(!r.image_uri)throw Error('Сервер не вернул изображение');const result={image_uri:r.image_uri,outfit_key:key,target};

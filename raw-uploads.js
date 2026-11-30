@@ -49,3 +49,14 @@ function studioPreviewUri(g){
  const file=STUDIO_DEMO_FILES[g.source_upload_id];
  return file?new URL('../catalog/studio/'+file+'?v=0612',g.asset.original_uri).href:null;
 }
+
+function applyFidelityMigration(s){
+ if(s.demo_fidelity_revision===1)return s;
+ for(const g of s.garments){
+ const u=s.uploads.find(x=>x.id===g.source_upload_id&&x.source==='synthetic-fixture');
+ if(!u||!['pilot-manual-mask-v1','demo-studio-unverified-v16'].includes(g.asset?.source))continue;
+ g.asset.review={status:'needs_review',rule_version:'1.5',method:'none',identity:{},visual:{},reasons:['Демонстрационная реконструкция. Точное совпадение с исходником не подтверждено.']};
+ u.status='needs_review';
+ }
+ s.demo_fidelity_revision=1;return s;
+}
