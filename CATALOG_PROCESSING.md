@@ -60,3 +60,5 @@ All remaining 14 originals are linked to wardrobe records: seven approximate man
 
 ## Mandatory admission gate (0.6.22)
 Only verified assets under the accepted catalog policy may enter wardrobe records or outfit inputs. No demo exceptions, no draft cards in wardrobe, no original-photo or manually traced fallback admission. Existing rejected cards are removed from active wardrobe, archived for recovery, and originals returned to the upload queue. No previous seed migrations run on a fresh install. All 31 original demo photos preserved; no verified claims.
+
+Admission requires v1.6; old rule versions are not grandfathered. Original-photo and draft archives cannot feed wardrobe or looks.
