@@ -77,3 +77,6 @@ Individual white blouse generation normalized without upscaling, alpha and visua
 
 ## 0.6.27
 Individual red hoodie generation, normalized from 1077 × 1427 native foreground without upscaling; manual review. Nine admitted items total.
+
+## 0.6.28
+Individual taupe beanie generated from restored source, normalized without upscaling and manually compared on light and dark backgrounds. Ten accepted items total.
