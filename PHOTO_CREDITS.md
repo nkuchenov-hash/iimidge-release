@@ -1,16 +1,20 @@
-# Demo photography / Источники фотографий
+# Источники фотографий
 
-Тестовые карточки используют реальные фотографии, не иллюстрации и не изображения LIMÉ. Авторы указаны ниже. Оригинальные файлы не изменены; размеры и размещение регулируются интерфейсом. Изображения загружаются с CDN источников. Цены, статистика и планы — демонстрационные.
+Фотографии обработаны алгоритмом сегментации BiRefNet: удаление фона, обрезка и масштабирование. Исходные цвета не менялись. Производные изображения Wikimedia распространяются под той же лицензией, что оригиналы.
 
-- **Шерстяное пальто** — [Jens Mohr / Hallwyl Museum](https://commons.wikimedia.org/wiki/File:P%C5%82aszcz_m%C4%99ski.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Фотография](https://upload.wikimedia.org/wikipedia/commons/5/5a/P%C5%82aszcz_m%C4%99ski.jpg).
-- **Свитер с высоким воротом** — [Joan Rocaguinard](https://commons.wikimedia.org/wiki/File:Jersei-coll-alt.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Фотография](https://upload.wikimedia.org/wikipedia/commons/e/ea/Jersei-coll-alt.jpg).
-- **Брюки с контрастной отделкой** — [Skylar Kang](https://www.pexels.com/photo/fashionable-trousers-with-creative-design-in-studio-6046228/), [Pexels License](https://www.pexels.com/license/). [Фотография](https://images.pexels.com/photos/6046228/pexels-photo-6046228.jpeg?cs=srgb&dl=pexels-skylar-kang-6046228.jpg&fm=jpg).
-- **Сумка из кожи** — [Muneeb Malhotra](https://www.pexels.com/photo/brown-bag-on-white-background-22434773/), [Pexels License](https://www.pexels.com/license/). [Фотография](https://images.pexels.com/photos/22434773/pexels-photo-22434773/free-photo-of-brown-bag-on-white-background.jpeg?auto=compress&dpr=1&h=750&w=1260).
-- **Белая рубашка** — [Jonathan Borba](https://www.pexels.com/photo/minimalist-white-shirt-hanging-on-hanger-28576622/), [Pexels License](https://www.pexels.com/license/). [Фотография](https://images.pexels.com/photos/28576622/pexels-photo-28576622.jpeg?cs=srgb&dl=pexels-jonathanborba-28576622.jpg&fm=jpg).
-- **Синие джинсы** — [Dmitriy Steinke](https://www.pexels.com/photo/jeans-on-white-background-17720437/), [Pexels License](https://www.pexels.com/license/). [Фотография](https://images.pexels.com/photos/17720437/pexels-photo-17720437/free-photo-of-jeans-on-white-background.jpeg?auto=compress&dpr=1&h=750&w=1260).
-- **Кожаные лоферы** — [Eugenia Remark](https://www.pexels.com/photo/elegant-classic-black-leather-loafers-31129832/), [Pexels License](https://www.pexels.com/license/). [Фотография](https://images.pexels.com/photos/31129832/pexels-photo-31129832.jpeg?cs=srgb&dl=pexels-eugenia-remark-5767088-31129832.jpg&fm=jpg).
-- **Жакет** — [Alexander Mass](https://www.pexels.com/photo/elegant-beige-blazer-hanging-on-hanger-indoors-32427323/), [Pexels License](https://www.pexels.com/license/). [Фотография](https://images.pexels.com/photos/32427323/pexels-photo-32427323.jpeg?cs=srgb&dl=pexels-alexander-mass-748453803-32427323.jpg&fm=jpg).
-- **Трикотажный топ** — [Skylar Kang](https://www.pexels.com/photo/white-cotton-t-shirt-in-studio-6046231/), [Pexels License](https://www.pexels.com/license/). [Фотография](https://images.pexels.com/photos/6046231/pexels-photo-6046231.jpeg?cs=srgb&dl=pexels-skylar-kang-6046231.jpg&fm=jpg).
-- **Юбка в полоску** — [Janmad](https://commons.wikimedia.org/wiki/File:Skirt_wiki.jpg), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). [Фотография](https://upload.wikimedia.org/wikipedia/commons/9/9b/Skirt_wiki.jpg).
-- **Белые кроссовки** — [Ray Piedra](https://www.pexels.com/photo/pair-of-white-sneakers-on-white-background-1461048/), [Pexels License](https://www.pexels.com/license/). [Фотография](https://images.pexels.com/photos/1461048/pexels-photo-1461048.jpeg?cs=srgb&dl=pexels-craytive-1461048.jpg&fm=jpg).
-- **Шерстяной шарф** — [Amin](https://commons.wikimedia.org/wiki/File:Ralph_Lauren_wool_scarf.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Фотография](https://upload.wikimedia.org/wikipedia/commons/3/32/Ralph_Lauren_wool_scarf.jpg).
+Программный код BiRefNet — MIT; лицензию весов необходимо подтвердить перед коммерческим использованием.
+
+- `coat.webp`: [Skylar Kang](https://www.pexels.com/photo/stylish-black-leather-jacket-on-white-background-6044127/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `sweater.webp`: [Joan Rocaguinard](https://commons.wikimedia.org/wiki/File:Jersei-coll-alt.jpg) — CC BY-SA 3.0. Изменения: удаление фона, обрезка, нормализация.
+- `trousers.webp`: [Skylar Kang](https://www.pexels.com/photo/fashionable-trousers-with-creative-design-in-studio-6046228/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `bag.webp`: [Muneeb Malhotra](https://www.pexels.com/photo/brown-bag-on-white-background-22434773/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `shirt.webp`: [Skylar Kang](https://www.pexels.com/photo/black-shiny-t-shirt-with-short-sleeves-against-white-background-6046205/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `denim.webp`: [Dmitriy Steinke](https://www.pexels.com/photo/jeans-on-white-background-17720437/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `loafers.webp`: [Eugenia Remark](https://www.pexels.com/photo/elegant-classic-black-leather-loafers-31129832/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `jacket.webp`: [Alexander Mass](https://www.pexels.com/photo/elegant-beige-blazer-hanging-on-hanger-indoors-32427323/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `tee.webp`: [Skylar Kang](https://www.pexels.com/photo/white-cotton-t-shirt-in-studio-6046231/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `skirt.webp`: [Skylar Kang](https://www.pexels.com/photo/black-skirt-with-white-elements-on-floor-6046229/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `sneakers.webp`: [Ray Piedra](https://www.pexels.com/photo/pair-of-white-sneakers-on-white-background-1461048/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+- `scarf.webp`: [Skylar Kang](https://www.pexels.com/photo/crumpled-black-scarf-with-white-spots-and-light-linen-6046213/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
+
+Лицензии: [Pexels](https://www.pexels.com/license/), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
