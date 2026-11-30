@@ -1,0 +1,19 @@
+name: Raw uploads QA
+on:
+  push:
+    branches: [raw-qa-066]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python qa_raw.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-inbox-screenshots
+          path: qa-out/
