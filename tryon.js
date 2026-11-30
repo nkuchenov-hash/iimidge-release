@@ -1,6 +1,6 @@
 'use strict';
 // A selected outfit is a set of wardrobe IDs, not a manually positioned collage.
-let tryonReference=null, tryonRefRevision=0, tryonMode='model', tryonStatus='', tryonResult=null, generatingLook=false;
+let tryonReference=null, tryonResult=null, tryonContext=null;
 function outfitKey(ids){return JSON.stringify([...new Set(ids)].sort())}
 function matchingRender(ids,rendered){return rendered?.image_uri&&outfitKey(ids)===rendered.outfit_key?rendered:null}
 function currentRender(ids){return matchingRender(ids,tryonResult)||matchingRender(ids,proposal?.rendered)}
@@ -23,17 +23,25 @@ function replacePieceForm(id){
  modal('Заменить вещь',items.length?'<div class="replacement-grid">'+items.map(x=>'<button class="replacement-item" data-action="'+esc('replace-confirm:'+id+':'+x.id)+'">'+photo(x)+'<span>'+esc(x.name)+'</span></button>').join('')+'</div>':empty('Нет альтернатив','Добавьте другие вещи этой категории.'));
 }
 function invalidateRender(){tryonResult=null;if(proposal)delete proposal.rendered}
-function tryonDialog(){
- if(!proposal?.garment_ids?.length){notify('Сначала подберите образ');return}
- if(local||!state.capabilities.ai_configured){modal('Виртуальная примерка','<p>Генерация изображения на человеке пока недоступна в автономном превью. Для неё требуется серверный ИИ. Подбор и замена вещей доступны.</p>');return}
- modal('Виртуальная примерка','<form id="tryon-form"><label>На ком показать образ</label><select name="target"><option value="model">Постоянная модель</option><option value="self">Моё фото</option></select><label>Фото в полный рост (для своей примерки)</label><input type="file" name="person" accept="image/jpeg,image/png,image/webp"><p class="note">'+(tryonReference?'Ваше фото уже выбрано в этой сессии.':'Фото передаётся серверному ИИ для генерации.')+'</p><button class="primary" type="submit">Сгенерировать образ</button></form>');
+async function tryonDialog(garmentId=null){
+ const ids=garmentId?[garmentId]:[...(proposal?.garment_ids||[])];
+ if(!ids.length){notify('Сначала подберите образ');return}
+ if(local||!state.capabilities.ai_configured){close();modal('Виртуальная примерка','<p>Генерация изображения на человеке пока недоступна в автономном превью. Для неё требуется серверный ИИ. Подбор и замена вещей доступны.</p>');return}
+ const caps=await api('/try-on/capabilities');
+ if(!caps.configured)throw Error('Генерация не настроена на сервере');
+ tryonContext={ids,title:garmentId?getBy('garments',garmentId)?.name:proposal.title,garmentId};
+ close();modal('Виртуальная примерка','<form id="tryon-form"><label>На ком показать образ</label><select name="target">'+(caps.preset_model?'<option value="model">Постоянная модель</option>':'')+'<option value="self">Моё фото</option></select><label>Фото в полный рост (для своей примерки)</label><input type="file" name="person" accept="image/jpeg,image/png,image/webp"><p class="note">'+(tryonReference?'Ваше фото уже выбрано в этой сессии.':'Фото передаётся серверному ИИ для генерации.')+'</p><button class="primary" type="submit">Сгенерировать образ</button></form>');
 }
 async function runTryon(form){
- const data=new FormData(form),target=String(data.get('target')||'model'),file=data.get('person');
- if(target==='self'&&file?.size){tryonReference=file;tryonRefRevision++}
+ if(!tryonContext)throw Error('Сначала выберите вещи');
+ const data=new FormData(form),target=String(data.get('target')||'self'),file=data.get('person'),ctx=tryonContext;
+ if(target==='self'&&file?.size)tryonReference=file;
  if(target==='self'&&!tryonReference)throw Error('Добавьте фото в полный рост');
- const ids=[...proposal.garment_ids],key=outfitKey(ids),body=new FormData();body.set('garment_ids',ids.join(','));body.set('occasion',proposal.title||'');body.set('target',target);
+ const ids=ctx.ids,key=outfitKey(ids),body=new FormData();body.set('garment_ids',ids.join(','));body.set('occasion',ctx.title||'');body.set('target',target);
  if(target==='self')body.set('person',tryonReference,tryonReference.name||'person.jpg');
  const submitButton=form.querySelector('button[type=submit]');submitButton.textContent='Создаём изображение…';
- try{const r=await api('/try-on','POST',body,300000);if(!r.image_uri)throw Error('Сервер не вернул изображение');if(outfitKey(proposal.garment_ids)!==key)throw Error('Состав образа изменился');tryonResult={image_uri:r.image_uri,outfit_key:key,target};proposal.rendered=tryonResult;close();render()}finally{if(submitButton.isConnected)submitButton.textContent='Сгенерировать образ'}
+ try{const r=await api('/try-on','POST',body,300000);if(!r.image_uri)throw Error('Сервер не вернул изображение');const result={image_uri:r.image_uri,outfit_key:key,target};
+ if(ctx.garmentId){close();modal(ctx.title,personPreview(ids,result)+button('К вещи','garment:'+ctx.garmentId,'quiet'));return}
+ if(!proposal||outfitKey(proposal.garment_ids)!==key)throw Error('Состав образа изменился');
+ tryonResult=result;proposal.rendered=result;close();render()}finally{if(submitButton.isConnected)submitButton.textContent='Сгенерировать образ'}
 }
