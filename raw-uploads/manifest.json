@@ -1,0 +1,188 @@
+[
+  {
+    "id": "raw-01-white-tee",
+    "filename": "01-white-tee.webp",
+    "label": "Белая футболка",
+    "scene": "На кровати"
+  },
+  {
+    "id": "raw-02-black-turtleneck",
+    "filename": "02-black-turtleneck.webp",
+    "label": "Чёрная водолазка",
+    "scene": "В шкафу"
+  },
+  {
+    "id": "raw-03-grey-sweatshirt",
+    "filename": "03-grey-sweatshirt.webp",
+    "label": "Серый свитшот",
+    "scene": "На кресле"
+  },
+  {
+    "id": "raw-04-blue-striped-shirt",
+    "filename": "04-blue-striped-shirt.webp",
+    "label": "Рубашка в полоску",
+    "scene": "На человеке"
+  },
+  {
+    "id": "raw-05-beige-cardigan",
+    "filename": "05-beige-cardigan.webp",
+    "label": "Бежевый кардиган",
+    "scene": "На полу"
+  },
+  {
+    "id": "raw-06-cream-knit",
+    "filename": "06-cream-knit.webp",
+    "label": "Молочный свитер",
+    "scene": "На кровати"
+  },
+  {
+    "id": "raw-07-denim-jacket",
+    "filename": "07-denim-jacket.webp",
+    "label": "Джинсовая куртка",
+    "scene": "На вешалке"
+  },
+  {
+    "id": "raw-08-camel-coat",
+    "filename": "08-camel-coat.webp",
+    "label": "Пальто кэмел",
+    "scene": "На человеке"
+  },
+  {
+    "id": "raw-09-black-trench",
+    "filename": "09-black-trench.webp",
+    "label": "Чёрный тренч",
+    "scene": "На вешалке"
+  },
+  {
+    "id": "raw-10-olive-puffer",
+    "filename": "10-olive-puffer.webp",
+    "label": "Оливковый пуховик",
+    "scene": "На кровати"
+  },
+  {
+    "id": "raw-11-black-trousers",
+    "filename": "11-black-trousers.webp",
+    "label": "Чёрные брюки",
+    "scene": "На вешалке"
+  },
+  {
+    "id": "raw-12-light-jeans",
+    "filename": "12-light-jeans.webp",
+    "label": "Светлые джинсы",
+    "scene": "На полу"
+  },
+  {
+    "id": "raw-13-beige-skirt",
+    "filename": "13-beige-skirt.webp",
+    "label": "Юбка миди",
+    "scene": "На кровати"
+  },
+  {
+    "id": "raw-14-black-slipdress",
+    "filename": "14-black-slipdress.webp",
+    "label": "Платье-комбинация",
+    "scene": "На вешалке"
+  },
+  {
+    "id": "raw-15-grey-lounge-pants",
+    "filename": "15-grey-lounge-pants.webp",
+    "label": "Серые брюки",
+    "scene": "На кровати"
+  },
+  {
+    "id": "raw-16-white-blouse",
+    "filename": "16-white-blouse.webp",
+    "label": "Белая блуза",
+    "scene": "На вешалке"
+  },
+  {
+    "id": "raw-17-red-hoodie",
+    "filename": "17-red-hoodie.webp",
+    "label": "Красное худи",
+    "scene": "На кресле"
+  },
+  {
+    "id": "raw-18-brown-leather-jacket",
+    "filename": "18-brown-leather-jacket.webp",
+    "label": "Кожаная куртка",
+    "scene": "На человеке"
+  },
+  {
+    "id": "raw-19-navy-blazer",
+    "filename": "19-navy-blazer.webp",
+    "label": "Тёмно-синий жакет",
+    "scene": "В шкафу"
+  },
+  {
+    "id": "raw-20-khaki-parka",
+    "filename": "20-khaki-parka.webp",
+    "label": "Парка хаки",
+    "scene": "В прихожей"
+  },
+  {
+    "id": "raw-21-white-sneakers",
+    "filename": "21-white-sneakers.webp",
+    "label": "Белые кеды",
+    "scene": "На полу"
+  },
+  {
+    "id": "raw-22-black-loafers",
+    "filename": "22-black-loafers.webp",
+    "label": "Чёрные лоферы",
+    "scene": "На полу"
+  },
+  {
+    "id": "raw-23-brown-ankle-boots",
+    "filename": "23-brown-ankle-boots.webp",
+    "label": "Коричневые ботильоны",
+    "scene": "На ковре"
+  },
+  {
+    "id": "raw-24-tall-black-boots",
+    "filename": "24-tall-black-boots.webp",
+    "label": "Высокие сапоги",
+    "scene": "В прихожей"
+  },
+  {
+    "id": "raw-25-cream-scarf",
+    "filename": "25-cream-scarf.webp",
+    "label": "Молочный шарф",
+    "scene": "На кровати"
+  },
+  {
+    "id": "raw-26-black-leather-gloves",
+    "filename": "26-black-leather-gloves.webp",
+    "label": "Кожаные перчатки",
+    "scene": "На полке"
+  },
+  {
+    "id": "raw-27-black-cap",
+    "filename": "27-black-cap.webp",
+    "label": "Чёрная бейсболка",
+    "scene": "На стуле"
+  },
+  {
+    "id": "raw-28-brown-bag",
+    "filename": "28-brown-bag.webp",
+    "label": "Коричневая сумка",
+    "scene": "На диване"
+  },
+  {
+    "id": "raw-29-black-backpack",
+    "filename": "29-black-backpack.webp",
+    "label": "Чёрный рюкзак",
+    "scene": "На полу"
+  },
+  {
+    "id": "raw-30-taupe-beanie",
+    "filename": "30-taupe-beanie.webp",
+    "label": "Вязаная шапка",
+    "scene": "На кровати"
+  },
+  {
+    "id": "raw-31-cream-mittens",
+    "filename": "31-cream-mittens.webp",
+    "label": "Молочные варежки",
+    "scene": "На кровати"
+  }
+]

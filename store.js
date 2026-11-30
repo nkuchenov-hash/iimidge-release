@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2), date=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const local=true; const demo=local&&new URLSearchParams(location.search).get('mode')!=='personal'; const STORAGE=demo?'iimidge-lime-demo-v1':'iimidge-lime-local-v1'; const defaults=()=>({garments:[],closets:[],looks:[],collections:[],planner:[],wear:[],profile:{id:'me',display_name:'',home_city:''},preferences:{id:'me',preferred_styles:[],use_weather:false,cold_sensitivity:0},body_profile:{id:'me',height_cm:null,top_size:'',bottom_size:'',shoe_size:'',fit_notes:''},settings:{id:'me',onboarding_completed:false,onboarding_step:0},capabilities:{ai_configured:false},history:[]});
+const local=true; const demo=local&&new URLSearchParams(location.search).get('mode')!=='personal'; const STORAGE=demo?'iimidge-lime-demo-066':'iimidge-lime-local-v1'; const defaults=()=>({uploads:[],garments:[],closets:[],looks:[],collections:[],planner:[],wear:[],profile:{id:'me',display_name:'',home_city:''},preferences:{id:'me',preferred_styles:[],use_weather:false,cold_sensitivity:0},body_profile:{id:'me',height_cm:null,top_size:'',bottom_size:'',shoe_size:'',fit_notes:''},settings:{id:'me',onboarding_completed:false,onboarding_step:0},capabilities:{ai_configured:false},history:[]});
 let state=defaults(), token='', storageMode='checking', storageDb=null;
 if(!local){try{token=sessionStorage.getItem('iimidge-token')||''}catch{}}
 async function api(path,method='GET',body,timeout=60000){if(local)throw new Error('Серверные функции недоступны в веб-превью.');let headers={};if(token)headers.Authorization='Bearer '+token;let init={method,headers,signal:AbortSignal.timeout(timeout)};if(body instanceof FormData)init.body=body;else if(body!==undefined){headers['Content-Type']='application/json';init.body=JSON.stringify(body)}const r=await fetch('/api/v1'+path,init);if(!r.ok){const j=await r.json().catch(()=>({}));let e=new Error(typeof j.detail==='string'?j.detail:`Ошибка ${r.status}`);e.status=r.status;throw e}return r.json()}
@@ -8,7 +8,7 @@ async function api(path,method='GET',body,timeout=60000){if(local)throw new Erro
 function openStorage(){return new Promise((resolve,reject)=>{
   let done=false;const finish=(error,db)=>{if(done){db?.close();return}done=true;clearTimeout(timer);error?reject(error):resolve(db)};
   const timer=setTimeout(()=>finish(new Error('Storage timeout')),2500);
-  try{const req=indexedDB.open(demo?'iimidge-demo-055':'iimidge-wardrobe-v2',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('snapshots'))req.result.createObjectStore('snapshots')};req.onsuccess=()=>finish(null,req.result);req.onerror=()=>finish(req.error||new Error('Storage unavailable'));req.onblocked=()=>finish(new Error('Storage blocked'))}catch(e){finish(e)}
+  try{const req=indexedDB.open(demo?'iimidge-demo-066':'iimidge-wardrobe-v2',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('snapshots'))req.result.createObjectStore('snapshots')};req.onsuccess=()=>finish(null,req.result);req.onerror=()=>finish(req.error||new Error('Storage unavailable'));req.onblocked=()=>finish(new Error('Storage blocked'))}catch(e){finish(e)}
 })}
 function snapshotIO(value){return new Promise((resolve,reject)=>{
   let tx,req,result;try{tx=storageDb.transaction('snapshots',value===undefined?'readonly':'readwrite');const table=tx.objectStore('snapshots');req=value===undefined?table.get('wardrobe'):table.put(value,'wardrobe')}catch(e){reject(e);return}
@@ -25,7 +25,7 @@ async function persist(){
 }
 async function loadLocal(){
   const old=oldSnapshot();let dbRecord=null;try{storageDb=await openStorage();dbRecord=asSnapshot(await snapshotIO());storageMode='indexeddb'}catch{storageDb?.close();storageDb=null}
-  const latest=[old,dbRecord].filter(Boolean).sort((a,b)=>b.savedAt-a.savedAt)[0];if(latest)state={...defaults(),...latest.data};else if(demo)state=demoState();if(demo)migrateDemoPhotos(state);
+  const latest=[old,dbRecord].filter(Boolean).sort((a,b)=>b.savedAt-a.savedAt)[0];if(latest)state={...defaults(),...latest.data};else if(demo)state=rawDemoState();
   // Probe writes even on a fresh profile; do not block navigation on failure.
   await persist();
 }

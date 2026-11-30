@@ -1,13 +1,4 @@
 'use strict';
-// Fixed, generated editorial illustrations for the isolated demo only.
-// Each photograph is tied to its exact wardrobe composition, never substituted for a changed outfit.
-const MODEL_LOOKS=[
- {id:'demo-model-seminar',title:'Современная классика',garment_ids:['coat','sweater','trousers','loafers','bag'],file:'seminar.webp',note:'Жакет и белый трикотаж, строгие брюки, лоферы и сумка. Для семинара или деловой встречи.',occasion_tags:['Семинар','Работа','Встреча']},
- {id:'demo-model-smart',title:'Городской smart casual',garment_ids:['coat','sweater','denim','loafers','bag'],file:'smart-casual.webp',note:'Трикотаж и клетчатый жакет с тёмными джинсами. Для неформальной встречи или прогулки в мягкую погоду.',occasion_tags:['Прогулка','Встреча','Семинар']},
- {id:'demo-model-minimal',title:'Лаконичный силуэт',garment_ids:['tee','trousers','loafers','bag'],file:'minimal.webp',note:'Белый топ и чёрные брюки. Для помещения или тёплой погоды; на улице в холод нужен дополнительный слой.',occasion_tags:['Семинар','Ресторан','Работа']}
-].map(x=>{const ids=x.garment_ids.map(id=>'demo-'+id);return {...x,garment_ids:ids,rendered:{image_uri:new URL('model-looks/'+x.file,document.baseURI).href,outfit_key:JSON.stringify([...ids].sort()),target:'model',demo:true}}});
-function demoModelLook(ids){return local&&demo?MODEL_LOOKS.find(x=>x.rendered.outfit_key===outfitKey(ids))?.rendered:null}
-function demoModelOptions(plan,w){if(!local||!demo)return [];const cold=w&&Number(w.feels_like_c??w.temperature_c)<10;return [...MODEL_LOOKS].filter(p=>p.garment_ids.every(id=>getBy('garments',id)?.availability==='available')).sort((a,b)=>{const score=p=>(p.occasion_tags.includes(plan?.kind)?4:0)+(cold&&p.id==='demo-model-minimal'?-8:0)+(plan?.kind==='Прогулка'&&p.id==='demo-model-smart'?3:0);return score(b)-score(a)}).map(x=>({...structuredClone(x),note:x.note+(cold?' При холоде и осадках проверьте наличие тёплой верхней одежды.':''),source:'demo-editorial'}))}
-function seedModelLooks(){if(!local||!demo||state.model_catalog_065)return;for(const p of MODEL_LOOKS){if(!p.garment_ids.every(id=>getBy('garments',id)))continue;const existing=state.looks.find(l=>outfitKey(l.garment_ids)===outfitKey(p.garment_ids));if(existing){existing.rendered=p.rendered}else{state.looks.push({id:p.id,name:p.title,garment_ids:p.garment_ids,occasion_tags:p.occasion_tags,weather:{min_c:10,max_c:24},notes:p.note,rendered:p.rendered})}}state.model_catalog_065=true}
-const MODEL_GARMENTS={'demo-coat':'seminar.webp','demo-sweater':'seminar.webp','demo-trousers':'minimal.webp','demo-loafers':'seminar.webp','demo-bag':'seminar.webp','demo-denim':'smart-casual.webp','demo-tee':'minimal.webp'};
-function garmentModelPhoto(g){if(!local||!demo||!MODEL_GARMENTS[g?.id]||!g.asset?.source?.startsWith('demo-'))return null;return new URL('model-looks/'+MODEL_GARMENTS[g.id],document.baseURI).href;}
+// Prior editorial demo disabled. No look photographs are used as garment images.
+function demoModelLook(){return null}
+function demoModelOptions(){return []}
