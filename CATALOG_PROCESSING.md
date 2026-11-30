@@ -1,0 +1,25 @@
+# Catalog photo processing v1.0
+
+## Permanent source library
+Wardrobe > Uploaded retains ALL original photos and stable IDs, including processed ones.
+Show original image, processing status and link to catalog item. Separate total/processed/pending counts.
+Processing never deletes, hides, overwrites or replaces a source. Deleting a catalog item preserves its original.
+Explicit deletion is separate; protect original while a linked catalog item exists.
+Keep derivative versions and provenance separate.
+
+## Generation contract
+Edit the supplied original, never substitute a generic or similar product. Produce premium realistic studio ecommerce photography of exactly the same item. Preserve actual silhouette, proportions, color, visible material, pattern, stitching, logos, hardware, number of parts and wear. Remove room, person, hanger and background, including interior gaps. Correct white balance, uneven lighting and perspective conservatively. Improve clarity without hallucinating detail. Use soft even studio lighting and natural volume. Clothing upright on an invisible mannequin; footwear actual pair if evidenced; bags and accessories standalone product photography in source-supported frontal or three-quarter view. Center the complete item with comfortable consistent margins. No text, props, invented details or heavy cast shadows. Output high-resolution transparent foreground for outfit compositing; catalog UI displays it on uniform light gray. If source evidence is ambiguous, preserve only supported details.
+
+## Verification contract
+Compare image 1 original and image 2 derived asset. Approve only if exact same item is evidenced: silhouette, proportions, color, material appearance, pattern, seams, logos, hardware, count and wear agree. Reject invented details, missing parts, clipped edges, background remnants, artifacts, blur, poor light or uncertain identity. Result must be complete, naturally posed and premium catalog quality. Any uncertainty means reject and request review or better source. Return approved=true and empty reasons only if every criterion passes.
+
+Generate at high quality, 1024 px or more; preserve high-resolution master separately from thumbnails.
+Maintain consistent category-specific scale. Neutral light-gray display and subtle contact shadow where appropriate;
+transparent foreground for composing outfits. No invented material, size or brand metadata.
+A beautiful reconstruction of a similar item is not an approved photo. Manual polygon cutouts are not final-quality output.
+The generated sneakers and bag examples are aesthetic references, not verified source-matched edits.
+
+## Implementation
+Browser retains processed original photos. Server uses the versioned prompt and vision comparison before setting
+background_removed=true. Rejected/failed candidates do not become verified assets. Live provider integration
+requires configured credentials. Server-backed upload library and native queue remain separate work.
