@@ -1,0 +1,143 @@
+{
+  "results": {
+    "390": {
+      "today": {
+        "width": 340,
+        "height": 425,
+        "layers": [
+          {
+            "x": 35.203125,
+            "y": 99.75,
+            "right": 184.796875,
+            "bottom": 286.75,
+            "inside": true
+          },
+          {
+            "x": 35.203125,
+            "y": 312.25,
+            "right": 184.796875,
+            "bottom": 499.25,
+            "inside": true
+          },
+          {
+            "x": 229,
+            "y": 94.078125,
+            "right": 331,
+            "bottom": 221.578125,
+            "inside": true
+          },
+          {
+            "x": 229,
+            "y": 235.75,
+            "right": 331,
+            "bottom": 363.25,
+            "inside": true
+          },
+          {
+            "x": 229,
+            "y": 377.40625,
+            "right": 331,
+            "bottom": 504.90625,
+            "inside": true
+          }
+        ],
+        "broken": []
+      },
+      "wardrobe_count": 32,
+      "editor": true
+    },
+    "430": {
+      "today": {
+        "width": 340,
+        "height": 425,
+        "layers": [
+          {
+            "x": 55.203125,
+            "y": 99.75,
+            "right": 204.796875,
+            "bottom": 286.75,
+            "inside": true
+          },
+          {
+            "x": 55.203125,
+            "y": 312.25,
+            "right": 204.796875,
+            "bottom": 499.25,
+            "inside": true
+          },
+          {
+            "x": 249,
+            "y": 94.078125,
+            "right": 351,
+            "bottom": 221.578125,
+            "inside": true
+          },
+          {
+            "x": 249,
+            "y": 235.75,
+            "right": 351,
+            "bottom": 363.25,
+            "inside": true
+          },
+          {
+            "x": 249,
+            "y": 377.40625,
+            "right": 351,
+            "bottom": 504.90625,
+            "inside": true
+          }
+        ],
+        "broken": []
+      },
+      "wardrobe_count": 32,
+      "editor": true
+    },
+    "360": {
+      "today": {
+        "width": 340,
+        "height": 425,
+        "layers": [
+          {
+            "x": 20.203125,
+            "y": 99.75,
+            "right": 169.796875,
+            "bottom": 286.75,
+            "inside": true
+          },
+          {
+            "x": 20.203125,
+            "y": 312.25,
+            "right": 169.796875,
+            "bottom": 499.25,
+            "inside": true
+          },
+          {
+            "x": 214,
+            "y": 94.078125,
+            "right": 316,
+            "bottom": 221.578125,
+            "inside": true
+          },
+          {
+            "x": 214,
+            "y": 235.75,
+            "right": 316,
+            "bottom": 363.25,
+            "inside": true
+          },
+          {
+            "x": 214,
+            "y": 377.40625,
+            "right": 316,
+            "bottom": 504.90625,
+            "inside": true
+          }
+        ],
+        "broken": []
+      },
+      "wardrobe_count": 32,
+      "editor": true
+    }
+  },
+  "errors": []
+}
