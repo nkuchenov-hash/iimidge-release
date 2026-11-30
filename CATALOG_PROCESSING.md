@@ -36,3 +36,6 @@ True RGBA transparency, no baked background or external shadow; clean holes, no 
 
 ## v1.3 — optical presentation refinement
 Use two soft shadow passes following the lower alpha contour, not a detached generic ellipse. Scale footwear optically to 91% of available width (limited by height and a 1.15x cap) and shift it slightly down. Bags retain 84% target width and natural proportions. A restrained continuous studio background gradient belongs to the UI only. Masters, original uploads and outfit assets are unchanged.
+
+## v1.4 — clean neutral studio presentation
+Replace heavy contour shadows and radial card gradients with a uniform neutral #f3f3f3 field and restrained neutral-gray contact occlusion. Ground-contact segments only: no outline or halo, no dark cast shadow. Shadow passes use 0.14/0.19 opacity with soft blur. Hanging garments use a very faint silhouette shadow. Do not modify the RGBA master, framing or source library. Prefer no shadow to visually dirty or detached shadows.

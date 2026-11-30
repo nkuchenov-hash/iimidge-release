@@ -97,3 +97,7 @@ input,select,textarea,.filters input,.filters select,.stylist-entry input{font-s
 .tile .catalog-photo{background:radial-gradient(ellipse at 48% 32%,#f7f7f7 0%,#f1f1f1 65%,#ededed 100%)}
 .tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="shoe"]::before,.tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="bag"]::before{inset:0;width:100%;height:100%;transform:none;background:var(--studio-shadow) center / 100% 100% no-repeat}
 .tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="shoe"] img,.tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="bag"] img{filter:none;transform:translate(var(--studio-x,0%),var(--studio-y,0%)) scale(var(--studio-scale,1));transform-origin:center}
+
+/* v1.4: clean neutral catalog, restrained occlusion only. */
+.tile .catalog-photo{background:#f3f3f3}
+.tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="soft"] img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.065))}

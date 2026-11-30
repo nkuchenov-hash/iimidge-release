@@ -13,16 +13,16 @@ function catalogShadowGeometry(rgba,w,h,kind){
  const dx=w/2-(l+r+1)/2;
  const dy=kind==='shoe'?h*.055:0;
  const points=[];
- for(let x=l;x<=r;x++){if(bottom[x]<0)continue;const local=[];for(let xx=Math.max(l,x-2);xx<=Math.min(r,x+2);xx++)if(bottom[xx]>=0)local.push(bottom[xx]);local.sort((a,b)=>a-b);const y=local[Math.floor(local.length/2)];if(y<b-depth*(kind==='shoe'?.48:.18))continue;points.push([x,y]);}
+ for(let x=l;x<=r;x++){if(bottom[x]<0)continue;const local=[];for(let xx=Math.max(l,x-2);xx<=Math.min(r,x+2);xx++)if(bottom[xx]>=0)local.push(bottom[xx]);local.sort((a,b)=>a-b);const y=local[Math.floor(local.length/2)];if(y<b-depth*(kind==='shoe'?.34:.12))continue;points.push([x,y]);}
  return {kind,scale,dx:dx*scale,dy,points,span,depth,w,h};
 }
 function catalogShadowSvg(geo){
  const {w,h,kind,scale,dx,dy,points}=geo;
- // Each small stroke follows the actual lower contour; two blur passes mimic ambient
- // and contact occlusion. No detached generic oval below the object.
- const path=points.map(([x,y])=>{const X=w/2+(x+.5-w/2)*scale+dx,Y=h/2+(y+.8-h/2)*scale+dy;return 'M'+X.toFixed(2)+' '+Y.toFixed(2)+'v'+(kind==='shoe'?2.0:1.0)}).join('');
- const a=kind==='shoe'?'.29':'.22',b=kind==='shoe'?'.42':'.37';
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'"><defs><filter id="a" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="3.2 1.8"/></filter><filter id="b" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="1.25 .65"/></filter></defs><g fill="none" stroke="#181512" stroke-linecap="round"><path d="'+path+'" stroke-width="4.5" opacity="'+a+'" filter="url(#a)"/><path d="'+path+'" stroke-width="1.7" opacity="'+b+'" filter="url(#b)"/></g></svg>';
+ // Neutral, restrained contact occlusion. No dark outline or heavy cast shadow.
+ let previous=null;
+ const path=points.map(([x,y])=>{const X=w/2+(x+.5-w/2)*scale+dx,Y=h/2+(y+.65-h/2)*scale+dy;
+ const op=previous&&x-previous[0]<=2&&Math.abs(y-previous[1])<=3?'L':'M';previous=[x,y];return op+X.toFixed(2)+' '+Y.toFixed(2)}).join('');
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'"><defs><filter id="a" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="2.8 1.65"/></filter><filter id="b" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="1.25 .85"/></filter></defs><g fill="none" stroke="#484848" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'" stroke-width="3.2" opacity=".14" filter="url(#a)"/><path d="'+path+'" stroke-width="1.4" opacity=".19" filter="url(#b)"/></g></svg>';
 }
 function catalogApplyShadow(img){
  const tile=img.closest('button.catalog-photo');if(!tile||!img.complete||!img.naturalWidth)return;
