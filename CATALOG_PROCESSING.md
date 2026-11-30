@@ -48,3 +48,6 @@ Visual quality and identity fidelity are independent checks. The final normalize
 
 ## v1.6
 Up to two documented negligible differences in presentation may pass. Critical identity and technical defects cannot pass. Server retries at most three times and accepts user correction requests; offline demo shows the limitation and does not fabricate review results. Existing fully verified v1.5 assets remain valid.
+
+## Demo batch 0.6.19
+Ten provisional source-linked studio reconstructions derived from a shared generation sheet. Output canvas 1080 x 1440, native foreground only 209–329 x 356–522 pixels, upscaled for display. Not compliant with native detail requirements; all remain needs_review, with explicit per-item limitations. No real verification or live server retry claimed. All source photos remain intact.
