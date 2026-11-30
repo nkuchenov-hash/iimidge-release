@@ -1,0 +1,27 @@
+name: Mobile visual QA
+on:
+  push:
+    branches: [visual-qa-060]
+    paths: ['qa_mobile.py','.github/workflows/visual_qa.yml']
+permissions:
+  contents: write
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python qa_mobile.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-visual-check
+          path: visual-qa/
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visual-qa
+          git commit -m "Save mobile QA results"
+          git push origin HEAD:visual-qa-060
