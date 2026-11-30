@@ -44,7 +44,7 @@ async function persist(){
 async function loadLocal(){
   const old=oldSnapshot();let dbRecord=null;try{storageDb=await openStorage();dbRecord=asSnapshot(await snapshotIO());storageMode='indexeddb'}catch{storageDb?.close();storageDb=null}
   const latest=[old,dbRecord].filter(Boolean).sort((a,b)=>b.savedAt-a.savedAt)[0];if(latest)state={...defaults(),...latest.data};else if(demo)state=rawDemoState();
-  enforceCatalogAdmission(state);
+  enforceCatalogAdmission(state);if(demo)applyAcceptedCatalog23(state);
   // Probe writes even on a fresh profile; do not block navigation on failure.
   await persist();
 }
