@@ -65,3 +65,6 @@ Admission requires v1.6; old rule versions are not grandfathered. Original-photo
 
 ## 0.6.23 — Individual re-review
 Three previously individually generated full-resolution assets accepted after manual visible-image comparison and alpha/canvas/native-resolution checks. Each review is tied to exact source and output Git blob hashes and documents permitted minor differences. No automatic provider execution is claimed. Shared-sheet low-resolution assets and approximate masks remain excluded. See catalog/review/manual-review-v23.json.
+
+## 0.6.24
+Black turtleneck regenerated individually, native alpha foreground 993 × 1406, no upscaling; normalized and manually compared against the original. Four accepted demo items total. The older shared-sheet turtleneck remains excluded.
