@@ -33,3 +33,6 @@ True RGBA transparency, no baked background or external shadow; clean holes, no 
 - Compute normalized geometry once per asset/category from a small 108 × 144 alpha sample. Derive position and width from the lower foreground band, ignoring edge outliers; do not assume the item sits at the bottom of the card. Responsive scaling uses percentages, cached results; no animation, polling or per-frame image processing.
 - If the alpha image is unavailable, opaque, or clipped, skip the effect rather than invent a ground plane. The rendering effect is never persisted into the asset.
 - Uploaded originals, outfit composition, virtual try-on inputs and image export receive no catalog shadow. Outfit/try-on lighting belongs to the final scene. The demo studio images remain unverified reconstructions, not approved identity-preserving edits.
+
+## v1.3 — optical presentation refinement
+Use two soft shadow passes following the lower alpha contour, not a detached generic ellipse. Scale footwear optically to 91% of available width (limited by height and a 1.15x cap) and shift it slightly down. Bags retain 84% target width and natural proportions. A restrained continuous studio background gradient belongs to the UI only. Masters, original uploads and outfit assets are unchanged.
