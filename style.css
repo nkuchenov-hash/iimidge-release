@@ -80,3 +80,6 @@ input,select,textarea,.filters input,.filters select,.stylist-entry input{font-s
  #notice{bottom:83px}
 }
 @media(max-width:360px){.tabs{gap:10px}.tabs button,.local-tabs button{font-size:13px}nav button{font-size:11px}.wordmark{font-size:21px}}
+
+/* v1.1 alpha catalog */
+.tile .photo img.studio-photo{display:block;width:100%;height:100%;padding:0;object-fit:contain;mix-blend-mode:normal;background:transparent}.tile .photo{background:#f3f3f3;aspect-ratio:3/4}

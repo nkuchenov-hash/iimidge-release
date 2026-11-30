@@ -31,9 +31,9 @@ function applyCatalogPilot(s){
 }
 
 /* Bundled studio reference images, not verified source-matched edits. */
-const STUDIO_DEMO_FILES={"raw-21-white-sneakers":"21-white-sneakers.webp","raw-28-brown-bag":"28-brown-bag.webp"};
+const STUDIO_DEMO_FILES={"raw-21-white-sneakers":"21-white-sneakers-alpha-v11.webp","raw-28-brown-bag":"28-brown-bag-alpha-v11.webp"};
 function studioPreviewUri(g){
  if(!local||!demo||!g||g.asset?.source!=='pilot-manual-mask-v1')return null;
  const file=STUDIO_DEMO_FILES[g.source_upload_id];
- return file?new URL('../catalog/studio/'+file+'?v=0610',g.asset.original_uri).href:null;
+ return file?new URL('../catalog/studio/'+file+'?v=0612',g.asset.original_uri).href:null;
 }

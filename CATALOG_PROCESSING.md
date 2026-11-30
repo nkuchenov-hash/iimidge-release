@@ -23,3 +23,6 @@ The generated sneakers and bag examples are aesthetic references, not verified s
 Browser retains processed original photos. Server uses the versioned prompt and vision comparison before setting
 background_removed=true. Rejected/failed candidates do not become verified assets. Live provider integration
 requires configured credentials. Server-backed upload library and native queue remain separate work.
+
+## v1.1
+True RGBA transparency, no baked background or external shadow; clean holes, no halos or clipping. Normalize the subject bounding box into 1080 × 1440 at 84% of limiting dimension, centered and proportional. UI owns background #f3f3f3. Demo assets are unverified identity illustrations; originals retained.
