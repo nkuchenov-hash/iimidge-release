@@ -51,3 +51,6 @@ Up to two documented negligible differences in presentation may pass. Critical i
 
 ## Demo batch 0.6.19
 Ten provisional source-linked studio reconstructions derived from a shared generation sheet. Output canvas 1080 x 1440, native foreground only 209–329 x 356–522 pixels, upscaled for display. Not compliant with native detail requirements; all remain needs_review, with explicit per-item limitations. No real verification or live server retry claimed. All source photos remain intact.
+
+## Demo batch 0.6.20
+One separate 1086 × 1448 generated image of gray lounge trousers, normalized to transparent 1080 × 1440 at 84% fit. Source-linked preview, not a verified identity review. Other generation responses were unrelated UI mockups and were rejected. Remaining original uploads unchanged.
