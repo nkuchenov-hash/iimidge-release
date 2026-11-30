@@ -74,3 +74,6 @@ Three individually generated garments accepted after comparison with originals a
 
 ## 0.6.26
 Individual white blouse generation normalized without upscaling, alpha and visual comparison reviewed manually; eight admitted items. An unrelated UI generation was rejected, not included.
+
+## 0.6.27
+Individual red hoodie generation, normalized from 1077 × 1427 native foreground without upscaling; manual review. Nine admitted items total.
