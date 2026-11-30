@@ -39,3 +39,6 @@ Use two soft shadow passes following the lower alpha contour, not a detached gen
 
 ## v1.4 — clean neutral studio presentation
 Replace heavy contour shadows and radial card gradients with a uniform neutral #f3f3f3 field and restrained neutral-gray contact occlusion. Ground-contact segments only: no outline or halo, no dark cast shadow. Shadow passes use 0.14/0.19 opacity with soft blur. Hanging garments use a very faint silhouette shadow. Do not modify the RGBA master, framing or source library. Prefer no shadow to visually dirty or detached shadows.
+
+## Additional demo batch (0.6.16)
+Four source-linked studio previews (T-shirt, striped shirt, cardigan, jeans) are normalized to 1080 × 1440 transparent WebP at 84% bounding-box fit, with the largest connected alpha component retained and detached specks removed. These are illustrative reconstructions, not verified source-matched edits: their original uploads remain in needs_review, not approved. No source bytes are changed. Demo migration is idempotent and preserves personal wardrobes.

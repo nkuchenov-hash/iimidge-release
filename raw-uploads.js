@@ -3,8 +3,8 @@ const RAW_DEMO=[{"id":"raw-01-white-tee","filename":"01-white-tee.webp","label":
 function rawDemoState(){const x=defaults();return {...x,uploads:RAW_DEMO.map(p=>({id:p.id,filename:p.filename,test_label:p.label,scene:p.scene,original_uri:new URL('raw-uploads/'+p.filename,document.baseURI).href,status:'pending',created_at:new Date().toISOString(),source:'synthetic-fixture'})),settings:{...x.settings,onboarding_completed:true,onboarding_step:3},profile:{...x.profile,display_name:'Демо'}}}
 const UPLOAD_STATUS={pending:'Не обработано',processing:'Обрабатывается',needs_review:'Требует проверки',approved:'Обработано',failed:'Ошибка обработки'};
 function linkedGarment(p){return (state.garments||[]).find(g=>g.id===p.garment_id||g.source_upload_id===p.id)}
-function uploadStatus(p){return p.status==='approved'&&!linkedGarment(p)?'Карточка удалена':UPLOAD_STATUS[p.status]||'Не обработано'}
-function uploadQueue(){const rows=state.uploads||[];const ready=rows.filter(p=>p.status==='approved'&&linkedGarment(p)).length;const pending=rows.filter(p=>!p.status||p.status==='pending').length;return '<div class="upload-toolbar"><div><strong>'+rows.length+' фото</strong><small>'+ready+' обработано · '+pending+' ожидают обработки</small></div>'+button('+ Загрузить','upload-new','quiet')+'</div>'+(rows.length?'<div class="raw-grid">'+rows.map(p=>'<article class="raw-tile"><button class="raw-photo" data-action="upload-view:'+esc(p.id)+'"><img loading="lazy" src="'+esc(p.original_uri)+'" alt="'+esc(p.test_label||p.filename)+'"></button><div class="raw-caption"><strong>'+esc(p.test_label||p.filename)+'</strong><span>'+esc(uploadStatus(p))+'</span></div></article>').join('')+'</div>':empty('Нет загруженных фотографий','Добавьте фото с камеры или из галереи.',button('Загрузить фото','upload-new','primary')))}
+function uploadStatus(p){return ['approved','needs_review'].includes(p.status)&&!linkedGarment(p)?'Карточка удалена':UPLOAD_STATUS[p.status]||'Не обработано'}
+function uploadQueue(){const rows=state.uploads||[];const ready=rows.filter(p=>p.status==='approved'&&linkedGarment(p)).length;const pending=rows.filter(p=>!p.status||p.status==='pending').length;const review=rows.filter(p=>p.status==='needs_review'&&linkedGarment(p)).length;return '<div class="upload-toolbar"><div><strong>'+rows.length+' фото</strong><small>'+ready+' обработано · '+review+' на проверке · '+pending+' ожидают обработки</small></div>'+button('+ Загрузить','upload-new','quiet')+'</div>'+(rows.length?'<div class="raw-grid">'+rows.map(p=>'<article class="raw-tile"><button class="raw-photo" data-action="upload-view:'+esc(p.id)+'"><img loading="lazy" src="'+esc(p.original_uri)+'" alt="'+esc(p.test_label||p.filename)+'"></button><div class="raw-caption"><strong>'+esc(p.test_label||p.filename)+'</strong><span>'+esc(uploadStatus(p))+'</span></div></article>').join('')+'</div>':empty('Нет загруженных фотографий','Добавьте фото с камеры или из галереи.',button('Загрузить фото','upload-new','primary')))}
 function uploadDialog(){modal('Загрузить фотографии','<form id="raw-upload-form"><label>Оригиналы фотографий</label><input name="files" type="file" accept="image/*" multiple required><p class="note">Фотографии попадут в очередь без удаления фона. Карточка появится в гардеробе только после обработки и проверки.</p><button class="primary" type="submit">Загрузить</button></form>')}
 function rawFile(file){return new Promise((ok,no)=>{if(!file.type.startsWith('image/')||file.size>15*1024*1024)return no(Error('Выберите фото до 15 МБ'));const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=()=>no(Error('Не удалось прочитать фото'));r.readAsDataURL(file)})}
 async function addRawFiles(files){if(!files.length)throw Error('Выберите фотографии');if(files.length>30)throw Error('Не более 30 фото за раз');const rows=[];for(const f of files){rows.push({id:uid(),filename:f.name,original_uri:await rawFile(f),status:'pending',created_at:new Date().toISOString(),source:'user'})}state.uploads=[...rows,...(state.uploads||[])];await persist();close();ward='uploads';navigate('wardrobe')}
@@ -16,8 +16,8 @@ const CATALOG_PILOT=[
  {raw:'raw-28-brown-bag',file:'28-brown-bag.svg',name:'Коричневая сумка',category:'Сумка',subtype:'Сумка с двумя ручками',color:'Коричневый',hex:'#754b36',style:['Повседневный']}
 ];
 function applyCatalogPilot(s){
- if(s.demo_catalog_revision===1)return s;
- for(const f of CATALOG_PILOT){
+ if((s.demo_catalog_revision||0)>=2)return s;
+ if((s.demo_catalog_revision||0)<1)for(const f of CATALOG_PILOT){
   const u=(s.uploads||[]).find(x=>x.id===f.raw&&x.source==='synthetic-fixture'&&x.status==='pending');
   if(!u)continue;
   const id='catalog-'+f.raw;
@@ -27,13 +27,25 @@ function applyCatalogPilot(s){
   }
   u.status='approved';u.garment_id=id;
  }
- s.demo_catalog_revision=1;return s;
+ for(const f of [{"raw":"raw-01-white-tee","name":"Белая футболка","category":"Верх","subtype":"Футболка","color":"Белый","hex":"#e9e9e7","style":["Повседневный"]},{"raw":"raw-04-blue-striped-shirt","name":"Рубашка в полоску","category":"Верх","subtype":"Рубашка","color":"Голубой","hex":"#889dbf","secondary":["Белый"],"style":["Повседневный","Деловой"]},{"raw":"raw-05-beige-cardigan","name":"Бежевый кардиган","category":"Верх","subtype":"Кардиган","color":"Бежевый","hex":"#c0ad96","style":["Повседневный"]},{"raw":"raw-12-light-jeans","name":"Светлые джинсы","category":"Низ","subtype":"Джинсы","color":"Голубой","hex":"#8fa9bd","style":["Повседневный"]}]){
+ const u=(s.uploads||[]).find(x=>x.id===f.raw&&x.source==='synthetic-fixture'&&x.status==='pending');
+ if(!u)continue;
+ const id='catalog-'+f.raw;
+ if(!s.garments.some(g=>g.id===id||g.source_upload_id===u.id)){
+ const uri=new URL('../catalog/studio/'+f.raw.slice(4)+'-alpha-v16.webp?v=0616',u.original_uri).href;
+ s.garments.push({id,name:f.name,source_upload_id:u.id,profile:{...baseProfile(),category:f.category,subtype:f.subtype,primary_color:f.color,color_hex:f.hex,secondary_colors:f.secondary||[],style_tags:f.style,material_tags:[],season_tags:[],temperature_range:{min_c:null,max_c:null},rain_suitable:false,wind_suitable:false},asset:{original_uri:u.original_uri,processed_uri:uri,thumbnail_uri:uri,background_removed:true,source:'demo-studio-unverified-v16'},price:null,storage_zone_id:null,favorite:false,availability:'available',wears:0,days_idle:0});
+ }
+ u.status='needs_review';u.garment_id=id;
+ }
+ s.demo_catalog_revision=2;return s;
 }
 
 /* Bundled studio reference images, not verified source-matched edits. */
 const STUDIO_DEMO_FILES={"raw-21-white-sneakers":"21-white-sneakers-alpha-v11.webp","raw-28-brown-bag":"28-brown-bag-alpha-v11.webp"};
 function studioPreviewUri(g){
- if(!local||!demo||!g||g.asset?.source!=='pilot-manual-mask-v1')return null;
+ if(!local||!demo||!g)return null;
+ if(g.asset?.source==='demo-studio-unverified-v16')return g.asset.processed_uri;
+ if(g.asset?.source!=='pilot-manual-mask-v1')return null;
  const file=STUDIO_DEMO_FILES[g.source_upload_id];
  return file?new URL('../catalog/studio/'+file+'?v=0612',g.asset.original_uri).href:null;
 }
