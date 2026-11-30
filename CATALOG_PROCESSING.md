@@ -57,3 +57,6 @@ One separate 1086 × 1448 generated image of gray lounge trousers, normalized to
 
 ## Demo batch 0.6.21
 All remaining 14 originals are linked to wardrobe records: seven approximate manually traced source-pixel SVG cutouts (not normalized raster masters or studio renders), seven original-only cards for cropped/occluded photos. These fallback records are excluded from demo outfit selection, and none are verified. No missing detail is synthesized. Full v1.6 generation and review remains pending.
+
+## Mandatory admission gate (0.6.22)
+Only verified assets under the accepted catalog policy may enter wardrobe records or outfit inputs. No demo exceptions, no draft cards in wardrobe, no original-photo or manually traced fallback admission. Existing rejected cards are removed from active wardrobe, archived for recovery, and originals returned to the upload queue. No previous seed migrations run on a fresh install. All 31 original demo photos preserved; no verified claims.
