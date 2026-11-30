@@ -1,0 +1,32 @@
+name: Prepare garment cutouts
+on:
+  push:
+    branches: [photo-prep-057]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cutouts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'rembg[cpu]==2.0.67' 'Pillow>=11,<13' requests
+      - name: Process catalog photographs
+        run: python prepare_cutouts.py
+        env:
+          OMP_NUM_THREADS: '2'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cutouts-and-contact-sheet
+          path: cutouts/
+      - name: Save processed photos for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cutouts
+          git commit -m "Generated transparent product photos for review"
+          git push origin HEAD:photo-prep-057

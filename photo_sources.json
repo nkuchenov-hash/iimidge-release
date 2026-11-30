@@ -1,0 +1,74 @@
+{
+  "coat": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/P%C5%82aszcz_m%C4%99ski.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:P%C5%82aszcz_m%C4%99ski.jpg",
+    "author": "Jens Mohr / Hallwyl Museum",
+    "license": "CC BY-SA 3.0"
+  },
+  "sweater": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Jersei-coll-alt.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jersei-coll-alt.jpg",
+    "author": "Joan Rocaguinard",
+    "license": "CC BY-SA 3.0"
+  },
+  "trousers": {
+    "url": "https://images.pexels.com/photos/6046228/pexels-photo-6046228.jpeg?cs=srgb&dl=pexels-skylar-kang-6046228.jpg&fm=jpg",
+    "source": "https://www.pexels.com/photo/fashionable-trousers-with-creative-design-in-studio-6046228/",
+    "author": "Skylar Kang",
+    "license": "Pexels License"
+  },
+  "bag": {
+    "url": "https://images.pexels.com/photos/22434773/pexels-photo-22434773/free-photo-of-brown-bag-on-white-background.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "source": "https://www.pexels.com/photo/brown-bag-on-white-background-22434773/",
+    "author": "Muneeb Malhotra",
+    "license": "Pexels License"
+  },
+  "shirt": {
+    "url": "https://images.pexels.com/photos/28576622/pexels-photo-28576622.jpeg?cs=srgb&dl=pexels-jonathanborba-28576622.jpg&fm=jpg",
+    "source": "https://www.pexels.com/photo/minimalist-white-shirt-hanging-on-hanger-28576622/",
+    "author": "Jonathan Borba",
+    "license": "Pexels License"
+  },
+  "denim": {
+    "url": "https://images.pexels.com/photos/17720437/pexels-photo-17720437/free-photo-of-jeans-on-white-background.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "source": "https://www.pexels.com/photo/jeans-on-white-background-17720437/",
+    "author": "Dmitriy Steinke",
+    "license": "Pexels License"
+  },
+  "loafers": {
+    "url": "https://images.pexels.com/photos/31129832/pexels-photo-31129832.jpeg?cs=srgb&dl=pexels-eugenia-remark-5767088-31129832.jpg&fm=jpg",
+    "source": "https://www.pexels.com/photo/elegant-classic-black-leather-loafers-31129832/",
+    "author": "Eugenia Remark",
+    "license": "Pexels License"
+  },
+  "jacket": {
+    "url": "https://images.pexels.com/photos/32427323/pexels-photo-32427323.jpeg?cs=srgb&dl=pexels-alexander-mass-748453803-32427323.jpg&fm=jpg",
+    "source": "https://www.pexels.com/photo/elegant-beige-blazer-hanging-on-hanger-indoors-32427323/",
+    "author": "Alexander Mass",
+    "license": "Pexels License"
+  },
+  "tee": {
+    "url": "https://images.pexels.com/photos/6046231/pexels-photo-6046231.jpeg?cs=srgb&dl=pexels-skylar-kang-6046231.jpg&fm=jpg",
+    "source": "https://www.pexels.com/photo/white-cotton-t-shirt-in-studio-6046231/",
+    "author": "Skylar Kang",
+    "license": "Pexels License"
+  },
+  "skirt": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Skirt_wiki.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Skirt_wiki.jpg",
+    "author": "Janmad",
+    "license": "CC BY-SA 2.5"
+  },
+  "sneakers": {
+    "url": "https://images.pexels.com/photos/1461048/pexels-photo-1461048.jpeg?cs=srgb&dl=pexels-craytive-1461048.jpg&fm=jpg",
+    "source": "https://www.pexels.com/photo/pair-of-white-sneakers-on-white-background-1461048/",
+    "author": "Ray Piedra",
+    "license": "Pexels License"
+  },
+  "scarf": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Ralph_Lauren_wool_scarf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ralph_Lauren_wool_scarf.jpg",
+    "author": "Amin",
+    "license": "CC BY-SA 4.0"
+  }
+}
