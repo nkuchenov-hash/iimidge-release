@@ -26,3 +26,10 @@ requires configured credentials. Server-backed upload library and native queue r
 
 ## v1.1
 True RGBA transparency, no baked background or external shadow; clean holes, no halos or clipping. Normalize the subject bounding box into 1080 × 1440 at 84% of limiting dimension, centered and proportional. UI owns background #f3f3f3. Demo assets are unverified identity illustrations; originals retained.
+
+## v1.2 — independent studio lighting in the catalog
+- Keep the 1080 × 1440 RGBA master unchanged. No external/contact/cast shadow or backdrop in the file; intrinsic material shading is allowed.
+- Wardrobe cards alone add procedural presentation shadows. Footwear and bags: a soft contact ellipse anchored to the detected lower alpha contour, plus a subtle silhouette shadow. Hanging garments and other categories: a diffuse silhouette shadow, no artificial floor. The foreground remains above the shadow and all transparent gaps remain transparent in the master.
+- Compute normalized geometry once per asset/category from a small 108 × 144 alpha sample. Derive position and width from the lower foreground band, ignoring edge outliers; do not assume the item sits at the bottom of the card. Responsive scaling uses percentages, cached results; no animation, polling or per-frame image processing.
+- If the alpha image is unavailable, opaque, or clipped, skip the effect rather than invent a ground plane. The rendering effect is never persisted into the asset.
+- Uploaded originals, outfit composition, virtual try-on inputs and image export receive no catalog shadow. Outfit/try-on lighting belongs to the final scene. The demo studio images remain unverified reconstructions, not approved identity-preserving edits.

@@ -83,3 +83,12 @@ input,select,textarea,.filters input,.filters select,.stylist-entry input{font-s
 
 /* v1.1 alpha catalog */
 .tile .photo img.studio-photo{display:block;width:100%;height:100%;padding:0;object-fit:contain;mix-blend-mode:normal;background:transparent}.tile .photo{background:#f3f3f3;aspect-ratio:3/4}
+
+/* v1.2 — shadows exist only in the catalog presentation layer. */
+.tile .catalog-photo{isolation:isolate;position:relative;background:#f3f3f3;aspect-ratio:3/4}
+.tile .catalog-photo img,.tile .catalog-photo img.studio-photo,.tile .catalog-photo img.demo-photo{position:relative;z-index:1;display:block;width:100%;height:100%;padding:0;object-fit:contain;mix-blend-mode:normal;background:transparent}
+.tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="shoe"]::before,.tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="bag"]::before{content:"";position:absolute;z-index:0;pointer-events:none;left:var(--contact-x);top:var(--contact-y);width:var(--contact-w);height:var(--contact-h);transform:translate(-50%,-46%);background:radial-gradient(ellipse at center,rgba(0,0,0,.25) 0%,rgba(0,0,0,.16) 32%,rgba(0,0,0,.055) 58%,transparent 75%)}
+.tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="shoe"] img{filter:drop-shadow(0 3px 3px rgba(0,0,0,.12))}
+.tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="bag"] img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.10))}
+.tile .catalog-photo.catalog-shadow-ready[data-shadow-kind="soft"] img{filter:drop-shadow(1px 3px 5px rgba(0,0,0,.12))}
+.tile .catalog-photo .small{z-index:2}
