@@ -54,3 +54,6 @@ Ten provisional source-linked studio reconstructions derived from a shared gener
 
 ## Demo batch 0.6.20
 One separate 1086 × 1448 generated image of gray lounge trousers, normalized to transparent 1080 × 1440 at 84% fit. Source-linked preview, not a verified identity review. Other generation responses were unrelated UI mockups and were rejected. Remaining original uploads unchanged.
+
+## Demo batch 0.6.21
+All remaining 14 originals are linked to wardrobe records: seven approximate manually traced source-pixel SVG cutouts (not normalized raster masters or studio renders), seven original-only cards for cropped/occluded photos. These fallback records are excluded from demo outfit selection, and none are verified. No missing detail is synthesized. Full v1.6 generation and review remains pending.

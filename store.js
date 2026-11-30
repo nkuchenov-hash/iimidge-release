@@ -6,7 +6,7 @@ const FIDELITY_LABELS={uploaded:'Загружено',processing:'Обрабат�
 function catalogVerified(g){const a=g?.asset,r=a?.review;if(!a?.background_removed||!a?.processed_uri||r?.status!=='verified'||!['1.5','1.6'].includes(r.rule_version)||r.reasons?.length!==0)return false;const i=['silhouette','proportions','color','texture','pattern','seams','hardware','detail_count','no_invented_details','source_sufficient'],v=['clean_alpha','no_clipping','no_halos','no_external_shadow','sharpness','studio_quality'],minor=['silhouette','proportions','color','texture','seams','studio_quality'];let count=0;for(const [keys,checks] of [[i,r.identity],[v,r.visual]]){if(!checks||Object.keys(checks).length!==keys.length)return false;for(const k of keys){if(checks[k]==='pass')continue;if(r.rule_version==='1.6'&&checks[k]==='minor'&&minor.includes(k)){count++;continue}return false}}return count<=2&&(r.minor_notes||[]).length===count&&(r.minor_notes||[]).every(n=>typeof n==='string'&&n.trim())}
 function catalogDemo(g){return !!(local&&demo&&g?.source_upload_id&&state.uploads.some(u=>u.id===g.source_upload_id&&u.source==='synthetic-fixture')&&studioPreviewUri(g))}
 function catalogUsable(g){return catalogVerified(g)||catalogDemo(g)}
-function catalogLabel(g){return catalogVerified(g)?'Проверено':(FIDELITY_LABELS[g?.asset?.review?.status]||'Требует проверки')==='Проверено'?'Требует проверки':FIDELITY_LABELS[g?.asset?.review?.status]||'Требует проверки'}
+function catalogLabel(g){if(g?.asset?.source==='demo-source-original-v21')return 'Исходное фото';if(g?.asset?.source==='demo-source-mask-v21')return 'Контур · черновик';return catalogVerified(g)?'Проверено':(FIDELITY_LABELS[g?.asset?.review?.status]||'Требует проверки')==='Проверено'?'Требует проверки':FIDELITY_LABELS[g?.asset?.review?.status]||'Требует проверки'}
 function catalogStatusDetails(g){const r=g?.asset?.review;return '<p class="note"><strong>'+esc(catalogLabel(g))+'</strong>'+(catalogDemo(g)?' · Демо-визуализация':'')+'</p>'+(r?.minor_notes?.length?'<p class="note">Допустимые отличия: '+esc(r.minor_notes.join(' · '))+'</p>':'')+(r?.reasons?.length?'<p class="note">'+esc(r.reasons.join(' · '))+'</p>':'')+(g?.asset?.original_uri?'<p class="note"><a href="'+esc(g.asset.original_uri)+'" target="_blank" rel="noopener">Сравнить с оригиналом</a></p>':'')}
 
 let state=defaults(), token='', storageMode='checking', storageDb=null;
@@ -34,7 +34,7 @@ async function persist(){
 async function loadLocal(){
   const old=oldSnapshot();let dbRecord=null;try{storageDb=await openStorage();dbRecord=asSnapshot(await snapshotIO());storageMode='indexeddb'}catch{storageDb?.close();storageDb=null}
   const latest=[old,dbRecord].filter(Boolean).sort((a,b)=>b.savedAt-a.savedAt)[0];if(latest)state={...defaults(),...latest.data};else if(demo)state=rawDemoState();
-  if(demo){applyCatalogPilot(state);applyFidelityMigration(state);applyCatalogBatch19(state);applyCatalogBatch20(state);}
+  if(demo){applyCatalogPilot(state);applyFidelityMigration(state);applyCatalogBatch19(state);applyCatalogBatch20(state);applyCatalogBatch21(state);}
   // Probe writes even on a fresh profile; do not block navigation on failure.
   await persist();
 }
