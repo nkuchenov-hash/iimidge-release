@@ -44,3 +44,39 @@
 
 /* Raw photo inbox, distinct from approved catalog. */
 .upload-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}.upload-toolbar>div{display:grid;gap:3px}.upload-toolbar strong{font-size:14px;font-weight:500}.upload-toolbar small{font-size:11px;color:#777}.upload-toolbar .quiet{border:0;font-size:12px;padding:8px 0}.raw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.raw-tile{min-width:0;background:#fff}.raw-photo{display:block;width:100%;padding:0;border:0;background:#f3f3f3;aspect-ratio:3/4;overflow:hidden}.raw-photo img{width:100%;height:100%;display:block;object-fit:contain}.raw-caption{padding:8px 7px 12px;display:grid;gap:4px}.raw-caption strong{font-weight:500;font-size:12px;line-height:1.3}.raw-caption span{color:#777;font-size:10px}.raw-original{display:block;width:100%;max-height:58dvh;object-fit:contain;background:#f3f3f3}.raw-tile button:focus-visible{outline:2px solid #222;outline-offset:-2px}@media(max-width:600px){.raw-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-14px;gap:3px}.upload-toolbar{padding:10px 0}.raw-caption{padding:8px 9px 13px}.local-tabs button,.tabs button{white-space:nowrap;font-size:11px}}
+
+
+/* 0.6.11 — readable typography, not compressed desktop text. */
+:root{--ink:#171717;--muted:#595959}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+button,input,textarea,select{font-family:inherit}
+h3,.tile h3,.raw-caption strong,.day-look-copy strong{font-size:16px;font-weight:600;line-height:1.35}
+.tile p,.raw-caption span,.upload-toolbar small,.note,.profile .note,.line-item p,.message small,.model-empty-inner p,.recommendation-title p,.photo-credit-link,.profile-summary a,.day-section .section-title p,.day-look-copy small,.day-look-copy span,.day-plan span,.day-plan small,.day-weather span,.day-weather small,.plan-detail,.integration-list small,.integration-list span,.outfit-piece small,.render-label,.model-tag,.layer-adjust label,.layer-caption,.look-caption small,.photo-unavailable{font-size:14px;line-height:1.4;color:var(--muted)}
+.tabs button,.catalog-filter summary,.upload-toolbar .quiet,.secondary-actions button,.section-title .quiet,.plan-detail .quiet,.chat>.actions button,.outfit-piece,.pick span,.replacement-item,.layer-caption button,.stylist-entry p,.fit-notice{font-size:15px}
+label,.upload-toolbar strong,.pieces-title h3,.integration-list strong{font-size:15px}
+input,select,textarea,.filters input,.filters select,.stylist-entry input{font-size:16px}
+.connection,.day-date,.eyebrow{font-size:13px;letter-spacing:0}
+.tile .photo img.studio-photo{padding:0;object-fit:contain}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+ .top{height:60px}.wordmark{font-size:23px;font-weight:650;letter-spacing:-.6px}
+ .connection{font-size:13px;max-width:110px}
+ .tabs{top:60px;gap:12px;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+ .tabs button,.local-tabs button{font-size:14px;min-height:48px;flex-shrink:0;line-height:1.2}
+ .catalog-filter summary{font-size:15px;min-height:44px}
+ nav{min-height:68px;padding:4px 2px max(5px,env(safe-area-inset-bottom))}
+ nav button{font-size:12px;min-height:56px;gap:5px;padding:6px 0;line-height:1.25}
+ nav svg{width:24px;height:24px}
+ main{padding-bottom:105px}
+ .grid .tile h3,.grid .tile p{padding:0 10px}
+ .tile h3,.raw-caption strong{font-size:16px;line-height:1.3}
+ .tile p,.raw-caption span{font-size:14px;line-height:1.35}
+ .tile h3{margin-top:10px}.tile p{margin-top:4px}
+ .section h2,.section-title h2,.look-caption h2,.recommendation-title h2,.day-section h2{font-size:23px}
+ .day-top h1{font-size:28px}
+ .day-plan{min-width:145px}.day-weather{max-width:132px}
+ .outfit-strip{grid-auto-columns:minmax(105px,29%)}.today-look>.outfit-strip{grid-auto-columns:minmax(100px,28%)}
+ .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #notice{bottom:83px}
+}
+@media(max-width:360px){.tabs{gap:10px}.tabs button,.local-tabs button{font-size:13px}nav button{font-size:11px}.wordmark{font-size:21px}}
