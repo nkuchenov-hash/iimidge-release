@@ -11,6 +11,13 @@ draw=ImageDraw.Draw(sheet)
 errors={}
 for i,(name,meta) in enumerate(sorted(photos.items(),key=lambda x: "wikimedia" in x[1]["url"])):
     try:
+        if name not in ("coat","shirt","skirt","scarf") and (out/f"{name}.webp").exists():
+            canvas=Image.open(out/f"{name}.webp").convert("RGBA")
+            thumb=canvas.copy();thumb.thumbnail((224,245))
+            x=(i%4)*240;y=(i//4)*280
+            sheet.paste(thumb,(x+(240-thumb.width)//2,y),thumb)
+            draw.text((x+10,y+249),name,fill="#111")
+            continue
         res=requests.get(meta["url"],headers={"User-Agent":"IIMidgeCatalog/0.5.7 (catalog photo processing; contact via repository)"},timeout=45)
         res.raise_for_status()
         im=ImageOps.exif_transpose(Image.open(io.BytesIO(res.content))).convert("RGB")

@@ -1,9 +1,9 @@
 {
   "coat": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/P%C5%82aszcz_m%C4%99ski.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:P%C5%82aszcz_m%C4%99ski.jpg",
-    "author": "Jens Mohr / Hallwyl Museum",
-    "license": "CC BY-SA 3.0"
+    "url": "https://images.pexels.com/photos/6044127/pexels-photo-6044127.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "source": "https://www.pexels.com/photo/stylish-black-leather-jacket-on-white-background-6044127/",
+    "author": "Skylar Kang",
+    "license": "Pexels License"
   },
   "sweater": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Jersei-coll-alt.jpg",
@@ -24,9 +24,9 @@
     "license": "Pexels License"
   },
   "shirt": {
-    "url": "https://images.pexels.com/photos/28576622/pexels-photo-28576622.jpeg?cs=srgb&dl=pexels-jonathanborba-28576622.jpg&fm=jpg",
-    "source": "https://www.pexels.com/photo/minimalist-white-shirt-hanging-on-hanger-28576622/",
-    "author": "Jonathan Borba",
+    "url": "https://images.pexels.com/photos/6046205/pexels-photo-6046205.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "source": "https://www.pexels.com/photo/black-shiny-t-shirt-with-short-sleeves-against-white-background-6046205/",
+    "author": "Skylar Kang",
     "license": "Pexels License"
   },
   "denim": {
@@ -54,10 +54,10 @@
     "license": "Pexels License"
   },
   "skirt": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Skirt_wiki.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Skirt_wiki.jpg",
-    "author": "Janmad",
-    "license": "CC BY-SA 2.5"
+    "url": "https://images.pexels.com/photos/6046229/pexels-photo-6046229.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "source": "https://www.pexels.com/photo/black-skirt-with-white-elements-on-floor-6046229/",
+    "author": "Skylar Kang",
+    "license": "Pexels License"
   },
   "sneakers": {
     "url": "https://images.pexels.com/photos/1461048/pexels-photo-1461048.jpeg?cs=srgb&dl=pexels-craytive-1461048.jpg&fm=jpg",
@@ -66,9 +66,9 @@
     "license": "Pexels License"
   },
   "scarf": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Ralph_Lauren_wool_scarf.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Ralph_Lauren_wool_scarf.jpg",
-    "author": "Amin",
-    "license": "CC BY-SA 4.0"
+    "url": "https://images.pexels.com/photos/6046213/pexels-photo-6046213.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "source": "https://www.pexels.com/photo/crumpled-black-scarf-with-white-spots-and-light-linen-6046213/",
+    "author": "Skylar Kang",
+    "license": "Pexels License"
   }
 }
