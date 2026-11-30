@@ -68,3 +68,6 @@ Three previously individually generated full-resolution assets accepted after ma
 
 ## 0.6.24
 Black turtleneck regenerated individually, native alpha foreground 993 × 1406, no upscaling; normalized and manually compared against the original. Four accepted demo items total. The older shared-sheet turtleneck remains excluded.
+
+## 0.6.25
+Three individually generated garments accepted after comparison with originals and native alpha foreground normalization without upscaling. Seven accepted total. Other candidates rejected for visible differences; no automatic provider run claimed.
