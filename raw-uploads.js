@@ -30,24 +30,10 @@ function applyCatalogPilot(s){
  s.demo_catalog_revision=1;return s;
 }
 
-/* Local demo-only preview import. Does not replace verified assets or original photos. */
-function studioPreviewUri(g){return local&&demo&&g?.studio_preview?.status==='unverified' ? g.studio_preview.uri : null}
-function studioImportDialog(){if(!local||!demo)return;modal('Студийные фото','<p class="note">Загрузите пакет студийных демо-фото. Оригиналы и контурные изображения останутся неизменными. Визуализация не считается проверенным изображением вещи.</p><input id="studio-preview-file" type="file" accept=".json,application/json">')}
-async function importStudioPreview(file){
- if(!local||!demo||!file||file.size>12*1024*1024)throw Error('Недопустимый пакет');
- const p=JSON.parse(await file.text());
- const allowed=['raw-21-white-sneakers','raw-28-brown-bag'];
- if(p.format!=='iimidge-demo-studio-preview-v1'||!Array.isArray(p.items)||p.items.length!==2||new Set(p.items.map(x=>x.source_upload_id)).size!==2)throw Error('Неверный формат');
- const updates=[];
- for(const x of p.items){
-  if(!allowed.includes(x.source_upload_id)||typeof x.image!=='string'||!/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(x.image)||x.image.length>6*1024*1024)throw Error('Неверное изображение');
-  const g=state.garments.find(g=>g.source_upload_id===x.source_upload_id);
-  const u=state.uploads.find(u=>u.id===x.source_upload_id&&u.source==='synthetic-fixture');
-  if(!g||!u)throw Error('Не найдена исходная вещь');
-  const img=new Image();img.src=x.image;await img.decode();
-  if(img.naturalWidth<1024||img.naturalHeight<1024)throw Error('Изображение слишком маленькое');
-  updates.push([g,{uri:x.image,status:'unverified',source:'studio-demo-reference',width:img.naturalWidth,height:img.naturalHeight}]);
- }
- for(const [g,preview] of updates)g.studio_preview=preview;
- await persist();close();ward='items';navigate('wardrobe');notify('Две студийные визуализации добавлены');
+/* Bundled studio reference images, not verified source-matched edits. */
+const STUDIO_DEMO_FILES={"raw-21-white-sneakers":"21-white-sneakers.webp","raw-28-brown-bag":"28-brown-bag.webp"};
+function studioPreviewUri(g){
+ if(!local||!demo||!g||g.asset?.source!=='pilot-manual-mask-v1')return null;
+ const file=STUDIO_DEMO_FILES[g.source_upload_id];
+ return file?new URL('../catalog/studio/'+file+'?v=0610',g.asset.original_uri).href:null;
 }
