@@ -1,0 +1,23 @@
+[
+  {
+    "width": 390,
+    "plans": 3,
+    "recommendations": 3,
+    "weather": "fixture",
+    "errors": []
+  },
+  {
+    "width": 360,
+    "plans": 3,
+    "recommendations": 3,
+    "weather": "fixture",
+    "errors": []
+  },
+  {
+    "width": 430,
+    "plans": 3,
+    "recommendations": 3,
+    "weather": "fixture",
+    "errors": []
+  }
+]
