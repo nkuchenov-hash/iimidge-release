@@ -18,3 +18,9 @@
 - `scarf.webp`: [Skylar Kang](https://www.pexels.com/photo/crumpled-black-scarf-with-white-spots-and-light-linen-6046213/) — Pexels License. Изменения: удаление фона, обрезка, нормализация.
 
 Лицензии: [Pexels](https://www.pexels.com/license/), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+
+## Expanded wardrobe
+Garment photos: Farrukh Nauman, RISE Research Institutes of Sweden AB, Wargön Innovation AB, Myrorna AB. Clothing Dataset for Second-Hand Fashion, v3 (2024). https://doi.org/10.5281/zenodo.13788681 . CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Repack: https://huggingface.co/datasets/chibifire/zenodo-second-hand-fashion-v3 . Modifications: segmentation, crop, resizing and transparent WebP. No original comments, brand-label photos or personal data imported.
+
+Only reviewed and upright-normalized photographs included. See catalog/upright/manifest.json for item-to-file mapping.
