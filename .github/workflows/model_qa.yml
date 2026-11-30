@@ -1,0 +1,14 @@
+name: Model demo QA
+on:
+  push:
+    branches: [model-qa-065]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python qa_models.py
