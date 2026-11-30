@@ -1,0 +1,1 @@
+Three AI-generated demonstration outfit illustrations, based on the wardrobe visual references. Not live try-on, not exact proof of fit or product identity. Original wardrobe photos remain separate.

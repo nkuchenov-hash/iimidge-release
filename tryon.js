@@ -3,9 +3,9 @@
 let tryonReference=null, tryonResult=null, tryonContext=null;
 function outfitKey(ids){return JSON.stringify([...new Set(ids)].sort())}
 function matchingRender(ids,rendered){return rendered?.image_uri&&outfitKey(ids)===rendered.outfit_key?rendered:null}
-function currentRender(ids){return matchingRender(ids,tryonResult)||matchingRender(ids,proposal?.rendered)}
+function currentRender(ids){return matchingRender(ids,tryonResult)||matchingRender(ids,proposal?.rendered)||demoModelLook(ids)}
 function personPreview(ids,rendered=null,compact=false){
- const r=matchingRender(ids,rendered);return r?'<div class="person-preview"><img src="'+esc(r.image_uri)+'" alt="Виртуальная примерка выбранного образа"><span class="render-label">ИИ-визуализация</span></div>':
+ const r=matchingRender(ids,rendered)||demoModelLook(ids);return r?'<div class="person-preview"><img src="'+esc(r.image_uri)+'" alt="Виртуальная примерка выбранного образа"><span class="render-label">'+(r.demo?'Демо-образ':'ИИ-визуализация')+'</span></div>':
  '<div class="model-empty'+(compact?' compact':'')+'"><div class="model-empty-inner">'+icon('M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M8 11l-3 7 3 1 1-3v6m6-11 4 7-3 1-1-3v6M9 10h6')+'<h2>Образ на модели</h2><p>'+ (local?'Для фотореалистичной примерки требуется подключение ИИ.':'Посмотрите, как выбранные вещи выглядят вместе.')+'</p></div></div>';
 }
 function outfitStrip(ids,editable=false){
