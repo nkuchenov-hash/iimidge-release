@@ -1,0 +1,80 @@
+{
+  "key": "24-tall-black-boots",
+  "previous": {
+    "key": "24-tall-black-boots",
+    "file": "24-tall-black-boots-alpha-v42.webp",
+    "name": "Высокие чёрные сапоги",
+    "category": "Обувь",
+    "subtype": "Сапоги",
+    "color": "Чёрный",
+    "hex": "#222222",
+    "original_sha": "7f8e1c65878c26869f3f75049143ee4ce834f283",
+    "asset_sha": "0124d11c27969ccac5a28b0142c4549fc64181cd",
+    "native": [
+      721,
+      999
+    ],
+    "minor": {
+      "texture": "При студийном освещении зерно кожи и складки в области щиколоток выражены сильнее; гладкий чёрный материал сохранён.",
+      "proportions": "Край подошвы выглядит немного массивнее в новом ракурсе; сохранены округлые носки и низкий прямоугольный каблук."
+    },
+    "evidence": "Вручную сравнены фактический исходник 357×363 и индивидуально запрошенный кандидат. Сохранены пара высоких чёрных кожаных сапог, прямые голенища, округлые носки, низкий устойчивый каблук, продольный шов и естественные складки у щиколоток. Внутренние молнии на исходнике частично видны между голенищами; новый внешний ракурс не позволяет независимо подтвердить скрытую сторону. Не утверждается проверка невидимой конструкции. Сырой RGBA 1536×1024, alpha 0–254; удалены слабые остаточные alpha-пиксели до 8 включительно, область 721×999, масштаб 1.0, мастер 1080×1440 WebP quality 90 без апскейла, bbox (179,220,900,1219). Проверено на светлом и тёмном фоне: нет видимых обрезки, внешней тени или ореола; краевых пикселей с размахом RGB>100 при 32<alpha<255 не найдено.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "При студийном освещении зерно кожи и складки в области щиколоток выражены сильнее; гладкий чёрный материал сохранён.",
+        "Край подошвы выглядит немного массивнее в новом ракурсе; сохранены округлые носки и низкий прямоугольный каблук."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "source_blob_sha": "7f8e1c65878c26869f3f75049143ee4ce834f283",
+          "raw_blob_sha": "265f143685da0aa7c2e778ee362886d295ef56ba",
+          "asset_blob_sha": "0124d11c27969ccac5a28b0142c4549fc64181cd",
+          "generation_id": "23f9e1b5-105e-4b18-99c6-3a92b162ae3e"
+        }
+      ],
+      "scope": "Manual source-pair comparison after opening the verified original and requesting the matching pair. Exact model-side source binding is not independently established. Hidden inner construction not verified. No live server review claimed."
+    }
+  },
+  "status": "pending_color_review",
+  "identity_check": "color",
+  "finding": "uncertain",
+  "reason": "Цвет исходных сапог выглядит очень тёмно-коричневым при тёплом освещении. Нейтрально-чёрный мастер не подтверждает сохранение исходного оттенка. Требуется повторная оценка цвета или корректный коричневый кандидат; точный цвет при нейтральном свете не установлен.",
+  "source_preserved": true,
+  "asset_preserved": true
+}
