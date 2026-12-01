@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-01",
+  "catalog_revision": 40,
+  "release_head": "3b49fce3138cf24b1d1eb4911b8f96f06666653f",
+  "scope": "Supplemental frontal presentation audit only; does not replace existing identity and technical reviews.",
+  "count": 19,
+  "passed": 19,
+  "records": [
+    {
+      "key": "01-white-tee",
+      "file": "01-white-tee-alpha-v16.webp",
+      "asset_blob_sha": "be2b294781e96af22fb4d052436d85c8405f4dab",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "12-light-jeans",
+      "file": "12-light-jeans-alpha-v16.webp",
+      "asset_blob_sha": "10c2a62d31235cc85cd29bdcc39981461416de84",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "15-grey-lounge-pants",
+      "file": "15-grey-lounge-pants-draft-v20.webp",
+      "asset_blob_sha": "8244fc3075ebc010f254d6ebc7cdafff3cca08f0",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "02-black-turtleneck",
+      "file": "02-black-turtleneck-alpha-v24.webp",
+      "asset_blob_sha": "5d696cb645b0043db0ecb1372828f0be049e1340",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "03-grey-sweatshirt",
+      "file": "03-grey-sweatshirt-alpha-v25.webp",
+      "asset_blob_sha": "ec0676f2e3542cafe1483e259b0a6c00e5c653a9",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "08-camel-coat",
+      "file": "08-camel-coat-alpha-v25.webp",
+      "asset_blob_sha": "d64a36447c1c25d449b5eec3324915d8b9f24b7b",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "13-beige-skirt",
+      "file": "13-beige-skirt-alpha-v25.webp",
+      "asset_blob_sha": "f9673d42714763a240805fdbecaa4a2c331fec73",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "16-white-blouse",
+      "file": "16-white-blouse-alpha-v26.webp",
+      "asset_blob_sha": "b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "17-red-hoodie",
+      "file": "17-red-hoodie-alpha-v27.webp",
+      "asset_blob_sha": "aa6d2f95a098f207afea0f2737263d332a5a98ed",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "04-blue-striped-shirt",
+      "file": "04-blue-striped-shirt-alpha-v29.webp",
+      "asset_blob_sha": "26ee0df615ceab1ba081e3b9ea95fc675ae1ebbd",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "05-beige-cardigan",
+      "file": "05-beige-cardigan-alpha-v29.webp",
+      "asset_blob_sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "06-cream-knit",
+      "file": "06-cream-knit-alpha-v29.webp",
+      "asset_blob_sha": "093b05078061129047dd650fd028dabf22b10c69",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "09-black-trench",
+      "file": "09-black-trench-alpha-v29.webp",
+      "asset_blob_sha": "2e7b0518da3a59b32fcdc89dbbd5a608aba22105",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "11-black-trousers",
+      "file": "11-black-trousers-alpha-v29.webp",
+      "asset_blob_sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "14-black-slipdress",
+      "file": "14-black-slipdress-alpha-v29.webp",
+      "asset_blob_sha": "9ea2a067240ae790f80497171d58d7435e1e913e",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "07-denim-jacket",
+      "file": "07-denim-jacket-alpha-v35.webp",
+      "asset_blob_sha": "ce56f31b6169f78422da52a898bbad65b4bf99ff",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "19-navy-blazer",
+      "file": "19-navy-blazer-alpha-v36.webp",
+      "asset_blob_sha": "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "10-olive-puffer",
+      "file": "10-olive-puffer-alpha-v36.webp",
+      "asset_blob_sha": "080b0d44cffbcdc778c8ce20fcbf7a78046febf9",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    },
+    {
+      "key": "18-brown-leather-jacket",
+      "file": "18-brown-leather-jacket-alpha-v39.webp",
+      "asset_blob_sha": "61dedad6e18d079014cd19fa4f89978189153823",
+      "front_view": "pass",
+      "complete_front": "pass",
+      "both_sides": "pass",
+      "applicable_sleeves_or_legs": "pass",
+      "method": "manual_visual_inspection_of_release_blob"
+    }
+  ],
+  "excluded": [
+    {
+      "key": "20-khaki-parka",
+      "reason": "Original cropped to one side; previous side profile revoked; latest existing frontal candidate changes vertical zips to angled welts."
+    }
+  ],
+  "pending": [
+    "20-khaki-parka",
+    "22-black-loafers",
+    "23-brown-ankle-boots",
+    "24-tall-black-boots",
+    "25-cream-scarf",
+    "26-black-leather-gloves",
+    "29-black-backpack"
+  ],
+  "new_admissions": 0,
+  "generation_diagnostics": [
+    {
+      "key": "23-brown-ankle-boots",
+      "generation_id": "2bfd1b8e-cd76-4536-be76-4f6665c62111",
+      "status": "rejected",
+      "stage": "composition",
+      "reason": "Unrelated dashboard with fabricated catalog progress instead of requested isolated product; no admission."
+    },
+    {
+      "key": "25-cream-scarf",
+      "generation_id": "eddefe82-775c-44ed-86db-bd448b3099fc",
+      "status": "rejected",
+      "stage": "composition",
+      "reason": "Unrelated dashboard with fabricated catalog progress instead of requested isolated product; no admission."
+    },
+    {
+      "key": "26-black-leather-gloves",
+      "generation_id": "43d7e8f5-c1bf-460b-9b59-69bfc742c065",
+      "status": "rejected",
+      "stage": "composition",
+      "reason": "Unrelated dashboard with fabricated catalog progress instead of requested isolated product; no admission."
+    }
+  ]
+}
