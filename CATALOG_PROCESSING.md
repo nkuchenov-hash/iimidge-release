@@ -80,3 +80,6 @@ Individual red hoodie generation, normalized from 1077 × 1427 native foreground
 
 ## 0.6.28
 Individual taupe beanie generated from restored source, normalized without upscaling and manually compared on light and dark backgrounds. Ten accepted items total.
+
+## 0.6.29
+Six separate full-resolution generated assets admitted after manual source-pair comparison, technical transparency/canvas/native-resolution checks and light/dark presentation review: striped shirt, beige cardigan, cream sweater, black trench, black trousers and slipdress. Sixteen accepted items total. Navy blazer not admitted: detailed ornament on generated buttons not verifiable from source. Provider-side reference binding is not independently verified. Existing accepted entries unchanged.
