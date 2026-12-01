@@ -149,3 +149,6 @@ Backpack #29 re-reviewed and admitted using the existing candidate (one minor co
 
 ## 0.6.44
 Tall boots #24 re-admitted with very dark brown leather, following original-photo and user color feedback. Previously withdrawn neutral-black master preserved for audit. First individually requested corrected candidate passed manual source comparison and technical normalization without upscaling; two minor findings (texture and residual shade uncertainty within brown color family). Original key retained to preserve source identity. Twenty-seven accepted items. No further variants generated for these boots. Exact neutral-light color, hidden inner closure and provider-side reference consumption remain unverified. All admission gates unchanged.
+
+## 0.6.45
+Cream knitted scarf #25 admitted on first successful matching generation, with ribbed knit, two fringed ends and cream color retained. Two minor findings (knit rendering and lighting-related shade). Actual RGBA normalized without upscaling and inspected on light and dark fields. Twenty-eight accepted items. No further variants requested for the scarf. Model-side reference binding is not independently verified. Prior cards and all admission gates unchanged.
