@@ -127,3 +127,6 @@ Earlier individually generated navy blazer and olive puffer re-reviewed under th
 
 ## 0.6.37
 Re-reviewed earlier individual khaki parka candidate: enlarged original shows six visible snaps, matching hood, drawstrings, chest zip, lower flap/zip pocket and side silhouette. One minor texture/presentation finding. Hidden far side not verified. Native RGBA normalized without upscaling; all 20 checks manually assessed, source/raw/master SHA recorded. Twenty-three accepted items. No live provider-side source binding claimed. Prior accepted items unchanged.
+
+## 0.6.38
+Earlier individually generated white sneakers candidate manually re-reviewed against actual source. Matching pair, toe-cap seams, panels, lacing, collar and sole. Fine side perforations visible in enlarged source, exact micro-pattern/count not established. Two minor findings: less pronounced toe wear and neutral-lighting shade. Native RGBA normalized without upscaling; source/raw/master SHA recorded. Twenty-four accepted items; no live provider-side source binding claimed. Prior accepted items unchanged.
