@@ -161,3 +161,6 @@ Scarf #25 re-admitted after individual generation using the stored category-spec
 
 ## 0.6.48
 Brown ankle boots #23 admitted after individual source-passport comparison and RGBA normalization. The corrected candidate retains the pair, dark brown smooth leather, almond-rounded toes, block heel, diagonal panel seam and zipper. Two minor findings: projected heel proportions and seam visibility. Source, requested instructions, raw/master blob hashes and generation ID recorded. Actual provider-side reference binding, exact physical heel dimensions and hidden surfaces remain unverified. Twenty-nine accepted items; prior cards and admission gates unchanged.
+
+## 0.6.49
+Black loafers #22 admitted following manual source-passport comparison and RGBA normalization. The corrected candidate retains the black pair, beige lining, apron seams, low heels and mirrored gold-tone bars with inward-facing open rings. Minor differences in texture rendering and apparent hardware scale recorded. Source, requested instructions, raw/master blob hashes and generation ID recorded. Actual provider-side reference binding and hidden construction remain unverified. Thirty accepted items; prior cards and admission gates unchanged. Only khaki parka #20 remains pending.
