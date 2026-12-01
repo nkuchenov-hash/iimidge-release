@@ -139,3 +139,6 @@ User rejected the v37 khaki parka: the generated side profile shows only one sle
 
 ## 0.6.41
 Black leather glove pair #26 individually generated and manually admitted after comparing actual source and normalized image on light/dark fields. Two minor findings (surface grain and visibility of longitudinal stitching); natural crossed placement and opened cuffs are permitted accessory presentation. Source/raw/master hashes and generation ID recorded, actual RGBA verified and normalized without upscaling. Twenty-five accepted items total. Existing frontal-clothing requirements and all 20 checks retained. No provider-side source binding or automated vision review claimed. Previous accepted records unchanged.
+
+## 0.6.42
+Tall black leather boots #24 individually generated and manually admitted after comparing actual source and normalized image on light/dark fields. Two minor findings (surface grain and projected sole edge). Natural footwear viewing direction is permitted; hidden inner closure not independently verified. Source/raw/master hashes and generation ID recorded, actual RGBA verified and normalized without upscaling. Twenty-six accepted items total. Prior records and all admission gates unchanged. Misrouted generations are not admitted as the requested item; exact provider-side reference binding remains unavailable.
