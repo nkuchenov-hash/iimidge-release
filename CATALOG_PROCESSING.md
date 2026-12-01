@@ -124,3 +124,6 @@ The first denim-jacket candidate was unnecessarily rejected because a lower side
 
 ## 0.6.36
 Earlier individually generated navy blazer and olive puffer re-reviewed under the clarified secondary-detail visibility principle. The blazer retains two round gold buttons, notch lapels and pockets; their exact microscopic relief is not established by the original. The puffer retains hood, quilting, central zip and side pocket openings; hidden cuff finishing is not established. One documented minor appearance finding per item. Native RGBA normalized without upscaling, source/raw/master blob hashes recorded, light/dark visual comparison performed. Twenty-two accepted items. No live provider-side source binding or automated vision review claimed. Existing records unchanged.
+
+## 0.6.37
+Re-reviewed earlier individual khaki parka candidate: enlarged original shows six visible snaps, matching hood, drawstrings, chest zip, lower flap/zip pocket and side silhouette. One minor texture/presentation finding. Hidden far side not verified. Native RGBA normalized without upscaling; all 20 checks manually assessed, source/raw/master SHA recorded. Twenty-three accepted items. No live provider-side source binding claimed. Prior accepted items unchanged.
