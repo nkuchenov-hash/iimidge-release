@@ -1,0 +1,62 @@
+{
+  "version": "0.6.45",
+  "date": "2026-12-01",
+  "accepted": 28,
+  "total": 31,
+  "policy": "1.6",
+  "stage": "source-specific generation",
+  "pending": [
+    {
+      "key": "20-khaki-parka",
+      "source_blob_sha": "20a0538fdc4e6ffeeff6fea422bf300f1a9c17e9",
+      "status": "source_sufficient_uncertain",
+      "reason": "The original shows one side and is cropped at the opposite front. Chest and lower pocket construction on the opposite side cannot be verified. Full frontal source required to avoid inventing essential details.",
+      "previous_rejected_asset_sha": "8158fbfaefa81244ecdb91b70562e10d33a28fbe"
+    },
+    {
+      "key": "23-brown-ankle-boots",
+      "source_blob_sha": "ccaf45bce4c7ff4a0ad1e41ac32be867ce8bea05",
+      "status": "routing_failure",
+      "attempts": [
+        {
+          "generation_id": "743ad734-3ea1-4afb-9d8e-41d3a17797fb",
+          "raw_blob_sha": "69627724a924f84b1ad2b0fb390b8dd55b8d671a",
+          "reason": "Returned previous scarf rather than boots"
+        },
+        {
+          "generation_id": "43d297c9-e8e5-46e0-9b3f-2a0f0a784a3e",
+          "raw_blob_sha": "a4725538d5b3f2b0d7b95652e10e91f0ad683a34",
+          "reason": "Multi-item collage"
+        },
+        {
+          "generation_id": "65eebe65-b99e-4c7d-8688-8bd40f8dea6e",
+          "raw_blob_sha": "3a023f48765f9286c267a87c6f0ddc5c9d7a9809",
+          "reason": "Returned loafers instead of boots"
+        }
+      ]
+    },
+    {
+      "key": "22-black-loafers",
+      "source_blob_sha": "4bb284fa18ea98e75c0bed3b88aace506e47f63a",
+      "status": "routing_failure",
+      "attempts": [
+        {
+          "generation_id": "01b36f9c-256e-4bc4-bc03-ecab954e9974",
+          "raw_blob_sha": "ae32615eb52c2e325756c3f168c119f90af16dd4",
+          "reason": "Returned ankle boots; also invented prominent pull tabs relative to boot source"
+        },
+        {
+          "generation_id": "3d999d39-fe12-44a4-9186-693bfe75a0ed",
+          "raw_blob_sha": "13f760d33da7ad54a899f0a75c67ca726b579be2",
+          "reason": "Returned scarf"
+        },
+        {
+          "generation_id": "e5e8db11-4ba9-42a8-a5c3-a32a2b55c5bd",
+          "raw_blob_sha": "bca40167e663e2bbc7854d2c270bb7b7c7a9d561",
+          "reason": "Multi-item collage"
+        }
+      ]
+    }
+  ],
+  "conclusion": "No invalid candidates admitted or quality criteria changed. Do not retry unchanged source routing indefinitely; restart with a genuinely distinct source-only route. Provider-side reference binding remains unverified."
+}
