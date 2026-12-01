@@ -1,0 +1,96 @@
+{
+  "version": "0.6.30",
+  "policy": "1.6",
+  "newly_admitted": [
+    "31-cream-mittens"
+  ],
+  "rejected": [
+    {
+      "key": "07-denim-jacket",
+      "reasons": [
+        "Visible lower side pocket opening is not reproduced clearly; hardware/details and red label lettering cannot be confirmed."
+      ],
+      "criteria": [
+        "detail_count",
+        "no_invented_details",
+        "hardware"
+      ]
+    },
+    {
+      "key": "10-olive-puffer",
+      "reasons": [
+        "Source crops sleeve; generated pocket construction and zipper hardware are not sufficiently supported by source."
+      ],
+      "criteria": [
+        "source_sufficient",
+        "hardware",
+        "no_invented_details"
+      ]
+    },
+    {
+      "key": "18-brown-leather-jacket",
+      "reasons": [
+        "Source selfie hides one side and cuffs; generated cuff snaps and complete front construction not sufficiently supported."
+      ],
+      "criteria": [
+        "source_sufficient",
+        "hardware",
+        "no_invented_details"
+      ]
+    },
+    {
+      "key": "19-navy-blazer",
+      "reasons": [
+        "Generated embossed button ornaments not verifiable in original."
+      ],
+      "criteria": [
+        "hardware",
+        "no_invented_details"
+      ]
+    },
+    {
+      "key": "20-khaki-parka",
+      "reasons": [
+        "Source crops front edge; generated six snaps cannot be counted from visible original."
+      ],
+      "criteria": [
+        "source_sufficient",
+        "detail_count",
+        "hardware"
+      ]
+    },
+    {
+      "key": "21-white-sneakers",
+      "reasons": [
+        "Candidate regularized side perforations; exact pattern/count not sufficiently visible in original, toe wear reduced."
+      ],
+      "criteria": [
+        "pattern",
+        "detail_count",
+        "source_sufficient"
+      ]
+    },
+    {
+      "key": "27-black-cap",
+      "attempts": 3,
+      "reasons": [
+        "Three new generator calls yielded multi-item compositions rather than one source-matched cap; all rejected, none cropped for admission."
+      ],
+      "criteria": [
+        "source_sufficient",
+        "no_invented_details",
+        "studio_quality"
+      ]
+    }
+  ],
+  "not_attempted": [
+    "22-black-loafers",
+    "23-brown-ankle-boots",
+    "24-tall-black-boots",
+    "25-cream-scarf",
+    "26-black-leather-gloves",
+    "28-brown-bag",
+    "29-black-backpack"
+  ],
+  "scope": "Review of available earlier candidates; cap generation attempts rejected; no claim of provider-side reference verification."
+}

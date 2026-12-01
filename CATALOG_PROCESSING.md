@@ -83,3 +83,6 @@ Individual taupe beanie generated from restored source, normalized without upsca
 
 ## 0.6.29
 Six separate full-resolution generated assets admitted after manual source-pair comparison, technical transparency/canvas/native-resolution checks and light/dark presentation review: striped shirt, beige cardigan, cream sweater, black trench, black trousers and slipdress. Sixteen accepted items total. Navy blazer not admitted: detailed ornament on generated buttons not verifiable from source. Provider-side reference binding is not independently verified. Existing accepted entries unchanged.
+
+## 0.6.30
+Earlier individual cream mitten-pair candidate normalized and manually compared; admitted with two documented minor presentation/texture findings. Seventeen accepted items total. Prior candidate rejections and three failed cap-generation attempts documented in catalog/review/batch-v30-rejections.json. Existing accepted entries unchanged. Provider reference binding not independently verified.
