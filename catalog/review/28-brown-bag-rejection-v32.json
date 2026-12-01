@@ -1,0 +1,79 @@
+{
+  "key": "28-brown-bag",
+  "file": "28-brown-bag-alpha-v31.webp",
+  "name": "Коричневая сумка",
+  "category": "Сумка",
+  "subtype": "Сумка хобо",
+  "color": "Коричневый",
+  "hex": "#65432f",
+  "original_sha": "67866d8646608f5426e5a5cb5520bd6af1a41d30",
+  "asset_sha": "23c361679cd55c79f479c1f088780b00ac3bdbbd",
+  "native": [
+    950,
+    1382
+  ],
+  "minor": {
+    "proportions": "В новом ракурсе ручки выглядят несколько длиннее относительно корпуса; общая геометрия корпуса и конструкция крепления сохранены.",
+    "color": "Незначительно более тёплый и насыщенный коричневый оттенок при студийном освещении; цветовая группа не изменена."
+  },
+  "evidence": "Один изолированный предмет в одном ракурсе, две отдельные ручки, крепления через металлические кольца, мягкий коричневый корпус, центральный и боковые швы. Четвёртое крепление в исходнике частично скрыто перекрытием ручек; вывод о парном креплении основан на видимой конструкции двух ручек и трёх видимых кольцах. Новых застёжек, заклёпок или логотипов не добавлено. Нативный RGBA 1086×1448, alpha 0–255, bbox при alpha>32 (68,34,1018,1416), итоговый bbox (124,115,955,1325), без апскейла. Углы прозрачны; высокохроматических полупрозрачных пикселей при пороге 100 нет. Вручную сравнено на светлом и тёмном фоне. Ракурс не является дефектом сам по себе.",
+  "review": {
+    "status": "rejected",
+    "rule_version": "1.6",
+    "method": "manual",
+    "identity": {
+      "silhouette": "fail",
+      "proportions": "minor",
+      "color": "minor",
+      "texture": "pass",
+      "pattern": "pass",
+      "seams": "pass",
+      "hardware": "fail",
+      "detail_count": "pass",
+      "no_invented_details": "pass",
+      "source_sufficient": "pass"
+    },
+    "visual": {
+      "clean_alpha": "pass",
+      "no_clipping": "pass",
+      "no_halos": "pass",
+      "no_external_shadow": "pass",
+      "sharpness": "pass",
+      "studio_quality": "pass"
+    },
+    "reasons": [
+      "Ручки оригинальной сумки круглые, объёмные, а в генерации плоские ремни. Изменён характерный конструктивный элемент; допуск на ракурс и освещение неприменим."
+    ],
+    "minor_notes": [
+      "В новом ракурсе ручки выглядят несколько длиннее относительно корпуса; общая геометрия корпуса и конструкция крепления сохранены.",
+      "Незначительно более тёплый и насыщенный коричневый оттенок при студийном освещении; цветовая группа не изменена."
+    ],
+    "reviewed_at": "2026-12-01",
+    "attempts": 1,
+    "history": [
+      {
+        "attempt": 1,
+        "status": "verified",
+        "composition": {
+          "checks": {
+            "single_product_group": "pass",
+            "single_view": "pass",
+            "no_layout_or_text": "pass",
+            "no_unrelated_objects": "pass"
+          },
+          "reasons": []
+        },
+        "source_blob_sha": "67866d8646608f5426e5a5cb5520bd6af1a41d30",
+        "asset_blob_sha": "23c361679cd55c79f479c1f088780b00ac3bdbbd"
+      },
+      {
+        "status": "rejected",
+        "method": "user_feedback",
+        "reason": "Ручки оригинальной сумки круглые, объёмные, а в генерации плоские ремни. Изменён характерный конструктивный элемент; допуск на ракурс и освещение неприменим.",
+        "asset_blob_sha": "23c361679cd55c79f479c1f088780b00ac3bdbbd",
+        "source_blob_sha": "67866d8646608f5426e5a5cb5520bd6af1a41d30"
+      }
+    ],
+    "scope": "Prior acceptance withdrawn after user identified a material design difference in handle cross-section."
+  }
+}

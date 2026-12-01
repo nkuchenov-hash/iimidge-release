@@ -99,3 +99,6 @@ The target is approximately 95% visual likeness as a qualitative judgment, not a
 
 ## 0.6.31
 Brown bag individually generated in a new corrective cycle with explicit two-handle and ring-attachment preservation, normalized and manually compared on light/dark fields. Two minor findings (projected handle length and lighting-related brown shade). Eighteen accepted items total. Viewpoint alone is not a failure; the ~95% likeness target is qualitative, not a measured similarity score. All 20 checks retained. No server/API run claimed.
+
+## 0.6.32 — brown bag admission withdrawn
+User identified a critical design mismatch: original has two rounded tubular handles, generated asset has flat straps. A handle's cross-section, thickness, silhouette, geometry, attachment and number are identity-critical. Approximate 95% likeness cannot waive a distinctive construction feature. Reject the exact v31 asset, return its source to pending, archive the invalid card in already persisted demo states, and retain original and rejected asset for audit. All other 17 accepted items remain unchanged. Current priority is to regenerate this same bag, preserving two rounded tubular handles, not flat straps.
