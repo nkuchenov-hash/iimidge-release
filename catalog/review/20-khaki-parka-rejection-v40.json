@@ -1,0 +1,77 @@
+{
+  "key": "20-khaki-parka",
+  "file": "20-khaki-parka-alpha-v37.webp",
+  "name": "Парка цвета хаки",
+  "category": "Верхняя одежда",
+  "subtype": "Парка",
+  "color": "Хаки",
+  "hex": "#454638",
+  "original_sha": "20a0538fdc4e6ffeeff6fea422bf300f1a9c17e9",
+  "asset_sha": "8158fbfaefa81244ecdb91b70562e10d33a28fbe",
+  "native": [
+    704,
+    1423
+  ],
+  "minor": {
+    "texture": "Мелкие складки и блеск ткани сглажены студийной подачей, но матовая оливковая ткань и конструкция сохранены."
+  },
+  "evidence": "Повторное сравнение с оригиналом 215×689 и увеличенным просмотром. На видимой стороне различимы шесть кнопок планки, вертикальная нагрудная молния, шнуры капюшона и талии, крупный нижний карман с клапаном и вертикальной молнией, манжета, длина и форма капюшона. Кандидат сохраняет боковой вид и перечисленные признаки; дальняя сторона скрыта и не утверждается проверенной. Мягкая alpha-область сырого RGBA 1086×1448 — 704×1423; масштаб 0.850035, итоговый bbox (241,115,839,1325), мастер 1080×1440, WebP quality 90. Alpha 0–255, краевых пикселей с размахом RGB>100 при 32<alpha<255 не найдено. На светлом и тёмном фоне видимых ореолов, обрезания или внешней тени нет.",
+  "review": {
+    "status": "rejected",
+    "rule_version": "1.6",
+    "method": "manual",
+    "identity": {
+      "silhouette": "pass",
+      "proportions": "pass",
+      "color": "pass",
+      "texture": "minor",
+      "pattern": "pass",
+      "seams": "pass",
+      "hardware": "pass",
+      "detail_count": "pass",
+      "no_invented_details": "pass",
+      "source_sufficient": "uncertain"
+    },
+    "visual": {
+      "clean_alpha": "pass",
+      "no_clipping": "pass",
+      "no_halos": "pass",
+      "no_external_shadow": "pass",
+      "sharpness": "pass",
+      "studio_quality": "fail"
+    },
+    "reasons": [
+      "Карточка парки показана сбоку, видны только одна сторона корпуса и один рукав. Для одежды обязателен полный фронтальный вид. Боковая проекция не допускается, даже если исходник снят сбоку."
+    ],
+    "minor_notes": [
+      "Мелкие складки и блеск ткани сглажены студийной подачей, но матовая оливковая ткань и конструкция сохранены."
+    ],
+    "reviewed_at": "2026-12-01",
+    "attempts": 1,
+    "history": [
+      {
+        "status": "verified",
+        "composition": {
+          "checks": {
+            "single_product_group": "pass",
+            "single_view": "pass",
+            "no_layout_or_text": "pass",
+            "no_unrelated_objects": "pass"
+          },
+          "reasons": []
+        },
+        "source_blob_sha": "20a0538fdc4e6ffeeff6fea422bf300f1a9c17e9",
+        "raw_blob_sha": "31fff30bda3908ff377ae940c730f13f0ea6602c",
+        "asset_blob_sha": "8158fbfaefa81244ecdb91b70562e10d33a28fbe"
+      },
+      {
+        "status": "rejected",
+        "method": "user_feedback",
+        "reason": "Карточка парки показана сбоку, видны только одна сторона корпуса и один рукав. Для одежды обязателен полный фронтальный вид. Боковая проекция не допускается, даже если исходник снят сбоку.",
+        "asset_blob_sha": "8158fbfaefa81244ecdb91b70562e10d33a28fbe",
+        "source_blob_sha": "20a0538fdc4e6ffeeff6fea422bf300f1a9c17e9"
+      }
+    ],
+    "scope": "Prior acceptance withdrawn: incomplete side-view presentation. Front construction not sufficiently evidenced by the single cropped side-view source."
+  }
+}
