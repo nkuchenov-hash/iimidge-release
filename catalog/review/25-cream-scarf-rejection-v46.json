@@ -1,0 +1,119 @@
+{
+  "key": "25-cream-scarf",
+  "previous": {
+    "key": "25-cream-scarf",
+    "file": "25-cream-scarf-alpha-v45.webp",
+    "name": "Кремовый вязаный шарф",
+    "category": "Аксессуары",
+    "subtype": "Шарф",
+    "color": "Кремовый",
+    "hex": "#e8dcc5",
+    "original_sha": "4d9f06d79e3d82182c6e673237123fd9c6b23e6c",
+    "asset_sha": "1df3b3a688d2a2c597d9b5111d5994313fe767d2",
+    "native": [
+      1137,
+      1363
+    ],
+    "minor": {
+      "texture": "Рельеф продольной вязки немного более регулярный в студийной подаче.",
+      "color": "Кремовая цветовая группа сохранена; студийное освещение делает шарф немного светлее."
+    },
+    "evidence": "Вручную сравнены фактический исходник и индивидуально запрошенный кандидат: один кремовый вязаный шарф, продольный рельеф, петля, два свободных конца и длинная бахрома сохранены. Укладка выпрямлена, допустимое отличие ракурса и драпировки; точная длина нитей бахромы не устанавливается по исходнику. Сырой RGBA 1141×1379, четыре пограничных пикселя с alpha>8 имеют максимум 9; непрозрачный предмет не обрезан. После удаления остаточных alpha≤8, bbox (0,9,1137,1372), масштаб 0.797889; итоговый RGBA WebP quality 90 1080×1440, bbox (86,176,993,1264), alpha 0–255. Нет апскейла. На светлом и тёмном фоне нет заметных обрезки, внешней тени или ореола; цветных краевых пикселей с размахом RGB>100 при 32<alpha<255 не найдено.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "pass",
+        "color": "minor",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Рельеф продольной вязки немного более регулярный в студийной подаче.",
+        "Кремовая цветовая группа сохранена; студийное освещение делает шарф немного светлее."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "source_blob_sha": "4d9f06d79e3d82182c6e673237123fd9c6b23e6c",
+          "raw_blob_sha": "6c1d079778a1ff4b171f52ce0dc40d92633f7564",
+          "asset_blob_sha": "1df3b3a688d2a2c597d9b5111d5994313fe767d2",
+          "generation_id": "71537d85-609d-4ad9-85d1-92b4888e1e05"
+        }
+      ],
+      "scope": "Manual source-pair comparison after opening original. Exact model-side source binding not independently established. No live server review claimed."
+    }
+  },
+  "status": "rejected",
+  "reason": "Утрачен характер крупной объёмной вязки: выраженные продольные выпуклые рубчики с различимыми петлями заменены мелким регулярным рельефом. Это структурное отличие поверхности, texture fail, не minor.",
+  "source_passport": {
+    "family": "scarf",
+    "product": "Кремово-бежевый вязаный шарф",
+    "silhouette": "Широкая длинная полоса, свободная петля и два конца с бахромой",
+    "color": "Приглушённый кремово-бежевый",
+    "material_appearance": "Объёмная мягкая пряжа; состав волокна и способ производства не подтверждены",
+    "surface_structure": "Отчётливо различимые сравнительно крупные петли, глубокий неоднородный рельеф, визуально напоминает ручную вязку",
+    "pattern": "Широкие продольные выпуклые рубчики из рядов вязаных петель, разделённые углублёнными дорожками; выраженный объём, не печатные полосы",
+    "construction": "Вязаное полотно, два свободных конца",
+    "hardware": "Видимой металлической фурнитуры нет",
+    "category_features": [
+      {
+        "key": "yarn_gauge",
+        "observation": "Сравнительно толстая пряжа и крупные различимые петли, умеренная неровность вязки."
+      },
+      {
+        "key": "rib_pattern",
+        "observation": "Продольные выпуклые рубчики из рядов петель, заметные углубления между ними, сохранить относительную ширину, шаг и объём."
+      },
+      {
+        "key": "body_ends",
+        "observation": "Широкое полотно с естественной свободной петлёй и двумя концами."
+      },
+      {
+        "key": "fringe",
+        "observation": "Длинные отдельные толстые нити пряжи, естественная неравномерная укладка."
+      }
+    ],
+    "critical_features": [
+      "Крупный масштаб различимых петель",
+      "Выраженный продольный объёмный рельеф и его шаг",
+      "Вязаная структура, не гладкая ткань",
+      "Длинная бахрома из пряжи"
+    ],
+    "uncertainties": [
+      "Точный состав пряжи, способ производства, физические размеры и точный шаг петель не устанавливаются по снимку."
+    ],
+    "source_sufficient": "pass"
+  },
+  "passport_version": "1.0",
+  "method": "manual source comparison with user correction",
+  "source_preserved": true,
+  "asset_preserved": true
+}
