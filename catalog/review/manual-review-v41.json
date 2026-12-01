@@ -1,0 +1,1464 @@
+[
+  {
+    "key": "01-white-tee",
+    "file": "01-white-tee-alpha-v16.webp",
+    "name": "Белая футболка",
+    "category": "Верх",
+    "subtype": "Футболка",
+    "color": "Белый",
+    "hex": "#e9e9e7",
+    "original_sha": "2061247bd238d646171b8dc9a2c80e804df94460",
+    "asset_sha": "be2b294781e96af22fb4d052436d85c8405f4dab",
+    "native": [
+      998,
+      1133
+    ],
+    "minor": {
+      "proportions": "Края рукавов в исходнике частично обрезаны; видимый крой сохранён, симметричная подача является ограниченной реконструкцией."
+    },
+    "evidence": "Белая однотонная футболка с круглым воротом, короткими рукавами, прямым низом и видимой двойной строчкой. Изменение складок относится к студийной подаче.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Края рукавов в исходнике частично обрезаны; видимый крой сохранён, симметричная подача является ограниченной реконструкцией."
+      ],
+      "reviewed_at": "2026-11-30T20:23:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Visible front appearance; not physical authentication. Individual generation and manual comparison in ChatGPT; no live provider review."
+    }
+  },
+  {
+    "key": "12-light-jeans",
+    "file": "12-light-jeans-alpha-v16.webp",
+    "name": "Светлые джинсы",
+    "category": "Низ",
+    "subtype": "Прямые джинсы",
+    "color": "Голубой",
+    "hex": "#8fa9bd",
+    "original_sha": "7191033a2c1d912e7c07979653d234f767665f53",
+    "asset_sha": "10c2a62d31235cc85cd29bdcc39981461416de84",
+    "native": [
+      539,
+      1334
+    ],
+    "minor": {
+      "proportions": "Небольшое изменение разведения штанин при выпрямлении.",
+      "texture": "Распределение осветлённых участков денима немного сглажено."
+    },
+    "evidence": "Прямые светло-голубые джинсы, видимые передние карманы, пояс со шлёвками, застёжка и нижняя строчка совпадают по типу и расположению.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Небольшое изменение разведения штанин при выпрямлении.",
+        "Распределение осветлённых участков денима немного сглажено."
+      ],
+      "reviewed_at": "2026-11-30T20:23:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Visible front appearance; not physical authentication. Individual generation and manual comparison in ChatGPT; no live provider review."
+    }
+  },
+  {
+    "key": "15-grey-lounge-pants",
+    "file": "15-grey-lounge-pants-draft-v20.webp",
+    "name": "Серые брюки",
+    "category": "Низ",
+    "subtype": "Брюки на завязках",
+    "color": "Серый",
+    "hex": "#747474",
+    "original_sha": "8e48bf2f1ab037ec5609e86598a449c76d264bed",
+    "asset_sha": "8244fc3075ebc010f254d6ebc7cdafff3cca08f0",
+    "native": [
+      754,
+      1395
+    ],
+    "minor": {
+      "proportions": "Свободные штанины расправлены симметрично; небольшое отличие ширины из-за складок на исходнике.",
+      "texture": "Фактура и складки разглажены студийной подачей."
+    },
+    "evidence": "Серые свободные длинные брюки, эластичный пояс, завязки по центру, прямые подшитые низы. Видимый дизайн сохранён.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Свободные штанины расправлены симметрично; небольшое отличие ширины из-за складок на исходнике.",
+        "Фактура и складки разглажены студийной подачей."
+      ],
+      "reviewed_at": "2026-11-30T20:23:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Visible front appearance; not physical authentication. Individual generation and manual comparison in ChatGPT; no live provider review."
+    }
+  },
+  {
+    "key": "02-black-turtleneck",
+    "file": "02-black-turtleneck-alpha-v24.webp",
+    "name": "Чёрная водолазка",
+    "category": "Верх",
+    "subtype": "Водолазка",
+    "color": "Чёрный",
+    "hex": "#222222",
+    "original_sha": "a7d81b275731a96826b3987ddbff6b660c60b75f",
+    "asset_sha": "5d696cb645b0043db0ecb1372828f0be049e1340",
+    "native": [
+      993,
+      1406
+    ],
+    "minor": {
+      "proportions": "Небольшое изменение формы отворота и расправленных рукавов при студийной подаче."
+    },
+    "evidence": "Сравнение с оригиналом: однотонный чёрный трикотаж, высокий отворот, длинные рукава, свободный прямой корпус, без добавленной фурнитуры и рисунка.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Небольшое изменение формы отворота и расправленных рукавов при студийной подаче."
+      ],
+      "reviewed_at": "2026-11-30T20:25:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual visible appearance comparison; individual image generation; checked native resolution and alpha; no automatic server review."
+    }
+  },
+  {
+    "key": "03-grey-sweatshirt",
+    "file": "03-grey-sweatshirt-alpha-v25.webp",
+    "name": "Серый свитшот",
+    "category": "Верх",
+    "subtype": "Свитшот",
+    "color": "Серый",
+    "hex": "#929292",
+    "original_sha": "7d3947646327447d727ca2573dca8e28118e6141",
+    "asset_sha": "ec0676f2e3542cafe1483e259b0a6c00e5c653a9",
+    "native": [
+      959,
+      1090
+    ],
+    "minor": {
+      "proportions": "Рукава расправлены, небольшое изменение драпировки."
+    },
+    "evidence": "Серый меланж, круглый вырез, спущенные плечи, манжеты и нижняя резинка сохранены.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Рукава расправлены, небольшое изменение драпировки."
+      ],
+      "reviewed_at": "2026-11-30T20:45:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual visible appearance comparison; individual generation and technical alpha/size check; no automatic server review."
+    }
+  },
+  {
+    "key": "08-camel-coat",
+    "file": "08-camel-coat-alpha-v25.webp",
+    "name": "Пальто кэмел",
+    "category": "Верхняя одежда",
+    "subtype": "Пальто",
+    "color": "Кэмел",
+    "hex": "#ac8a65",
+    "original_sha": "d9dd6cec475be01cd3b431c14c691475f0c4a570",
+    "asset_sha": "d64a36447c1c25d449b5eec3324915d8b9f24b7b",
+    "native": [
+      641,
+      1222
+    ],
+    "minor": {
+      "color": "Незначительное изменение теплоты освещения.",
+      "proportions": "Рукава расправлены и восстановлена симметричная фронтальная подача."
+    },
+    "evidence": "Длинное пальто с широкими лацканами, двумя тёмными пуговицами и боковыми карманами, видимый дизайн соответствует.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "minor",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Незначительное изменение теплоты освещения.",
+        "Рукава расправлены и восстановлена симметричная фронтальная подача."
+      ],
+      "reviewed_at": "2026-11-30T20:45:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual visible appearance comparison; individual generation and technical alpha/size check; no automatic server review."
+    }
+  },
+  {
+    "key": "13-beige-skirt",
+    "file": "13-beige-skirt-alpha-v25.webp",
+    "name": "Бежевая юбка",
+    "category": "Низ",
+    "subtype": "Юбка миди",
+    "color": "Бежевый",
+    "hex": "#c2b49b",
+    "original_sha": "5691639a3dcb687170fdb668ecd9de36b7be9a83",
+    "asset_sha": "f9673d42714763a240805fdbecaa4a2c331fec73",
+    "native": [
+      823,
+      1226
+    ],
+    "minor": {
+      "proportions": "Небольшое изменение раскрытия подола при расправлении.",
+      "texture": "Складки ткани разглажены."
+    },
+    "evidence": "Однотонная бежевая юбка миди с поясом, плавным расширением к низу, без добавленной фурнитуры.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Небольшое изменение раскрытия подола при расправлении.",
+        "Складки ткани разглажены."
+      ],
+      "reviewed_at": "2026-11-30T20:45:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual visible appearance comparison; individual generation and technical alpha/size check; no automatic server review."
+    }
+  },
+  {
+    "key": "16-white-blouse",
+    "file": "16-white-blouse-alpha-v26.webp",
+    "name": "Белая блуза",
+    "category": "Верх",
+    "subtype": "Блуза",
+    "color": "Белый",
+    "hex": "#e5e1d6",
+    "original_sha": "438227bf1f3021ce7bea2d1deee8f35cdf5701b4",
+    "asset_sha": "b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f",
+    "native": [
+      1059,
+      1387
+    ],
+    "minor": {
+      "proportions": "Рукава расправлены, воротник несколько более симметричен.",
+      "texture": "Незначительное изменение прозрачности и складок при студийной подаче."
+    },
+    "evidence": "Сравнение видимого переднего вида: белая лёгкая ткань, отложной воротник, планка с белыми пуговицами, длинные рукава, манжеты, округлённый двухуровневый подол.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Рукава расправлены, воротник несколько более симметричен.",
+        "Незначительное изменение прозрачности и складок при студийной подаче."
+      ],
+      "reviewed_at": "2026-11-30T20:58:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual visible appearance review; technical alpha and native size checked; no live provider review."
+    }
+  },
+  {
+    "key": "17-red-hoodie",
+    "file": "17-red-hoodie-alpha-v27.webp",
+    "name": "Красное худи",
+    "category": "Верх",
+    "subtype": "Худи",
+    "color": "Красный",
+    "hex": "#9f3938",
+    "original_sha": "2b8991d4899720a1a15ba265bdbe2e98155b7c5e",
+    "asset_sha": "aa6d2f95a098f207afea0f2737263d332a5a98ed",
+    "native": [
+      1077,
+      1427
+    ],
+    "minor": {
+      "proportions": "Капюшон и рукава расправлены для фронтальной студийной подачи.",
+      "color": "Незначительная коррекция освещения красной ткани."
+    },
+    "evidence": "Видимый фасон: однотонное тёмно-красное худи, капюшон, две завязки, спущенные плечи, карман-кенгуру, манжеты и нижняя резинка; без логотипов и молнии.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "minor",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Капюшон и рукава расправлены для фронтальной студийной подачи.",
+        "Незначительная коррекция освещения красной ткани."
+      ],
+      "reviewed_at": "2026-11-30T21:10:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual visible appearance review, technical alpha and native size checked, no live provider review."
+    }
+  },
+  {
+    "key": "30-taupe-beanie",
+    "file": "30-taupe-beanie-alpha-v28.webp",
+    "name": "Вязаная шапка",
+    "category": "Аксессуары",
+    "subtype": "Шапка бини",
+    "color": "Серо-бежевый",
+    "hex": "#85766b",
+    "original_sha": "e71a40a830afad2fb7d2b46796c71a55ccace536",
+    "asset_sha": "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0",
+    "native": [
+      1223,
+      1154
+    ],
+    "minor": {
+      "proportions": "Фронтальная симметричная подача вместо наклонного положения на ткани; небольшой край отворота в исходнике обрезан.",
+      "texture": "Незначительное различие драпировки и выраженности рельефа вязки при студийном освещении."
+    },
+    "evidence": "Оригинал и индивидуальный кандидат: однотонная серо-бежевая шапка с вертикальной рельефной вязкой, сходящимся округлым верхом и широким отворотом, без логотипов и украшений. Прозрачный мастер 1080×1440, исходный альфа-бокс 1223×1154, итоговый 907×856, без апскейла. Проверен на светлом и тёмном фоне.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Фронтальная симметричная подача вместо наклонного положения на ткани; небольшой край отворота в исходнике обрезан.",
+        "Незначительное различие драпировки и выраженности рельефа вязки при студийном освещении."
+      ],
+      "reviewed_at": "2026-11-30T21:33:00Z",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual visible appearance comparison; individual image generation from restored original; normalized alpha and reviewed on light/dark fields; no live provider review."
+    }
+  },
+  {
+    "key": "04-blue-striped-shirt",
+    "file": "04-blue-striped-shirt-alpha-v29.webp",
+    "name": "Рубашка в полоску",
+    "category": "Верх",
+    "subtype": "Рубашка",
+    "color": "Голубой",
+    "hex": "#8196b9",
+    "original_sha": "bea83575b95d6a7ac51ca9d121e6569d6756ca06",
+    "asset_sha": "26ee0df615ceab1ba081e3b9ea95fc675ae1ebbd",
+    "native": [
+      994,
+      1367
+    ],
+    "minor": {
+      "proportions": "Изменено положение согнутых рук и расправлена драпировка рубашки без изменения кроя."
+    },
+    "evidence": "Голубая ткань с узкими белыми вертикальными полосами, отложной воротник, четыре видимые светлые пуговицы, подогнутые рукава, закруглённый низ; видимый рисунок и конструкция сохранены. Мастер RGBA 1080×1440; нативная область 994×1367, область после нормализации 880×1210, без апскейла. Визуально проверен на светлом и тёмном фоне, хеши исходника и мастера совпадают с проверенными файлами.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Изменено положение согнутых рук и расправлена драпировка рубашки без изменения кроя."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual comparison of visible source features with a separate generated image and normalized RGBA master. Provider-side reference binding is not independently verified; no live provider review or physical authentication claimed."
+    }
+  },
+  {
+    "key": "05-beige-cardigan",
+    "file": "05-beige-cardigan-alpha-v29.webp",
+    "name": "Бежевый кардиган",
+    "category": "Верх",
+    "subtype": "Кардиган",
+    "color": "Бежевый",
+    "hex": "#b6aa95",
+    "original_sha": "7fab8f160b504675699de9d9887fd8514a90ab21",
+    "asset_sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c",
+    "native": [
+      1079,
+      1260
+    ],
+    "minor": {
+      "proportions": "Рукава расправлены симметрично вместо сложенного положения на полу."
+    },
+    "evidence": "Бежевый меланжевый трикотаж, V-образный вырез, пять тёмных круглых пуговиц, широкая нижняя резинка и манжеты; сохранена видимая конструкция. Мастер RGBA 1080×1440; нативная область 1079×1260, область после нормализации 907×1059, без апскейла. Визуально проверен на светлом и тёмном фоне, хеши исходника и мастера совпадают с проверенными файлами.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Рукава расправлены симметрично вместо сложенного положения на полу."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual comparison of visible source features with a separate generated image and normalized RGBA master. Provider-side reference binding is not independently verified; no live provider review or physical authentication claimed."
+    }
+  },
+  {
+    "key": "06-cream-knit",
+    "file": "06-cream-knit-alpha-v29.webp",
+    "name": "Молочный свитер",
+    "category": "Верх",
+    "subtype": "Свитер",
+    "color": "Молочный",
+    "hex": "#e5ddc8",
+    "original_sha": "6a9b2ee66886df332f3b09222a1bc1c8a88d04c8",
+    "asset_sha": "093b05078061129047dd650fd028dabf22b10c69",
+    "native": [
+      1071,
+      1168
+    ],
+    "minor": {
+      "proportions": "Рукава расправлены вместо положения на ткани.",
+      "texture": "Рельеф вязки слегка изменён равномерным освещением."
+    },
+    "evidence": "Молочный однотонный свитер, круглый ворот с резинкой, линии реглана, широкие рукава, резинки на манжетах и внизу; видимые части правой манжеты и полностью видимая левая подтверждают тип отделки. Мастер RGBA 1080×1440; нативная область 1071×1168, область после нормализации 907×989, без апскейла. Визуально проверен на светлом и тёмном фоне, хеши исходника и мастера совпадают с проверенными файлами.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Рукава расправлены вместо положения на ткани.",
+        "Рельеф вязки слегка изменён равномерным освещением."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual comparison of visible source features with a separate generated image and normalized RGBA master. Provider-side reference binding is not independently verified; no live provider review or physical authentication claimed."
+    }
+  },
+  {
+    "key": "09-black-trench",
+    "file": "09-black-trench-alpha-v29.webp",
+    "name": "Чёрный тренч",
+    "category": "Верхняя одежда",
+    "subtype": "Тренч",
+    "color": "Чёрный",
+    "hex": "#222222",
+    "original_sha": "f8d23c7940ad043661fd1db53b74e95aae4e8b1b",
+    "asset_sha": "2e7b0518da3a59b32fcdc89dbbd5a608aba22105",
+    "native": [
+      752,
+      1382
+    ],
+    "minor": {
+      "proportions": "Выровнена драпировка длинного подола и рукавов на студийном изображении."
+    },
+    "evidence": "Чёрный длинный тренч с отложным воротником, лацканами, погонами, клапанами, поясом с прямоугольной пряжкой и хлястиками на рукавах. Сохранены видимое расположение застёжек и общая конструкция. Мастер RGBA 1080×1440; нативная область 752×1382, область после нормализации 658×1210, без апскейла. Визуально проверен на светлом и тёмном фоне, хеши исходника и мастера совпадают с проверенными файлами.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Выровнена драпировка длинного подола и рукавов на студийном изображении."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual comparison of visible source features with a separate generated image and normalized RGBA master. Provider-side reference binding is not independently verified; no live provider review or physical authentication claimed."
+    }
+  },
+  {
+    "key": "11-black-trousers",
+    "file": "11-black-trousers-alpha-v29.webp",
+    "name": "Чёрные брюки",
+    "category": "Низ",
+    "subtype": "Прямые широкие брюки",
+    "color": "Чёрный",
+    "hex": "#202020",
+    "original_sha": "0cd940613d51073363d8b175e058e22d46e154d3",
+    "asset_sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+    "native": [
+      572,
+      1337
+    ],
+    "minor": {
+      "proportions": "Небольшое изменение разведения штанин и выравнивание низа при расправлении."
+    },
+    "evidence": "Чёрные широкие брюки с поясом, двумя видимыми передними шлёвками, центральной застёжкой, складками и прямыми штанинами. Шлёвки и складки подтверждены увеличенным просмотром оригинала. Мастер RGBA 1080×1440; нативная область 572×1337, область после нормализации 517×1210, без апскейла. Визуально проверен на светлом и тёмном фоне, хеши исходника и мастера совпадают с проверенными файлами.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Небольшое изменение разведения штанин и выравнивание низа при расправлении."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual comparison of visible source features with a separate generated image and normalized RGBA master. Provider-side reference binding is not independently verified; no live provider review or physical authentication claimed."
+    }
+  },
+  {
+    "key": "14-black-slipdress",
+    "file": "14-black-slipdress-alpha-v29.webp",
+    "name": "Платье-комбинация",
+    "category": "Платье / комбинезон",
+    "subtype": "Платье-комбинация",
+    "color": "Чёрный",
+    "hex": "#202020",
+    "original_sha": "47d39d9f823bad045b2ff283a7923648153641d0",
+    "asset_sha": "9ea2a067240ae790f80497171d58d7435e1e913e",
+    "native": [
+      536,
+      1419
+    ],
+    "minor": {
+      "proportions": "Незначительное изменение драпировки подола при выравнивании.",
+      "texture": "Блики на гладкой ткани перераспределены студийным освещением."
+    },
+    "evidence": "Чёрное длинное платье на тонких бретелях, V-образная горловина, гладкая блестящая ткань, мягкое расширение к низу; сохранены видимые конструктивные линии. Мастер RGBA 1080×1440; нативная область 536×1419, область после нормализации 457×1210, без апскейла. Визуально проверен на светлом и тёмном фоне, хеши исходника и мастера совпадают с проверенными файлами.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Незначительное изменение драпировки подола при выравнивании.",
+        "Блики на гладкой ткани перераспределены студийным освещением."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual comparison of visible source features with a separate generated image and normalized RGBA master. Provider-side reference binding is not independently verified; no live provider review or physical authentication claimed."
+    }
+  },
+  {
+    "key": "31-cream-mittens",
+    "file": "31-cream-mittens-alpha-v30.webp",
+    "name": "Молочные варежки",
+    "category": "Аксессуар",
+    "subtype": "Варежки",
+    "color": "Молочный",
+    "hex": "#e4d8c1",
+    "original_sha": "52651ff5da5951341d3ab7054a0711465c6d0222",
+    "asset_sha": "58a295162424812a94bf5cfb05a70b501beb7d68",
+    "native": [
+      982,
+      1357
+    ],
+    "minor": {
+      "proportions": "Изменено положение и разворот двух варежек при предметной раскладке; округлые концы и широкие манжеты сохранены.",
+      "texture": "При равномерном студийном освещении петли вязки выглядят несколько более чёткими и менее пушистыми."
+    },
+    "evidence": "На исходнике пара однотонных светлых вязаных варежек с округлыми концами, гладкой лицевой вязкой, большим пальцем и длинными манжетами в резинку; на кандидате сохранены эти видимые признаки. Второй большой палец частично закрыт исходной раскладкой, нижний край одной манжеты выходит за кадр; оценка видимых признаков не подтверждает скрытые детали. Мастер 1080×1440 RGBA, нативная область 982×1357, итоговый bbox 102,115–977,1325 (875×1210), без апскейла. Alpha 0–255, одна основная связная компонента при alpha>127, высокохроматические пиксели на полупрозрачном крае не обнаружены (порог 100). Сравнение на светлом и тёмном фоне.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Изменено положение и разворот двух варежек при предметной раскладке; округлые концы и широкие манжеты сохранены.",
+        "При равномерном студийном освещении петли вязки выглядят несколько более чёткими и менее пушистыми."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [],
+      "scope": "Manual visible-appearance comparison with earlier individually generated pair, not independent verification of hidden details or provider-side reference binding. Source photograph partially crops one cuff and overlaps the other mitten."
+    }
+  },
+  {
+    "key": "27-black-cap",
+    "file": "27-black-cap-alpha-v33.webp",
+    "name": "Чёрная бейсболка",
+    "category": "Аксессуар",
+    "subtype": "Бейсболка",
+    "color": "Чёрный",
+    "hex": "#2b2c35",
+    "original_sha": "4d756a09b1db8ac0a84e9d220983437dced16bc8",
+    "asset_sha": "e1ab5b69b25140686cda502320bea34883d2e30e",
+    "native": [
+      1283,
+      1008
+    ],
+    "minor": {
+      "color": "Небольшой холодный оттенок тёмно-серой ткани при студийном освещении: медиана RGB на непрозрачном предмете 43/44/53, на исходнике в центральной области тульи 42/42/44. Основная цветовая группа сохранена.",
+      "proportions": "Козырёк в новом ракурсе выглядит немного более изогнутым; мягкая конструкция, длина и общий силуэт сохранены."
+    },
+    "evidence": "Один предмет: однотонная тёмная бейсболка с панельными швами, верхней обтянутой пуговицей, вышитыми люверсами, изогнутым козырьком без логотипа. Ракурс отличается; скрытые люверсы и задняя застёжка не оцениваются. Швы на козырьке в исходнике различимы слабо; на кандидате они заметнее. Исходник 357×379, SHA проверен; выбран отдельный результат запроса на бейсболку (ID a06849ca-0ce8-4034-92bf-f13418fed671), сырой RGBA 1448×1086, bbox при alpha>32 (92,44,1375,1052); SHA 9a398fac98a4f94f8c5147d9eeaa4256db331921. Итоговый мастер RGBA 1080×1440, bbox (86,363,993,1076), 907×713, без увеличения; одна связная компонента при alpha>127, alpha 0–255, высокохроматические пиксели полупрозрачного края (размах RGB>100) не обнаружены. Визуально сравнен на светлом и тёмном фоне.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "minor",
+        "color": "minor",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Небольшой холодный оттенок тёмно-серой ткани при студийном освещении: медиана RGB на непрозрачном предмете 43/44/53, на исходнике в центральной области тульи 42/42/44. Основная цветовая группа сохранена.",
+        "Козырёк в новом ракурсе выглядит немного более изогнутым; мягкая конструкция, длина и общий силуэт сохранены."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "generation_id": "a06849ca-0ce8-4034-92bf-f13418fed671",
+          "source_blob_sha": "4d756a09b1db8ac0a84e9d220983437dced16bc8",
+          "raw_blob_sha": "9a398fac98a4f94f8c5147d9eeaa4256db331921",
+          "asset_blob_sha": "e1ab5b69b25140686cda502320bea34883d2e30e"
+        }
+      ],
+      "scope": "Manual re-review of earlier individually generated cap against the actual source under clarified viewpoint tolerance. Visible appearance only. Exact model-side source binding and prompt telemetry remain unavailable; no server or provider-side review claimed."
+    }
+  },
+  {
+    "key": "28-brown-bag",
+    "file": "28-brown-bag-alpha-v34.webp",
+    "name": "Коричневая сумка",
+    "category": "Сумка",
+    "subtype": "Сумка хобо",
+    "color": "Коричневый",
+    "hex": "#65432f",
+    "original_sha": "67866d8646608f5426e5a5cb5520bd6af1a41d30",
+    "asset_sha": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+    "native": [
+      1052,
+      1317
+    ],
+    "minor": {
+      "color": "Незначительное потепление коричневого оттенка при студийном освещении.",
+      "texture": "Зерно кожи в студийном изображении несколько более выражено; тип материала и мягкая драпировка сохранены."
+    },
+    "evidence": "Один коричневый мягкий корпус с центральным швом и двумя узкими округлыми ручками. Видимые золотистые кольца соединены непосредственно с верхней частью корпуса; выдуманные накладные кожаные держатели и заклёпки отсутствуют. Пользователь уточнил прямое крепление и допустимость перекрытия ручек. Задние точки крепления перекрыты выбранным ракурсом, их скрытая геометрия не утверждается. Оригинал 369×379, SHA проверен. Сырой RGBA 1087×1447, bbox alpha>32 (19,52,1065,1363), одна основная компонента; мягкий bbox (16,49,1068,1366). Мастер 1080×1440, bbox (86,152,993,1288), 907×1136, коэффициент 0.86236, без апскейла. Alpha 0–255. 171 пиксель с размахом RGB>100 на полупрозрачном крае имеет alpha 1–6, ни одного при alpha>32. На светлом и тёмном фоне видимых ореолов и внешней тени нет. Вручную сравнено с исходником.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "pass",
+        "color": "minor",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Незначительное потепление коричневого оттенка при студийном освещении.",
+        "Зерно кожи в студийном изображении несколько более выражено; тип материала и мягкая драпировка сохранены."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 2,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "generation_id": "ea9cddfe-d97a-435b-be39-b2f5c0fef6c4",
+          "source_blob_sha": "67866d8646608f5426e5a5cb5520bd6af1a41d30",
+          "raw_blob_sha": "e7601b499197569f736abce68d26e82be5f51f33",
+          "asset_blob_sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ],
+      "scope": "Manual visual comparison of visible construction under user-clarified attachment and viewpoint tolerance. Hidden rear rings not independently established. Exact model-side source binding and prompt telemetry remain unavailable. No provider-side validation claimed."
+    }
+  },
+  {
+    "key": "07-denim-jacket",
+    "file": "07-denim-jacket-alpha-v35.webp",
+    "name": "Джинсовая куртка",
+    "category": "Верхняя одежда",
+    "subtype": "Джинсовая куртка",
+    "color": "Синий",
+    "hex": "#334c65",
+    "original_sha": "95a79e63745ed06015c177478d1c3586d2de5aa8",
+    "asset_sha": "ce56f31b6169f78422da52a898bbad65b4bf99ff",
+    "native": [
+      1075,
+      1315
+    ],
+    "minor": {
+      "seams": "Боковая прорезь кармана менее различима при фронтальной расправленной посадке; исходное фото частично закрывает эту область рукавом. Видимость не доказывает изменение числа карманов; пользователь явно подтвердил первый вариант.",
+      "color": "Небольшое отличие яркости синего денима в равномерном студийном освещении; цветовая группа и характер потёртостей сохранены."
+    },
+    "evidence": "Повторно проверен первый отдельный кандидат, который пользователь назвал идеальным 2026-12-01. Сохранены тёмно-синий деним, две нагрудные пятиугольные формы карманов с клапанами, красный ярлычок у внутреннего края, светлая прямоугольная бирка внутри воротника, характерные контрастные вертикальные и поперечные швы, центральная застёжка и манжеты. Верхняя часть планки показана иначе из-за степени раскрытия воротника; оценка относится к видимым деталям, не к скрытой фурнитуре. Нижняя боковая прорезь различима на исходнике у рукава, на кандидате не читается столь отчётливо; отсутствие внутренней конструкции не доказано. Скрытые детали не реконструируются в утверждениях о проверке. Сырой RGBA 1086×1448, основная компонента при alpha>32 (8,73,1077,1382), края исходного холста не пересекаются при alpha>32; мягкая область (5,70,1080,1385), масштаб 0.84372, мастер 1080×1440, bbox (86,165,993,1274), 907×1109, без апскейла. Alpha 0–255, при 32<alpha<255 найдено 42 краевых пикселя с размахом RGB>100; видимых ореолов, обрезания или внешней тени на светлом и тёмном фоне нет.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "pass",
+        "color": "minor",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "minor",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Боковая прорезь кармана менее различима при фронтальной расправленной посадке; исходное фото частично закрывает эту область рукавом. Видимость не доказывает изменение числа карманов; пользователь явно подтвердил первый вариант.",
+        "Небольшое отличие яркости синего денима в равномерном студийном освещении; цветовая группа и характер потёртостей сохранены."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "source_blob_sha": "95a79e63745ed06015c177478d1c3586d2de5aa8",
+          "raw_blob_sha": "c0e3f19728fb3bf4059f54050664dc1c6f522fbd",
+          "asset_blob_sha": "ce56f31b6169f78422da52a898bbad65b4bf99ff",
+          "user_confirmation": "First variant described as ideal on 2026-12-01."
+        }
+      ],
+      "scope": "Manual visual re-review plus explicit user confirmation of the first variant. No provider-side source binding or automated validation claimed. Pocket visibility and hidden construction are not independently established."
+    }
+  },
+  {
+    "key": "19-navy-blazer",
+    "file": "19-navy-blazer-alpha-v36.webp",
+    "name": "Тёмно-синий блейзер",
+    "category": "Верхняя одежда",
+    "subtype": "Блейзер",
+    "color": "Тёмно-синий",
+    "hex": "#222635",
+    "original_sha": "e05a0e4c18cdd7c45c18d0127a73c4866dd93045",
+    "asset_sha": "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa",
+    "native": [
+      1040,
+      1297
+    ],
+    "minor": {
+      "texture": "Микрорельеф золотистых пуговиц на мастере более читаем, чем на низкоразрешённом оригинале; точный рисунок не подтверждён. На масштабе карточки сохраняются круглая форма, золотистый цвет, размер и расположение двух пуговиц."
+    },
+    "evidence": "Сравнение реального исходника и отдельного ранее созданного кандидата: тёмно-синий однобортный блейзер, две круглые золотистые передние пуговицы, лацканы с вырезом, два нижних кармана с клапанами, малозаметный нагрудный прорезной карман, округлённые полы, тёмная подкладка. В оригинале пуговицы показывают неоднородный золотистый центр, но точный микрорельеф и скрытая отделка манжет неразличимы. На масштабе карточки нет доказанного изменения характерной фурнитуры; проверка не устанавливает точный орнамент. Рукава расправлены. Исходный RGBA 1086×1448; одна основная компонента при alpha>32. Мягкая область 1040×1297, итоговый bbox 86,154,993,1285, масштаб 0.87231, мастер 1080×1440, WebP quality 90, без апскейла. Alpha 0–255; 12 краевых пикселей с размахом RGB>100 при 32<alpha<255. При сравнении на светлом и тёмном фоне видимых ореолов, обрезания и внешней тени нет.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "pass",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Микрорельеф золотистых пуговиц на мастере более читаем, чем на низкоразрешённом оригинале; точный рисунок не подтверждён. На масштабе карточки сохраняются круглая форма, золотистый цвет, размер и расположение двух пуговиц."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "source_blob_sha": "e05a0e4c18cdd7c45c18d0127a73c4866dd93045",
+          "raw_blob_sha": "8c8f8cdeb4d7ef4670722a4d0882be1bcbd476ea",
+          "asset_blob_sha": "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa"
+        }
+      ],
+      "scope": "Manual visual re-review of earlier individually generated candidate under evidence-based visibility tolerance. No independent proof of hidden or unresolved microscopic construction, exact executed prompt, or provider-side source binding. No live server review claimed."
+    }
+  },
+  {
+    "key": "10-olive-puffer",
+    "file": "10-olive-puffer-alpha-v36.webp",
+    "name": "Оливковый пуховик",
+    "category": "Верхняя одежда",
+    "subtype": "Пуховик",
+    "color": "Оливковый",
+    "hex": "#4b4c37",
+    "original_sha": "a207dc285603129c8dbef0cb78a9a5a40e0d7e3a",
+    "asset_sha": "080b0d44cffbcdc778c8ce20fcbf7a78046febf9",
+    "native": [
+      1072,
+      1270
+    ],
+    "minor": {
+      "seams": "Боковые входы в карманы и отделка молнии более отчётливо видны на расправленном кандидате, чем на лежащем оригинале. Видимая геометрия входов и центральная застёжка согласуются; точная мелкая отделка и скрытые участки манжет не подтверждены."
+    },
+    "evidence": "Сохранены оливковый цвет, короткий объёмный корпус, капюшон с высокой горловиной, горизонтальные секции стёжки корпуса и рукавов, центральная молния и два боковых входа в карманы. Оригинал лежит на кровати и частично перекрывает рукава/нижние боковые участки; новый вид фронтальный и расправленный, молния закрыта. Сравнение не подтверждает мелкие детали закрытой части манжет. Нет доказанного изменения существенного кроя или числа видимых частей. Исходный RGBA 1086×1448; одна основная компонента при alpha>32. Мягкая область 1072×1270, итоговый bbox 86,182,993,1257, масштаб 0.84627, мастер 1080×1440, WebP quality 90, без апскейла. Alpha 0–255; 0 краевых пикселей с размахом RGB>100 при 32<alpha<255. При сравнении на светлом и тёмном фоне видимых ореолов, обрезания и внешней тени нет.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "pass",
+        "color": "pass",
+        "texture": "pass",
+        "pattern": "pass",
+        "seams": "minor",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Боковые входы в карманы и отделка молнии более отчётливо видны на расправленном кандидате, чем на лежащем оригинале. Видимая геометрия входов и центральная застёжка согласуются; точная мелкая отделка и скрытые участки манжет не подтверждены."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "source_blob_sha": "a207dc285603129c8dbef0cb78a9a5a40e0d7e3a",
+          "raw_blob_sha": "eb649225c4735196725c7d4b280d710c865270d0",
+          "asset_blob_sha": "080b0d44cffbcdc778c8ce20fcbf7a78046febf9"
+        }
+      ],
+      "scope": "Manual visual re-review of earlier individually generated candidate under evidence-based visibility tolerance. No independent proof of hidden or unresolved microscopic construction, exact executed prompt, or provider-side source binding. No live server review claimed."
+    }
+  },
+  {
+    "key": "21-white-sneakers",
+    "file": "21-white-sneakers-alpha-v38.webp",
+    "name": "Белые кеды",
+    "category": "Обувь",
+    "subtype": "Кеды",
+    "color": "Белый",
+    "hex": "#e3e1dd",
+    "original_sha": "0a5ff0571581b950c9b685e7b4a37af4af439555",
+    "asset_sha": "73d0df0bc79e869f873c1ef134d86dfe890e8f92",
+    "native": [
+      1053,
+      864
+    ],
+    "minor": {
+      "texture": "Поверхность и следы носки на носках менее выражены в студийном освещении; сохраняются гладкий материал и видимые швы.",
+      "color": "Кеды выглядят немного светлее вследствие нейтрального освещения; исходная белая цветовая группа сохранена."
+    },
+    "evidence": "Повторно сравнены реальный исходник 357×364 и отдельный ранее созданный кандидат. Сохранены пара низких белых кед, округлый носок с поперечным швом, боковые панели и швы, белые плоские шнурки, окантовка верхней части и светлая подошва с горизонтальной линией. Мелкие боковые перфорации различимы при увеличении источника, но их точный рисунок и число по этому разрешению не устанавливаются. На масштабе карточки нет доказанного изменения рисунка. Потёртости носков менее выражены. Нативный RGBA 1086×1448, мягкая alpha-область 1053×864, масштаб 0.861538; итоговый bbox (86,348,993,1092), прозрачный мастер 1080×1440, WebP quality 90, без апскейла. Alpha 0–255; краевых пикселей с размахом RGB>100 при 32<alpha<255 не найдено. На светлом и тёмном фоне видимых ореолов, обрезания или внешней тени нет.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "pass",
+        "color": "minor",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Поверхность и следы носки на носках менее выражены в студийном освещении; сохраняются гладкий материал и видимые швы.",
+        "Кеды выглядят немного светлее вследствие нейтрального освещения; исходная белая цветовая группа сохранена."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "source_blob_sha": "0a5ff0571581b950c9b685e7b4a37af4af439555",
+          "raw_blob_sha": "cd0613fa337baf0e5483c2d3c00ec32471464a15",
+          "asset_blob_sha": "73d0df0bc79e869f873c1ef134d86dfe890e8f92"
+        }
+      ],
+      "scope": "Manual visual re-review at catalog scale under clarified secondary-detail tolerance; exact micro-perforation count is not established by source. No provider-side source binding or automated vision review claimed."
+    }
+  },
+  {
+    "key": "18-brown-leather-jacket",
+    "file": "18-brown-leather-jacket-alpha-v39.webp",
+    "name": "Коричневая кожаная куртка",
+    "category": "Верхняя одежда",
+    "subtype": "Кожаная куртка",
+    "color": "Коричневый",
+    "hex": "#44332d",
+    "original_sha": "06c69df800f09f95bf7941720931bb77fedc1912",
+    "asset_sha": "61dedad6e18d079014cd19fa4f89978189153823",
+    "native": [
+      1076,
+      1158
+    ],
+    "minor": {
+      "texture": "Складки на рукавах и характер бликов изменены при расправлении и студийном освещении; сохраняются гладкая коричневая кожа и характерные швы."
+    },
+    "evidence": "Повторно сравнены реальный исходник 222×689 и отдельный ранее созданный кандидат. Сохранены тёмно-коричневый цвет, отложной воротник, свободный крой, горизонтальный шов на груди, центральная молния, нижние прорезные карманы, широкая нижняя планка и кнопки манжет. На увеличенном исходнике видна круглая кнопка поднятой манжеты; другая манжета частично перекрыта рукой. Молния на кандидате закрыта, рукава расправлены; это допустимая смена подачи. Скрытая часть куртки не проверена независимо. Нативный RGBA 1086×1448, мягкая alpha-область 1076×1158, масштаб 0.843123; итоговый bbox (86,232,993,1208), прозрачный мастер 1080×1440, WebP quality 90, без апскейла. Alpha 0–255; краевых пикселей с размахом RGB>100 при 32<alpha<255 не найдено. На светлом и тёмном фоне видимых ореолов, обрезания или внешней тени нет.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "pass",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "pass",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "Складки на рукавах и характер бликов изменены при расправлении и студийном освещении; сохраняются гладкая коричневая кожа и характерные швы."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "source_blob_sha": "06c69df800f09f95bf7941720931bb77fedc1912",
+          "raw_blob_sha": "40d58075a03d6c751391de37d3258a0fdeac4f9e",
+          "asset_blob_sha": "61dedad6e18d079014cd19fa4f89978189153823"
+        }
+      ],
+      "scope": "Manual visual re-review under clarified viewpoint tolerance, with visible cuff-button evidence; hidden areas not independently verified. No provider-side source binding or automated vision review claimed."
+    }
+  },
+  {
+    "key": "26-black-leather-gloves",
+    "file": "26-black-leather-gloves-alpha-v41.webp",
+    "name": "Чёрные кожаные перчатки",
+    "category": "Аксессуары",
+    "subtype": "Перчатки",
+    "color": "Чёрный",
+    "hex": "#222222",
+    "original_sha": "06b05c37632df45d7e33f38e10243edf85e3d536",
+    "asset_sha": "cf482fb8068a9e6ce032156b3ff314c771795e58",
+    "native": [
+      1007,
+      1079
+    ],
+    "minor": {
+      "texture": "При нейтральном студийном освещении зерно и складки кожи выражены немного сильнее; цвет и кожаный материал сохранены.",
+      "seams": "Три продольные линии отделки на тыльной стороне читаются контрастнее, чем на небольшом исходном фото; их направление, положение и количество согласуются с видимым источником."
+    },
+    "evidence": "Вручную сравнены фактический исходник с полки и отдельная генерация пары. Сохранены две чёрные кожаные перчатки, длинные манжеты без застёжек, округлые кончики пальцев, продольные линии отделки и краевые швы. Манжеты расправлены, пара перекрещена; это допустимое изменение укладки аксессуара. Скрытые участки и микрострочка не устанавливаются независимо. Сырой RGBA 1428×1101; область alpha>8 1007×1079; удалены только крайне слабые остаточные alpha-пиксели, масштаб 0.900894 без увеличения; мастер 1080×1440 WebP quality 90, bbox (86,234,993,1206), alpha 0–255. На светлом и тёмном фоне не обнаружено видимой обрезки, внешней тени или ореола; краевых пикселей с размахом RGB>100 при 32<alpha<255 не найдено.",
+    "review": {
+      "status": "verified",
+      "rule_version": "1.6",
+      "method": "manual",
+      "identity": {
+        "silhouette": "pass",
+        "proportions": "pass",
+        "color": "pass",
+        "texture": "minor",
+        "pattern": "pass",
+        "seams": "minor",
+        "hardware": "pass",
+        "detail_count": "pass",
+        "no_invented_details": "pass",
+        "source_sufficient": "pass"
+      },
+      "visual": {
+        "clean_alpha": "pass",
+        "no_clipping": "pass",
+        "no_halos": "pass",
+        "no_external_shadow": "pass",
+        "sharpness": "pass",
+        "studio_quality": "pass"
+      },
+      "reasons": [],
+      "minor_notes": [
+        "При нейтральном студийном освещении зерно и складки кожи выражены немного сильнее; цвет и кожаный материал сохранены.",
+        "Три продольные линии отделки на тыльной стороне читаются контрастнее, чем на небольшом исходном фото; их направление, положение и количество согласуются с видимым источником."
+      ],
+      "reviewed_at": "2026-12-01",
+      "attempts": 1,
+      "history": [
+        {
+          "status": "verified",
+          "composition": {
+            "checks": {
+              "single_product_group": "pass",
+              "single_view": "pass",
+              "no_layout_or_text": "pass",
+              "no_unrelated_objects": "pass"
+            },
+            "reasons": []
+          },
+          "source_blob_sha": "06b05c37632df45d7e33f38e10243edf85e3d536",
+          "raw_blob_sha": "bf9be6f4cbda82d87c034280e92a54e42928bca6",
+          "asset_blob_sha": "cf482fb8068a9e6ce032156b3ff314c771795e58",
+          "generation_id": "1ea80e40-f2fd-4533-b398-cfd025fce6e2"
+        }
+      ],
+      "scope": "Individual ChatGPT generation and manual source-pair comparison, with actual source SHA verified. Exact executed prompt and provider-side source binding are not independently established. No live server review claimed."
+    }
+  }
+]
