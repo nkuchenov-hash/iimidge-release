@@ -130,3 +130,6 @@ Re-reviewed earlier individual khaki parka candidate: enlarged original shows si
 
 ## 0.6.38
 Earlier individually generated white sneakers candidate manually re-reviewed against actual source. Matching pair, toe-cap seams, panels, lacing, collar and sole. Fine side perforations visible in enlarged source, exact micro-pattern/count not established. Two minor findings: less pronounced toe wear and neutral-lighting shade. Native RGBA normalized without upscaling; source/raw/master SHA recorded. Twenty-four accepted items; no live provider-side source binding claimed. Prior accepted items unchanged.
+
+## 0.6.39
+Earlier individually generated brown leather jacket manually re-reviewed. Enlarged original confirms a visible cuff snap; matching collar, chest seam, zipper, welt pocket and hem construction. Hidden regions not independently established. One minor texture/presentation finding. Native RGBA normalized without upscaling; source/raw/master SHA recorded. Twenty-five accepted items; no live provider-side source binding claimed. Prior accepted items unchanged.
