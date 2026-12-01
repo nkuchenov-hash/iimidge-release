@@ -115,3 +115,6 @@ Example 22: original black loafers have a mirrored pair of slender gold bars wit
 
 ## 0.6.33
 Admitted a previously individually generated black cap after manual re-review under viewpoint tolerance. Two minor findings: cool charcoal shade and slight brim-curvature presentation difference. Source and raw/normalized file SHA recorded. Source binding telemetry remains unconfirmed; no automated provider review claimed. Eighteen accepted items total; revoked bag remains pending.
+
+## 0.6.34
+Brown bag regenerated and manually admitted after comparing real source and normalized asset. User clarified that rings pass directly into the body, without added leather tabs, and handle overlap in a single view is allowed. Preserve attachment type, not just ring count. The current candidate has rounded tubular handles and no added tabs; hidden rear attachments are not independently established. Two minor findings: lighting-related shade and texture. All 20 checks retained. Nineteen accepted items. Revoked v31 asset stays revoked. Exact model-side source binding remains unavailable.
