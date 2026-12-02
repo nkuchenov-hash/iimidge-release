@@ -3542,7 +3542,22 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "needs_review",
+      "attempts": [
+        {
+          "generation_id": "5ecae77c-3865-4e5a-9c1d-ef2a5fd49a80",
+          "status": "color_review_pending",
+          "image_uri": "model-looks/review/e31f7876e247e81250e36aad1.webp",
+          "review": {
+            "composition": "single_full_body",
+            "raw_width": 1024,
+            "raw_height": 1536,
+            "alpha": true,
+            "raw_sha256": "0907eddf81c71155288685ddfcb5d2c0906ed6c6cdf9faba60fa5d5284702aa4",
+            "color_request": "model-looks/color-review/requests/e31f7876e247e81250e36aad1.json"
+          }
+        }
+      ]
     },
     {
       "id": "Городская классика-outdoor",

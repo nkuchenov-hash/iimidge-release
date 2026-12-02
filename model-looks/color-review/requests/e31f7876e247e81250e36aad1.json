@@ -1,0 +1,276 @@
+{
+  "job_id": "Мягкий casual-outdoor",
+  "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"]]",
+  "reference_ids": [
+    "catalog-raw-06-cream-knit",
+    "catalog-raw-08-camel-coat",
+    "catalog-raw-12-light-jeans",
+    "catalog-raw-21-white-sneakers",
+    "catalog-raw-25-cream-scarf"
+  ],
+  "reference_paths": [
+    "catalog/studio/06-cream-knit-alpha-v29.webp",
+    "catalog/studio/08-camel-coat-alpha-v25.webp",
+    "catalog/studio/12-light-jeans-alpha-v16.webp",
+    "catalog/studio/21-white-sneakers-alpha-v38.webp",
+    "catalog/studio/25-cream-scarf-alpha-v47.webp"
+  ],
+  "reference_blob_shas": [
+    "093b05078061129047dd650fd028dabf22b10c69",
+    "d64a36447c1c25d449b5eec3324915d8b9f24b7b",
+    "10c2a62d31235cc85cd29bdcc39981461416de84",
+    "73d0df0bc79e869f873c1ef134d86dfe890e8f92",
+    "52441437c882083a134774efddf68b4c8a8b960a"
+  ],
+  "image_path": "model-looks/review/e31f7876e247e81250e36aad1.webp",
+  "image_sha256": "e31f7876e247e81250e36aad1058e0253f978dd88b648abfb61eabee082c5e6f",
+  "locator": {
+    "items": [
+      {
+        "id": "catalog-raw-06-cream-knit",
+        "status": "pass",
+        "observation": "Visually corresponding material areas; numerical review still pending.",
+        "patches": [
+          {
+            "source": [
+              370,
+              310,
+              420,
+              360
+            ],
+            "render": [
+              490,
+              270,
+              525,
+              295
+            ]
+          },
+          {
+            "source": [
+              460,
+              420,
+              510,
+              470
+            ],
+            "render": [
+              490,
+              315,
+              525,
+              340
+            ]
+          },
+          {
+            "source": [
+              570,
+              510,
+              620,
+              560
+            ],
+            "render": [
+              490,
+              375,
+              525,
+              400
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-08-camel-coat",
+        "status": "pass",
+        "observation": "Visually corresponding material areas; numerical review still pending.",
+        "patches": [
+          {
+            "source": [
+              365,
+              640,
+              420,
+              690
+            ],
+            "render": [
+              350,
+              615,
+              390,
+              655
+            ]
+          },
+          {
+            "source": [
+              610,
+              720,
+              665,
+              770
+            ],
+            "render": [
+              630,
+              620,
+              660,
+              660
+            ]
+          },
+          {
+            "source": [
+              390,
+              820,
+              445,
+              870
+            ],
+            "render": [
+              345,
+              685,
+              380,
+              725
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-12-light-jeans",
+        "status": "pass",
+        "observation": "Visually corresponding material areas; numerical review still pending.",
+        "patches": [
+          {
+            "source": [
+              350,
+              460,
+              405,
+              510
+            ],
+            "render": [
+              365,
+              775,
+              400,
+              805
+            ]
+          },
+          {
+            "source": [
+              600,
+              520,
+              655,
+              570
+            ],
+            "render": [
+              530,
+              775,
+              565,
+              805
+            ]
+          },
+          {
+            "source": [
+              610,
+              730,
+              665,
+              780
+            ],
+            "render": [
+              515,
+              845,
+              550,
+              875
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-21-white-sneakers",
+        "status": "pass",
+        "observation": "Visually corresponding material areas; numerical review still pending.",
+        "patches": [
+          {
+            "source": [
+              155,
+              545,
+              180,
+              560
+            ],
+            "render": [
+              333,
+              908,
+              355,
+              918
+            ]
+          },
+          {
+            "source": [
+              365,
+              640,
+              390,
+              655
+            ],
+            "render": [
+              545,
+              906,
+              565,
+              917
+            ]
+          },
+          {
+            "source": [
+              410,
+              650,
+              435,
+              665
+            ],
+            "render": [
+              530,
+              920,
+              550,
+              930
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-25-cream-scarf",
+        "status": "pass",
+        "observation": "Visually corresponding material areas; numerical review still pending.",
+        "patches": [
+          {
+            "source": [
+              260,
+              480,
+              295,
+              515
+            ],
+            "render": [
+              415,
+              285,
+              440,
+              305
+            ]
+          },
+          {
+            "source": [
+              310,
+              535,
+              345,
+              570
+            ],
+            "render": [
+              415,
+              325,
+              440,
+              345
+            ]
+          },
+          {
+            "source": [
+              640,
+              490,
+              675,
+              525
+            ],
+            "render": [
+              415,
+              365,
+              440,
+              385
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
