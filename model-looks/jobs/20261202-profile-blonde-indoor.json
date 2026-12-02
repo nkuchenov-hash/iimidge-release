@@ -1,0 +1,738 @@
+{
+  "policy": "2.1",
+  "model_scope": "public demo profile, not personal browser profile",
+  "jobs": [
+    {
+      "id": "Городской минимализм-indoor",
+      "title": "Городской минимализм",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-24-tall-black-boots"
+      ],
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "asset_path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+          "asset_blob_sha": "5d696cb645b0043db0ecb1372828f0be049e1340",
+          "original_blob_sha": "a7d81b275731a96826b3987ddbff6b660c60b75f",
+          "name": "Чёрная водолазка",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "asset_blob_sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "original_blob_sha": "0cd940613d51073363d8b175e058e22d46e154d3",
+          "name": "Чёрные брюки",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-24-tall-black-boots",
+          "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+          "asset_blob_sha": "840d9e8d973cd2753283a6fe47673630a98f24de",
+          "original_blob_sha": "7f8e1c65878c26869f3f75049143ee4ce834f283",
+          "name": "Высокие тёмно-коричневые сапоги",
+          "category": "Обувь"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    },
+    {
+      "id": "Северный casual-indoor",
+      "title": "Северный casual",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-24-tall-black-boots"
+      ],
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "asset_blob_sha": "093b05078061129047dd650fd028dabf22b10c69",
+          "original_blob_sha": "6a9b2ee66886df332f3b09222a1bc1c8a88d04c8",
+          "name": "Молочный свитер",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+          "asset_blob_sha": "10c2a62d31235cc85cd29bdcc39981461416de84",
+          "original_blob_sha": "7191033a2c1d912e7c07979653d234f767665f53",
+          "name": "Светлые джинсы",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-24-tall-black-boots",
+          "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+          "asset_blob_sha": "840d9e8d973cd2753283a6fe47673630a98f24de",
+          "original_blob_sha": "7f8e1c65878c26869f3f75049143ee4ce834f283",
+          "name": "Высокие тёмно-коричневые сапоги",
+          "category": "Обувь"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    },
+    {
+      "id": "Мягкая элегантность-indoor",
+      "title": "Мягкая элегантность",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-05-beige-cardigan",
+        "catalog-raw-13-beige-skirt",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-28-brown-bag"
+      ],
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "asset_path": "catalog/studio/01-white-tee-alpha-v16.webp",
+          "asset_blob_sha": "be2b294781e96af22fb4d052436d85c8405f4dab",
+          "original_blob_sha": "2061247bd238d646171b8dc9a2c80e804df94460",
+          "name": "Белая футболка",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "asset_path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
+          "asset_blob_sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c",
+          "original_blob_sha": "7fab8f160b504675699de9d9887fd8514a90ab21",
+          "name": "Бежевый кардиган",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "asset_path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
+          "asset_blob_sha": "f9673d42714763a240805fdbecaa4a2c331fec73",
+          "original_blob_sha": "5691639a3dcb687170fdb668ecd9de36b7be9a83",
+          "name": "Бежевая юбка",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "asset_blob_sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "original_blob_sha": "ccaf45bce4c7ff4a0ad1e41ac32be867ce8bea05",
+          "name": "Тёмно-коричневые ботильоны",
+          "category": "Обувь"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "asset_blob_sha": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+          "original_blob_sha": "67866d8646608f5426e5a5cb5520bd6af1a41d30",
+          "name": "Коричневая сумка",
+          "category": "Сумка"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    },
+    {
+      "id": "Smart casual-indoor",
+      "title": "Smart casual",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-14-black-slipdress",
+        "catalog-raw-19-navy-blazer",
+        "catalog-raw-22-black-loafers"
+      ],
+      "source_key": "[[\"catalog-raw-14-black-slipdress\",\"9ea2a067240ae790f80497171d58d7435e1e913e\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-14-black-slipdress",
+          "asset_path": "catalog/studio/14-black-slipdress-alpha-v29.webp",
+          "asset_blob_sha": "9ea2a067240ae790f80497171d58d7435e1e913e",
+          "original_blob_sha": "47d39d9f823bad045b2ff283a7923648153641d0",
+          "name": "Платье-комбинация",
+          "category": "Платье / комбинезон"
+        },
+        {
+          "id": "catalog-raw-19-navy-blazer",
+          "asset_path": "catalog/studio/19-navy-blazer-alpha-v36.webp",
+          "asset_blob_sha": "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa",
+          "original_blob_sha": "e05a0e4c18cdd7c45c18d0127a73c4866dd93045",
+          "name": "Тёмно-синий блейзер",
+          "category": "Верхняя одежда"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "asset_path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "asset_blob_sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b",
+          "original_blob_sha": "4bb284fa18ea98e75c0bed3b88aace506e47f63a",
+          "name": "Чёрные лоферы с золотистой фурнитурой",
+          "category": "Обувь"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    },
+    {
+      "id": "Повседневный casual-indoor",
+      "title": "Повседневный casual",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-15-grey-lounge-pants",
+        "catalog-raw-21-white-sneakers",
+        "catalog-raw-28-brown-bag"
+      ],
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "asset_path": "catalog/studio/01-white-tee-alpha-v16.webp",
+          "asset_blob_sha": "be2b294781e96af22fb4d052436d85c8405f4dab",
+          "original_blob_sha": "2061247bd238d646171b8dc9a2c80e804df94460",
+          "name": "Белая футболка",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-15-grey-lounge-pants",
+          "asset_path": "catalog/studio/15-grey-lounge-pants-draft-v20.webp",
+          "asset_blob_sha": "8244fc3075ebc010f254d6ebc7cdafff3cca08f0",
+          "original_blob_sha": "8e48bf2f1ab037ec5609e86598a449c76d264bed",
+          "name": "Серые брюки",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-21-white-sneakers",
+          "asset_path": "catalog/studio/21-white-sneakers-alpha-v38.webp",
+          "asset_blob_sha": "73d0df0bc79e869f873c1ef134d86dfe890e8f92",
+          "original_blob_sha": "0a5ff0571581b950c9b685e7b4a37af4af439555",
+          "name": "Белые кеды",
+          "category": "Обувь"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "asset_blob_sha": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+          "original_blob_sha": "67866d8646608f5426e5a5cb5520bd6af1a41d30",
+          "name": "Коричневая сумка",
+          "category": "Сумка"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    },
+    {
+      "id": "Мягкий casual-indoor",
+      "title": "Мягкий casual",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-21-white-sneakers"
+      ],
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "asset_blob_sha": "093b05078061129047dd650fd028dabf22b10c69",
+          "original_blob_sha": "6a9b2ee66886df332f3b09222a1bc1c8a88d04c8",
+          "name": "Молочный свитер",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+          "asset_blob_sha": "10c2a62d31235cc85cd29bdcc39981461416de84",
+          "original_blob_sha": "7191033a2c1d912e7c07979653d234f767665f53",
+          "name": "Светлые джинсы",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-21-white-sneakers",
+          "asset_path": "catalog/studio/21-white-sneakers-alpha-v38.webp",
+          "asset_blob_sha": "73d0df0bc79e869f873c1ef134d86dfe890e8f92",
+          "original_blob_sha": "0a5ff0571581b950c9b685e7b4a37af4af439555",
+          "name": "Белые кеды",
+          "category": "Обувь"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    },
+    {
+      "id": "Городская классика-indoor",
+      "title": "Городская классика",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-28-brown-bag"
+      ],
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "asset_blob_sha": "093b05078061129047dd650fd028dabf22b10c69",
+          "original_blob_sha": "6a9b2ee66886df332f3b09222a1bc1c8a88d04c8",
+          "name": "Молочный свитер",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "asset_blob_sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "original_blob_sha": "0cd940613d51073363d8b175e058e22d46e154d3",
+          "name": "Чёрные брюки",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "asset_blob_sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "original_blob_sha": "ccaf45bce4c7ff4a0ad1e41ac32be867ce8bea05",
+          "name": "Тёмно-коричневые ботильоны",
+          "category": "Обувь"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "asset_blob_sha": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+          "original_blob_sha": "67866d8646608f5426e5a5cb5520bd6af1a41d30",
+          "name": "Коричневая сумка",
+          "category": "Сумка"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    },
+    {
+      "id": "Графичный casual-indoor",
+      "title": "Графичный casual",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-03-grey-sweatshirt",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-29-black-backpack"
+      ],
+      "source_key": "[[\"catalog-raw-03-grey-sweatshirt\",\"ec0676f2e3542cafe1483e259b0a6c00e5c653a9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-03-grey-sweatshirt",
+          "asset_path": "catalog/studio/03-grey-sweatshirt-alpha-v25.webp",
+          "asset_blob_sha": "ec0676f2e3542cafe1483e259b0a6c00e5c653a9",
+          "original_blob_sha": "7d3947646327447d727ca2573dca8e28118e6141",
+          "name": "Серый свитшот",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+          "asset_blob_sha": "10c2a62d31235cc85cd29bdcc39981461416de84",
+          "original_blob_sha": "7191033a2c1d912e7c07979653d234f767665f53",
+          "name": "Светлые джинсы",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "asset_blob_sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "original_blob_sha": "ccaf45bce4c7ff4a0ad1e41ac32be867ce8bea05",
+          "name": "Тёмно-коричневые ботильоны",
+          "category": "Обувь"
+        },
+        {
+          "id": "catalog-raw-29-black-backpack",
+          "asset_path": "catalog/studio/29-black-backpack-alpha-v43.webp",
+          "asset_blob_sha": "8ba9fbc585320443dadcb881f325a41af9532e25",
+          "original_blob_sha": "32854e47ea92c521f67c66c61e1e0af446e14077",
+          "name": "Чёрный текстильный рюкзак",
+          "category": "Сумка"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    },
+    {
+      "id": "Цветовой акцент-indoor",
+      "title": "Цветовой акцент",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-29-black-backpack"
+      ],
+      "source_key": "[[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "asset_blob_sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "original_blob_sha": "0cd940613d51073363d8b175e058e22d46e154d3",
+          "name": "Чёрные брюки",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-17-red-hoodie",
+          "asset_path": "catalog/studio/17-red-hoodie-alpha-v27.webp",
+          "asset_blob_sha": "aa6d2f95a098f207afea0f2737263d332a5a98ed",
+          "original_blob_sha": "2b8991d4899720a1a15ba265bdbe2e98155b7c5e",
+          "name": "Красное худи",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "asset_blob_sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "original_blob_sha": "ccaf45bce4c7ff4a0ad1e41ac32be867ce8bea05",
+          "name": "Тёмно-коричневые ботильоны",
+          "category": "Обувь"
+        },
+        {
+          "id": "catalog-raw-29-black-backpack",
+          "asset_path": "catalog/studio/29-black-backpack-alpha-v43.webp",
+          "asset_blob_sha": "8ba9fbc585320443dadcb881f325a41af9532e25",
+          "original_blob_sha": "32854e47ea92c521f67c66c61e1e0af446e14077",
+          "name": "Чёрный текстильный рюкзак",
+          "category": "Сумка"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    },
+    {
+      "id": "Современная классика-indoor",
+      "title": "Современная классика",
+      "rule_version": "2.1",
+      "scene": "indoor",
+      "base_ids": [
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-16-white-blouse",
+        "catalog-raw-19-navy-blazer",
+        "catalog-raw-22-black-loafers",
+        "catalog-raw-28-brown-bag"
+      ],
+      "source_key": "[[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-16-white-blouse\",\"b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "asset_blob_sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "original_blob_sha": "0cd940613d51073363d8b175e058e22d46e154d3",
+          "name": "Чёрные брюки",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-16-white-blouse",
+          "asset_path": "catalog/studio/16-white-blouse-alpha-v26.webp",
+          "asset_blob_sha": "b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f",
+          "original_blob_sha": "438227bf1f3021ce7bea2d1deee8f35cdf5701b4",
+          "name": "Белая блуза",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-19-navy-blazer",
+          "asset_path": "catalog/studio/19-navy-blazer-alpha-v36.webp",
+          "asset_blob_sha": "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa",
+          "original_blob_sha": "e05a0e4c18cdd7c45c18d0127a73c4866dd93045",
+          "name": "Тёмно-синий блейзер",
+          "category": "Верхняя одежда"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "asset_path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "asset_blob_sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b",
+          "original_blob_sha": "4bb284fa18ea98e75c0bed3b88aace506e47f63a",
+          "name": "Чёрные лоферы с золотистой фурнитурой",
+          "category": "Обувь"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "asset_blob_sha": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+          "original_blob_sha": "67866d8646608f5426e5a5cb5520bd6af1a41d30",
+          "name": "Коричневая сумка",
+          "category": "Сумка"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified"
+    }
+  ]
+}
