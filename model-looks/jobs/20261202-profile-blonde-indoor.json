@@ -3222,7 +3222,7 @@
       "attempts": [
         {
           "generation_id": "90d68e4e-5603-4216-a452-2ce4376b3917",
-          "status": "color_review_pending",
+          "status": "color_review_required",
           "image_uri": "model-looks/review/e75dfec743b09521b744adec.webp",
           "review": {
             "composition": "single_full_body",
@@ -3245,6 +3245,10 @@
             "color_request": "model-looks/color-review/requests/e75dfec743b09521b744adec.json",
             "weather_additions": [
               "Gloves or mittens in cold weather; thermal base layer and insulated footwear if necessary."
+            ],
+            "color_report": "model-looks/color-review/reports/e75dfec743b09521b744adec.json",
+            "color_reasons": [
+              "Denim lightness and chroma mismatch on sampled fabric; scarf lightness and chroma outliers."
             ]
           }
         }
@@ -4805,6 +4809,118 @@
           "generation_id": "668d76f3-c534-462e-aad6-c3e7277a3e14",
           "status": "rejected",
           "reason": "Wrong garments and accessories: charcoal coat, grey sweater, scarf and black bag; street scenery; not the specified paired outfit."
+        }
+      ]
+    },
+    {
+      "id": "Зимний минимализм-outdoor",
+      "title": "Зимний минимализм",
+      "rule_version": "2.1",
+      "scene": "outdoor",
+      "base_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-20-khaki-parka",
+        "catalog-raw-24-tall-black-boots",
+        "catalog-raw-25-cream-scarf",
+        "catalog-raw-30-taupe-beanie",
+        "catalog-raw-31-cream-mittens"
+      ],
+      "pair_base_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-24-tall-black-boots"
+      ],
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "name": "Чёрная водолазка",
+          "category": "Верх",
+          "asset_path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+          "asset_blob_sha": "5d696cb645b0043db0ecb1372828f0be049e1340"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "name": "Чёрные брюки",
+          "category": "Низ",
+          "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "asset_blob_sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f"
+        },
+        {
+          "id": "catalog-raw-20-khaki-parka",
+          "name": "Парка цвета хаки",
+          "category": "Верхняя одежда",
+          "asset_path": "catalog/studio/20-khaki-parka-alpha-v50.webp",
+          "asset_blob_sha": "9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa"
+        },
+        {
+          "id": "catalog-raw-24-tall-black-boots",
+          "name": "Высокие тёмно-коричневые сапоги",
+          "category": "Обувь",
+          "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+          "asset_blob_sha": "840d9e8d973cd2753283a6fe47673630a98f24de"
+        },
+        {
+          "id": "catalog-raw-25-cream-scarf",
+          "name": "Кремовый вязаный шарф",
+          "category": "Аксессуары",
+          "asset_path": "catalog/studio/25-cream-scarf-alpha-v47.webp",
+          "asset_blob_sha": "52441437c882083a134774efddf68b4c8a8b960a"
+        },
+        {
+          "id": "catalog-raw-30-taupe-beanie",
+          "name": "Вязаная шапка",
+          "category": "Аксессуары",
+          "asset_path": "catalog/studio/30-taupe-beanie-alpha-v28.webp",
+          "asset_blob_sha": "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0"
+        },
+        {
+          "id": "catalog-raw-31-cream-mittens",
+          "name": "Молочные варежки",
+          "category": "Аксессуар",
+          "asset_path": "catalog/studio/31-cream-mittens-alpha-v30.webp",
+          "asset_blob_sha": "58a295162424812a94bf5cfb05a70b501beb7d68"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "needs_review",
+      "attempts": [
+        {
+          "generation_id": "d36bbe44-93b4-4d39-b6e0-64c868e7fd2a",
+          "status": "rejected",
+          "reason": "Collage with multiple figures, substituted wardrobe items and scene backgrounds instead of a single transparent portrait."
+        },
+        {
+          "generation_id": "cb980e21-49d2-4123-b08b-aaa0e0ce5c80",
+          "status": "rejected",
+          "reason": "Collage with multiple figures, substituted wardrobe items and scene backgrounds instead of a single transparent portrait."
         }
       ]
     }
