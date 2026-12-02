@@ -12,540 +12,7 @@
   "plans": [
     {
       "id": "plan-01",
-      "title": "Повседневный casual",
-      "garment_ids": [
-        "catalog-raw-02-black-turtleneck",
-        "catalog-raw-11-black-trousers",
-        "catalog-raw-21-white-sneakers",
-        "catalog-raw-18-brown-leather-jacket",
-        "catalog-raw-29-black-backpack"
-      ],
-      "note": "Палитра: Чёрный, Белый, Коричневый. Разный объём верха и низа поддерживает композицию. Различающиеся по виду поверхности добавляют глубину. Образ намеренно смешивает уровни формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 5.89,
-      "score_breakdown": {
-        "color": 2.58,
-        "formality": 1.4399999999999997,
-        "shape": 0.6,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0.4,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0.22,
-        "special": 0,
-        "feedback": 0
-      },
-      "trend_ids": [
-        "fw26-layering"
-      ],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-02-black-turtleneck",
-          "slot": "top",
-          "color_family": "black",
-          "volume": "regular",
-          "surface": "knit",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-11-black-trousers",
-          "slot": "bottom",
-          "color_family": "black",
-          "volume": "relaxed",
-          "surface": "unknown",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-21-white-sneakers",
-          "slot": "shoe",
-          "color_family": "light",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 1,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "slot": "outer",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-29-black-backpack",
-          "slot": "bag",
-          "color_family": "black",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 1,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-02-black-turtleneck",
-          "name": "Чёрная водолазка",
-          "path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
-          "sha": "5d696cb645b0043db0ecb1372828f0be049e1340"
-        },
-        {
-          "id": "catalog-raw-11-black-trousers",
-          "name": "Чёрные брюки",
-          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
-          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f"
-        },
-        {
-          "id": "catalog-raw-21-white-sneakers",
-          "name": "Белые кеды",
-          "path": "catalog/studio/21-white-sneakers-alpha-v38.webp",
-          "sha": "73d0df0bc79e869f873c1ef134d86dfe890e8f92"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "name": "Коричневая кожаная куртка",
-          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
-          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
-        },
-        {
-          "id": "catalog-raw-29-black-backpack",
-          "name": "Чёрный текстильный рюкзак",
-          "path": "catalog/studio/29-black-backpack-alpha-v43.webp",
-          "sha": "8ba9fbc585320443dadcb881f325a41af9532e25"
-        }
-      ]
-    },
-    {
-      "id": "plan-02",
-      "title": "Элегантный образ",
-      "garment_ids": [
-        "catalog-raw-14-black-slipdress",
-        "catalog-raw-22-black-loafers",
-        "catalog-raw-09-black-trench",
-        "catalog-raw-29-black-backpack"
-      ],
-      "note": "Палитра: Чёрный. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 6.05,
-      "score_breakdown": {
-        "color": 3,
-        "formality": 2.4,
-        "shape": 0,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0,
-        "special": 0,
-        "feedback": 0
-      },
-      "trend_ids": [],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-14-black-slipdress",
-          "slot": "dress",
-          "color_family": "black",
-          "volume": "unknown",
-          "surface": "smooth",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-22-black-loafers",
-          "slot": "shoe",
-          "color_family": "black",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-09-black-trench",
-          "slot": "outer",
-          "color_family": "black",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-29-black-backpack",
-          "slot": "bag",
-          "color_family": "black",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 1,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-09-black-trench\",\"2e7b0518da3a59b32fcdc89dbbd5a608aba22105\"],[\"catalog-raw-14-black-slipdress\",\"9ea2a067240ae790f80497171d58d7435e1e913e\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-14-black-slipdress",
-          "name": "Платье-комбинация",
-          "path": "catalog/studio/14-black-slipdress-alpha-v29.webp",
-          "sha": "9ea2a067240ae790f80497171d58d7435e1e913e"
-        },
-        {
-          "id": "catalog-raw-22-black-loafers",
-          "name": "Чёрные лоферы с золотистой фурнитурой",
-          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
-          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b"
-        },
-        {
-          "id": "catalog-raw-09-black-trench",
-          "name": "Чёрный тренч",
-          "path": "catalog/studio/09-black-trench-alpha-v29.webp",
-          "sha": "2e7b0518da3a59b32fcdc89dbbd5a608aba22105"
-        },
-        {
-          "id": "catalog-raw-29-black-backpack",
-          "name": "Чёрный текстильный рюкзак",
-          "path": "catalog/studio/29-black-backpack-alpha-v43.webp",
-          "sha": "8ba9fbc585320443dadcb881f325a41af9532e25"
-        }
-      ]
-    },
-    {
-      "id": "plan-03",
-      "title": "Цветовой акцент",
-      "garment_ids": [
-        "catalog-raw-03-grey-sweatshirt",
-        "catalog-raw-12-light-jeans",
-        "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-18-brown-leather-jacket",
-        "catalog-raw-28-brown-bag"
-      ],
-      "note": "Палитра: Серый, Голубой, Тёмно-коричневый, Коричневый. Разный объём верха и низа поддерживает композицию. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 7.15,
-      "score_breakdown": {
-        "color": 2.2800000000000002,
-        "formality": 1.9199999999999997,
-        "shape": 0.6,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0.4,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0,
-        "special": 1.3,
-        "feedback": 0
-      },
-      "trend_ids": [],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-03-grey-sweatshirt",
-          "slot": "top",
-          "color_family": "grey",
-          "volume": "relaxed",
-          "surface": "unknown",
-          "formality": 1,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-12-light-jeans",
-          "slot": "bottom",
-          "color_family": "blue",
-          "volume": "regular",
-          "surface": "denim",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "slot": "shoe",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "slot": "outer",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-03-grey-sweatshirt\",\"ec0676f2e3542cafe1483e259b0a6c00e5c653a9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-03-grey-sweatshirt",
-          "name": "Серый свитшот",
-          "path": "catalog/studio/03-grey-sweatshirt-alpha-v25.webp",
-          "sha": "ec0676f2e3542cafe1483e259b0a6c00e5c653a9"
-        },
-        {
-          "id": "catalog-raw-12-light-jeans",
-          "name": "Светлые джинсы",
-          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
-          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "name": "Тёмно-коричневые ботильоны",
-          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
-          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "name": "Коричневая кожаная куртка",
-          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
-          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
-        }
-      ]
-    },
-    {
-      "id": "plan-04",
-      "title": "Тональная палитра",
-      "garment_ids": [
-        "catalog-raw-06-cream-knit",
-        "catalog-raw-13-beige-skirt",
-        "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-18-brown-leather-jacket",
-        "catalog-raw-28-brown-bag"
-      ],
-      "note": "Палитра: Молочный, Бежевый, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 7.25,
-      "score_breakdown": {
-        "color": 2.76,
-        "formality": 2,
-        "shape": 0,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0.4,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0.44,
-        "special": 1,
-        "feedback": 0
-      },
-      "trend_ids": [
-        "fw26-layering",
-        "fw26-tonal-light"
-      ],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "slot": "top",
-          "color_family": "light",
-          "volume": "unknown",
-          "surface": "knit",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-13-beige-skirt",
-          "slot": "bottom",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "slot": "shoe",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "slot": "outer",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "name": "Молочный свитер",
-          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
-          "sha": "093b05078061129047dd650fd028dabf22b10c69"
-        },
-        {
-          "id": "catalog-raw-13-beige-skirt",
-          "name": "Бежевая юбка",
-          "path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
-          "sha": "f9673d42714763a240805fdbecaa4a2c331fec73"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "name": "Тёмно-коричневые ботильоны",
-          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
-          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "name": "Коричневая кожаная куртка",
-          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
-          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
-        }
-      ]
-    },
-    {
-      "id": "plan-05",
-      "title": "Фактурный casual",
-      "garment_ids": [
-        "catalog-raw-02-black-turtleneck",
-        "catalog-raw-15-grey-lounge-pants",
-        "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-28-brown-bag"
-      ],
-      "note": "Палитра: Чёрный, Серый, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 5.183,
-      "score_breakdown": {
-        "color": 2.5,
-        "formality": 1.7333333333333332,
-        "shape": 0,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0,
-        "special": 0.3,
-        "feedback": 0
-      },
-      "trend_ids": [],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-02-black-turtleneck",
-          "slot": "top",
-          "color_family": "black",
-          "volume": "regular",
-          "surface": "knit",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-15-grey-lounge-pants",
-          "slot": "bottom",
-          "color_family": "grey",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 1,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "slot": "shoe",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-02-black-turtleneck",
-          "name": "Чёрная водолазка",
-          "path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
-          "sha": "5d696cb645b0043db0ecb1372828f0be049e1340"
-        },
-        {
-          "id": "catalog-raw-15-grey-lounge-pants",
-          "name": "Серые брюки",
-          "path": "catalog/studio/15-grey-lounge-pants-draft-v20.webp",
-          "sha": "8244fc3075ebc010f254d6ebc7cdafff3cca08f0"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "name": "Тёмно-коричневые ботильоны",
-          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
-          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
-        }
-      ]
-    },
-    {
-      "id": "plan-06",
-      "title": "Многослойный город",
+      "title": "Городской минимализм",
       "garment_ids": [
         "catalog-raw-02-black-turtleneck",
         "catalog-raw-11-black-trousers",
@@ -557,10 +24,10 @@
       "missing": [],
       "complete": true,
       "source": "expert-rules-v2",
-      "score": 7.51,
+      "score": 6.43,
       "score_breakdown": {
         "color": 3,
-        "formality": 1.64,
+        "formality": 1.5600000000000003,
         "shape": 0.6,
         "texture": 0.65,
         "pattern": 0,
@@ -568,7 +35,7 @@
         "weather": 0,
         "preference": 0,
         "trend": 0.22,
-        "special": 1,
+        "special": 0,
         "feedback": 0
       },
       "trend_ids": [
@@ -658,7 +125,676 @@
       ]
     },
     {
+      "id": "plan-02",
+      "title": "Smart casual",
+      "garment_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-22-black-loafers",
+        "catalog-raw-08-camel-coat"
+      ],
+      "note": "Палитра: Чёрный, Кэмел. Разный объём верха и низа поддерживает композицию. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 6.61,
+      "score_breakdown": {
+        "color": 2.6999999999999997,
+        "formality": 2.04,
+        "shape": 0.6,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.22,
+        "special": 0,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "slot": "top",
+          "color_family": "black",
+          "volume": "regular",
+          "surface": "knit",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "slot": "bottom",
+          "color_family": "black",
+          "volume": "relaxed",
+          "surface": "unknown",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "slot": "shoe",
+          "color_family": "black",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-08-camel-coat",
+          "slot": "outer",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "name": "Чёрная водолазка",
+          "path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+          "sha": "5d696cb645b0043db0ecb1372828f0be049e1340"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "name": "Чёрные брюки",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "name": "Чёрные лоферы с золотистой фурнитурой",
+          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b"
+        },
+        {
+          "id": "catalog-raw-08-camel-coat",
+          "name": "Пальто кэмел",
+          "path": "catalog/studio/08-camel-coat-alpha-v25.webp",
+          "sha": "d64a36447c1c25d449b5eec3324915d8b9f24b7b"
+        }
+      ]
+    },
+    {
+      "id": "plan-03",
+      "title": "Повседневный casual",
+      "garment_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-13-beige-skirt",
+        "catalog-raw-21-white-sneakers",
+        "catalog-raw-18-brown-leather-jacket",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Молочный, Бежевый, Белый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 5.97,
+      "score_breakdown": {
+        "color": 2.6400000000000006,
+        "formality": 1.84,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.44,
+        "special": 0,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering",
+        "fw26-tonal-light"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "slot": "top",
+          "color_family": "light",
+          "volume": "unknown",
+          "surface": "knit",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "slot": "bottom",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-21-white-sneakers",
+          "slot": "shoe",
+          "color_family": "light",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 1,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "slot": "outer",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "name": "Молочный свитер",
+          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "sha": "093b05078061129047dd650fd028dabf22b10c69"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "name": "Бежевая юбка",
+          "path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
+          "sha": "f9673d42714763a240805fdbecaa4a2c331fec73"
+        },
+        {
+          "id": "catalog-raw-21-white-sneakers",
+          "name": "Белые кеды",
+          "path": "catalog/studio/21-white-sneakers-alpha-v38.webp",
+          "sha": "73d0df0bc79e869f873c1ef134d86dfe890e8f92"
+        },
+        {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "name": "Коричневая кожаная куртка",
+          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
+          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
+      "id": "plan-04",
+      "title": "Элегантный образ",
+      "garment_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-22-black-loafers",
+        "catalog-raw-05-beige-cardigan",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Белый, Чёрный, Бежевый, Коричневый. Разный объём верха и низа поддерживает композицию. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 6.19,
+      "score_breakdown": {
+        "color": 2.5199999999999996,
+        "formality": 1.7999999999999998,
+        "shape": 0.6,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.22,
+        "special": 0,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "slot": "top",
+          "color_family": "light",
+          "volume": "regular",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "slot": "bottom",
+          "color_family": "black",
+          "volume": "relaxed",
+          "surface": "unknown",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "slot": "shoe",
+          "color_family": "black",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "slot": "top",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "knit",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "name": "Белая футболка",
+          "path": "catalog/studio/01-white-tee-alpha-v16.webp",
+          "sha": "be2b294781e96af22fb4d052436d85c8405f4dab"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "name": "Чёрные брюки",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "name": "Чёрные лоферы с золотистой фурнитурой",
+          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "name": "Бежевый кардиган",
+          "path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
+          "sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
+      "id": "plan-05",
+      "title": "Цветовой акцент",
+      "garment_ids": [
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-13-beige-skirt",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-18-brown-leather-jacket",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Красный, Бежевый, Тёмно-коричневый, Коричневый. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 5.96,
+      "score_breakdown": {
+        "color": 2.46,
+        "formality": 1.7999999999999998,
+        "shape": 0,
+        "texture": 0,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0,
+        "special": 1.3,
+        "feedback": 0
+      },
+      "trend_ids": [],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-17-red-hoodie",
+          "slot": "top",
+          "color_family": "red",
+          "volume": "relaxed",
+          "surface": "unknown",
+          "formality": 1,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "slot": "bottom",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "slot": "shoe",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "slot": "outer",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-17-red-hoodie",
+          "name": "Красное худи",
+          "path": "catalog/studio/17-red-hoodie-alpha-v27.webp",
+          "sha": "aa6d2f95a098f207afea0f2737263d332a5a98ed"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "name": "Бежевая юбка",
+          "path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
+          "sha": "f9673d42714763a240805fdbecaa4a2c331fec73"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "name": "Тёмно-коричневые ботильоны",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
+        },
+        {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "name": "Коричневая кожаная куртка",
+          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
+          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
+      "id": "plan-06",
+      "title": "Тональная палитра",
+      "garment_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-13-beige-skirt",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-05-beige-cardigan",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Белый, Бежевый, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 7.33,
+      "score_breakdown": {
+        "color": 2.76,
+        "formality": 2.08,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.44,
+        "special": 1,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering",
+        "fw26-tonal-light"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "slot": "top",
+          "color_family": "light",
+          "volume": "regular",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "slot": "bottom",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "slot": "shoe",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "slot": "top",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "knit",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "ready",
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "name": "Белая футболка",
+          "path": "catalog/studio/01-white-tee-alpha-v16.webp",
+          "sha": "be2b294781e96af22fb4d052436d85c8405f4dab"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "name": "Бежевая юбка",
+          "path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
+          "sha": "f9673d42714763a240805fdbecaa4a2c331fec73"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "name": "Тёмно-коричневые ботильоны",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "name": "Бежевый кардиган",
+          "path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
+          "sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
       "id": "plan-07",
+      "title": "Фактурный casual",
+      "garment_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-13-beige-skirt",
+        "catalog-raw-24-tall-black-boots",
+        "catalog-raw-05-beige-cardigan",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Белый, Бежевый, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 6.55,
+      "score_breakdown": {
+        "color": 2.76,
+        "formality": 2,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.44,
+        "special": 0.3,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering",
+        "fw26-tonal-light"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "slot": "top",
+          "color_family": "light",
+          "volume": "regular",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "slot": "bottom",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-24-tall-black-boots",
+          "slot": "shoe",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "slot": "top",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "knit",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "name": "Белая футболка",
+          "path": "catalog/studio/01-white-tee-alpha-v16.webp",
+          "sha": "be2b294781e96af22fb4d052436d85c8405f4dab"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "name": "Бежевая юбка",
+          "path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
+          "sha": "f9673d42714763a240805fdbecaa4a2c331fec73"
+        },
+        {
+          "id": "catalog-raw-24-tall-black-boots",
+          "name": "Высокие тёмно-коричневые сапоги",
+          "path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+          "sha": "840d9e8d973cd2753283a6fe47673630a98f24de"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "name": "Бежевый кардиган",
+          "path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
+          "sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
+      "id": "plan-08",
       "title": "Многослойный город",
       "garment_ids": [
         "catalog-raw-01-white-tee",
@@ -772,236 +908,7 @@
       ]
     },
     {
-      "id": "plan-08",
-      "title": "Многослойный город",
-      "garment_ids": [
-        "catalog-raw-01-white-tee",
-        "catalog-raw-13-beige-skirt",
-        "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-05-beige-cardigan",
-        "catalog-raw-28-brown-bag"
-      ],
-      "note": "Палитра: Белый, Бежевый, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 7.37,
-      "score_breakdown": {
-        "color": 2.76,
-        "formality": 2.1199999999999997,
-        "shape": 0,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0.4,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0.44,
-        "special": 1,
-        "feedback": 0
-      },
-      "trend_ids": [
-        "fw26-layering",
-        "fw26-tonal-light"
-      ],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-01-white-tee",
-          "slot": "top",
-          "color_family": "light",
-          "volume": "regular",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-13-beige-skirt",
-          "slot": "bottom",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "slot": "shoe",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-05-beige-cardigan",
-          "slot": "top",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "knit",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "ready",
-      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-01-white-tee",
-          "name": "Белая футболка",
-          "path": "catalog/studio/01-white-tee-alpha-v16.webp",
-          "sha": "be2b294781e96af22fb4d052436d85c8405f4dab"
-        },
-        {
-          "id": "catalog-raw-13-beige-skirt",
-          "name": "Бежевая юбка",
-          "path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
-          "sha": "f9673d42714763a240805fdbecaa4a2c331fec73"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "name": "Тёмно-коричневые ботильоны",
-          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
-          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
-        },
-        {
-          "id": "catalog-raw-05-beige-cardigan",
-          "name": "Бежевый кардиган",
-          "path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
-          "sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
-        }
-      ]
-    },
-    {
       "id": "plan-09",
-      "title": "Цветовой акцент",
-      "garment_ids": [
-        "catalog-raw-06-cream-knit",
-        "catalog-raw-12-light-jeans",
-        "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-18-brown-leather-jacket",
-        "catalog-raw-28-brown-bag"
-      ],
-      "note": "Палитра: Молочный, Голубой, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 6.97,
-      "score_breakdown": {
-        "color": 2.2800000000000002,
-        "formality": 2.1199999999999997,
-        "shape": 0,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0.4,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0.22,
-        "special": 1.3,
-        "feedback": 0
-      },
-      "trend_ids": [
-        "fw26-layering"
-      ],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "slot": "top",
-          "color_family": "light",
-          "volume": "unknown",
-          "surface": "knit",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-12-light-jeans",
-          "slot": "bottom",
-          "color_family": "blue",
-          "volume": "regular",
-          "surface": "denim",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "slot": "shoe",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "slot": "outer",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "name": "Молочный свитер",
-          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
-          "sha": "093b05078061129047dd650fd028dabf22b10c69"
-        },
-        {
-          "id": "catalog-raw-12-light-jeans",
-          "name": "Светлые джинсы",
-          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
-          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "name": "Тёмно-коричневые ботильоны",
-          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
-          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "name": "Коричневая кожаная куртка",
-          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
-          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
-        }
-      ]
-    },
-    {
-      "id": "plan-10",
       "title": "Многослойный город",
       "garment_ids": [
         "catalog-raw-16-white-blouse",
@@ -1116,25 +1023,26 @@
       ]
     },
     {
-      "id": "plan-11",
+      "id": "plan-10",
       "title": "Цветовой акцент",
       "garment_ids": [
-        "catalog-raw-04-blue-striped-shirt",
+        "catalog-raw-03-grey-sweatshirt",
         "catalog-raw-12-light-jeans",
         "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-07-denim-jacket"
+        "catalog-raw-18-brown-leather-jacket",
+        "catalog-raw-28-brown-bag"
       ],
-      "note": "Палитра: Голубой, Тёмно-коричневый, Синий. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "note": "Палитра: Серый, Голубой, Тёмно-коричневый, Коричневый. Разный объём верха и низа поддерживает композицию. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
       "missing": [],
       "complete": true,
       "source": "expert-rules-v2",
-      "score": 6.875,
+      "score": 7.15,
       "score_breakdown": {
-        "color": 2.3249999999999997,
-        "formality": 2,
-        "shape": 0,
+        "color": 2.2800000000000002,
+        "formality": 1.9199999999999997,
+        "shape": 0.6,
         "texture": 0.65,
-        "pattern": 0.2,
+        "pattern": 0,
         "layer": 0.4,
         "weather": 0,
         "preference": 0,
@@ -1146,12 +1054,12 @@
       "policy_version": "2.0.0",
       "attributes": [
         {
-          "id": "catalog-raw-04-blue-striped-shirt",
+          "id": "catalog-raw-03-grey-sweatshirt",
           "slot": "top",
-          "color_family": "blue",
-          "volume": "unknown",
+          "color_family": "grey",
+          "volume": "relaxed",
           "surface": "unknown",
-          "formality": 3,
+          "formality": 1,
           "confidence": "heuristic; not measured"
         },
         {
@@ -1173,23 +1081,32 @@
           "confidence": "heuristic; not measured"
         },
         {
-          "id": "catalog-raw-07-denim-jacket",
+          "id": "catalog-raw-18-brown-leather-jacket",
           "slot": "outer",
-          "color_family": "blue",
+          "color_family": "earth",
           "volume": "unknown",
-          "surface": "denim",
+          "surface": "leather-like",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
           "formality": 2,
           "confidence": "heuristic; not measured"
         }
       ],
       "render_status": "draft",
-      "source_key": "[[\"catalog-raw-04-blue-striped-shirt\",\"26ee0df615ceab1ba081e3b9ea95fc675ae1ebbd\"],[\"catalog-raw-07-denim-jacket\",\"ce56f31b6169f78422da52a898bbad65b4bf99ff\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"]]",
+      "source_key": "[[\"catalog-raw-03-grey-sweatshirt\",\"ec0676f2e3542cafe1483e259b0a6c00e5c653a9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
       "references": [
         {
-          "id": "catalog-raw-04-blue-striped-shirt",
-          "name": "Рубашка в полоску",
-          "path": "catalog/studio/04-blue-striped-shirt-alpha-v29.webp",
-          "sha": "26ee0df615ceab1ba081e3b9ea95fc675ae1ebbd"
+          "id": "catalog-raw-03-grey-sweatshirt",
+          "name": "Серый свитшот",
+          "path": "catalog/studio/03-grey-sweatshirt-alpha-v25.webp",
+          "sha": "ec0676f2e3542cafe1483e259b0a6c00e5c653a9"
         },
         {
           "id": "catalog-raw-12-light-jeans",
@@ -1204,41 +1121,50 @@
           "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
         },
         {
-          "id": "catalog-raw-07-denim-jacket",
-          "name": "Джинсовая куртка",
-          "path": "catalog/studio/07-denim-jacket-alpha-v35.webp",
-          "sha": "ce56f31b6169f78422da52a898bbad65b4bf99ff"
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "name": "Коричневая кожаная куртка",
+          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
+          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
         }
       ]
     },
     {
-      "id": "plan-12",
+      "id": "plan-11",
       "title": "Тональная палитра",
       "garment_ids": [
         "catalog-raw-02-black-turtleneck",
         "catalog-raw-13-beige-skirt",
         "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-18-brown-leather-jacket",
         "catalog-raw-28-brown-bag"
       ],
       "note": "Палитра: Чёрный, Бежевый, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
       "missing": [],
       "complete": true,
       "source": "expert-rules-v2",
-      "score": 6.51,
+      "score": 7.11,
       "score_breakdown": {
-        "color": 2.7,
-        "formality": 2.16,
+        "color": 2.76,
+        "formality": 2.08,
         "shape": 0,
         "texture": 0.65,
         "pattern": 0,
-        "layer": 0,
+        "layer": 0.4,
         "weather": 0,
         "preference": 0,
-        "trend": 0,
+        "trend": 0.22,
         "special": 1,
         "feedback": 0
       },
-      "trend_ids": [],
+      "trend_ids": [
+        "fw26-layering"
+      ],
       "policy_version": "2.0.0",
       "attributes": [
         {
@@ -1269,6 +1195,15 @@
           "confidence": "heuristic; not measured"
         },
         {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "slot": "outer",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
           "id": "catalog-raw-28-brown-bag",
           "slot": "bag",
           "color_family": "earth",
@@ -1279,7 +1214,7 @@
         }
       ],
       "render_status": "draft",
-      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
       "references": [
         {
           "id": "catalog-raw-02-black-turtleneck",
@@ -1300,118 +1235,10 @@
           "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
         },
         {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
-        }
-      ]
-    },
-    {
-      "id": "plan-13",
-      "title": "Цветовой акцент",
-      "garment_ids": [
-        "catalog-raw-01-white-tee",
-        "catalog-raw-12-light-jeans",
-        "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-05-beige-cardigan",
-        "catalog-raw-28-brown-bag"
-      ],
-      "note": "Палитра: Белый, Голубой, Тёмно-коричневый, Бежевый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 6.85,
-      "score_breakdown": {
-        "color": 2.2800000000000002,
-        "formality": 2,
-        "shape": 0,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0.4,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0.22,
-        "special": 1.3,
-        "feedback": 0
-      },
-      "trend_ids": [
-        "fw26-layering"
-      ],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-01-white-tee",
-          "slot": "top",
-          "color_family": "light",
-          "volume": "regular",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-12-light-jeans",
-          "slot": "bottom",
-          "color_family": "blue",
-          "volume": "regular",
-          "surface": "denim",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "slot": "shoe",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-05-beige-cardigan",
-          "slot": "top",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "knit",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-01-white-tee",
-          "name": "Белая футболка",
-          "path": "catalog/studio/01-white-tee-alpha-v16.webp",
-          "sha": "be2b294781e96af22fb4d052436d85c8405f4dab"
-        },
-        {
-          "id": "catalog-raw-12-light-jeans",
-          "name": "Светлые джинсы",
-          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
-          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "name": "Тёмно-коричневые ботильоны",
-          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
-          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
-        },
-        {
-          "id": "catalog-raw-05-beige-cardigan",
-          "name": "Бежевый кардиган",
-          "path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
-          "sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c"
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "name": "Коричневая кожаная куртка",
+          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
+          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
         },
         {
           "id": "catalog-raw-28-brown-bag",
@@ -1422,7 +1249,7 @@
       ]
     },
     {
-      "id": "plan-14",
+      "id": "plan-12",
       "title": "Многослойный город",
       "garment_ids": [
         "catalog-raw-04-blue-striped-shirt",
@@ -1536,138 +1363,23 @@
       ]
     },
     {
-      "id": "plan-15",
-      "title": "Тональная палитра",
-      "garment_ids": [
-        "catalog-raw-06-cream-knit",
-        "catalog-raw-13-beige-skirt",
-        "catalog-raw-24-tall-black-boots",
-        "catalog-raw-18-brown-leather-jacket",
-        "catalog-raw-28-brown-bag"
-      ],
-      "note": "Палитра: Молочный, Бежевый, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 7.25,
-      "score_breakdown": {
-        "color": 2.76,
-        "formality": 2,
-        "shape": 0,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0.4,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0.44,
-        "special": 1,
-        "feedback": 0
-      },
-      "trend_ids": [
-        "fw26-layering",
-        "fw26-tonal-light"
-      ],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "slot": "top",
-          "color_family": "light",
-          "volume": "unknown",
-          "surface": "knit",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-13-beige-skirt",
-          "slot": "bottom",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-24-tall-black-boots",
-          "slot": "shoe",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "slot": "outer",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "name": "Молочный свитер",
-          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
-          "sha": "093b05078061129047dd650fd028dabf22b10c69"
-        },
-        {
-          "id": "catalog-raw-13-beige-skirt",
-          "name": "Бежевая юбка",
-          "path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
-          "sha": "f9673d42714763a240805fdbecaa4a2c331fec73"
-        },
-        {
-          "id": "catalog-raw-24-tall-black-boots",
-          "name": "Высокие тёмно-коричневые сапоги",
-          "path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
-          "sha": "840d9e8d973cd2753283a6fe47673630a98f24de"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "name": "Коричневая кожаная куртка",
-          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
-          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
-        }
-      ]
-    },
-    {
-      "id": "plan-16",
+      "id": "plan-13",
       "title": "Цветовой акцент",
       "garment_ids": [
-        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-06-cream-knit",
         "catalog-raw-12-light-jeans",
         "catalog-raw-23-brown-ankle-boots",
         "catalog-raw-18-brown-leather-jacket",
         "catalog-raw-28-brown-bag"
       ],
-      "note": "Палитра: Чёрный, Голубой, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "note": "Палитра: Молочный, Голубой, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
       "missing": [],
       "complete": true,
       "source": "expert-rules-v2",
-      "score": 6.85,
+      "score": 6.97,
       "score_breakdown": {
         "color": 2.2800000000000002,
-        "formality": 2,
+        "formality": 2.1199999999999997,
         "shape": 0,
         "texture": 0.65,
         "pattern": 0,
@@ -1684,12 +1396,12 @@
       "policy_version": "2.0.0",
       "attributes": [
         {
-          "id": "catalog-raw-02-black-turtleneck",
+          "id": "catalog-raw-06-cream-knit",
           "slot": "top",
-          "color_family": "black",
-          "volume": "regular",
+          "color_family": "light",
+          "volume": "unknown",
           "surface": "knit",
-          "formality": 3,
+          "formality": 2,
           "confidence": "heuristic; not measured"
         },
         {
@@ -1730,13 +1442,13 @@
         }
       ],
       "render_status": "draft",
-      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
       "references": [
         {
-          "id": "catalog-raw-02-black-turtleneck",
-          "name": "Чёрная водолазка",
-          "path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
-          "sha": "5d696cb645b0043db0ecb1372828f0be049e1340"
+          "id": "catalog-raw-06-cream-knit",
+          "name": "Молочный свитер",
+          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "sha": "093b05078061129047dd650fd028dabf22b10c69"
         },
         {
           "id": "catalog-raw-12-light-jeans",
@@ -1765,7 +1477,235 @@
       ]
     },
     {
-      "id": "plan-17",
+      "id": "plan-14",
+      "title": "Тональная палитра",
+      "garment_ids": [
+        "catalog-raw-04-blue-striped-shirt",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-05-beige-cardigan",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Голубой, Тёмно-коричневый, Бежевый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 6.74,
+      "score_breakdown": {
+        "color": 2.19,
+        "formality": 2.08,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0.2,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.22,
+        "special": 1,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-04-blue-striped-shirt",
+          "slot": "top",
+          "color_family": "blue",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "slot": "bottom",
+          "color_family": "blue",
+          "volume": "regular",
+          "surface": "denim",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "slot": "shoe",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "slot": "top",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "knit",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-04-blue-striped-shirt\",\"26ee0df615ceab1ba081e3b9ea95fc675ae1ebbd\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-04-blue-striped-shirt",
+          "name": "Рубашка в полоску",
+          "path": "catalog/studio/04-blue-striped-shirt-alpha-v29.webp",
+          "sha": "26ee0df615ceab1ba081e3b9ea95fc675ae1ebbd"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "name": "Светлые джинсы",
+          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "name": "Тёмно-коричневые ботильоны",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "name": "Бежевый кардиган",
+          "path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
+          "sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
+      "id": "plan-15",
+      "title": "Цветовой акцент",
+      "garment_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-05-beige-cardigan",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Белый, Голубой, Тёмно-коричневый, Бежевый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 6.85,
+      "score_breakdown": {
+        "color": 2.2800000000000002,
+        "formality": 2,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.22,
+        "special": 1.3,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "slot": "top",
+          "color_family": "light",
+          "volume": "regular",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "slot": "bottom",
+          "color_family": "blue",
+          "volume": "regular",
+          "surface": "denim",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "slot": "shoe",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "slot": "top",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "knit",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "name": "Белая футболка",
+          "path": "catalog/studio/01-white-tee-alpha-v16.webp",
+          "sha": "be2b294781e96af22fb4d052436d85c8405f4dab"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "name": "Светлые джинсы",
+          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "name": "Тёмно-коричневые ботильоны",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "name": "Бежевый кардиган",
+          "path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
+          "sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
+      "id": "plan-16",
       "title": "Многослойный город",
       "garment_ids": [
         "catalog-raw-04-blue-striped-shirt",
@@ -1879,7 +1819,527 @@
       ]
     },
     {
+      "id": "plan-17",
+      "title": "Элегантный образ",
+      "garment_ids": [
+        "catalog-raw-14-black-slipdress",
+        "catalog-raw-22-black-loafers",
+        "catalog-raw-09-black-trench"
+      ],
+      "note": "Палитра: Чёрный. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 6.05,
+      "score_breakdown": {
+        "color": 3,
+        "formality": 2.4,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0,
+        "special": 0,
+        "feedback": 0
+      },
+      "trend_ids": [],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-14-black-slipdress",
+          "slot": "dress",
+          "color_family": "black",
+          "volume": "unknown",
+          "surface": "smooth",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "slot": "shoe",
+          "color_family": "black",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-09-black-trench",
+          "slot": "outer",
+          "color_family": "black",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-09-black-trench\",\"2e7b0518da3a59b32fcdc89dbbd5a608aba22105\"],[\"catalog-raw-14-black-slipdress\",\"9ea2a067240ae790f80497171d58d7435e1e913e\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-14-black-slipdress",
+          "name": "Платье-комбинация",
+          "path": "catalog/studio/14-black-slipdress-alpha-v29.webp",
+          "sha": "9ea2a067240ae790f80497171d58d7435e1e913e"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "name": "Чёрные лоферы с золотистой фурнитурой",
+          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b"
+        },
+        {
+          "id": "catalog-raw-09-black-trench",
+          "name": "Чёрный тренч",
+          "path": "catalog/studio/09-black-trench-alpha-v29.webp",
+          "sha": "2e7b0518da3a59b32fcdc89dbbd5a608aba22105"
+        }
+      ]
+    },
+    {
       "id": "plan-18",
+      "title": "Фактурный casual",
+      "garment_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-18-brown-leather-jacket",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Чёрный, Голубой, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 6,
+      "score_breakdown": {
+        "color": 2.2800000000000002,
+        "formality": 2,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.22,
+        "special": 0.44999999999999996,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "slot": "top",
+          "color_family": "black",
+          "volume": "regular",
+          "surface": "knit",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "slot": "bottom",
+          "color_family": "blue",
+          "volume": "regular",
+          "surface": "denim",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "slot": "shoe",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "slot": "outer",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "name": "Чёрная водолазка",
+          "path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+          "sha": "5d696cb645b0043db0ecb1372828f0be049e1340"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "name": "Светлые джинсы",
+          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "name": "Тёмно-коричневые ботильоны",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
+        },
+        {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "name": "Коричневая кожаная куртка",
+          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
+          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
+      "id": "plan-19",
+      "title": "Smart casual",
+      "garment_ids": [
+        "catalog-raw-16-white-blouse",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-05-beige-cardigan",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Белый, Чёрный, Тёмно-коричневый, Бежевый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 5.85,
+      "score_breakdown": {
+        "color": 2.58,
+        "formality": 2,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.22,
+        "special": 0,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-16-white-blouse",
+          "slot": "top",
+          "color_family": "light",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "slot": "bottom",
+          "color_family": "black",
+          "volume": "relaxed",
+          "surface": "unknown",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "slot": "shoe",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "slot": "top",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "knit",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-16-white-blouse\",\"b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-16-white-blouse",
+          "name": "Белая блуза",
+          "path": "catalog/studio/16-white-blouse-alpha-v26.webp",
+          "sha": "b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "name": "Чёрные брюки",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "name": "Тёмно-коричневые ботильоны",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "name": "Бежевый кардиган",
+          "path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
+          "sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
+      "id": "plan-20",
+      "title": "Повседневный casual",
+      "garment_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-15-grey-lounge-pants",
+        "catalog-raw-21-white-sneakers",
+        "catalog-raw-18-brown-leather-jacket",
+        "catalog-raw-28-brown-bag"
+      ],
+      "note": "Палитра: Молочный, Серый, Белый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 5.79,
+      "score_breakdown": {
+        "color": 2.5199999999999996,
+        "formality": 2,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.22,
+        "special": 0,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "slot": "top",
+          "color_family": "light",
+          "volume": "unknown",
+          "surface": "knit",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-15-grey-lounge-pants",
+          "slot": "bottom",
+          "color_family": "grey",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 1,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-21-white-sneakers",
+          "slot": "shoe",
+          "color_family": "light",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 1,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "slot": "outer",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "slot": "bag",
+          "color_family": "earth",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "name": "Молочный свитер",
+          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "sha": "093b05078061129047dd650fd028dabf22b10c69"
+        },
+        {
+          "id": "catalog-raw-15-grey-lounge-pants",
+          "name": "Серые брюки",
+          "path": "catalog/studio/15-grey-lounge-pants-draft-v20.webp",
+          "sha": "8244fc3075ebc010f254d6ebc7cdafff3cca08f0"
+        },
+        {
+          "id": "catalog-raw-21-white-sneakers",
+          "name": "Белые кеды",
+          "path": "catalog/studio/21-white-sneakers-alpha-v38.webp",
+          "sha": "73d0df0bc79e869f873c1ef134d86dfe890e8f92"
+        },
+        {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "name": "Коричневая кожаная куртка",
+          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
+          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "name": "Коричневая сумка",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+        }
+      ]
+    },
+    {
+      "id": "plan-21",
+      "title": "Тональная палитра",
+      "garment_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-15-grey-lounge-pants",
+        "catalog-raw-22-black-loafers",
+        "catalog-raw-09-black-trench"
+      ],
+      "note": "Палитра: Чёрный, Серый. Различающиеся по виду поверхности добавляют глубину. Образ намеренно смешивает уровни формальности. Посадка и фактические материалы требуют подтверждения.",
+      "missing": [],
+      "complete": true,
+      "source": "expert-rules-v2",
+      "score": 6.45,
+      "score_breakdown": {
+        "color": 2.7,
+        "formality": 1.48,
+        "shape": 0,
+        "texture": 0.65,
+        "pattern": 0,
+        "layer": 0.4,
+        "weather": 0,
+        "preference": 0,
+        "trend": 0.22,
+        "special": 1,
+        "feedback": 0
+      },
+      "trend_ids": [
+        "fw26-layering"
+      ],
+      "policy_version": "2.0.0",
+      "attributes": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "slot": "top",
+          "color_family": "black",
+          "volume": "regular",
+          "surface": "knit",
+          "formality": 3,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-15-grey-lounge-pants",
+          "slot": "bottom",
+          "color_family": "grey",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 1,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "slot": "shoe",
+          "color_family": "black",
+          "volume": "unknown",
+          "surface": "leather-like",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-09-black-trench",
+          "slot": "outer",
+          "color_family": "black",
+          "volume": "unknown",
+          "surface": "unknown",
+          "formality": 4,
+          "confidence": "heuristic; not measured"
+        }
+      ],
+      "render_status": "draft",
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-09-black-trench\",\"2e7b0518da3a59b32fcdc89dbbd5a608aba22105\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "name": "Чёрная водолазка",
+          "path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+          "sha": "5d696cb645b0043db0ecb1372828f0be049e1340"
+        },
+        {
+          "id": "catalog-raw-15-grey-lounge-pants",
+          "name": "Серые брюки",
+          "path": "catalog/studio/15-grey-lounge-pants-draft-v20.webp",
+          "sha": "8244fc3075ebc010f254d6ebc7cdafff3cca08f0"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "name": "Чёрные лоферы с золотистой фурнитурой",
+          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b"
+        },
+        {
+          "id": "catalog-raw-09-black-trench",
+          "name": "Чёрный тренч",
+          "path": "catalog/studio/09-black-trench-alpha-v29.webp",
+          "sha": "2e7b0518da3a59b32fcdc89dbbd5a608aba22105"
+        }
+      ]
+    },
+    {
+      "id": "plan-22",
       "title": "Цветовой акцент",
       "garment_ids": [
         "catalog-raw-04-blue-striped-shirt",
@@ -1993,410 +2453,8 @@
       ]
     },
     {
-      "id": "plan-19",
-      "title": "Тональная палитра",
-      "garment_ids": [
-        "catalog-raw-03-grey-sweatshirt",
-        "catalog-raw-13-beige-skirt",
-        "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-18-brown-leather-jacket",
-        "catalog-raw-28-brown-bag"
-      ],
-      "note": "Палитра: Серый, Бежевый, Тёмно-коричневый, Коричневый. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 5.96,
-      "score_breakdown": {
-        "color": 2.76,
-        "formality": 1.7999999999999998,
-        "shape": 0,
-        "texture": 0,
-        "pattern": 0,
-        "layer": 0.4,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0,
-        "special": 1,
-        "feedback": 0
-      },
-      "trend_ids": [],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-03-grey-sweatshirt",
-          "slot": "top",
-          "color_family": "grey",
-          "volume": "relaxed",
-          "surface": "unknown",
-          "formality": 1,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-13-beige-skirt",
-          "slot": "bottom",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "slot": "shoe",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "slot": "outer",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-03-grey-sweatshirt\",\"ec0676f2e3542cafe1483e259b0a6c00e5c653a9\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-03-grey-sweatshirt",
-          "name": "Серый свитшот",
-          "path": "catalog/studio/03-grey-sweatshirt-alpha-v25.webp",
-          "sha": "ec0676f2e3542cafe1483e259b0a6c00e5c653a9"
-        },
-        {
-          "id": "catalog-raw-13-beige-skirt",
-          "name": "Бежевая юбка",
-          "path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
-          "sha": "f9673d42714763a240805fdbecaa4a2c331fec73"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "name": "Тёмно-коричневые ботильоны",
-          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
-          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
-        },
-        {
-          "id": "catalog-raw-18-brown-leather-jacket",
-          "name": "Коричневая кожаная куртка",
-          "path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
-          "sha": "61dedad6e18d079014cd19fa4f89978189153823"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
-        }
-      ]
-    },
-    {
-      "id": "plan-20",
-      "title": "Фактурный casual",
-      "garment_ids": [
-        "catalog-raw-06-cream-knit",
-        "catalog-raw-11-black-trousers",
-        "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-28-brown-bag"
-      ],
-      "note": "Палитра: Молочный, Чёрный, Тёмно-коричневый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 5.183,
-      "score_breakdown": {
-        "color": 2.5,
-        "formality": 1.7333333333333332,
-        "shape": 0,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0,
-        "special": 0.3,
-        "feedback": 0
-      },
-      "trend_ids": [],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "slot": "top",
-          "color_family": "light",
-          "volume": "unknown",
-          "surface": "knit",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-11-black-trousers",
-          "slot": "bottom",
-          "color_family": "black",
-          "volume": "relaxed",
-          "surface": "unknown",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "slot": "shoe",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "name": "Молочный свитер",
-          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
-          "sha": "093b05078061129047dd650fd028dabf22b10c69"
-        },
-        {
-          "id": "catalog-raw-11-black-trousers",
-          "name": "Чёрные брюки",
-          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
-          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "name": "Тёмно-коричневые ботильоны",
-          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
-          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
-        }
-      ]
-    },
-    {
-      "id": "plan-21",
-      "title": "Повседневный casual",
-      "garment_ids": [
-        "catalog-raw-06-cream-knit",
-        "catalog-raw-15-grey-lounge-pants",
-        "catalog-raw-22-black-loafers",
-        "catalog-raw-09-black-trench",
-        "catalog-raw-29-black-backpack"
-      ],
-      "note": "Палитра: Молочный, Серый, Чёрный. Различающиеся по виду поверхности добавляют глубину. Образ намеренно смешивает уровни формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 5.09,
-      "score_breakdown": {
-        "color": 2.58,
-        "formality": 1.2399999999999998,
-        "shape": 0,
-        "texture": 0.65,
-        "pattern": 0,
-        "layer": 0.4,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0.22,
-        "special": 0,
-        "feedback": 0
-      },
-      "trend_ids": [
-        "fw26-layering"
-      ],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "slot": "top",
-          "color_family": "light",
-          "volume": "unknown",
-          "surface": "knit",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-15-grey-lounge-pants",
-          "slot": "bottom",
-          "color_family": "grey",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 1,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-22-black-loafers",
-          "slot": "shoe",
-          "color_family": "black",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-09-black-trench",
-          "slot": "outer",
-          "color_family": "black",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-29-black-backpack",
-          "slot": "bag",
-          "color_family": "black",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 1,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-09-black-trench\",\"2e7b0518da3a59b32fcdc89dbbd5a608aba22105\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-06-cream-knit",
-          "name": "Молочный свитер",
-          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
-          "sha": "093b05078061129047dd650fd028dabf22b10c69"
-        },
-        {
-          "id": "catalog-raw-15-grey-lounge-pants",
-          "name": "Серые брюки",
-          "path": "catalog/studio/15-grey-lounge-pants-draft-v20.webp",
-          "sha": "8244fc3075ebc010f254d6ebc7cdafff3cca08f0"
-        },
-        {
-          "id": "catalog-raw-22-black-loafers",
-          "name": "Чёрные лоферы с золотистой фурнитурой",
-          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
-          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b"
-        },
-        {
-          "id": "catalog-raw-09-black-trench",
-          "name": "Чёрный тренч",
-          "path": "catalog/studio/09-black-trench-alpha-v29.webp",
-          "sha": "2e7b0518da3a59b32fcdc89dbbd5a608aba22105"
-        },
-        {
-          "id": "catalog-raw-29-black-backpack",
-          "name": "Чёрный текстильный рюкзак",
-          "path": "catalog/studio/29-black-backpack-alpha-v43.webp",
-          "sha": "8ba9fbc585320443dadcb881f325a41af9532e25"
-        }
-      ]
-    },
-    {
-      "id": "plan-22",
-      "title": "Элегантный образ",
-      "garment_ids": [
-        "catalog-raw-16-white-blouse",
-        "catalog-raw-11-black-trousers",
-        "catalog-raw-22-black-loafers"
-      ],
-      "note": "Палитра: Белый, Чёрный. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
-      "missing": [],
-      "complete": true,
-      "source": "expert-rules-v2",
-      "score": 5,
-      "score_breakdown": {
-        "color": 2.6,
-        "formality": 2.4,
-        "shape": 0,
-        "texture": 0,
-        "pattern": 0,
-        "layer": 0,
-        "weather": 0,
-        "preference": 0,
-        "trend": 0,
-        "special": 0,
-        "feedback": 0
-      },
-      "trend_ids": [],
-      "policy_version": "2.0.0",
-      "attributes": [
-        {
-          "id": "catalog-raw-16-white-blouse",
-          "slot": "top",
-          "color_family": "light",
-          "volume": "unknown",
-          "surface": "unknown",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-11-black-trousers",
-          "slot": "bottom",
-          "color_family": "black",
-          "volume": "relaxed",
-          "surface": "unknown",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-22-black-loafers",
-          "slot": "shoe",
-          "color_family": "black",
-          "volume": "unknown",
-          "surface": "leather-like",
-          "formality": 4,
-          "confidence": "heuristic; not measured"
-        }
-      ],
-      "render_status": "draft",
-      "source_key": "[[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-16-white-blouse\",\"b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
-      "references": [
-        {
-          "id": "catalog-raw-16-white-blouse",
-          "name": "Белая блуза",
-          "path": "catalog/studio/16-white-blouse-alpha-v26.webp",
-          "sha": "b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f"
-        },
-        {
-          "id": "catalog-raw-11-black-trousers",
-          "name": "Чёрные брюки",
-          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
-          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f"
-        },
-        {
-          "id": "catalog-raw-22-black-loafers",
-          "name": "Чёрные лоферы с золотистой фурнитурой",
-          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
-          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b"
-        }
-      ]
-    },
-    {
       "id": "plan-23",
-      "title": "Многослойный город",
+      "title": "Городской минимализм",
       "garment_ids": [
         "catalog-raw-01-white-tee",
         "catalog-raw-15-grey-lounge-pants",
@@ -2408,7 +2466,7 @@
       "missing": [],
       "complete": true,
       "source": "expert-rules-v2",
-      "score": 6.65,
+      "score": 5.65,
       "score_breakdown": {
         "color": 2.58,
         "formality": 1.7999999999999998,
@@ -2419,7 +2477,7 @@
         "weather": 0,
         "preference": 0,
         "trend": 0.22,
-        "special": 1,
+        "special": 0,
         "feedback": 0
       },
       "trend_ids": [
@@ -2510,22 +2568,21 @@
     },
     {
       "id": "plan-24",
-      "title": "Цветовой акцент",
+      "title": "Элегантный образ",
       "garment_ids": [
-        "catalog-raw-16-white-blouse",
-        "catalog-raw-12-light-jeans",
-        "catalog-raw-23-brown-ankle-boots",
-        "catalog-raw-05-beige-cardigan",
-        "catalog-raw-28-brown-bag"
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-22-black-loafers",
+        "catalog-raw-09-black-trench"
       ],
-      "note": "Палитра: Белый, Голубой, Тёмно-коричневый, Бежевый, Коричневый. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
+      "note": "Палитра: Молочный, Чёрный. Различающиеся по виду поверхности добавляют глубину. Вещи близки по формальности. Посадка и фактические материалы требуют подтверждения.",
       "missing": [],
       "complete": true,
       "source": "expert-rules-v2",
-      "score": 6.53,
+      "score": 5.97,
       "score_breakdown": {
-        "color": 2.2800000000000002,
-        "formality": 1.68,
+        "color": 2.7,
+        "formality": 2,
         "shape": 0,
         "texture": 0.65,
         "pattern": 0,
@@ -2533,7 +2590,7 @@
         "weather": 0,
         "preference": 0,
         "trend": 0.22,
-        "special": 1.3,
+        "special": 0,
         "feedback": 0
       },
       "trend_ids": [
@@ -2542,83 +2599,68 @@
       "policy_version": "2.0.0",
       "attributes": [
         {
-          "id": "catalog-raw-16-white-blouse",
+          "id": "catalog-raw-06-cream-knit",
           "slot": "top",
           "color_family": "light",
           "volume": "unknown",
+          "surface": "knit",
+          "formality": 2,
+          "confidence": "heuristic; not measured"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "slot": "bottom",
+          "color_family": "black",
+          "volume": "relaxed",
           "surface": "unknown",
           "formality": 4,
           "confidence": "heuristic; not measured"
         },
         {
-          "id": "catalog-raw-12-light-jeans",
-          "slot": "bottom",
-          "color_family": "blue",
-          "volume": "regular",
-          "surface": "denim",
-          "formality": 2,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-23-brown-ankle-boots",
+          "id": "catalog-raw-22-black-loafers",
           "slot": "shoe",
-          "color_family": "earth",
+          "color_family": "black",
           "volume": "unknown",
           "surface": "leather-like",
-          "formality": 3,
+          "formality": 4,
           "confidence": "heuristic; not measured"
         },
         {
-          "id": "catalog-raw-05-beige-cardigan",
-          "slot": "top",
-          "color_family": "earth",
-          "volume": "unknown",
-          "surface": "knit",
-          "formality": 3,
-          "confidence": "heuristic; not measured"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "slot": "bag",
-          "color_family": "earth",
+          "id": "catalog-raw-09-black-trench",
+          "slot": "outer",
+          "color_family": "black",
           "volume": "unknown",
           "surface": "unknown",
-          "formality": 2,
+          "formality": 4,
           "confidence": "heuristic; not measured"
         }
       ],
       "render_status": "draft",
-      "source_key": "[[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-16-white-blouse\",\"b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-09-black-trench\",\"2e7b0518da3a59b32fcdc89dbbd5a608aba22105\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
       "references": [
         {
-          "id": "catalog-raw-16-white-blouse",
-          "name": "Белая блуза",
-          "path": "catalog/studio/16-white-blouse-alpha-v26.webp",
-          "sha": "b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f"
+          "id": "catalog-raw-06-cream-knit",
+          "name": "Молочный свитер",
+          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "sha": "093b05078061129047dd650fd028dabf22b10c69"
         },
         {
-          "id": "catalog-raw-12-light-jeans",
-          "name": "Светлые джинсы",
-          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
-          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84"
+          "id": "catalog-raw-11-black-trousers",
+          "name": "Чёрные брюки",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f"
         },
         {
-          "id": "catalog-raw-23-brown-ankle-boots",
-          "name": "Тёмно-коричневые ботильоны",
-          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
-          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba"
+          "id": "catalog-raw-22-black-loafers",
+          "name": "Чёрные лоферы с золотистой фурнитурой",
+          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b"
         },
         {
-          "id": "catalog-raw-05-beige-cardigan",
-          "name": "Бежевый кардиган",
-          "path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
-          "sha": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c"
-        },
-        {
-          "id": "catalog-raw-28-brown-bag",
-          "name": "Коричневая сумка",
-          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
-          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac"
+          "id": "catalog-raw-09-black-trench",
+          "name": "Чёрный тренч",
+          "path": "catalog/studio/09-black-trench-alpha-v29.webp",
+          "sha": "2e7b0518da3a59b32fcdc89dbbd5a608aba22105"
         }
       ]
     }

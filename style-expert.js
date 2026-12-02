@@ -469,7 +469,7 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  if(!modes.length||!shoes.length||(!dresses.length&&(!tops.length||!bottoms.length)))return [];
  const pair=(a,b)=>a.family==="unknown"||b.family==="unknown"?0:a.family===b.family?1:neutral.has(a.family)&&neutral.has(b.family)?.8:neutral.has(a.family)||neutral.has(b.family)?.55:(a.family==="blue"&&b.family==="green"||b.family==="blue"&&a.family==="green")?.2:-.55;
  const outdoor=t!==null&&!indoor, climate=outdoor?(t<=0?"cold":t<10?"cool":t>=22?"hot":"mild"):"unknown";
- const activeTrends=STYLE_POLICY.trend_seeds.filter(x=>x.status==="editorial-reviewed"&&Date.parse(x.reviewed_at)<=Date.now()&&Date.parse(x.expires_at)>Date.now()&&new Set(x.sources.map(u=>u.split("/")[2])).size>=2);
+ const activeTrends=(prefs?.trend_enabled===false?[]:STYLE_POLICY.trend_seeds).filter(x=>x.status==="editorial-reviewed"&&Date.parse(x.reviewed_at)<=Date.now()&&Date.parse(x.expires_at)>Date.now()&&new Set(x.sources.map(u=>u.split("/")[2])).size>=2);
  const knownPrefs=(prefs?.preferred_styles||[]).map(norm);
  const gaps=items=>{const m=[];if(outdoor&&t<10&&!items.some(x=>x.slot==="outer"&&!x.blazer))m.push({type:"Сезонная верхняя одежда",reason:"Нужен наружный слой для улицы.",color:"#777264"});if(outdoor&&t<=0&&!items.some(x=>x.winter))m.push({type:"Утеплённая верхняя одежда",reason:"Теплоизоляция при морозе не подтверждена.",color:"#55564a"});if(outdoor&&t<=0&&!items.some(x=>x.slot==="shoe"&&x.warm))m.push({type:"Утеплённая обувь",reason:"Пригодность обуви для мороза не подтверждена.",color:"#4c433b"});if(outdoor&&t<=5&&items.some(x=>x.slot==="dress"||/юбк/.test(x.k)))m.push({type:"Тёплый слой для ног",reason:"Защита ног от холода не подтверждена.",color:"#333333"});return m};
  function assess(items,title,target){
@@ -491,7 +491,7 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const base=[],requiredTop=tops.filter(x=>!x.cardigan);
  for(const a of requiredTop)for(const b of bottoms)for(const c of shoes)base.push([a,b,c]);
  for(const d of dresses)for(const sh of shoes)base.push([d,sh]);
- const candidates=new Map(),add=(items,title,target)=>{if(items.length>8||new Set(items.map(x=>x.g.id)).size!==items.length||[...locked].some(id=>!items.some(x=>x.g.id===id)))return;const k=key(items);if(reject.has(k))return;const v=assess(items,title,target);const old=candidates.get(k);if(!old||v.score>old.v.score)candidates.set(k,{items,title,target,v,k})};
+ const candidates=new Map(),add=(items,title,target)=>{if(items.length>8||new Set(items.map(x=>x.g.id)).size!==items.length||[...locked].some(id=>!items.some(x=>x.g.id===id)))return;const k=key(items);if(reject.has(k))return;const v=assess(items,title,target);const modeKey=title+'|'+k;const old=candidates.get(modeKey);if(!old||v.score>old.v.score)candidates.set(modeKey,{items,title,target,v,k})};
  for(const [title,target] of modes){
  const ordered=base.map(items=>({items,s:assess(items,title,target).score})).sort((a,b)=>b.s-a.s);
  const beam=ordered.slice(0,Math.max(300,Math.min(1500,(options.limit||24)*25)));
@@ -503,7 +503,7 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  for(const v of variants){
  let full=[...v];
  const best=arr=>arr.filter(x=>!full.includes(x)).map(x=>({x,s:full.reduce((n,y)=>n+pair(x,y),0)/full.length-Math.abs(x.f-target)*.16})).sort((a,b)=>b.s-a.s)[0];
- const bag=best(bags);if(bag&&bag.s>.3)full.push(bag.x);
+ const bag=best(bags.filter(x=>target<3.3||x.f>=2));if(bag&&bag.s>.3)full.push(bag.x);
  if(outdoor&&t<8)for(const re of [/шапка|бини/,/шарф/,/перчат|вареж/]){const e=best(acc.filter(x=>re.test(x.k)));if(e&&e.s>.05&&full.length<8)full.push(e.x)}
  // Include both accessorized and plain plans when useful; diversity removes cosmetic-only differences.
  add(full,title,target);if(full.length!==v.length)add(v,title,target);
@@ -511,12 +511,12 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  }
  }
  const sorted=[...candidates.values()].sort((a,b)=>Number(!!a.v.missing.length)-Number(!!b.v.missing.length)||b.v.score-a.v.score||a.k.localeCompare(b.k)),picked=[],limit=Math.max(1,Math.min(60,options.limit||24)),coreIds=x=>x.items.filter(g=>["top","bottom","dress","shoe","outer"].includes(g.slot)).map(g=>g.g.id);
- const different=(a,b)=>{const x=coreIds(a),y=coreIds(b);return x.filter(id=>!y.includes(id)).length+y.filter(id=>!x.includes(id)).length>=2};
+ const different=(a,b)=>{const x=coreIds(a),y=coreIds(b);return a.k!==b.k&&x.filter(id=>!y.includes(id)).length+y.filter(id=>!x.includes(id)).length>=2};
  const baseKey=c=>JSON.stringify(c.items.filter(x=>["top","bottom","dress"].includes(x.slot)&&!x.cardigan).map(x=>x.g.id).sort());
  const counts={},baseCounts={};
  function choose(c){picked.push(c);counts[c.title]=(counts[c.title]||0)+1;baseCounts[baseKey(c)]=(baseCounts[baseKey(c)]||0)+1}
  // First cover different styling directions, then fill by quality with a base repetition penalty.
- for(const [title] of modes){const c=sorted.find(c=>c.title===title&&!c.v.missing.length&&picked.every(x=>different(x,c))&&(baseCounts[baseKey(c)]||0)<2);if(c&&picked.length<limit)choose(c)}
+ for(const [title] of modes){const c=sorted.find(c=>c.title===title&&(title!=='Цветовой акцент'||c.items.some(x=>x.family==='red'||x.family==='green'))&&!c.v.missing.length&&picked.every(x=>different(x,c))&&(baseCounts[baseKey(c)]||0)<2);if(c&&picked.length<limit)choose(c)}
  while(picked.length<limit){const available=sorted.filter(c=>picked.every(x=>different(x,c))&&(baseCounts[baseKey(c)]||0)<2);if(!available.length)break;available.sort((a,b)=>Number(!!a.v.missing.length)-Number(!!b.v.missing.length)||(b.v.score-(counts[b.title]||0)*.35-(baseCounts[baseKey(b)]||0)*.85)-(a.v.score-(counts[a.title]||0)*.35-(baseCounts[baseKey(a)]||0)*.85));choose(available[0])}
  if(picked.length<limit)for(const c of sorted){if(picked.every(x=>different(x,c))){choose(c);if(picked.length>=limit)break}}
  return picked.map(c=>{const v=c.v,items=c.items;const palette=v.colors.length?"Палитра: "+v.colors.join(", ")+". ":"";const reasoning=(v.balanced?"Разный объём верха и низа поддерживает композицию. ":"")+(v.textures.length>=2?"Различающиеся по виду поверхности добавляют глубину. ":"")+(v.formalitySpread<=2?"Вещи близки по формальности. ":"Образ намеренно смешивает уровни формальности. ");return {title:c.title,garment_ids:items.map(x=>x.g.id),note:palette+reasoning+(v.missing.length?"Требуется дополнение: "+v.missing.map(x=>x.type).join(", ")+". ":"")+"Посадка и фактические материалы требуют подтверждения.",missing:v.missing,complete:!v.missing.length,source:"expert-rules-v2",score:Number(v.score.toFixed(3)),score_breakdown:v.breakdown,trend_ids:v.trend_ids,policy_version:STYLE_POLICY.version,attributes:items.map(x=>({id:x.g.id,slot:x.slot,color_family:x.family,volume:x.volume,surface:x.surface,formality:x.f,confidence:"heuristic; not measured"}))};});
