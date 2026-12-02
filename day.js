@@ -102,13 +102,8 @@ function updateDayCarousel(track){
 function fitDayCarousel(restore=false){
  const track=dayCarouselTrack();if(!track||!dayMobile())return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
- const nav=document.getElementById('nav');
- const top=track.getBoundingClientRect().top+window.scrollY;
- const bottom=nav&&nav.getBoundingClientRect().height>0?nav.getBoundingClientRect().top:window.innerHeight;
- const maxHeight=Math.max(120,Math.floor(bottom-top-50));
- const trackWidth=track.clientWidth,gap=10,peek=cards.length>1?Math.max(32,Math.min(54,Math.round(trackWidth*.13))):0;
- const maxWidth=trackWidth-(peek?peek+gap:0);
- const width=Math.max(1,Math.floor(Math.min(maxWidth,maxHeight*2/3)));
+ const trackWidth=track.clientWidth,gap=8,peek=cards.length>1?Math.max(20,Math.min(32,Math.round(trackWidth*.07))):0;
+ const width=Math.max(1,trackWidth-(peek?peek+gap:0));
  track.style.setProperty('--day-card-width',width+'px');
  track.style.setProperty('--day-track-width',trackWidth+'px');
  track.classList.toggle('has-next-preview',cards.length>1);
