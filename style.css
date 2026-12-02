@@ -198,3 +198,12 @@ small{font-size:var(--ui-text)}
 
 /* One filter menu; left side reflects the current catalog view. */
 .ward-view-summary{min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.45}.ward-view-summary .ward-count{color:var(--muted);white-space:nowrap}.ward-tools{flex:none;gap:4px}.ward-filter-anchor>#ward-filter-toggle{width:44px;min-width:44px;justify-content:center;padding:0}.ward-filter-anchor>#ward-filter-toggle[aria-expanded="true"] svg{stroke-width:2.2}.ward-tools .ward-search-toggle{width:44px}.ward-group-anchor,.ward-group-popup{display:none}
+
+/* Align complete look cards, including their actions, within each grid row. */
+.ready-look-grid{align-items:stretch}
+.ready-look-card{display:flex;flex-direction:column;align-self:stretch}
+.ready-look-image{flex:none}
+.ready-look-copy{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px 0 0}
+.ready-look-copy p{flex:1}
+.ready-look-copy>.quiet{margin-top:auto;align-self:stretch;border:0;padding:10px 0 0;min-height:44px;background:transparent}
+.ready-look-copy>.quiet:hover{background:transparent}
