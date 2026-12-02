@@ -418,7 +418,7 @@ function builderSetIds(ids){
  if(!proposal)proposal={title:'Новый лук',garment_ids:[],note:''};
  if(outfitKey(clean)===outfitKey(proposal.garment_ids||[]))return false;
  proposal.garment_ids=clean;proposal.complete=renderEligible(clean);proposal.missing=builderMissing(clean).map(type=>({type}));
- delete proposal.demo_review_shown;delete proposal.demo_scene;delete proposal.pair_base_ids;delete proposal.pair_scene;delete proposal.attributes;delete proposal.score;delete proposal.score_breakdown;
+ delete proposal.demo_review_shown;delete proposal.demo_scene;delete proposal.pair_base_ids;delete proposal.pair_scene;delete proposal.weather_context;delete proposal.weather_additions;delete proposal.attributes;delete proposal.score;delete proposal.score_breakdown;
  if(!proposal.edit_id){proposal.title='Новый лук';proposal.note=''}
  invalidateRender();return true;
 }
@@ -503,7 +503,7 @@ async function builderAction(k,v){switch(k){
  case 'builder-demo-open':if(openBuilderDemo()){navigate('looks');location.hash='looks/demo-review'}return true;
  case 'builder-demo-scene':{const d=builderDemoCandidate(builderIds());if(d&&builderDemoVariants(d).some(x=>x.scene===v&&readyRender(x.garment_ids,x))){proposal.demo_scene=v;render()}return true}
  case 'builder-demo-save':{if(!builderDemoCandidate(builderIds())||!proposal?.demo_review_shown)return true;await seedBuilderDemoPlan();notify('Комплект сохранён');return true}
- case 'builder-render':if(!proposal||!renderEligible(builderIds()))return true;if(!autoRenderAvailable()){notify('Для нового образа требуется серверная генерация.');return true}proposal.complete=true;requestOutfitRender(proposal,true);render();return true;
+ case 'builder-render':if(!proposal||!renderEligible(builderIds()))return true;if(!autoRenderAvailable()){notify('Для нового образа требуется серверная генерация.');return true}if(proposal.weather_context&&!outfitWeatherReady(builderIds(),proposal.weather_context)){notify('Состав не подходит для выбранных погодных условий.');return true}proposal.complete=true;requestOutfitRender(proposal,true);render();return true;
  case 'builder-auto':{
   const ids=builderIds();const rows=await calculateStyle('',typeof weather!=='undefined'?weather:null,{locked_ids:ids,limit:12});
   const candidates=rows.filter(p=>p.complete&&renderEligible(p.garment_ids)&&ids.every(id=>p.garment_ids.includes(id)));

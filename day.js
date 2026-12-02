@@ -44,7 +44,7 @@ function weatherCondition(w){
 }
 function weatherDegrees(v){return Number.isFinite(v)?Math.round(v)+'°':'—'}
 function weatherRain(fc,w){const values=(fc?.hours||[]).filter(h=>!fc?.current_time||h.time>=fc.current_time.slice(0,13)+':00').map(h=>h.weather?.precipitation_probability).filter(Number.isFinite);if(Number.isFinite(w?.precipitation_probability))values.push(w.precipitation_probability);return values.length?Math.max(...values):null}
-function weatherCompact(w,city,fc){const [label,path]=weatherCondition(w),rain=weatherRain(fc,w);return '<button class="day-weather" data-action="day-weather" aria-label="'+esc(city+', '+label+', '+weatherDegrees(w?.temperature_c)+', ощущается '+weatherDegrees(w?.feels_like_c)+(rain!==null?', осадки до '+rain+'%':''))+'">'+icon(path)+'<span class="weather-city">'+esc(city)+'</span><strong>'+esc(weatherDegrees(w?.temperature_c))+'</strong>'+(rain!==null?'<span class="weather-rain" title="Максимальная вероятность осадков до конца дня">'+icon('M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12Z')+rain+'%</span>':'')+'</button>'}
+function weatherCompact(w,city,fc){const [label,path]=weatherCondition(w),rain=weatherRain(fc,w);return '<button class="day-weather" data-action="day-weather" aria-label="'+esc(city+', '+label+', '+weatherDegrees(w?.temperature_c)+', ощущается '+weatherDegrees(w?.feels_like_c)+(rain!==null?', осадки до '+rain+'%':''))+'">'+icon(path)+'<span class="weather-city">'+esc(city)+'</span><strong>'+esc(weatherDegrees(w?.temperature_c))+'</strong>'+ (Number.isFinite(w?.feels_like_c)?'<small class="weather-feels">ощущается '+esc(weatherDegrees(w.feels_like_c))+'</small>':'')+(rain!==null?'<span class="weather-rain" title="Максимальная вероятность осадков до конца дня">'+icon('M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12Z')+rain+'%</span>':'')+'</button>'}
 function weatherDialog(){
  const fc=dayTestWeather?null:dayForecast,w=dayTestWeather||fc?.current||weather,city=dayTestWeather?'Тестовый прогноз':fc?.city||state.profile.home_city||'Ваш город',rain=weatherRain(fc,w),[label,path]=weatherCondition(w);
  const form='<details class="weather-settings" '+(!w?'open':'')+'><summary>Изменить город</summary><form id="day-weather-form"><label>Город</label><input name="city" required value="'+esc(state.profile.home_city||'')+'" placeholder="Санкт-Петербург"><button type="submit" class="primary">Получить прогноз</button></form>'+button('Моё местоположение','weather','quiet')+'</details>';
@@ -84,15 +84,15 @@ function selectTodayPairs(rows,w,wardrobe,plan=selectedPlan(),scene=dayScene||'o
  for(const g of groups.values()){
  const inside=g.indoor;const compatible=g.outdoors.filter(o=>!inside||dayPairVerified({indoor:inside,outdoor:o}));
  const good=compatible.find(o=>known&&outfitWeatherReady(o.garment_ids,w));
- const same=inside&&known&&outfitWeatherReady(inside.garment_ids,w)?inside:null;
+ const same=inside&&known&&inside.rendered?.scene!=='indoor'&&inside.rendered?.review?.pair_scene!=='indoor'&&outfitWeatherReady(inside.garment_ids,w)?inside:null;
  const outside=good||same||null;
  const pair={key:g.key,base:g.base,indoor:inside,outdoor:outside?{...outside,weather_additions:comfortForLook(outside.garment_ids,w).additions.filter(x=>x.hidden)}:null,contextMatched:true};
  if(scene==='indoor'&&inside||scene==='outdoor'&&outside){recommended.push(pair)}
- else if(scene==='outdoor'&&!known&&(compatible[0]||inside))other.push({...pair,outdoor:compatible[0]||inside,contextMatched:false});
+ // No weather-qualified recommendations until a forecast is available.
  }
  const value=p=>p[scene]?.recommendation?.score??-Infinity;
  recommended.sort((a,b)=>value(b)-value(a));other.sort((a,b)=>value(b)-value(a));
- return {pairs:recommended.length?recommended:other,heading:recommended.length?'Что наденем сегодня?':other.length?'Образы из гардероба · погода неизвестна':'Нет подходящих готовых образов'};
+ return {pairs:recommended,heading:recommended.length?'Что наденем сегодня?':scene==='outdoor'&&!known?'Уточняем погоду':'Нет подходящих готовых образов'};
 }
 function todayOutfitSection(){
  const scene=dayScene||'outdoor',selection=selectTodayPairs(publishedLookOptions(),todayComfortWeather(selectedPlan()),state.garments,selectedPlan(),scene);dayPairs=selection.pairs;
@@ -112,8 +112,8 @@ function recommendationDraft(plan,w,scene){
  if(!Number.isFinite(w?.feels_like_c??w?.temperature_c))continue;
  const q=comfortForLook(p.garment_ids,w);if(q.missing.length)continue;
  const ids=[...new Set([...p.garment_ids,...q.additions.filter(x=>!x.hidden).map(x=>x.garment_id)])];
- if(!renderEligible(ids)||!outfitWeatherReady(ids,w)||matchingRender(ids,null))continue;
- return {...p,garment_ids:ids,rendered:null,weather_additions:q.additions.filter(x=>x.hidden),source_key:outfitSourceKey(ids),note:'Адаптированный состав из вашего гардероба. Фото изменённого комплекта ещё не готово.'}
+ if(!renderEligible(ids)||!outfitWeatherReady(ids,w)||matchingRender(ids,null))continue;const assessment=evaluateComposition(ids,state.garments,state.preferences,state.profile?.appearance,planPrompt(plan),null);if(!assessment?.quality_passed)continue;
+ return {...p,garment_ids:ids,rendered:null,score:assessment.score,score_breakdown:assessment.score_breakdown,quality_passed:assessment.quality_passed,pair_base_ids:pairedBase(ids),pair_scene:'outdoor',weather_context:w,weather_additions:q.additions.filter(x=>x.hidden),source_key:outfitSourceKey(ids),note:'Адаптированный состав из вашего гардероба. Фото изменённого комплекта ещё не готово.'}
  }
  return null
 }

@@ -48,10 +48,10 @@ function pairedWeatherOK(ids,w){
  if(t<=-10&&!outer.some(g=>/пуховик|зимн|утепл/i.test(pairedKind(g))))return false;
  if(t<=-15)return false; // no verified extreme-cold range in the demo wardrobe
  if(t>=25&&items.some(g=>/свитер|водолаз|свитшот|худи|сапог/i.test(pairedKind(g))))return false;
- if((w?.raining||w?.snowing)&&items.some(g=>g.profile?.category==='Обувь'&&/лофер|босонож|сандал/i.test(pairedKind(g))))return false;
+ if((w?.raining||w?.snowing)&&items.some(g=>{const p=g.profile||{};return (p.category==='Обувь'||pairedOuter(g))&&p.weather_confirmed&&p.rain_suitable===false||p.category==='Обувь'&&/лофер|босонож|сандал/i.test(pairedKind(g))}))return false;
  if(t<15&&!outer.length)return false;
  if(t<10&&!outer.some(g=>(t<=0?/пуховик|парка|дубл[её]н|зимн|утепл/i:/пуховик|парка|пальто|дубл[её]н|зимн|утепл/i).test(pairedKind(g))))return false;
- if(t<=5&&(!items.some(g=>g.profile?.category==='Верх'&&/свитер|водолаз|свитшот|худи|кардиган|джемпер/i.test(pairedKind(g)))||items.some(g=>/юбк|платье/i.test(pairedKind(g)))))return false;
+ if(t<=5&&!items.some(g=>/свитер|водолаз|свитшот|худи|кардиган|джемпер/i.test(pairedKind(g))))return false;
  if(t<=0&&!items.some(g=>g.profile?.category==='Обувь'&&/ботин|ботильон|сапог/i.test(pairedKind(g))))return false;
  if(t>=22&&outer.length)return false;
  return true;
