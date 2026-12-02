@@ -881,3 +881,50 @@ dialog#modal.workspace-dialog #modal-content>.section-title:first-child h2{margi
 .look-atmosphere-gallery img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#f3f3f3}
 .look-atmosphere-gallery figcaption,.look-atmosphere-note{font-size:.8rem;color:var(--muted,#666);margin:7px 0 0}
 .builder-preview-column .look-atmosphere{width:100%;max-width:380px;margin-inline:auto}
+
+/* Today's editorial flow: active outfit, practical preparation, agenda, relevant advice. */
+body[data-section="today"] .day-outfit-details{margin:0 0 26px;padding:0;border:0}
+.day-choice-row{display:flex;align-items:center;gap:12px;margin:2px 0 22px}
+.day-choice-row>.primary{flex:1;min-height:48px;font-size:15px}
+.day-chosen-mark,.day-confirmed{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink)}
+.day-chosen-mark svg,.day-confirmed svg{width:18px;height:18px;flex:none}
+.day-confirmed{min-height:44px}
+.day-look-note{margin:0 0 20px!important;font-size:15px;line-height:1.55}
+.day-subheading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.day-subheading h2{font-size:21px;font-weight:500;line-height:1.25;letter-spacing:-.3px;margin:0}
+.day-subheading>span{font-size:14px;color:var(--muted)}
+.day-subheading svg{width:20px;height:20px}
+.day-subheading .quiet{padding:0;min-height:36px;border:0;background:transparent}
+.day-piece-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px;align-items:start}
+.day-piece{min-width:0;display:block;text-align:left;background:none;border:0;padding:0;min-height:0;color:var(--ink)}
+.day-piece-photo{display:block;width:100%;aspect-ratio:3/4;background:var(--catalog-surface,#f3f3f3);overflow:hidden}
+.day-piece-photo img{width:100%;height:100%;display:block;object-fit:contain}
+.day-piece-name{display:block;font-size:13px;line-height:1.3;margin-top:7px;overflow-wrap:anywhere}
+.day-storage-details{margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day-storage-details summary{display:flex;gap:10px;align-items:center;min-height:48px;cursor:pointer;list-style:none;padding:0;font-size:15px}
+.day-storage-details summary::-webkit-details-marker{display:none}
+.day-storage-details summary svg{width:19px;height:19px;flex:none}
+.day-disclosure{margin-left:auto;font-size:20px;color:var(--muted)}
+.day-storage-details[open] .day-disclosure{transform:rotate(180deg)}
+.day-storage-list{padding-bottom:8px}
+.day-storage-list button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:transparent;font-size:15px}
+.day-storage-list small,.day-agenda-row small,.day-agenda-empty small,.day-advice-item small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:4px}
+.day-lower-section{margin:0 0 28px;padding-top:20px;border-top:1px solid var(--line)}
+.day-agenda-list{display:grid;gap:0}
+.day-agenda-row{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line)}
+.day-agenda-row:last-child{border-bottom:0}
+.day-agenda-event{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;padding:12px 0}
+.day-agenda-event strong,.day-agenda-empty strong,.day-advice-item strong{display:block;font-size:16px;font-weight:500}
+.day-agenda-time{font-variant-numeric:tabular-nums;min-width:48px;color:var(--muted)}
+.day-agenda-row.active .day-agenda-time{color:var(--ink);font-weight:600}
+.day-agenda-edit{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;flex:none}
+.day-agenda-edit svg{width:18px;height:18px}
+.day-agenda-empty,.day-advice-item{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:62px;padding:10px 0;border:0;background:none;color:var(--ink)}
+.day-agenda-empty>svg{width:26px;height:26px;flex:none}
+.day-agenda-empty>span:nth-child(2),.day-advice-item>span:nth-child(2){flex:1;min-width:0}
+.day-agenda-empty>span:last-child,.day-advice-item>span:last-child{font-size:22px;color:var(--muted)}
+.day-context p{font-size:15px;line-height:1.55;margin:0 0 10px;color:var(--ink)}
+.day-advice-item .day-piece-photo{flex:0 0 74px;width:74px;aspect-ratio:3/4}
+body[data-section="today"] #day-context-advice:empty{display:none}
+@media(min-width:601px){.day-piece-grid{grid-template-columns:repeat(auto-fit,minmax(90px,130px))}}
+@media(max-width:600px){.day-piece-name{font-size:13px}.day-subheading h2{font-size:21px}.day-lower-section{padding-top:18px;margin-bottom:24px}.day-choice-row{margin-bottom:20px}}
