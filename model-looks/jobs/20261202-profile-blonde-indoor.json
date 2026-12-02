@@ -2295,7 +2295,20 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "specified",
+      "attempts": [
+        {
+          "generation_id": "12c14779-2f9f-4f88-82a6-ed08dc4acb2d",
+          "status": "rejected",
+          "review": {
+            "status": "rejected",
+            "reasons": [
+              "Collage instead of one full-body image."
+            ],
+            "jewelry_warnings": []
+          }
+        }
+      ]
     },
     {
       "id": "Городской минимализм-outdoor",
@@ -2956,7 +2969,22 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "specified",
+      "attempts": [
+        {
+          "generation_id": "3b4fb995-9dd3-4521-b1b7-36fa4052b56b",
+          "status": "rejected",
+          "review": {
+            "status": "rejected",
+            "reasons": [
+              "Visible background halo; clean transparency not established."
+            ],
+            "jewelry_warnings": [
+              "Small hoop earrings are incidental, non-blocking."
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "Графичный casual-outdoor",
@@ -3259,5 +3287,16 @@
       },
       "status": "specified"
     }
-  ]
+  ],
+  "review_policy": {
+    "minor_incidental_jewelry": {
+      "status": "warning_only",
+      "examples": [
+        "small earrings",
+        "thin necklaces",
+        "simple rings"
+      ],
+      "instruction": "Discourage during generation; record in jewelry_warnings, not rejection reasons or no_unselected_items failure. No change to garment identity or image quality gates. Jewelry is a separate future styling feature."
+    }
+  }
 }
