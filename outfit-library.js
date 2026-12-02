@@ -53,7 +53,14 @@ function pairedWeatherOK(ids,w){
  if(t>=22&&outer.length)return false;
  return true;
 }
-function buildPairedOutfits(rows,w){
+function pairedLayerOptions(base,w,wardrobe){
+ const garments=base.map(id=>getBy('garments',id)).filter(Boolean);
+ const color=g=>String(g?.profile?.primary_color||'').toLowerCase();
+ const neutral=c=>/черн|сер|бел|молоч|беж|корич|крем|кэмел|графит/.test(c);
+ const score=g=>garments.reduce((n,b)=>n+(color(g)===color(b)?2:neutral(color(g))||neutral(color(b))?1:0),0);
+ return wardrobe.filter(g=>g.availability==='available'&&catalogUsable(g)&&pairedOuter(g)&&!base.includes(g.id)).map(g=>({ids:[...base,g.id],score:score(g)})).filter(p=>renderEligible(p.ids)&&pairedCompatible(base,p.ids)&&pairedWeatherOK(p.ids,w)).sort((a,b)=>b.score-a.score||outfitKey(a.ids).localeCompare(outfitKey(b.ids)));
+}
+function buildPairedOutfits(rows,w,wardrobe=[]){
  const groups=new Map(),valid=p=>p&&p.complete!==false&&renderEligible(p.garment_ids),photo=p=>!!p&&!!matchingRender(p.garment_ids,p.rendered);
  const dedup=[...new Map(rows.filter(valid).map(p=>[outfitKey(p.garment_ids),p])).values()];
  for(const p of dedup){
@@ -69,6 +76,7 @@ function buildPairedOutfits(rows,w){
   if(!g.indoor&&!g.outdoor)continue;
   if(!g.indoor){const p=g.outdoor;g.indoor={title:p.title,garment_ids:g.base,note:'Основа того же образа без верхней одежды и уличных аксессуаров.',complete:true}}
   if(!g.outdoor&&pairedWeatherOK(g.base,w))g.outdoor={...g.indoor,garment_ids:[...g.base]};
+  if(!g.outdoor){const layer=pairedLayerOptions(g.base,w,wardrobe)[0];if(layer)g.outdoor={title:g.indoor.title,garment_ids:layer.ids,note:'Тот же комплект, дополненный верхней одеждой по погоде.',complete:true};}
   if(g.outdoor&&!pairedCompatible(g.indoor.garment_ids,g.outdoor.garment_ids))throw Error('Несовместимая пара');
   if(photo(g.indoor)||photo(g.outdoor))result.push(g);
  }
