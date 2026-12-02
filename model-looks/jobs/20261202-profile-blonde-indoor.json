@@ -435,7 +435,7 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified",
+      "status": "candidate_stored",
       "attempts": [
         {
           "generation_id": "371ed394-8e9c-4765-b84a-910583be6a5d",
@@ -463,8 +463,22 @@
           "reassessment": {
             "model_appearance": "pass_overall_resemblance",
             "face_difference_is_not_blocking": true,
-            "status": "pending_remaining_checks_and_asset_import",
-            "note": "Owner revised model appearance criterion on 2026-12-02. Exact face match is not required. Garment identity, clean alpha, provenance and asset import still require completion."
+            "status": "candidate_stored",
+            "note": "Owner revised model appearance criterion on 2026-12-02. Exact face match is not required. Garment identity, clean alpha, provenance and asset import still require completion.",
+            "candidate_path": "model-looks/review/d781f998be288e4ab92eecc77.webp",
+            "candidate_sha256": "d781f998be288e4ab92eecc7714a19e440bb31eec7950985d4c4846adfe13e3a",
+            "candidate_blob_sha": "a94a38ac5f3155eadacf4569a0bf7f5e72a27a2c",
+            "normalization": {
+              "format": "WebP RGBA",
+              "width": 1024,
+              "height": 1536,
+              "foreground_height_target": 0.86
+            },
+            "manual_visual": "Full-length isolated single adult; overall appearance accepted. Sweater crewneck, raglan construction, knit and cuffs; straight blue jeans and white low-top shoes recognizable. Exact shoe side construction and generator reference transport not independently established.",
+            "remaining": [
+              "Reference transport confirmation",
+              "Per-item identity review of small shoe details"
+            ]
           }
         }
       ]
