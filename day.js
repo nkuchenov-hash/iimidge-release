@@ -53,19 +53,25 @@ function dayRenderCards(){dayLooks.forEach(p=>requestOutfitRender(p));const show
 
 let dayScene=null,dayVisibleLooks=[];
 function dayOutfitCandidates(){
- const w=weatherAt(selectedPlan()),cold=w&&Number(w.feels_like_c??w.temperature_c)<=15;
- const all=[...dayLooks,...publishedLookOptions()].filter(p=>p.complete!==false&&renderEligible(p.garment_ids));
- const outer=state.garments.filter(g=>g.availability==='available'&&catalogUsable(g)&&g.profile.category==='Верхняя одежда');
- const hasOuter=p=>p.garment_ids.some(id=>getBy('garments',id)?.profile?.category==='Верхняя одежда');
+ const plan=selectedPlan(),w=weatherAt(plan),temp=w?.feels_like_c??w?.temperature_c,cold=Number.isFinite(temp)&&temp<15;
+ const gs=p=>p.garment_ids.map(id=>getBy('garments',id)).filter(Boolean);
+ const kind=g=>String((g.profile?.subtype||'')+' '+g.name).toLowerCase();
+ const outer=g=>g.profile?.category==='Верхняя одежда'&&!/блейзер|жакет|пиджак/i.test(kind(g));
+ const warmOuter=g=>outer(g)&&(temp<=0?/пуховик|парка|дубл[её]н|зимн|утепл/i.test(kind(g)):/пуховик|парка|пальто|дубл[её]н|зимн|утепл/i.test(kind(g)));
+ const valid=p=>p.complete!==false&&renderEligible(p.garment_ids);
  const dedup=rows=>[...new Map(rows.map(p=>[outfitKey(p.garment_ids),p])).values()];
- const indoors=dedup(all.filter(p=>!hasOuter(p)));
- const warmOuter=outer.filter(g=>!cold||/пуховик|парка|пальто|дубл[её]н|зимн|утепл/i.test(g.profile.subtype+' '+g.name));
- const outside=all.filter(p=>hasOuter(p)&&(!cold||p.garment_ids.some(id=>warmOuter.some(g=>g.id===id))));
- if(!cold&&w)outside.push(...indoors);
- if(cold&&warmOuter.length){for(const base of indoors.filter(p=>p.garment_ids.length<8&&p.garment_ids.some(id=>/брюк|джинс/i.test(getBy('garments',id)?.profile?.subtype||''))).slice(0,3)){
- const coat=warmOuter[0],ids=[...base.garment_ids,coat.id];outside.push({title:base.title,note:base.note,garment_ids:ids,complete:true,source:'day-layered'});
- }}
- return {indoor:indoors,outdoor:dedup(outside)};
+ const published=publishedLookOptions(),insideRules=ruleVariants(planPrompt(plan),null);
+ const indoors=dedup([...insideRules,...dayLooks,...published].filter(p=>valid(p)&&!gs(p).some(outer)));
+ const outside=dedup([...dayLooks,...ruleVariants(planPrompt(plan),w),...published].filter(p=>{
+  if(!valid(p)||!Number.isFinite(temp))return false;
+  const items=gs(p);
+  if(cold&&!items.some(warmOuter))return false;
+  if(temp<=5&&(!items.some(g=>g.profile?.category==='Верх'&&/свитер|водолаз|свитшот|худи|кардиган|джемпер/i.test(kind(g)))||items.some(g=>/юбк|платье/i.test(kind(g)))))return false;
+  if(temp<=0&&!items.some(g=>g.profile?.category==='Обувь'&&/ботин|ботильон|сапог/i.test(kind(g))))return false;
+  if(temp>=22&&items.some(outer))return false;
+  return true;
+ }));
+ return {indoor:indoors,outdoor:outside};
 }
 function todayOutfitSection(){
  const options=dayOutfitCandidates();
