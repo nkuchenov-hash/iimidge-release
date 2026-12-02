@@ -141,7 +141,13 @@ function homeDraftFromRows(rows,plan,w,scene){
 }
 function recommendationDraft(plan,w,scene){
  if(scene==='outdoor'&&!homeWeatherKnown(w))return null;
- const rows=homeCandidateRows(plan,w,scene),draft=homeDraftFromRows(rows,plan,w,scene);if(draft)return draft;
+ const rows=homeCandidateRows(plan,w,scene);
+ // First complete a verified outdoor look with weather accessories, rather than invent a new base.
+ if(scene==='outdoor'){
+  const ready=rankRegistry(expandedReadyRegistry(publishedLookOptions()),recommendationContext(plan)).filter(p=>{const r=matchingRender(p.garment_ids,p.rendered);return r&&(r.review?.pair_scene||r.scene)==='outdoor'&&pairedWeatherOK(p.garment_ids,w)});
+  const adapted=homeDraftFromRows(ready,plan,w,scene);if(adapted)return adapted;
+ }
+ const draft=homeDraftFromRows(rows,plan,w,scene);if(draft)return draft;
  const fresh=expertPlans(state.garments,state.preferences,planPrompt(plan)+' · '+(scene==='indoor'?'В помещении':'На улице'),scene==='outdoor'?w:null,catalogUsable,{limit:24});
  return homeDraftFromRows(rankRegistry(fresh.filter(p=>p.complete&&p.quality_passed),recommendationContext(plan)),plan,w,scene);
 }
@@ -215,13 +221,13 @@ function homePartialPieces(plan,w){
 function homePreviewPhoto(plan,w,scene,target){
  const rows=rankRegistry(expandedReadyRegistry(publishedLookOptions()),recommendationContext(plan));
  const ids=target?.garment_ids||[],wanted=new Set(ids),t=w?.feels_like_c??w?.temperature_c;
- const score=p=>{const overlap=p.garment_ids.filter(id=>wanted.has(id)).length;return (ids.length?12*overlap/Math.max(ids.length,p.garment_ids.length):0)+(scene==='outdoor'&&homeWeatherKnown(w)&&pairedWeatherOK(p.garment_ids,w)?20:0)+(p.recommendation?.score||0)*.05};
+ const score=p=>{const overlap=p.garment_ids.filter(id=>wanted.has(id)).length;const sameBase=ids.length&&pairedKey(ids)===pairedKey(p.garment_ids);return (sameBase?100:0)+(ids.length?30*overlap/Math.max(ids.length,p.garment_ids.length):0)+(scene==='outdoor'&&homeWeatherKnown(w)&&pairedWeatherOK(p.garment_ids,w)?5:0)+(p.recommendation?.score||0)*.05};
  const options=rows.filter(p=>{const r=matchingRender(p.garment_ids,p.rendered);if(!r||!renderEligible(p.garment_ids))return false;const tag=r.review?.pair_scene||r.scene;return scene==='outdoor'?tag==='outdoor':tag==='indoor'||(!tag&&outfitKey(p.garment_ids)===pairedKey(p.garment_ids))});
- return options.sort((a,b)=>score(b)-score(a))[0]||null;
+ return options.filter(p=>!ids.length||pairedKey(ids)===pairedKey(p.garment_ids)||p.garment_ids.filter(id=>wanted.has(id)).length>=Math.ceil(Math.min(ids.length,p.garment_ids.length)*.6)).sort((a,b)=>score(b)-score(a))[0]||null;
 }
 function homePreviewActions(preview,draft,gaps){
  const buttons=gaps.filter(g=>!g.owned).slice(0,2).map(homeGapButton);
- if(draft&&preview){const shown=new Set(preview.garment_ids);for(const id of draft.garment_ids.filter(id=>!shown.has(id))){const g=getBy('garments',id);if(!g||buttons.length>=2)continue;buttons.push('<button type="button" class="home-gap-pill" data-action="garment:'+esc(id)+'">'+esc('Учтём: '+g.name)+'</button>')}}
+ if(draft&&preview){const shown=new Set(preview.garment_ids);for(const id of draft.garment_ids.filter(id=>!shown.has(id))){const g=getBy('garments',id);if(!g||buttons.length>=2)continue;buttons.push('<button type="button" class="home-gap-pill" data-action="garment:'+esc(id)+'">'+esc('Добавим в новую версию: '+g.name)+'</button>')}}
  return buttons.join('');
 }
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
@@ -231,7 +237,7 @@ function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  const preview=showGap&&p?homePreviewPhoto(plan,w,scene,p):null;
  const image=preview?matchingRender(preview.garment_ids,preview.rendered):null;
  const overlay=homePreviewActions(preview,draft,gaps);
- const visual=image?'<div class="home-coverage-visual"><img class="home-coverage-photo" src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Основа образа')+'"><div class="home-preview-label">Вариант с дополнениями</div>'+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div>':'';
+ const visual=image?'<div class="home-coverage-visual"><img class="home-coverage-photo" src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Основа образа')+'"><div class="home-preview-label">Фото до дополнений</div>'+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div>':'';
  const hidden=draft?.weather_additions||[];
  const body=draft?visual+'<h3>'+esc(draft.title||'Образ из гардероба')+'</h3><p class="note">'+esc(status)+(image?' · на фото предыдущая версия':'')+'</p>'+button('Посмотреть состав','day-draft-open','quiet')+(hidden.length?'<p class="note">Дополнительно: '+esc(hidden.map(x=>getBy('garments',x.garment_id)?.name||x.title).join(', '))+'</p>':''):partial&&showGap?visual+'<h3>Дополним образ?</h3><p class="note">'+(image?'На фото основа образа. Для текущей погоды нужны дополнения.':'Пока нет фотографии подходящего образа.')+'</p>':'';
  const advice=gaps.length?'<section class="day-lower-section home-gap-advice"><h3>Дополним гардероб?</h3>'+gaps.map(g=>'<div class="home-gap-row"><p>'+esc(g.owned?g.title+' уже есть, но сейчас недоступна эта вещь.':homeGapCopy(g)[0])+'</p>'+homeGapButton(g)+'</div>').join('')+'</section>':'';
