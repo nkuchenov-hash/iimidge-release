@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "passed": false,
+  "items": [
+    {
+      "id": "catalog-raw-03-grey-sweatshirt",
+      "observation": "Manually located visually corresponding material patches; numerical result pending.",
+      "patches": [
+        {
+          "source": [
+            350,
+            280,
+            400,
+            320
+          ],
+          "render": [
+            480,
+            230,
+            515,
+            255
+          ],
+          "source_lab": [
+            60.34,
+            0.38,
+            -1.04
+          ],
+          "render_lab": [
+            62.52,
+            0.93,
+            -1.43
+          ],
+          "delta_e76": 2.28,
+          "delta_l": 2.18,
+          "delta_chroma": 0.6
+        },
+        {
+          "source": [
+            520,
+            330,
+            570,
+            370
+          ],
+          "render": [
+            535,
+            270,
+            570,
+            295
+          ],
+          "source_lab": [
+            59.08,
+            0.39,
+            -1.07
+          ],
+          "render_lab": [
+            62.14,
+            0.93,
+            -1.42
+          ],
+          "delta_e76": 3.13,
+          "delta_l": 3.06,
+          "delta_chroma": 0.56
+        },
+        {
+          "source": [
+            460,
+            490,
+            510,
+            530
+          ],
+          "render": [
+            460,
+            330,
+            495,
+            355
+          ],
+          "source_lab": [
+            55.32,
+            0.39,
+            -1.07
+          ],
+          "render_lab": [
+            57.15,
+            0.4,
+            -1.08
+          ],
+          "delta_e76": 1.83,
+          "delta_l": 1.83,
+          "delta_chroma": 0.02
+        }
+      ],
+      "median_delta_e76": 2.28,
+      "status": "pass"
+    },
+    {
+      "id": "catalog-raw-12-light-jeans",
+      "observation": "Manually located visually corresponding material patches; numerical result pending.",
+      "patches": [
+        {
+          "source": [
+            360,
+            440,
+            410,
+            480
+          ],
+          "render": [
+            435,
+            470,
+            465,
+            495
+          ],
+          "source_lab": [
+            73.56,
+            -2.83,
+            -8.48
+          ],
+          "render_lab": [
+            72.83,
+            -1.48,
+            -7.29
+          ],
+          "delta_e76": 1.94,
+          "delta_l": 0.73,
+          "delta_chroma": 1.5
+        },
+        {
+          "source": [
+            605,
+            475,
+            655,
+            515
+          ],
+          "render": [
+            565,
+            495,
+            600,
+            520
+          ],
+          "source_lab": [
+            76.27,
+            -2.58,
+            -7.27
+          ],
+          "render_lab": [
+            65.55,
+            -1.96,
+            -9.37
+          ],
+          "delta_e76": 10.93,
+          "delta_l": 10.71,
+          "delta_chroma": 1.85
+        },
+        {
+          "source": [
+            610,
+            690,
+            660,
+            730
+          ],
+          "render": [
+            570,
+            710,
+            600,
+            735
+          ],
+          "source_lab": [
+            64.73,
+            -3.58,
+            -13.84
+          ],
+          "render_lab": [
+            59.78,
+            -2.4,
+            -9.82
+          ],
+          "delta_e76": 6.49,
+          "delta_l": 4.96,
+          "delta_chroma": 4.19
+        }
+      ],
+      "median_delta_e76": 6.49,
+      "status": "review"
+    },
+    {
+      "id": "catalog-raw-23-brown-ankle-boots",
+      "observation": "Corrected target patches to opaque leather within ankle and vamp areas; original source patches and thresholds retained. First report preserved, including failed lightness review.",
+      "patches": [
+        {
+          "source": [
+            195,
+            420,
+            225,
+            450
+          ],
+          "render": [
+            395,
+            889,
+            410,
+            898
+          ],
+          "source_lab": [
+            10.47,
+            6.65,
+            4.21
+          ],
+          "render_lab": [
+            38.68,
+            5.33,
+            1.99
+          ],
+          "delta_e76": 28.33,
+          "delta_l": 28.21,
+          "delta_chroma": 2.18
+        }
+      ],
+      "status": "review",
+      "reason": "Patch includes transparent edges"
+    },
+    {
+      "id": "catalog-raw-29-black-backpack",
+      "observation": "Manually located visually corresponding material patches; numerical result pending.",
+      "patches": [
+        {
+          "source": [
+            440,
+            360,
+            485,
+            400
+          ],
+          "render": [
+            333,
+            632,
+            360,
+            648
+          ],
+          "source_lab": [
+            13.86,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            18.47,
+            0.48,
+            -1.29
+          ],
+          "delta_e76": 4.81,
+          "delta_l": 4.61,
+          "delta_chroma": 1.37
+        },
+        {
+          "source": [
+            560,
+            400,
+            605,
+            440
+          ],
+          "render": [
+            370,
+            645,
+            396,
+            661
+          ],
+          "source_lab": [
+            14.2,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            15.16,
+            0.48,
+            -1.29
+          ],
+          "delta_e76": 1.68,
+          "delta_l": 0.96,
+          "delta_chroma": 1.37
+        },
+        {
+          "source": [
+            540,
+            730,
+            585,
+            770
+          ],
+          "render": [
+            331,
+            715,
+            356,
+            731
+          ],
+          "source_lab": [
+            10.77,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            12.74,
+            -0.0,
+            0.0
+          ],
+          "delta_e76": 1.97,
+          "delta_l": 1.97,
+          "delta_chroma": 0.0
+        }
+      ],
+      "median_delta_e76": 1.97,
+      "status": "pass"
+    }
+  ],
+  "reasons": [
+    "catalog-raw-12-light-jeans: review color difference",
+    "catalog-raw-23-brown-ankle-boots: Patch includes transparent edges"
+  ],
+  "thresholds": {
+    "pass_delta_e76": 12.0,
+    "review_delta_e76": 18.0,
+    "pass_delta_l": 10.0,
+    "pass_delta_chroma": 9.0
+  },
+  "method": "sRGB D65 CIELAB, three separate opaque diffuse patches, no unproven lighting correction",
+  "job_id": "Графичный casual-indoor",
+  "source_key": "[[\"catalog-raw-03-grey-sweatshirt\",\"ec0676f2e3542cafe1483e259b0a6c00e5c653a9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"]]",
+  "image_sha256": "6ac2a9e801597fed5ae80d62d210a0afe5993ed67f7b2d1e68c858fc566d2b5d"
+}
