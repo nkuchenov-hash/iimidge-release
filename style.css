@@ -944,3 +944,32 @@ button.reference-like,body[data-section="looks"] #look-results .collection-capti
 button.reference-like svg,body[data-section="looks"] #look-results .collection-caption button.reference-like svg{width:26px;height:26px;flex:none}
 button.reference-like.active,body[data-section="looks"] #look-results .collection-caption button.reference-like.active{color:#d92742}
 button.reference-like:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+
+/* Stylist: shared app typography, editorial list instead of dashboard cards. */
+body[data-section="stylist"] .stylist-chat{max-width:820px;min-height:calc(100dvh - 138px);margin:0 auto}
+body[data-section="stylist"] .chat-heading{padding:0;min-height:var(--ui-tab-height,48px)}
+body[data-section="stylist"] .chat-heading h1{font-size:var(--ui-body,16px);font-weight:500;letter-spacing:normal;margin:0}
+body[data-section="stylist"] .chat-status{font-size:var(--ui-text,15px);line-height:1.4;margin-top:3px;display:block}
+body[data-section="stylist"] .chat-heading>div:first-child{padding:10px 0}
+body[data-section="stylist"] .stylist-chat.chat-is-empty .chat-thread{flex:1 0 auto;padding:32px 0 24px}
+body[data-section="stylist"] .stylist-chat.chat-is-empty .chat-welcome{max-width:none;margin:0}
+body[data-section="stylist"] .chat-welcome h2{font-size:clamp(23px,3vw,30px);font-weight:400;line-height:1.25;letter-spacing:-.025em;margin:0 0 20px}
+body[data-section="stylist"] .chat-starters{display:flex;flex-direction:column;gap:0;max-width:560px;border-top:1px solid var(--line)}
+body[data-section="stylist"] .chat-starters button{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:64px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:var(--ui-body,16px);font-weight:400;line-height:1.4;text-align:left}
+body[data-section="stylist"] .chat-starters button:hover{background:#f8f8f8}
+body[data-section="stylist"] .chat-starters svg{width:var(--ui-icon-size,20px);height:var(--ui-icon-size,20px);flex:none}
+body[data-section="stylist"] .chat-starters button span{flex:1;min-width:0}
+body[data-section="stylist"] .chat-starters button .chat-chevron{width:16px;height:16px;margin-left:auto;color:var(--muted)}
+body[data-section="stylist"] .stylist-chat.chat-is-empty .chat-dock,body[data-section="stylist"] .chat-dock{position:sticky;bottom:0;max-width:none;width:100%;margin-top:auto;padding:12px 0;background:#fff}
+body[data-section="stylist"] .chat-composer{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+body[data-section="stylist"] .chat-composer-row{padding:6px 0;gap:6px}
+body[data-section="stylist"] .chat-composer textarea{font-size:var(--ui-body,16px)}
+body[data-section="stylist"] .chat-text{font-size:var(--ui-body,16px)}
+body[data-section="stylist"] .chat-source,body[data-section="stylist"] .chat-disclaimer,body[data-section="stylist"] .chat-context-item,body[data-section="stylist"] .chat-history-list small{font-size:var(--ui-text,15px)}
+body[data-section="stylist"] .chat-disclaimer{margin:8px 0 0;text-align:left}
+@media(max-width:600px){
+ body[data-section="stylist"] .stylist-chat{min-height:calc(100dvh - 60px - var(--chat-nav-height))}
+ body[data-section="stylist"] .stylist-chat.chat-is-empty .chat-thread{padding:24px 0}
+ body[data-section="stylist"] .chat-starters button{min-height:56px}
+ body[data-section="stylist"] .stylist-chat.chat-is-empty .chat-dock,body[data-section="stylist"] .chat-dock{bottom:var(--chat-nav-height);padding:8px 0 10px}
+}
