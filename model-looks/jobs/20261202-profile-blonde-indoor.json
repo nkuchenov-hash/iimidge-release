@@ -282,7 +282,7 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified",
+      "status": "requires_rework",
       "attempts": [
         {
           "generation_id": "16d8a1c2-b275-4989-83f3-d7af74057900",
@@ -293,6 +293,30 @@
             "incorrect_composition"
           ],
           "note": "Raw 2x5 collage. Do not crop or publish."
+        },
+        {
+          "generation_id": "32f86f56-e54a-46bc-9ce1-7852d64514fa",
+          "status": "rejected",
+          "candidate_path": "model-looks/review/b28f988114451a860aca95413.webp",
+          "candidate_sha256": "b28f988114451a860aca9541354279ebdfc510d9be505ab4ed91ccc3d891a9de",
+          "candidate_blob_sha": "402c9cbd6b5d92e14bd7ce286cf14c0ae722fb7a",
+          "reason_codes": [
+            "shoe_hardware_mismatch"
+          ],
+          "composition": {
+            "single_person": "pass",
+            "single_view": "pass",
+            "single_outfit": "pass",
+            "single_canvas": "pass",
+            "no_collage": "pass",
+            "no_grid_or_panels": "pass",
+            "full_body": "pass",
+            "no_layout_or_text": "pass",
+            "no_unselected_items": "pass",
+            "no_external_shadow": "pass"
+          },
+          "model_appearance": "pass_overall_resemblance",
+          "manual_review": "Single full-length portrait; dress and two-button blazer recognizable; loafers have an altered pair of end rings rather than the original asymmetric bar-and-single-ring fittings. Reference files visually inspected; generator receipt of original bytes not independently confirmed. Do not publish."
         }
       ]
     },
