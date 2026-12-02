@@ -42,22 +42,23 @@ async function persist(){
   if(storageDb){try{await snapshotIO(record);storageMode='indexeddb';storageIndicator();return true}catch{storageDb.close();storageDb=null}}
   try{localStorage.setItem(STORAGE,JSON.stringify(record));storageMode='localstorage';storageIndicator();return true}catch{storageMode='memory';storageIndicator();return false}
 }
+function startupAdmissionStamp(s){return JSON.stringify([s.accepted_catalog_revision||0,(s.garments||[]).map(g=>g.id),(s.uploads||[]).map(u=>[u.id,u.status,u.garment_id,!!u.asset]),(s.looks||[]).map(l=>l.id),(s.planner||[]).map(p=>p.id),(s.wear||[]).map(w=>w.id),(s.collections||[]).map(c=>c.look_ids),(s.closets||[]).flatMap(c=>(c.zones||[]).map(z=>z.garment_ids)),!!s.catalog_archive])}
 async function loadLocal(){
   const old=oldSnapshot();let dbRecord=null;try{storageDb=await openStorage();dbRecord=asSnapshot(await snapshotIO());storageMode='indexeddb'}catch{storageDb?.close();storageDb=null}
   const latest=[old,dbRecord].filter(Boolean).sort((a,b)=>b.savedAt-a.savedAt)[0];if(latest)state={...defaults(),...latest.data};else if(demo)state=rawDemoState();
-  enforceCatalogAdmission(state);if(demo)applyAcceptedCatalog23(state);
-  // Probe writes even on a fresh profile; do not block navigation on failure.
-  await persist();
+  const before=startupAdmissionStamp(state);enforceCatalogAdmission(state);if(demo)applyAcceptedCatalog23(state);
+  // Do not rewrite an unchanged snapshot on startup.
+  if(!latest||latest===old||before!==startupAdmissionStamp(state))await persist();else storageIndicator();
 }
 
-async function load(){if(local){await loadLocal();await refreshOutfitLibrary();return}let b=await api('/app/bootstrap');let [garments,closets,looks,collections,planner,wear]=await Promise.all(['/garments','/closets','/looks','/look-collections','/planner','/wear-log'].map(p=>api(p)));state={...state,...b,garments,closets,looks,collections,planner,wear};await refreshOutfitLibrary()}
+async function load(){if(local){await loadLocal();state.outfit_plans=state.outfit_plans||[];state.outfit_processed=state.outfit_processed||{};return}let b=await api('/app/bootstrap');let [garments,closets,looks,collections,planner,wear]=await Promise.all(['/garments','/closets','/looks','/look-collections','/planner','/wear-log'].map(p=>api(p)));state={...state,...b,garments,closets,looks,collections,planner,wear};await refreshOutfitLibrary()}
 async function putState(kind,value){if(local){state[kind]=value;await persist()}else{await api('/app/'+kind.replaceAll('_','-'),'PUT',value);await load()}}
 async function save(kind,value){if(kind==='looks'&&value.garment_ids?.some(id=>!catalogUsable(getBy('garments',id))))throw Error('Для образа нужны проверенные вещи');if(local){const list=state[kind];let v={...value,id:value.id||uid()};let i=list.findIndex(x=>x.id===v.id);if(i<0)list.unshift(v);else list[i]=v;await persist();return v}const paths={closets:'/closets',looks:'/looks',collections:'/look-collections',planner:'/planner'};let v=await api(paths[kind],'POST',value);await load();return v}
 async function remove(kind,id){if(local){state[kind]=state[kind].filter(x=>x.id!==id);if(kind==='garments'){const invalid=state.looks.filter(l=>l.garment_ids.includes(id));state.look_archive=[...(state.look_archive||[]),...invalid];let empty=invalid.map(l=>l.id);state.looks=state.looks.filter(l=>!empty.includes(l.id));state.outfit_plans=(state.outfit_plans||[]).filter(p=>!p.garment_ids.includes(id));if(state.outfit_processed)delete state.outfit_processed[id];state.planner=state.planner.filter(p=>!empty.includes(p.look_id));for(let c of state.collections)c.look_ids=c.look_ids.filter(x=>!empty.includes(x))}if(kind==='looks'){state.planner=state.planner.filter(p=>p.look_id!==id);for(let c of state.collections)c.look_ids=c.look_ids.filter(x=>x!==id)}if(kind==='closets'){const valid=new Set(state.closets.flatMap(c=>c.zones.map(z=>z.id)));for(let g of state.garments)if(!valid.has(g.storage_zone_id))g.storage_zone_id=null}persist();return}const paths={garments:'/garments',closets:'/closets',looks:'/looks',collections:'/look-collections',planner:'/planner'};await api(paths[kind]+'/'+encodeURIComponent(id),'DELETE');await load()}
 function photoFile(file){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith('image/'))return reject(new Error('Выберите изображение'));let reader=new FileReader();reader.onerror=reject;reader.onload=()=>{let img=new Image();img.onerror=()=>reject(new Error('Не удалось открыть фото'));img.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,850/Math.max(img.width,img.height));c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);let ctx=c.getContext('2d');ctx.fillStyle='#f3f3f3';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.76))};img.src=reader.result};reader.readAsDataURL(file)})}
 async function garmentDraft(file){if(local){let uri=await originalPhoto(file);let processed=await cutoutPhoto(file);return {asset:{original_uri:uri,processed_uri:processed,thumbnail_uri:processed,background_removed:true,source:'local-cutout-v1',review:{status:'needs_review',reasons:['Автоматическая проверка точности недоступна в автономном режиме.']}},confidence:0,suggested_name:'Новая вещь',profile:baseProfile()}}let f=new FormData();f.append('image',file);return api('/garments/analyze','POST',f)}
 function baseProfile(){return {category:'Верх',subtype:'',primary_color:'',color_hex:'#999999',secondary_colors:[],style_tags:[],occasion_tags:[],material_tags:[],season_tags:[],temperature_range:{min_c:-10,max_c:30},rain_suitable:false,wind_suitable:true,formality:2}}
-async function saveGarment(old,draft,fields){const p={...draft.profile,...fields.profile};if(local&&!catalogVerified({asset:draft.asset})){const u=state.uploads.find(x=>x.original_uri===draft.asset.original_uri);if(!u)state.uploads.push({id:uid(),filename:fields.name,test_label:fields.name,original_uri:draft.asset.original_uri,status:'pending',source:'user'});await persist();throw Error('Фото сохранено в Загруженных. В гардероб допускаются только проверенные вещи.')}if(local){let v={...old,...fields,id:old?.id||uid(),profile:p,asset:draft.asset,wears:old?.wears||0,days_idle:old?.days_idle||0};let i=state.garments.findIndex(g=>g.id===v.id);if(i<0)state.garments.unshift(v);else state.garments[i]=v;await persist();await refreshOutfitLibrary();return}if(old){await api('/garments/'+old.id,'PUT',{...old,...fields,profile:p,asset:draft.asset})}else{let v=await api('/garments','POST',{name:fields.name,draft:{...draft,profile:p},price:fields.price,storage_zone_id:fields.storage_zone_id});if(fields.favorite||fields.availability!=='available')await api('/garments/'+v.id,'PUT',{...v,...fields,profile:p})}await load()}
+async function saveGarment(old,draft,fields){const p={...draft.profile,...fields.profile};if(local&&!catalogVerified({asset:draft.asset})){const u=state.uploads.find(x=>x.original_uri===draft.asset.original_uri);if(!u)state.uploads.push({id:uid(),filename:fields.name,test_label:fields.name,original_uri:draft.asset.original_uri,status:'pending',source:'user'});await persist();throw Error('Фото сохранено в Загруженных. В гардероб допускаются только проверенные вещи.')}if(local){let v={...old,...fields,id:old?.id||uid(),profile:p,asset:draft.asset,wears:old?.wears||0,days_idle:old?.days_idle||0};let i=state.garments.findIndex(g=>g.id===v.id);if(i<0)state.garments.unshift(v);else state.garments[i]=v;await persist();await refreshOutfitLibrary([v.id]);return}if(old){await api('/garments/'+old.id,'PUT',{...old,...fields,profile:p,asset:draft.asset})}else{let v=await api('/garments','POST',{name:fields.name,draft:{...draft,profile:p},price:fields.price,storage_zone_id:fields.storage_zone_id});if(fields.favorite||fields.availability!=='available')await api('/garments/'+v.id,'PUT',{...v,...fields,profile:p})}await load()}
 async function wearGarments(ids,look_id=null){if(local){for(let id of ids){let g=state.garments.find(g=>g.id===id);if(g&&!state.wear.some(w=>w.date===date()&&w.garment_ids.includes(id)))g.wears=(g.wears||0)+1}state.wear.push({id:uid(),date:date(),garment_ids:ids,look_id});await persist()}else{await api('/wear-log','POST',{garment_ids:ids,look_id,date:date(),source:look_id?'look':'manual'});await load()}}
 let suggestionCursor=0;
 
@@ -77,7 +78,7 @@ function styleRefresh(){
 function styleFail(error){
  const jobs=[...stylePending.values()];stylePending.clear();
  for(const j of jobs){styleCache.set(j.key,{rows:[],error});j.resolve([])}
- if(styleWorker)styleWorker.terminate();styleWorker=null;styleRefresh();
+ if(styleWorker)styleWorker.terminate();styleWorker=null;
 }
 function queueStyle(input,key){
  if(styleCache.has(key))return Promise.resolve(styleCache.get(key).rows);
@@ -89,8 +90,8 @@ function queueStyle(input,key){
  styleWorker=new Worker(new URL('style-worker.js?v=0923',document.baseURI));
  styleWorker.onmessage=({data})=>{
  const job=[...stylePending.values()].find(j=>j.id===data.id);if(!job)return;
- stylePending.delete(job.key);if(styleCache.size>=24)styleCache.delete(styleCache.keys().next().value);
- const rows=Array.isArray(data.rows)?data.rows:[];styleCache.set(job.key,{rows,error:data.error||null,elapsed_ms:data.elapsed_ms});job.resolve(rows);styleRefresh();
+ stylePending.delete(job.key);if(styleCache.size>=8)styleCache.delete(styleCache.keys().next().value);
+ const rows=Array.isArray(data.rows)?data.rows:[];styleCache.set(job.key,{rows,error:data.error||null,elapsed_ms:data.elapsed_ms});job.resolve(rows);if(!stylePending.size&&styleWorker){styleWorker.terminate();styleWorker=null}
  };
  styleWorker.onerror=e=>styleFail(e.message||'Не удалось запустить подбор');
  styleWorker.onmessageerror=()=>styleFail('Ошибка передачи данных');
@@ -99,16 +100,16 @@ function queueStyle(input,key){
  }catch(e){styleFail(String(e.message||e))}
  return promise;
 }
+async function calculateStyle(prompt='',currentWeather=null,options={}){const {input,key}=styleInput(prompt,currentWeather,options);const rows=await queueStyle(input,key);const error=styleCache.get(key)?.error;if(error){styleCache.delete(key);throw Error(error)}return rows}
 function ruleVariants(prompt='',currentWeather=null,options={}){
  const {input,key}=styleInput(prompt,currentWeather,options);
  if(styleCache.has(key))return styleCache.get(key).rows;
- queueStyle(input,key);return [];
+ return [];
 }
 function styleStatus(){return stylePending.size?'pending':[...styleCache.values()].some(x=>x.error)?'error':'ready'}
 function ruleLook(prompt='',currentWeather=null){const rows=ruleVariants(prompt,currentWeather);return rows[suggestionCursor++%Math.max(1,rows.length)]||{title:'Подбор образа',garment_ids:[],note:'Подбор ещё не готов'};}
 async function suggest(prompt='',currentWeather=null){
- const {input,key}=styleInput(prompt,currentWeather,{});
- const rows=await queueStyle(input,key);
+ const rows=await calculateStyle(prompt,currentWeather);
  return rows[suggestionCursor++%Math.max(1,rows.length)]||{title:'Нет доступных сочетаний',garment_ids:[],note:'Не удалось подобрать образ из доступных вещей.'};
 }
 function styleEngine(gs,prefs,prompt,w,eligible){return expertPlans(gs,prefs,prompt,w,eligible,{limit:24})}

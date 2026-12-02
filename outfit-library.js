@@ -3,23 +3,23 @@
 function wardrobePlanRevision(g){return JSON.stringify([g.asset?.asset_blob_sha||g.asset?.processed_uri||'',g.profile||{}])}
 function currentPlans(){return (state.outfit_plans||[]).filter(p=>Array.isArray(p.garment_ids)&&renderEligible(p.garment_ids)&&p.source_key===outfitSourceKey(p.garment_ids))}
 function existingModelRenders(){return [...(state.outfit_renders||[]),...outfitRenders.values(),...(typeof PREBUILT_RENDERS!=='undefined'&&demo?PREBUILT_RENDERS:[])]}
-async function refreshOutfitLibrary(){
+async function refreshOutfitLibrary(changedIds=[],explicit=false){
+ if(!explicit&&!changedIds.length)return;
  if(!local){const [renders,library]=await Promise.all([api('/try-on/renders'),api('/outfit-plans')]);state.outfit_renders=renders;state.outfit_plans=library.plans;state.outfit_processed=library.processed}
  state.outfit_plans=state.outfit_plans||[];state.outfit_processed=state.outfit_processed||{};
  if(local)for(const g of state.garments)fillStyleEstimates(g.profile);
  const active=state.garments.filter(g=>g.availability==='available'&&catalogUsable(g));
- const dirty=active.filter(g=>state.outfit_processed[g.id]!==wardrobePlanRevision(g));
- if(!dirty.length)return;
+ const dirty=active.filter(g=>changedIds.includes(g.id)&&state.outfit_processed[g.id]!==wardrobePlanRevision(g));
+ if(!explicit&&!dirty.length)return;
  const existing=new Set([...state.outfit_plans.map(p=>p.source_key),...existingModelRenders().map(r=>r.source_key)]);
  const added=[],processed={};
  const add=plans=>{for(const p of plans){if(!p.complete||!renderEligible(p.garment_ids))continue;const source_key=outfitSourceKey(p.garment_ids);if(existing.has(source_key))continue;existing.add(source_key);added.push({...p,source_key,id:uid()})}};
- const first=!Object.keys(state.outfit_processed).length;
- if(first){add(ruleVariants('',null,{limit:24}));for(const g of active)processed[g.id]=wardrobePlanRevision(g)}
- else for(const g of dirty){
+ if(explicit)add(await calculateStyle('',null,{limit:24}));
+ for(const g of dirty){
    const opts={locked_ids:[g.id],limit:6};
-   let plans=ruleVariants('',null,opts).filter(p=>p.garment_ids.includes(g.id)&&p.complete);
-   if(!plans.length)plans=ruleVariants('Прогулка · На улице',{feels_like_c:3,temperature_c:3},opts).filter(p=>p.garment_ids.includes(g.id)&&p.complete);
-   if(!plans.length)plans=ruleVariants('Прогулка · На улице',{feels_like_c:-5,temperature_c:-5},opts).filter(p=>p.garment_ids.includes(g.id)&&p.complete);
+   let plans=(await calculateStyle('',null,opts)).filter(p=>p.garment_ids.includes(g.id)&&p.complete);
+   if(!plans.length)plans=(await calculateStyle('Прогулка · На улице',{feels_like_c:3,temperature_c:3},opts)).filter(p=>p.garment_ids.includes(g.id)&&p.complete);
+   if(!plans.length)plans=(await calculateStyle('Прогулка · На улице',{feels_like_c:-5,temperature_c:-5},opts)).filter(p=>p.garment_ids.includes(g.id)&&p.complete);
    add(plans);processed[g.id]=wardrobePlanRevision(g);
  }
  if(local){state.outfit_plans.push(...added);Object.assign(state.outfit_processed,processed);await persist()}
