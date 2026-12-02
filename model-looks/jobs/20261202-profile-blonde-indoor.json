@@ -392,7 +392,267 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "verified",
+      "specification": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-12-light-jeans",
+          "catalog-raw-24-tall-black-boots"
+        ],
+        "occasion": "Северный casual",
+        "stylist_note": "Молочный свитер · Светлые джинсы · Высокие тёмно-коричневые сапоги",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-06-cream-knit",
+            "name": "Молочный свитер",
+            "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+            "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+            "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-12-light-jeans",
+            "name": "Светлые джинсы",
+            "asset_revision": "10c2a62d31235cc85cd29bdcc39981461416de84",
+            "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+            "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6e3e5b302c15742eb6b9924ab8b73a",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-24-tall-black-boots",
+            "name": "Высокие тёмно-коричневые сапоги",
+            "asset_revision": "840d9e8d973cd2753283a6fe47673630a98f24de",
+            "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+            "file_sha256": "296570ec21606ca42c49662bb3fa43c4d5d3db14bed31985bf6d8804edebdd85",
+            "profile": {
+              "category": "Обувь"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "spec_id": "manual-53ec8d536c583770c88290b5355cff811dd1ead0-northern-casual",
+      "attempts": [
+        {
+          "generation_id": "3be62606-617e-4392-b0da-cc26b6aaf1e2",
+          "status": "verified_manual",
+          "review": {
+            "status": "verified",
+            "method": "manual_visual_comparison",
+            "rule_version": "2.1",
+            "background": "transparent-rgba-v1",
+            "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+            "spec_id": "manual-53ec8d536c583770c88290b5355cff811dd1ead0-northern-casual",
+            "spec": {
+              "rule_version": "2.1",
+              "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+              "scene": "indoor",
+              "base_ids": [
+                "catalog-raw-06-cream-knit",
+                "catalog-raw-12-light-jeans",
+                "catalog-raw-24-tall-black-boots"
+              ],
+              "occasion": "Северный casual",
+              "stylist_note": "Молочный свитер · Светлые джинсы · Высокие тёмно-коричневые сапоги",
+              "output": {
+                "images": 1,
+                "persons": 1,
+                "outfits": 1,
+                "views": 1,
+                "width": 1024,
+                "height": 1536,
+                "format": "RGBA",
+                "surface": "#F3F3F3",
+                "foreground_height": 0.86
+              },
+              "reference_role": "model",
+              "model_reference": {
+                "path": "profile-assets/demo-blonde.webp",
+                "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+                "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+              },
+              "items": [
+                {
+                  "reference_index": 2,
+                  "garment_id": "catalog-raw-06-cream-knit",
+                  "name": "Молочный свитер",
+                  "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+                  "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+                  "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+                  "profile": {
+                    "category": "Верх"
+                  }
+                },
+                {
+                  "reference_index": 3,
+                  "garment_id": "catalog-raw-12-light-jeans",
+                  "name": "Светлые джинсы",
+                  "asset_revision": "10c2a62d31235cc85cd29bdcc39981461416de84",
+                  "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+                  "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6e3e5b302c15742eb6b9924ab8b73a",
+                  "profile": {
+                    "category": "Низ"
+                  }
+                },
+                {
+                  "reference_index": 4,
+                  "garment_id": "catalog-raw-24-tall-black-boots",
+                  "name": "Высокие тёмно-коричневые сапоги",
+                  "asset_revision": "840d9e8d973cd2753283a6fe47673630a98f24de",
+                  "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+                  "file_sha256": "296570ec21606ca42c49662bb3fa43c4d5d3db14bed31985bf6d8804edebdd85",
+                  "profile": {
+                    "category": "Обувь"
+                  }
+                }
+              ],
+              "prohibitions": [
+                "collage",
+                "grid",
+                "diptych",
+                "contact sheet",
+                "split screen",
+                "multiple models",
+                "comparison",
+                "labels",
+                "interface",
+                "cropping a collage into individual images"
+              ]
+            },
+            "composition_gate": {
+              "method": "separate_manual_raw_image_review",
+              "checks": {
+                "single_person": "pass",
+                "single_view": "pass",
+                "single_outfit": "pass",
+                "single_canvas": "pass",
+                "no_collage": "pass",
+                "no_grid_or_panels": "pass",
+                "full_body": "pass",
+                "no_layout_or_text": "pass",
+                "no_external_shadow": "pass"
+              },
+              "reasons": []
+            },
+            "composition": {
+              "single_person": "pass",
+              "single_view": "pass",
+              "single_outfit": "pass",
+              "single_canvas": "pass",
+              "no_collage": "pass",
+              "no_grid_or_panels": "pass",
+              "full_body": "pass",
+              "no_layout_or_text": "pass",
+              "no_unselected_items": "pass",
+              "no_external_shadow": "pass"
+            },
+            "items": [
+              {
+                "id": "catalog-raw-06-cream-knit",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "minor",
+                  "color": "pass",
+                  "texture": "minor",
+                  "pattern": "pass",
+                  "seams": "pass",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Cream crewneck knit with raglan construction, wide ribbed cuffs and hem. Knit and folds differ slightly."
+              },
+              {
+                "id": "catalog-raw-12-light-jeans",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "pass",
+                  "color": "pass",
+                  "texture": "minor",
+                  "pattern": "pass",
+                  "seams": "occluded",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Blue straight-leg denim with matching front pocket, fly and belt loop construction; lower legs naturally tucked into boots, hiding hems."
+              },
+              {
+                "id": "catalog-raw-24-tall-black-boots",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "pass",
+                  "color": "pass",
+                  "texture": "pass",
+                  "pattern": "pass",
+                  "seams": "minor",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Dark brown knee-high boots with rounded toe, low heel and unadorned shafts. Minor visible ankle seam and fold differences."
+              }
+            ],
+            "visual": {
+              "passed": true,
+              "reason": "1024×1536 WebP RGBA, alpha extrema 0–255, foreground bbox (294,107,730,1428); clean complete silhouette inspected on gray application surface."
+            },
+            "model_appearance": "pass_overall_resemblance",
+            "reasons": [],
+            "generation_id": "3be62606-617e-4392-b0da-cc26b6aaf1e2",
+            "image_sha256": "1b724d8eb9138a04c6b9de5cb0c165b5e5b43fa658c7cdfa9b6e09bdf1764896",
+            "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+            "pair_scene": "indoor",
+            "pair_base_ids": [
+              "catalog-raw-06-cream-knit",
+              "catalog-raw-12-light-jeans",
+              "catalog-raw-24-tall-black-boots"
+            ]
+          },
+          "published_path": "model-looks/verified/1b724d8eb9138a04c6b9de5cb.webp"
+        }
+      ]
     },
     {
       "id": "Мягкая элегантность-indoor",
