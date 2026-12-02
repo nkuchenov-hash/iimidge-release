@@ -1,0 +1,554 @@
+{
+  "version": 1,
+  "passed": false,
+  "items": [
+    {
+      "id": "catalog-raw-06-cream-knit",
+      "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+      "patches": [
+        {
+          "source": [
+            370,
+            310,
+            420,
+            360
+          ],
+          "render": [
+            505,
+            258,
+            525,
+            276
+          ],
+          "source_lab": [
+            82.5,
+            0.97,
+            9.8
+          ],
+          "render_lab": [
+            81.01,
+            3.4,
+            8.53
+          ],
+          "delta_e76": 3.12,
+          "delta_l": 1.48,
+          "delta_chroma": 0.66
+        },
+        {
+          "source": [
+            460,
+            420,
+            510,
+            470
+          ],
+          "render": [
+            505,
+            300,
+            525,
+            320
+          ],
+          "source_lab": [
+            86.12,
+            0.66,
+            8.81
+          ],
+          "render_lab": [
+            80.44,
+            3.1,
+            8.67
+          ],
+          "delta_e76": 6.19,
+          "delta_l": 5.68,
+          "delta_chroma": 0.37
+        },
+        {
+          "source": [
+            570,
+            510,
+            620,
+            560
+          ],
+          "render": [
+            505,
+            410,
+            525,
+            430
+          ],
+          "source_lab": [
+            78.65,
+            0.95,
+            10.82
+          ],
+          "render_lab": [
+            81.76,
+            1.85,
+            8.7
+          ],
+          "delta_e76": 3.87,
+          "delta_l": 3.11,
+          "delta_chroma": 1.96
+        }
+      ],
+      "median_delta_e76": 3.87,
+      "status": "pass"
+    },
+    {
+      "id": "catalog-raw-10-olive-puffer",
+      "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+      "patches": [
+        {
+          "source": [
+            340,
+            405,
+            380,
+            445
+          ],
+          "render": [
+            405,
+            310,
+            435,
+            330
+          ],
+          "source_lab": [
+            32.74,
+            -3.07,
+            11.98
+          ],
+          "render_lab": [
+            26.16,
+            -1.64,
+            8.5
+          ],
+          "delta_e76": 7.58,
+          "delta_l": 6.58,
+          "delta_chroma": 3.71
+        },
+        {
+          "source": [
+            620,
+            520,
+            660,
+            560
+          ],
+          "render": [
+            575,
+            382,
+            605,
+            398
+          ],
+          "source_lab": [
+            29.89,
+            -2.95,
+            11.06
+          ],
+          "render_lab": [
+            26.16,
+            -1.29,
+            8.42
+          ],
+          "delta_e76": 4.86,
+          "delta_l": 3.73,
+          "delta_chroma": 2.93
+        },
+        {
+          "source": [
+            390,
+            765,
+            430,
+            800
+          ],
+          "render": [
+            380,
+            481,
+            410,
+            498
+          ],
+          "source_lab": [
+            29.45,
+            -2.45,
+            10.58
+          ],
+          "render_lab": [
+            24.69,
+            -1.76,
+            8.42
+          ],
+          "delta_e76": 5.27,
+          "delta_l": 4.76,
+          "delta_chroma": 2.27
+        }
+      ],
+      "median_delta_e76": 5.27,
+      "status": "pass"
+    },
+    {
+      "id": "catalog-raw-12-light-jeans",
+      "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+      "patches": [
+        {
+          "source": [
+            360,
+            440,
+            410,
+            480
+          ],
+          "render": [
+            400,
+            545,
+            430,
+            565
+          ],
+          "source_lab": [
+            73.56,
+            -2.83,
+            -8.48
+          ],
+          "render_lab": [
+            69.71,
+            -0.73,
+            -4.33
+          ],
+          "delta_e76": 6.04,
+          "delta_l": 3.85,
+          "delta_chroma": 4.55
+        },
+        {
+          "source": [
+            605,
+            475,
+            655,
+            515
+          ],
+          "render": [
+            555,
+            560,
+            585,
+            580
+          ],
+          "source_lab": [
+            76.27,
+            -2.58,
+            -7.27
+          ],
+          "render_lab": [
+            62.82,
+            -0.32,
+            -5.79
+          ],
+          "delta_e76": 13.71,
+          "delta_l": 13.44,
+          "delta_chroma": 1.92
+        },
+        {
+          "source": [
+            610,
+            690,
+            660,
+            730
+          ],
+          "render": [
+            550,
+            610,
+            580,
+            630
+          ],
+          "source_lab": [
+            64.73,
+            -3.58,
+            -13.84
+          ],
+          "render_lab": [
+            63.49,
+            -0.32,
+            -5.46
+          ],
+          "delta_e76": 9.08,
+          "delta_l": 1.24,
+          "delta_chroma": 8.83
+        }
+      ],
+      "median_delta_e76": 9.08,
+      "status": "review"
+    },
+    {
+      "id": "catalog-raw-24-tall-black-boots",
+      "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+      "patches": [
+        {
+          "source": [
+            245,
+            200,
+            275,
+            240
+          ],
+          "render": [
+            410,
+            745,
+            435,
+            770
+          ],
+          "source_lab": [
+            12.9,
+            5.38,
+            5.77
+          ],
+          "render_lab": [
+            15.59,
+            5.29,
+            5.74
+          ],
+          "delta_e76": 2.69,
+          "delta_l": 2.68,
+          "delta_chroma": 0.08
+        },
+        {
+          "source": [
+            300,
+            300,
+            330,
+            340
+          ],
+          "render": [
+            420,
+            780,
+            445,
+            805
+          ],
+          "source_lab": [
+            10.74,
+            5.59,
+            5.96
+          ],
+          "render_lab": [
+            16.92,
+            5.29,
+            5.59
+          ],
+          "delta_e76": 6.2,
+          "delta_l": 6.18,
+          "delta_chroma": 0.48
+        },
+        {
+          "source": [
+            535,
+            330,
+            565,
+            370
+          ],
+          "render": [
+            529,
+            750,
+            554,
+            775
+          ],
+          "source_lab": [
+            10.79,
+            5.59,
+            5.96
+          ],
+          "render_lab": [
+            15.08,
+            5.32,
+            5.64
+          ],
+          "delta_e76": 4.32,
+          "delta_l": 4.3,
+          "delta_chroma": 0.42
+        }
+      ],
+      "median_delta_e76": 4.32,
+      "status": "pass"
+    },
+    {
+      "id": "catalog-raw-25-cream-scarf",
+      "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+      "patches": [
+        {
+          "source": [
+            260,
+            480,
+            295,
+            515
+          ],
+          "render": [
+            495,
+            220,
+            520,
+            233
+          ],
+          "source_lab": [
+            81.04,
+            3.97,
+            15.48
+          ],
+          "render_lab": [
+            78.3,
+            3.35,
+            10.78
+          ],
+          "delta_e76": 5.48,
+          "delta_l": 2.74,
+          "delta_chroma": 4.7
+        },
+        {
+          "source": [
+            310,
+            535,
+            345,
+            570
+          ],
+          "render": [
+            575,
+            253,
+            590,
+            273
+          ],
+          "source_lab": [
+            87.92,
+            2.89,
+            12.39
+          ],
+          "render_lab": [
+            83.86,
+            2.97,
+            8.54
+          ],
+          "delta_e76": 5.6,
+          "delta_l": 4.06,
+          "delta_chroma": 3.68
+        },
+        {
+          "source": [
+            640,
+            490,
+            675,
+            525
+          ],
+          "render": [
+            587,
+            289,
+            607,
+            307
+          ],
+          "source_lab": [
+            73.97,
+            4.68,
+            19.03
+          ],
+          "render_lab": [
+            86.21,
+            2.58,
+            7.65
+          ],
+          "delta_e76": 16.85,
+          "delta_l": 12.24,
+          "delta_chroma": 11.52
+        }
+      ],
+      "median_delta_e76": 5.6,
+      "status": "review"
+    },
+    {
+      "id": "catalog-raw-30-taupe-beanie",
+      "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+      "patches": [
+        {
+          "source": [
+            370,
+            380,
+            410,
+            420
+          ],
+          "render": [
+            479,
+            91,
+            493,
+            100
+          ],
+          "source_lab": [
+            48.73,
+            4.67,
+            7.74
+          ],
+          "render_lab": [
+            48.73,
+            6.15,
+            8.05
+          ],
+          "delta_e76": 1.51,
+          "delta_l": 0.0,
+          "delta_chroma": 1.09
+        },
+        {
+          "source": [
+            540,
+            400,
+            580,
+            440
+          ],
+          "render": [
+            513,
+            90,
+            528,
+            100
+          ],
+          "source_lab": [
+            45.02,
+            4.68,
+            7.48
+          ],
+          "render_lab": [
+            49.05,
+            6.06,
+            8.05
+          ],
+          "delta_e76": 4.3,
+          "delta_l": 4.03,
+          "delta_chroma": 1.25
+        },
+        {
+          "source": [
+            550,
+            650,
+            590,
+            690
+          ],
+          "render": [
+            542,
+            113,
+            558,
+            123
+          ],
+          "source_lab": [
+            44.16,
+            4.48,
+            7.31
+          ],
+          "render_lab": [
+            38.98,
+            6.55,
+            8.9
+          ],
+          "delta_e76": 5.8,
+          "delta_l": 5.18,
+          "delta_chroma": 2.48
+        }
+      ],
+      "median_delta_e76": 4.3,
+      "status": "pass"
+    }
+  ],
+  "reasons": [
+    "catalog-raw-12-light-jeans: review color difference",
+    "catalog-raw-25-cream-scarf: review color difference"
+  ],
+  "thresholds": {
+    "pass_delta_e76": 12.0,
+    "review_delta_e76": 18.0,
+    "pass_delta_l": 10.0,
+    "pass_delta_chroma": 9.0
+  },
+  "method": "sRGB D65 CIELAB, three separate opaque diffuse patches, no unproven lighting correction",
+  "job_id": "Северный casual-outdoor",
+  "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"]]",
+  "image_sha256": "e75dfec743b09521b744adecca09ed328ba0f05a6f26d99bf472df87e51ebdd1"
+}
