@@ -308,7 +308,8 @@ function fitDayCarousel(restore=false){
  const nav=document.getElementById('nav'),fold=nav?.getBoundingClientRect().top||window.innerHeight;
  const top=track.getBoundingClientRect().top+window.scrollY;
  // Mobile layout contract: image + actual caption + bottom breathing room fit together.
- const bottomGap=parseFloat(getComputedStyle(track).getPropertyValue('--day-nav-clearance'))||20;
+ const clearance=parseFloat(getComputedStyle(track).getPropertyValue('--day-nav-clearance'));
+ const bottomGap=Number.isFinite(clearance)?Math.max(0,clearance):4;
  const room=fold-top;
  track.style.setProperty('--day-track-width',trackWidth+'px');
  let width=Math.max(1,Math.floor(maxWidth));
