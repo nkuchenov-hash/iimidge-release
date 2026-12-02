@@ -4677,7 +4677,14 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "specified",
+      "attempts": [
+        {
+          "generation_id": "8dd3ae17-3e1b-4ea9-8fb9-9aa21a847bda",
+          "status": "rejected",
+          "reason": "Five-panel collage with substituted garments, opaque scenery and multiple figures."
+        }
+      ]
     },
     {
       "id": "Современная классика-outdoor",
