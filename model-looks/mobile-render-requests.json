@@ -1,0 +1,504 @@
+{
+  "version": 1,
+  "policy": "portrait-editorial-v3",
+  "purpose": "New render requests; not published looks",
+  "jobs": [
+    {
+      "scene": "outdoor",
+      "title": "Тёплый городской минимализм",
+      "note": "Оливковый пуховик и чёрная основа, фактурные нейтральные аксессуары.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-10-olive-puffer",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-30-taupe-beanie",
+        "catalog-raw-26-black-leather-gloves"
+      ],
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-26-black-leather-gloves\",\"cf482fb8068a9e6ce032156b3ff314c771795e58\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+          "sha": "5d696cb645b0043db0ecb1372828f0be049e1340",
+          "name": "Чёрная водолазка"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "name": "Чёрные брюки"
+        },
+        {
+          "id": "catalog-raw-10-olive-puffer",
+          "path": "catalog/studio/10-olive-puffer-alpha-v36.webp",
+          "sha": "080b0d44cffbcdc778c8ce20fcbf7a78046febf9",
+          "name": "Оливковый пуховик"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "name": "Тёмно-коричневые ботильоны"
+        },
+        {
+          "id": "catalog-raw-30-taupe-beanie",
+          "path": "catalog/studio/30-taupe-beanie-alpha-v28.webp",
+          "sha": "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0",
+          "name": "Вязаная шапка"
+        },
+        {
+          "id": "catalog-raw-26-black-leather-gloves",
+          "path": "catalog/studio/26-black-leather-gloves-alpha-v41.webp",
+          "sha": "cf482fb8068a9e6ce032156b3ff314c771795e58",
+          "name": "Чёрные кожаные перчатки"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
+      "publish_only_after_identity_and_framing_review": true
+    },
+    {
+      "scene": "outdoor",
+      "title": "Мягкая городская классика",
+      "note": "Молочный трикотаж и пальто кэмел образуют тёплую тональную гамму, чёрные брюки структурируют силуэт.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-08-camel-coat",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-25-cream-scarf",
+        "catalog-raw-28-brown-bag",
+        "catalog-raw-26-black-leather-gloves"
+      ],
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-26-black-leather-gloves\",\"cf482fb8068a9e6ce032156b3ff314c771795e58\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "sha": "093b05078061129047dd650fd028dabf22b10c69",
+          "name": "Молочный свитер"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "name": "Чёрные брюки"
+        },
+        {
+          "id": "catalog-raw-08-camel-coat",
+          "path": "catalog/studio/08-camel-coat-alpha-v25.webp",
+          "sha": "d64a36447c1c25d449b5eec3324915d8b9f24b7b",
+          "name": "Пальто кэмел"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "name": "Тёмно-коричневые ботильоны"
+        },
+        {
+          "id": "catalog-raw-25-cream-scarf",
+          "path": "catalog/studio/25-cream-scarf-alpha-v47.webp",
+          "sha": "52441437c882083a134774efddf68b4c8a8b960a",
+          "name": "Кремовый вязаный шарф"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+          "name": "Коричневая сумка"
+        },
+        {
+          "id": "catalog-raw-26-black-leather-gloves",
+          "path": "catalog/studio/26-black-leather-gloves-alpha-v41.webp",
+          "sha": "cf482fb8068a9e6ce032156b3ff314c771795e58",
+          "name": "Чёрные кожаные перчатки"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
+      "publish_only_after_identity_and_framing_review": true
+    },
+    {
+      "scene": "outdoor",
+      "title": "Утилитарный casual",
+      "note": "Парка и деним поддерживают повседневный характер, нейтральный трикотаж связывает палитру.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-03-grey-sweatshirt",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-20-khaki-parka",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-29-black-backpack",
+        "catalog-raw-30-taupe-beanie"
+      ],
+      "source_key": "[[\"catalog-raw-03-grey-sweatshirt\",\"ec0676f2e3542cafe1483e259b0a6c00e5c653a9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-03-grey-sweatshirt",
+          "path": "catalog/studio/03-grey-sweatshirt-alpha-v25.webp",
+          "sha": "ec0676f2e3542cafe1483e259b0a6c00e5c653a9",
+          "name": "Серый свитшот"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84",
+          "name": "Светлые джинсы"
+        },
+        {
+          "id": "catalog-raw-20-khaki-parka",
+          "path": "catalog/studio/20-khaki-parka-alpha-v50.webp",
+          "sha": "9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa",
+          "name": "Парка цвета хаки"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "name": "Тёмно-коричневые ботильоны"
+        },
+        {
+          "id": "catalog-raw-29-black-backpack",
+          "path": "catalog/studio/29-black-backpack-alpha-v43.webp",
+          "sha": "8ba9fbc585320443dadcb881f325a41af9532e25",
+          "name": "Чёрный текстильный рюкзак"
+        },
+        {
+          "id": "catalog-raw-30-taupe-beanie",
+          "path": "catalog/studio/30-taupe-beanie-alpha-v28.webp",
+          "sha": "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0",
+          "name": "Вязаная шапка"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
+      "publish_only_after_identity_and_framing_review": true
+    },
+    {
+      "scene": "outdoor",
+      "title": "Цветовой акцент",
+      "note": "Красное худи добавляет акцент на фоне оливкового и чёрного.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-10-olive-puffer",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-29-black-backpack",
+        "catalog-raw-26-black-leather-gloves"
+      ],
+      "source_key": "[[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-26-black-leather-gloves\",\"cf482fb8068a9e6ce032156b3ff314c771795e58\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-17-red-hoodie",
+          "path": "catalog/studio/17-red-hoodie-alpha-v27.webp",
+          "sha": "aa6d2f95a098f207afea0f2737263d332a5a98ed",
+          "name": "Красное худи"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "name": "Чёрные брюки"
+        },
+        {
+          "id": "catalog-raw-10-olive-puffer",
+          "path": "catalog/studio/10-olive-puffer-alpha-v36.webp",
+          "sha": "080b0d44cffbcdc778c8ce20fcbf7a78046febf9",
+          "name": "Оливковый пуховик"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "name": "Тёмно-коричневые ботильоны"
+        },
+        {
+          "id": "catalog-raw-29-black-backpack",
+          "path": "catalog/studio/29-black-backpack-alpha-v43.webp",
+          "sha": "8ba9fbc585320443dadcb881f325a41af9532e25",
+          "name": "Чёрный текстильный рюкзак"
+        },
+        {
+          "id": "catalog-raw-26-black-leather-gloves",
+          "path": "catalog/studio/26-black-leather-gloves-alpha-v41.webp",
+          "sha": "cf482fb8068a9e6ce032156b3ff314c771795e58",
+          "name": "Чёрные кожаные перчатки"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
+      "publish_only_after_identity_and_framing_review": true
+    },
+    {
+      "scene": "outdoor",
+      "title": "Северный минимализм",
+      "note": "Светлый трикотаж и кремовые аксессуары смягчают хаки и деним.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-20-khaki-parka",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-25-cream-scarf",
+        "catalog-raw-31-cream-mittens"
+      ],
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "sha": "093b05078061129047dd650fd028dabf22b10c69",
+          "name": "Молочный свитер"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84",
+          "name": "Светлые джинсы"
+        },
+        {
+          "id": "catalog-raw-20-khaki-parka",
+          "path": "catalog/studio/20-khaki-parka-alpha-v50.webp",
+          "sha": "9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa",
+          "name": "Парка цвета хаки"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "name": "Тёмно-коричневые ботильоны"
+        },
+        {
+          "id": "catalog-raw-25-cream-scarf",
+          "path": "catalog/studio/25-cream-scarf-alpha-v47.webp",
+          "sha": "52441437c882083a134774efddf68b4c8a8b960a",
+          "name": "Кремовый вязаный шарф"
+        },
+        {
+          "id": "catalog-raw-31-cream-mittens",
+          "path": "catalog/studio/31-cream-mittens-alpha-v30.webp",
+          "sha": "58a295162424812a94bf5cfb05a70b501beb7d68",
+          "name": "Молочные варежки"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
+      "publish_only_after_identity_and_framing_review": true
+    },
+    {
+      "scene": "indoor",
+      "title": "Современная классика",
+      "note": "Контраст белого и чёрного, свободная линия брюк и лаконичная обувь.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-16-white-blouse",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-22-black-loafers",
+        "catalog-raw-28-brown-bag"
+      ],
+      "source_key": "[[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-16-white-blouse\",\"b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-16-white-blouse",
+          "path": "catalog/studio/16-white-blouse-alpha-v26.webp",
+          "sha": "b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f",
+          "name": "Белая блуза"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "name": "Чёрные брюки"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b",
+          "name": "Чёрные лоферы с золотистой фурнитурой"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+          "name": "Коричневая сумка"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Indoor outfit",
+      "publish_only_after_identity_and_framing_review": true
+    },
+    {
+      "scene": "indoor",
+      "title": "Городской smart casual",
+      "note": "Полоска рубашки поддерживает строгую структуру блейзера.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-04-blue-striped-shirt",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-19-navy-blazer",
+        "catalog-raw-22-black-loafers"
+      ],
+      "source_key": "[[\"catalog-raw-04-blue-striped-shirt\",\"26ee0df615ceab1ba081e3b9ea95fc675ae1ebbd\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-04-blue-striped-shirt",
+          "path": "catalog/studio/04-blue-striped-shirt-alpha-v29.webp",
+          "sha": "26ee0df615ceab1ba081e3b9ea95fc675ae1ebbd",
+          "name": "Рубашка в полоску"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "name": "Чёрные брюки"
+        },
+        {
+          "id": "catalog-raw-19-navy-blazer",
+          "path": "catalog/studio/19-navy-blazer-alpha-v36.webp",
+          "sha": "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa",
+          "name": "Тёмно-синий блейзер"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b",
+          "name": "Чёрные лоферы с золотистой фурнитурой"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Indoor outfit",
+      "publish_only_after_identity_and_framing_review": true
+    },
+    {
+      "scene": "indoor",
+      "title": "Монохромный минимализм",
+      "note": "Чёрная тональная основа и тёплый аксессуар.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-22-black-loafers",
+        "catalog-raw-28-brown-bag"
+      ],
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+          "sha": "5d696cb645b0043db0ecb1372828f0be049e1340",
+          "name": "Чёрная водолазка"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "name": "Чёрные брюки"
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+          "sha": "e4246a3b41d9628fe4541c883e23487bce2ab26b",
+          "name": "Чёрные лоферы с золотистой фурнитурой"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+          "name": "Коричневая сумка"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Indoor outfit",
+      "publish_only_after_identity_and_framing_review": true
+    },
+    {
+      "scene": "indoor",
+      "title": "Расслабленный casual",
+      "note": "Серый трикотаж, деним и белая обувь образуют спокойный комплект.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-03-grey-sweatshirt",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-21-white-sneakers",
+        "catalog-raw-29-black-backpack"
+      ],
+      "source_key": "[[\"catalog-raw-03-grey-sweatshirt\",\"ec0676f2e3542cafe1483e259b0a6c00e5c653a9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-03-grey-sweatshirt",
+          "path": "catalog/studio/03-grey-sweatshirt-alpha-v25.webp",
+          "sha": "ec0676f2e3542cafe1483e259b0a6c00e5c653a9",
+          "name": "Серый свитшот"
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+          "sha": "10c2a62d31235cc85cd29bdcc39981461416de84",
+          "name": "Светлые джинсы"
+        },
+        {
+          "id": "catalog-raw-21-white-sneakers",
+          "path": "catalog/studio/21-white-sneakers-alpha-v38.webp",
+          "sha": "73d0df0bc79e869f873c1ef134d86dfe890e8f92",
+          "name": "Белые кеды"
+        },
+        {
+          "id": "catalog-raw-29-black-backpack",
+          "path": "catalog/studio/29-black-backpack-alpha-v43.webp",
+          "sha": "8ba9fbc585320443dadcb881f325a41af9532e25",
+          "name": "Чёрный текстильный рюкзак"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Indoor outfit",
+      "publish_only_after_identity_and_framing_review": true
+    },
+    {
+      "scene": "indoor",
+      "title": "Мягкая элегантность",
+      "note": "Светлая тональная палитра и коричневые аксессуары.",
+      "status": "awaiting_generation",
+      "garment_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-13-beige-skirt",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-28-brown-bag"
+      ],
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "references": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+          "sha": "093b05078061129047dd650fd028dabf22b10c69",
+          "name": "Молочный свитер"
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
+          "sha": "f9673d42714763a240805fdbecaa4a2c331fec73",
+          "name": "Бежевая юбка"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "name": "Тёмно-коричневые ботильоны"
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+          "sha": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+          "name": "Коричневая сумка"
+        }
+      ],
+      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "weather_review": "Indoor outfit",
+      "publish_only_after_identity_and_framing_review": true
+    }
+  ]
+}
