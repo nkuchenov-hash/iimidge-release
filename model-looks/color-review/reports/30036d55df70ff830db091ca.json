@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "passed": false,
+  "items": [
+    {
+      "id": "catalog-raw-11-black-trousers",
+      "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+      "patches": [
+        {
+          "source": [
+            360,
+            390,
+            400,
+            430
+          ],
+          "render": [
+            470,
+            555,
+            490,
+            580
+          ],
+          "source_lab": [
+            6.32,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            11.76,
+            -0.0,
+            0.0
+          ],
+          "delta_e76": 5.44,
+          "delta_l": 5.44,
+          "delta_chroma": 0.0
+        },
+        {
+          "source": [
+            620,
+            500,
+            660,
+            540
+          ],
+          "render": [
+            610,
+            550,
+            630,
+            575
+          ],
+          "source_lab": [
+            6.32,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            12.74,
+            -0.0,
+            0.0
+          ],
+          "delta_e76": 6.42,
+          "delta_l": 6.42,
+          "delta_chroma": 0.0
+        },
+        {
+          "source": [
+            620,
+            730,
+            660,
+            770
+          ],
+          "render": [
+            595,
+            765,
+            615,
+            790
+          ],
+          "source_lab": [
+            5.88,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            10.77,
+            -0.0,
+            0.0
+          ],
+          "delta_e76": 4.88,
+          "delta_l": 4.88,
+          "delta_chroma": 0.0
+        }
+      ],
+      "median_delta_e76": 5.44,
+      "status": "pass"
+    },
+    {
+      "id": "catalog-raw-16-white-blouse",
+      "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+      "patches": [
+        {
+          "source": [
+            380,
+            360,
+            420,
+            400
+          ],
+          "render": [
+            520,
+            250,
+            533,
+            265
+          ],
+          "source_lab": [
+            83.0,
+            1.2,
+            0.99
+          ],
+          "render_lab": [
+            90.22,
+            1.16,
+            3.16
+          ],
+          "delta_e76": 7.54,
+          "delta_l": 7.22,
+          "delta_chroma": 1.82
+        },
+        {
+          "source": [
+            580,
+            450,
+            620,
+            490
+          ],
+          "render": [
+            554,
+            280,
+            568,
+            295
+          ],
+          "source_lab": [
+            85.55,
+            1.19,
+            0.98
+          ],
+          "render_lab": [
+            89.86,
+            1.17,
+            3.06
+          ],
+          "delta_e76": 4.78,
+          "delta_l": 4.31,
+          "delta_chroma": 1.73
+        },
+        {
+          "source": [
+            380,
+            580,
+            420,
+            620
+          ],
+          "render": [
+            539,
+            350,
+            551,
+            365
+          ],
+          "source_lab": [
+            81.17,
+            0.85,
+            0.99
+          ],
+          "render_lab": [
+            92.33,
+            1.16,
+            3.14
+          ],
+          "delta_e76": 11.36,
+          "delta_l": 11.15,
+          "delta_chroma": 2.04
+        }
+      ],
+      "median_delta_e76": 7.54,
+      "status": "review"
+    },
+    {
+      "id": "catalog-raw-19-navy-blazer",
+      "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+      "patches": [
+        {
+          "source": [
+            320,
+            460,
+            360,
+            500
+          ],
+          "render": [
+            410,
+            335,
+            430,
+            355
+          ],
+          "source_lab": [
+            12.5,
+            2.46,
+            -8.92
+          ],
+          "render_lab": [
+            8.41,
+            1.75,
+            -3.29
+          ],
+          "delta_e76": 7.0,
+          "delta_l": 4.1,
+          "delta_chroma": 5.53
+        },
+        {
+          "source": [
+            640,
+            440,
+            680,
+            480
+          ],
+          "render": [
+            625,
+            300,
+            645,
+            320
+          ],
+          "source_lab": [
+            12.99,
+            2.81,
+            -8.92
+          ],
+          "render_lab": [
+            15.82,
+            2.8,
+            -5.98
+          ],
+          "delta_e76": 4.08,
+          "delta_l": 2.83,
+          "delta_chroma": 2.75
+        },
+        {
+          "source": [
+            610,
+            720,
+            650,
+            760
+          ],
+          "render": [
+            615,
+            460,
+            635,
+            480
+          ],
+          "source_lab": [
+            12.5,
+            2.49,
+            -8.92
+          ],
+          "render_lab": [
+            14.17,
+            2.81,
+            -5.78
+          ],
+          "delta_e76": 3.56,
+          "delta_l": 1.66,
+          "delta_chroma": 2.83
+        }
+      ],
+      "median_delta_e76": 4.08,
+      "status": "pass"
+    },
+    {
+      "id": "catalog-raw-22-black-loafers",
+      "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+      "patches": [
+        {
+          "source": [
+            190,
+            550,
+            212,
+            565
+          ],
+          "render": [
+            365,
+            914,
+            375,
+            921
+          ],
+          "source_lab": [
+            53.25,
+            0.41,
+            -1.12
+          ],
+          "render_lab": [
+            23.96,
+            0.66,
+            1.61
+          ],
+          "delta_e76": 29.41,
+          "delta_l": 29.29,
+          "delta_chroma": 0.55
+        },
+        {
+          "source": [
+            460,
+            620,
+            482,
+            635
+          ],
+          "render": [
+            573,
+            916,
+            584,
+            923
+          ],
+          "source_lab": [
+            42.37,
+            0.4,
+            0.0
+          ],
+          "render_lab": [
+            15.44,
+            0.45,
+            1.38
+          ],
+          "delta_e76": 26.97,
+          "delta_l": 26.94,
+          "delta_chroma": 1.05
+        },
+        {
+          "source": [
+            790,
+            535,
+            812,
+            550
+          ],
+          "render": [
+            589,
+            917,
+            599,
+            924
+          ],
+          "source_lab": [
+            27.09,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            23.98,
+            0.73,
+            0.93
+          ],
+          "delta_e76": 3.33,
+          "delta_l": 3.12,
+          "delta_chroma": 1.18
+        }
+      ],
+      "median_delta_e76": 26.97,
+      "status": "fail"
+    },
+    {
+      "id": "catalog-raw-28-brown-bag",
+      "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+      "patches": [
+        {
+          "source": [
+            230,
+            620,
+            260,
+            650
+          ],
+          "render": [
+            300,
+            710,
+            320,
+            726
+          ],
+          "source_lab": [
+            28.66,
+            12.35,
+            17.57
+          ],
+          "render_lab": [
+            44.45,
+            11.07,
+            11.89
+          ],
+          "delta_e76": 16.83,
+          "delta_l": 15.79,
+          "delta_chroma": 5.22
+        },
+        {
+          "source": [
+            650,
+            620,
+            680,
+            650
+          ],
+          "render": [
+            392,
+            711,
+            412,
+            727
+          ],
+          "source_lab": [
+            40.79,
+            12.74,
+            14.73
+          ],
+          "render_lab": [
+            36.66,
+            11.87,
+            13.61
+          ],
+          "delta_e76": 4.37,
+          "delta_l": 4.13,
+          "delta_chroma": 1.41
+        },
+        {
+          "source": [
+            360,
+            780,
+            390,
+            810
+          ],
+          "render": [
+            331,
+            748,
+            351,
+            764
+          ],
+          "source_lab": [
+            26.21,
+            14.25,
+            20.6
+          ],
+          "render_lab": [
+            28.34,
+            9.64,
+            13.09
+          ],
+          "delta_e76": 9.06,
+          "delta_l": 2.13,
+          "delta_chroma": 8.79
+        }
+      ],
+      "median_delta_e76": 9.06,
+      "status": "review"
+    }
+  ],
+  "reasons": [
+    "catalog-raw-16-white-blouse: review color difference",
+    "catalog-raw-22-black-loafers: fail color difference",
+    "catalog-raw-28-brown-bag: review color difference"
+  ],
+  "thresholds": {
+    "pass_delta_e76": 12.0,
+    "review_delta_e76": 18.0,
+    "pass_delta_l": 10.0,
+    "pass_delta_chroma": 9.0
+  },
+  "method": "sRGB D65 CIELAB, three separate opaque diffuse patches, no unproven lighting correction",
+  "job_id": "Современная классика-indoor",
+  "source_key": "[[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-16-white-blouse\",\"b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+  "image_sha256": "30036d55df70ff830db091ca42f9f22fe4bc90ddc0a6529ce8453ba781dfdbce"
+}
