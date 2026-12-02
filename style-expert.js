@@ -515,6 +515,13 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const score={color,formality,shape,texture,pattern,layer,weather,preference,trend,special,appearance,feedback:fav.has(key(items))?1.5:0};
  return {score:Object.values(score).reduce((a,b)=>a+b,0),breakdown:score,missing,trend_ids,colors:[...new Set(items.map(x=>x.a.primary_color).filter(Boolean))],balanced,textures:[...textures],formalitySpread:Math.max(...form)-Math.min(...form)};
  }
+ if(Array.isArray(options.exact_ids)){
+ const ids=options.exact_ids,items=ids.map(id=>list.find(x=>x.g.id===id));if(ids.length<2||ids.length>8||new Set(ids).size!==ids.length||items.some(x=>!x))return [];
+ const n=s=>items.filter(x=>x.slot===s).length;
+ if(n("shoe")!==1||n("dress")>1||n("bottom")>1||n("dress")&&n("bottom")||!n("dress")&&(!n("top")||!n("bottom"))||n("bag")>1||items.filter(x=>x.slot==="outer"&&!x.blazer).length>1||items.filter(x=>x.slot==="top"&&!x.cardigan&&!/худи|свитер|свитшот/.test(x.k)).length>1)return [];
+ const rows=modes.map(([title,target])=>({title,target,v:assess(items,title,target)})).sort((a,b)=>b.v.score-a.v.score);const best=rows[0];if(!best)return [];
+ return [{title:best.title,garment_ids:[...ids],complete:!best.v.missing.length,missing:best.v.missing,score:best.v.score,score_breakdown:best.v.breakdown,quality_passed:qualifiedOutfit(best.v),quality_version:REGISTRY_QUALITY.version,policy_version:STYLE_POLICY.version,trend_ids:best.v.trend_ids,source:"exact-rule-assessment"}];
+ }
  // Build bases from every eligible garment. Bound search by ranking intermediate bases, not by arbitrary per-category truncation.
  const base=[],requiredTop=tops.filter(x=>!x.cardigan);
  for(const a of requiredTop)for(const b of bottoms)for(const c of shoes)base.push([a,b,c]);
