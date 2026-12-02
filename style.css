@@ -995,3 +995,13 @@ button.home-gap-pill:focus-visible{outline:2px solid #502239;outline-offset:3px}
 .home-outfit-status{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;color:var(--muted)}
 .home-gap-unavailable{font-size:var(--ui-text,15px);color:var(--muted)}
 
+
+/* One card, two verified scenes. The selector never participates in layout sizing. */
+.home-heading-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.home-heading-actions .day-carousel-controls{margin:0;gap:3px}
+.home-scene-switch{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;padding:3px;gap:2px;background:#ffffffed;border:1px solid #fff9;border-radius:999px;max-width:calc(100% - 12px);white-space:nowrap;box-shadow:0 1px 5px #0000000c}
+.home-scene-switch button{border:0;border-radius:999px;background:transparent;color:var(--ink,#222);font:inherit;font-size:var(--ui-text,15px);line-height:1.2;font-weight:400;padding:8px 11px;min-height:36px;white-space:nowrap}
+.home-scene-switch button.active{background:#242424;color:#fff}
+.home-scene-switch button:disabled{opacity:.42;cursor:default}
+.home-ready-visual .home-gap-overlay{top:auto;bottom:10px}
+@media(max-width:600px){body[data-section="today"] .home-published>.section-title{flex-wrap:wrap;gap:6px;margin-bottom:12px}body[data-section="today"] .home-heading-actions{margin-left:auto}body[data-section="today"] #day-carousel .home-ready-visual{width:100%;min-width:0}}
