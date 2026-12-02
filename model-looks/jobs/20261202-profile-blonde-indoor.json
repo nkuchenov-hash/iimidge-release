@@ -790,7 +790,7 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "verified",
+      "status": "needs_review",
       "specification": {
         "rule_version": "2.1",
         "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
@@ -1160,6 +1160,16 @@
               "catalog-raw-28-brown-bag"
             ]
           }
+        },
+        {
+          "generation_id": "651102a0-acac-4941-b7f7-0c269fedf8dd",
+          "status": "needs_review",
+          "review": {
+            "status": "needs_review",
+            "reasons": [
+              "Cardigan appears materially darker and browner than the neutral beige master. Lighting-only explanation was not independently established. Recheck color before gallery admission."
+            ]
+          }
         }
       ],
       "result": {
@@ -1178,10 +1188,10 @@
         "note": "Белая футболка · Бежевый кардиган · Бежевая юбка · Тёмно-коричневые ботильоны · Коричневая сумка",
         "target": "model",
         "demo": true,
-        "verified": true,
+        "verified": false,
         "outfit_key": "[\"catalog-raw-01-white-tee\",\"catalog-raw-05-beige-cardigan\",\"catalog-raw-13-beige-skirt\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
         "review": {
-          "status": "verified",
+          "status": "needs_review",
           "method": "manual_visual_comparison",
           "rule_version": "2.1",
           "background": "transparent-rgba-v1",
@@ -1336,7 +1346,7 @@
               "checks": {
                 "silhouette": "pass",
                 "proportions": "minor",
-                "color": "pass",
+                "color": "uncertain",
                 "texture": "minor",
                 "pattern": "pass",
                 "seams": "pass",
@@ -1345,7 +1355,7 @@
                 "no_invented_details": "pass",
                 "source_sufficient": "pass"
               },
-              "notes": "Taupe-beige V-neck fuzzy knit, five brown buttons, dropped shoulder, ribbed cuffs and hem. Natural drape and lighting make the knit appear somewhat darker."
+              "notes": "Cardigan appears materially darker and browner than the neutral beige master. Lighting-only explanation was not independently established. Recheck color before gallery admission."
             },
             {
               "id": "catalog-raw-13-beige-skirt",
@@ -1431,7 +1441,9 @@
           "jewelry_warnings": [
             "Small incidental earrings, non-blocking."
           ],
-          "reasons": [],
+          "reasons": [
+            "Cardigan appears materially darker and browner than the neutral beige master. Lighting-only explanation was not independently established. Recheck color before gallery admission."
+          ],
           "generation_id": "651102a0-acac-4941-b7f7-0c269fedf8dd",
           "image_sha256": "7531bcc5151c440b8ce23770c305d47188d0e127f70baf336cb07df7cb01945b",
           "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
@@ -1444,6 +1456,13 @@
             "catalog-raw-28-brown-bag"
           ]
         }
+      },
+      "review_hold": {
+        "reason": "Cardigan appears materially darker and browner than the neutral beige master. Lighting-only explanation was not independently established. Recheck color before gallery admission.",
+        "field": "color",
+        "garment_id": "catalog-raw-05-beige-cardigan",
+        "previous_status": "verified",
+        "image_uri": "model-looks/verified/7531bcc5151c440b8ce23770.webp"
       }
     },
     {
