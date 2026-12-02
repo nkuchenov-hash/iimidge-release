@@ -7,3 +7,24 @@ const get=buildCheck(...['tryon.js','store.js','raw-uploads.js','model-demo.js']
 assert.ok(m.length>=8);assert.equal(new Set(m.map(x=>x.source_key)).size,m.length);
 for(const r of m){assert.ok(fs.existsSync(r.image_uri),r.title+' asset missing');assert.ok(get.renderEligible(r.garment_ids),r.title+' catalog mismatch');assert.ok(get.readyRender(r.garment_ids,r),r.title+' hidden by gallery gate');if(r.review.method!=='owner_approval')assert.ok(get.outfitQualityPassed(r),r.title+' quality gate missing');}
 });
+
+test('real asynchronous registry loader admits every published asset into gallery options',async()=>{
+ const vm=require('node:vm');
+ const m=JSON.parse(fs.readFileSync('model-looks/verified/manifest.json','utf8'));
+ const md=fs.readFileSync('model-demo.js','utf8'),tr=fs.readFileSync('tryon.js','utf8'),st=fs.readFileSync('store.js','utf8'),raw=fs.readFileSync('raw-uploads.js','utf8'),lib=fs.readFileSync('outfit-library.js','utf8'),app=fs.readFileSync('app.js','utf8');
+ const gate=buildCheck(tr,st,raw,md);
+ const key=ids=>JSON.stringify([...new Set(ids)].sort());
+ let renders=0;
+ const ctx=vm.createContext({local:true,demo:true,console,AbortSignal,state:{settings:{onboarding_completed:true},outfit_renders:[],looks:[]},section:'looks',render:()=>{renders++},fetch:async()=>({ok:true,json:async()=>m}),outfitRenders:new Map(),currentPlans:()=>[],outfitKey:key,renderEligible:gate.renderEligible,readyRender:gate.readyRender,matchingRender:(ids,r)=>gate.readyRender(ids,r)?r:null,deriveLookMeta:()=>({})});
+ vm.runInContext(md,ctx);
+ const fn=lib.split('\n').find(l=>l.startsWith('function existingModelRenders('));
+ vm.runInContext(fn,ctx);
+ vm.runInContext(tr.slice(tr.indexOf('function publishedLookOptions()'),tr.indexOf('function allStyleOptions()')),ctx);
+ vm.runInContext(app.slice(app.indexOf('function collectionRows(){'),app.indexOf('function draftLookRows(){')),ctx);
+ await vm.runInContext('loadPublishedRenders()',ctx);
+ const rows=vm.runInContext('collectionRows()',ctx);
+ assert.equal(rows.length,m.length,'every registry row must reach the collection');
+ assert.equal(new Set(rows.map(r=>r.rendered.image_uri)).size,m.length);
+ assert.ok(renders>0,'gallery refreshed after fetch');
+ const bad=vm.runInContext('filterPublishedRenderRows([{verified:true,source_key:"x",outfit_key:"x",image_uri:"model-looks/verified/../../secret.webp"}])',ctx);assert.equal(bad.length,0);
+});
