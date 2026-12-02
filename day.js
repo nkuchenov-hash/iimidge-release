@@ -211,16 +211,29 @@ function homePartialPieces(plan,w){
  const ids=[];for(const c of ['Верх','Низ','Обувь','Верхняя одежда','Платье / комбинезон']){const g=wardrobe.find(g=>g.profile?.category===c);if(g)ids.push(g.id)}
  return ids.length?{garment_ids:ids,title:'Ваши вещи',unranked:true}:null;
 }
+
+function homePreviewPhoto(plan,w,scene,target){
+ const rows=rankRegistry(expandedReadyRegistry(publishedLookOptions()),recommendationContext(plan));
+ const ids=target?.garment_ids||[],wanted=new Set(ids),t=w?.feels_like_c??w?.temperature_c;
+ const score=p=>{const overlap=p.garment_ids.filter(id=>wanted.has(id)).length;return (ids.length?12*overlap/Math.max(ids.length,p.garment_ids.length):0)+(scene==='outdoor'&&homeWeatherKnown(w)&&pairedWeatherOK(p.garment_ids,w)?20:0)+(p.recommendation?.score||0)*.05};
+ const options=rows.filter(p=>{const r=matchingRender(p.garment_ids,p.rendered);if(!r||!renderEligible(p.garment_ids))return false;const tag=r.review?.pair_scene||r.scene;return scene==='outdoor'?tag==='outdoor':tag==='indoor'||(!tag&&outfitKey(p.garment_ids)===pairedKey(p.garment_ids))});
+ return options.sort((a,b)=>score(b)-score(a))[0]||null;
+}
+function homePreviewActions(preview,draft,gaps){
+ const buttons=gaps.filter(g=>!g.owned).slice(0,2).map(homeGapButton);
+ if(draft&&preview){const shown=new Set(preview.garment_ids);for(const id of draft.garment_ids.filter(id=>!shown.has(id))){const g=getBy('garments',id);if(!g||buttons.length>=2)continue;buttons.push('<button type="button" class="home-gap-pill" data-action="garment:'+esc(id)+'">'+esc('Учтём: '+g.name)+'</button>')}}
+ return buttons.join('');
+}
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  const p=draft||partial,gaps=homeGapAdvice(plan,w,scene,p);
  if(draft)homeCoverageQueue(draft);
- const status=draft?(local?'Фото пока не создано · генерация доступна в подключённом приложении':state.preferences?.outfit_generation_mode!=='auto'?'Состав готов · автогенерацию можно включить в профиле':budgetRoom()<=0?'Состав готов · лимит визуализаций исчерпан или не настроен':renderStatus(draft.garment_ids)):'';
- const photos=p?'<div class="seasonal-pieces home-coverage-pieces">'+p.garment_ids.map(id=>getBy('garments',id)).filter(Boolean).map(g=>'<div class="day-piece-photo">'+photo(g)+'</div>').join('')+'</div>':'';
- const image=!draft&&partial&&!partial.unranked&&showGap?matchingRender(partial.garment_ids,partial.rendered):null;
- const overlay=gaps.filter(g=>!g.owned).slice(0,2).map(homeGapButton).join('');
- const visual=photos?'<div class="home-coverage-visual">'+(image?'<img class="home-coverage-photo" src="'+esc(image.image_uri)+'" alt="Основа образа, не готовая рекомендация">':photos)+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div>':'';
+ const status=draft?(local?'Новая фотография ещё не создана':state.preferences?.outfit_generation_mode!=='auto'?'Для новой фотографии включите автогенерацию':budgetRoom()<=0?'Лимит визуализаций пока недоступен':renderStatus(draft.garment_ids)):'';
+ const preview=showGap&&p?homePreviewPhoto(plan,w,scene,p):null;
+ const image=preview?matchingRender(preview.garment_ids,preview.rendered):null;
+ const overlay=homePreviewActions(preview,draft,gaps);
+ const visual=image?'<div class="home-coverage-visual"><img class="home-coverage-photo" src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Основа образа')+'"><div class="home-preview-label">Вариант с дополнениями</div>'+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div>':'';
  const hidden=draft?.weather_additions||[];
- const body=draft?'<h3>'+esc(draft.title||'Образ из гардероба')+'</h3><p class="note">'+esc(status)+'</p>'+visual+button('Посмотреть состав','day-draft-open','quiet')+(hidden.length?'<p class="note">Дополнительно: '+esc(hidden.map(x=>getBy('garments',x.garment_id)?.name||x.title).join(', '))+'</p>':''):partial&&showGap?'<h3>'+esc(partial.unranked?'Начнём с ваших вещей':'Основа образа')+'</h3><p class="note">Это ещё не готовый образ для текущей погоды.</p>'+visual+(partial.unranked?'':button('Посмотреть состав','day-weather-gap','quiet')):'';
+ const body=draft?visual+'<h3>'+esc(draft.title||'Образ из гардероба')+'</h3><p class="note">'+esc(status)+(image?' · на фото предыдущая версия':'')+'</p>'+button('Посмотреть состав','day-draft-open','quiet')+(hidden.length?'<p class="note">Дополнительно: '+esc(hidden.map(x=>getBy('garments',x.garment_id)?.name||x.title).join(', '))+'</p>':''):partial&&showGap?visual+'<h3>Дополним образ?</h3><p class="note">'+(image?'На фото основа образа. Для текущей погоды нужны дополнения.':'Пока нет фотографии подходящего образа.')+'</p>':'';
  const advice=gaps.length?'<section class="day-lower-section home-gap-advice"><h3>Дополним гардероб?</h3>'+gaps.map(g=>'<div class="home-gap-row"><p>'+esc(g.owned?g.title+' уже есть, но сейчас недоступна эта вещь.':homeGapCopy(g)[0])+'</p>'+homeGapButton(g)+'</div>').join('')+'</section>':'';
  const insufficient=!draft&&showGap&&!gaps.length&&scene==='outdoor'&&homeWeatherKnown(w)?'<p class="note">Пока не нашли подтверждённый комплект для такой погоды. Уточните свойства одежды или добавьте другие вещи.</p>'+button('Добавить вещь','garment:new','quiet'):'';
  return body+advice+insufficient;
