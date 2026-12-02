@@ -12,8 +12,11 @@ if not key:
     print("BLOCKED: OPENAI_API_KEY is not configured in repository secrets. No renders generated.")
     raise SystemExit(0)
 headers={"Authorization":"Bearer "+key}
-image_model=os.environ.get("IIMIDGE_IMAGE_MODEL") or "gpt-image-2"
-vision_model=os.environ.get("IIMIDGE_VISION_MODEL") or "gpt-5.6"
+image_model=os.environ.get("IIMIDGE_IMAGE_MODEL")
+vision_model=os.environ.get("IIMIDGE_VISION_MODEL")
+if not image_model or not vision_model:
+    raise SystemExit('Set verified provider model IDs before paid generation')
+batch=max(1,min(24,int(os.environ.get('IIMIDGE_BATCH_SIZE','6'))))
 folder=ROOT/"model-looks"/"verified"
 folder.mkdir(parents=True,exist_ok=True)
 manifest=folder/"manifest.json"
@@ -29,13 +32,16 @@ def png(path):
         return out.getvalue()
 def data_url(b):
     return "data:image/png;base64,"+base64.b64encode(b).decode()
-approved=[]
+approved=[r for r in previous if r.get('verified') is True and (ROOT/r['image_uri']).is_file()]
+new_count=0
 for plan in plans:
     signature=hashlib.sha256(plan["source_key"].encode()).hexdigest()[:24]
     old=next((x for x in previous if x.get("source_key")==plan["source_key"] and x.get("verified") is True and (ROOT/x["image_uri"]).is_file()),None)
     if old:
-        approved.append(old)
         continue
+    if new_count >= batch:
+        break
+    new_count += 1
     refs=[png(ROOT/x["path"]) for x in plan["items"]]
     description="; ".join(f"{i+1}: {x['name']}" for i,x in enumerate(plan["items"]))
     prompt=("Create a single head-to-toe photorealistic studio photograph of an adult model wearing ALL and ONLY the provided wardrobe reference images. Match visible construction, color, cut, seams, logos, material appearance, hardware and proportions. No unselected garments, belts, jewelry, bags, shoes or accessories. Natural layering, neutral light grey studio. All reference inputs are garments. No collage, no text, no mockup. Selected references: "+description)
@@ -58,7 +64,7 @@ for plan in plans:
             target=folder/(signature+".webp")
             with Image.open(io.BytesIO(image)) as im:
                 im.convert("RGB").save(target,"WEBP",quality=90)
-            approved.append({"image_uri":target.relative_to(ROOT).as_posix(),"outfit_key":json.dumps(plan["ids"],ensure_ascii=False,separators=(",",":")),"source_key":plan["source_key"],"verified":True,"target":"model","demo":True})
+            approved.append({"title":plan["title"],"note":plan["note"],"policy_version":plan["policy_version"],"trend_ids":plan["trend_ids"],"review":{"method":"provider_visual_review","reason":str(verdict.get("reason",""))[:500]},"image_uri":target.relative_to(ROOT).as_posix(),"outfit_key":json.dumps(plan["ids"],ensure_ascii=False,separators=(",",":")),"source_key":plan["source_key"],"verified":True,"target":"model","demo":True})
             print("ACCEPTED",plan["title"])
             break
         except requests.HTTPError as e:
@@ -68,6 +74,6 @@ for plan in plans:
         except Exception as e:
             print("Generation or review failed",type(e).__name__,plan["title"])
 manifest.write_text(json.dumps(approved,ensure_ascii=False,indent=2)+"\n")
-print(f"Verified {len(approved)}/{len(plans)} renders")
-if len(approved)!=len(plans):
+print(f"Retained {len(approved)} verified renders; attempted {new_count} new plans")
+if any(not any(r.get("source_key")==p["source_key"] for r in approved) for p in plans):
     print("Some outfits remain drafts; not claiming complete generation.")
