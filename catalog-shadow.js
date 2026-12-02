@@ -55,11 +55,25 @@ function outfitContactGeometry(rgba,w,h){
    run.r=x;run.b=Math.max(run.b,bottom[x]);run.points.push([x+.5,bottom[x]+.5]);
   }else if(run){if(run.points.length>=3)feet.push(run);run=null}
  }
- return feet.length?{w,h,feet}:null;
+ if(!feet.length)return null;
+ // Compact run-length silhouette, sampled from the same alpha mask; no additional image decode.
+ const runs=[];
+ for(let y=t;y<=b;y+=2){
+  let start=-1;
+  for(let x=l;x<=r+1;x++){
+   const opaque=x<=r&&rgba[(y*w+x)*4+3]>=128;
+   if(opaque&&start<0)start=x;
+   if(!opaque&&start>=0){runs.push('M'+start+' '+y+'h'+(x-start)+'v2h-'+(x-start)+'z');start=-1}
+  }
+ }
+ return {w,h,feet,silhouette:runs.join('')};
 }
 function outfitContactSvg(g){
  // Work in a 144-unit reference coordinate system even with a more precise alpha sample.
  const k=g.h/144;
+ // Barely visible broad silhouette shadow behind the portrait, never a hard outline.
+ const silhouette=g.silhouette?'<path d="'+g.silhouette+'" fill="#343434" opacity=".045" transform="translate('+(.8*k)+' '+(1.05*k)+')" filter="url(#silhouette)"/>':'';
+
  const ambient=g.feet.map(f=>{
   const x=(f.l+f.r+1)/2,y=f.b+.15*k,rx=Math.max(2.2*k,(f.r-f.l+1)*.58);
   return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(rx+1.6*k)+'" ry="'+1.25*k+'" opacity=".075" filter="url(#soft)"/>';
@@ -69,7 +83,7 @@ function outfitContactSvg(g){
   const path=f.points.map(([x,y],i)=>(i?'L':'M')+x+' '+(y-.12*k)).join(' ');
   return '<path d="'+path+'" stroke="#343434" fill="none" stroke-width="'+.95*k+'" stroke-linecap="round" stroke-linejoin="round" opacity=".24" filter="url(#near)"/>';
  }).join('');
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+g.w+' '+g.h+'"><defs><filter id="soft" x="-80%" y="-250%" width="260%" height="600%"><feGaussianBlur stdDeviation="'+1.65*k+' '+.7*k+'"/></filter><filter id="near" filterUnits="userSpaceOnUse" x="0" y="0" width="'+g.w+'" height="'+g.h+'"><feGaussianBlur stdDeviation="'+.32*k+' '+.22*k+'"/></filter></defs><g fill="#343434">'+ambient+'</g>'+contact+'</svg>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+g.w+' '+g.h+'"><defs><filter id="silhouette" filterUnits="userSpaceOnUse" x="0" y="0" width="'+g.w+'" height="'+g.h+'"><feGaussianBlur stdDeviation="'+2.8*k+'"/></filter><filter id="soft" x="-80%" y="-250%" width="260%" height="600%"><feGaussianBlur stdDeviation="'+1.65*k+' '+.7*k+'"/></filter><filter id="near" filterUnits="userSpaceOnUse" x="0" y="0" width="'+g.w+'" height="'+g.h+'"><feGaussianBlur stdDeviation="'+.32*k+' '+.22*k+'"/></filter></defs>'+silhouette+'<g fill="#343434">'+ambient+'</g>'+contact+'</svg>';
 }
 function applyOutfitContact(img){
  if(!img.matches('.ready-look-image img,.collection-image:not(.reference-image) img,.person-preview img,img.outfit-detail-photo')||!img.complete||!img.naturalWidth)return;

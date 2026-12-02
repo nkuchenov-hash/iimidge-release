@@ -80,7 +80,7 @@
     "reject_uncertainty": true
   },
   "presentation": {
-    "version": "1.2",
+    "version": "1.3",
     "surface": "#F3F3F3",
     "contact_shadow": {
       "enabled": true,
@@ -104,6 +104,28 @@
         "alpha_sample_height": 288,
         "contact_offset": -0.12,
         "contact_stroke": 0.95
+      }
+    },
+    "silhouette_shadow": {
+      "enabled": true,
+      "opacity": 0.045,
+      "blur": 2.8,
+      "offset": [
+        0.8,
+        1.05
+      ],
+      "reference_height": 144,
+      "method": "Cached alpha silhouette rendered as a faint blurred layer behind the unchanged contact shadow; source pixels unchanged."
+    },
+    "carousel": {
+      "mobile": {
+        "alignment": "first:start, interior:center, last:end",
+        "adjacent_preview_px": [
+          20,
+          32
+        ],
+        "gap_px": 12,
+        "caption_nav_min_clearance_px": 20
       }
     }
   },

@@ -95,10 +95,17 @@ let dayCarouselFrame=0;
 function dayMobile(){return matchMedia('(max-width:600px)').matches}
 function dayCarouselTrack(){return document.getElementById('day-carousel')}
 function dayCarouselCards(track){return Array.from(track.children).filter(el=>el.classList.contains('ready-look-card'))}
+// First and last cards align to the edges; interior cards center with previews on both sides.
+function daySnapOffset(track,cards,index){
+ const c=cards[index],left=c.offsetLeft-cards[0].offsetLeft,max=Math.max(0,track.scrollWidth-track.clientWidth);
+ if(index===0)return 0;
+ if(index===cards.length-1)return max;
+ return Math.max(0,Math.min(max,left-(track.clientWidth-c.offsetWidth)/2));
+}
 function updateDayCarousel(track){
  if(!track||!track.isConnected||!dayMobile())return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
- const left=track.scrollLeft;const index=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-left)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-left)?i:best,0);
+ const left=track.scrollLeft;const index=cards.reduce((best,c,i)=>Math.abs(daySnapOffset(track,cards,i)-left)<Math.abs(daySnapOffset(track,cards,best)-left)?i:best,0);
  daySelectedPairKey=dayPairs[index]?.key||null;
  const box=track.closest('.home-published'),counter=box.querySelector('#day-carousel-count');
  if(counter)counter.textContent=(index+1)+' / '+cards.length;const detail=box.querySelector('#day-outfit-details');if(detail&&detail.dataset.index!==String(index)){detail.dataset.index=String(index);detail.innerHTML=dayOutfitDescription(dayVisibleLooks[index],index)}
@@ -109,7 +116,7 @@ function fitDayCarousel(restore=false){
  const track=dayCarouselTrack();if(!track||!dayMobile())return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
  const trackWidth=track.clientWidth,gap=12,peek=cards.length>1?Math.max(20,Math.min(32,Math.round(trackWidth*.07))):0;
- const maxWidth=trackWidth-(peek?peek+gap:0);
+ const maxWidth=trackWidth-(cards.length>2?2*(peek+gap):cards.length===2?peek+gap:0);
  const nav=document.getElementById('nav'),fold=nav?.getBoundingClientRect().top||window.innerHeight;
  const top=track.getBoundingClientRect().top+window.scrollY;
  // Mobile layout contract: image + actual caption + bottom breathing room fit together.
@@ -130,11 +137,11 @@ function fitDayCarousel(restore=false){
  track.classList.toggle('has-next-preview',cards.length>1);
  if(restore){
  const index=Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey));
- track.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:'instant'});
+ track.scrollTo({left:daySnapOffset(track,cards,index),behavior:'instant'});
  }
  updateDayCarousel(track);
 }
 function scheduleDayCarousel(restore=true){cancelAnimationFrame(dayCarouselFrame);dayCarouselFrame=requestAnimationFrame(()=>fitDayCarousel(restore))}
 document.addEventListener('scroll',e=>{if(e.target.id==='day-carousel')updateDayCarousel(e.target)},true);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-day-step]');if(!b)return;const track=dayCarouselTrack();if(!track)return;const cards=dayCarouselCards(track),n=Math.max(0,Math.min(cards.length-1,Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey))+Number(b.dataset.dayStep)));if(!cards[n])return;track.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-day-step]');if(!b)return;const track=dayCarouselTrack();if(!track)return;const cards=dayCarouselCards(track),n=Math.max(0,Math.min(cards.length-1,Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey))+Number(b.dataset.dayStep)));if(!cards[n])return;track.scrollTo({left:daySnapOffset(track,cards,n),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
 window.addEventListener('resize',()=>scheduleDayCarousel(true),{passive:true});

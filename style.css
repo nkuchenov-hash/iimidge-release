@@ -782,3 +782,12 @@ img.outfit-contact-ready{background-image:var(--outfit-contact-shadow);backgroun
 .builder-compact-footer .builder-meta{margin-top:12px;padding:12px 0}
 @media(min-width:601px){.builder-compact-layout:has(.builder-render){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.builder-compact .builder-gallery{max-width:760px}}
 @media(max-width:600px){.builder-compact .builder-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 4px}.builder-compact .builder-header{margin-bottom:6px}.builder-compact .builder-render{max-height:60dvh}.builder-tile-name{font-size:13px}.builder-add-tile{font-size:13px}}
+
+/* Mobile carousel: symmetric adjacent previews, with edge-aligned first/last cards. */
+@media(max-width:600px){
+ body[data-section="today"] #day-carousel{scroll-padding-inline:0;padding-inline:0}
+ body[data-section="today"] #day-carousel.has-next-preview::after{content:none;display:none}
+ body[data-section="today"] #day-carousel .ready-look-card{scroll-snap-align:center}
+ body[data-section="today"] #day-carousel .ready-look-card:first-child{scroll-snap-align:start}
+ body[data-section="today"] #day-carousel .ready-look-card:last-child:not(:first-child){scroll-snap-align:end}
+}
