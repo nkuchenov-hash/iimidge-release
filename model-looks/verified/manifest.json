@@ -1,1 +1,129 @@
-[]
+[
+  {
+    "title": "Городской casual",
+    "scene": "outdoor",
+    "garment_ids": [
+      "catalog-raw-02-black-turtleneck",
+      "catalog-raw-10-olive-puffer",
+      "catalog-raw-12-light-jeans",
+      "catalog-raw-24-tall-black-boots"
+    ],
+    "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+    "image_uri": "model-looks/verified/0fe3b9d9e78df018ed335a4d.webp",
+    "complete": true,
+    "note": "Чёрная водолазка · Светлые джинсы · Высокие тёмно-коричневые сапоги · Оливковый пуховик",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-10-olive-puffer\",\"catalog-raw-12-light-jeans\",\"catalog-raw-24-tall-black-boots\"]",
+    "review": {
+      "status": "verified",
+      "method": "owner_approval",
+      "approval_id": "owner-approval-20261202-1423",
+      "scope": "Four existing demo photographs explicitly accepted by the user; no automated v2.1 review claimed.",
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+      "pair_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-12-light-jeans\",\"catalog-raw-24-tall-black-boots\"]",
+      "pair_scene": "outdoor",
+      "pair_base_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-24-tall-black-boots"
+      ]
+    }
+  },
+  {
+    "title": "Городской casual",
+    "scene": "indoor",
+    "garment_ids": [
+      "catalog-raw-02-black-turtleneck",
+      "catalog-raw-12-light-jeans",
+      "catalog-raw-24-tall-black-boots"
+    ],
+    "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+    "image_uri": "model-looks/verified/2f0d45d19bc9b4ecc1ae8a57.webp",
+    "complete": true,
+    "note": "Чёрная водолазка · Светлые джинсы · Высокие тёмно-коричневые сапоги",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-12-light-jeans\",\"catalog-raw-24-tall-black-boots\"]",
+    "review": {
+      "status": "verified",
+      "method": "owner_approval",
+      "approval_id": "owner-approval-20261202-1423",
+      "scope": "Four existing demo photographs explicitly accepted by the user; no automated v2.1 review claimed.",
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+      "pair_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-12-light-jeans\",\"catalog-raw-24-tall-black-boots\"]",
+      "pair_scene": "indoor",
+      "pair_base_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-24-tall-black-boots"
+      ]
+    }
+  },
+  {
+    "title": "Мягкий минимализм",
+    "scene": "outdoor",
+    "garment_ids": [
+      "catalog-raw-06-cream-knit",
+      "catalog-raw-11-black-trousers",
+      "catalog-raw-20-khaki-parka",
+      "catalog-raw-24-tall-black-boots",
+      "catalog-raw-25-cream-scarf"
+    ],
+    "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"]]",
+    "image_uri": "model-looks/verified/8734cf6f86ffee2073c64c9e.webp",
+    "complete": true,
+    "note": "Молочный свитер · Чёрные брюки · Высокие тёмно-коричневые сапоги · Парка цвета хаки · Кремовый вязаный шарф",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-11-black-trousers\",\"catalog-raw-20-khaki-parka\",\"catalog-raw-24-tall-black-boots\",\"catalog-raw-25-cream-scarf\"]",
+    "review": {
+      "status": "verified",
+      "method": "owner_approval",
+      "approval_id": "owner-approval-20261202-1423",
+      "scope": "Four existing demo photographs explicitly accepted by the user; no automated v2.1 review claimed.",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"]]",
+      "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\"]",
+      "pair_scene": "outdoor",
+      "pair_base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-24-tall-black-boots"
+      ]
+    }
+  },
+  {
+    "title": "Мягкий минимализм",
+    "scene": "indoor",
+    "garment_ids": [
+      "catalog-raw-06-cream-knit",
+      "catalog-raw-11-black-trousers",
+      "catalog-raw-24-tall-black-boots"
+    ],
+    "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+    "image_uri": "model-looks/verified/14d77ad2e329d220405f08fb.webp",
+    "complete": true,
+    "note": "Молочный свитер · Чёрные брюки · Высокие тёмно-коричневые сапоги",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\"]",
+    "review": {
+      "status": "verified",
+      "method": "owner_approval",
+      "approval_id": "owner-approval-20261202-1423",
+      "scope": "Four existing demo photographs explicitly accepted by the user; no automated v2.1 review claimed.",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+      "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\"]",
+      "pair_scene": "indoor",
+      "pair_base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-24-tall-black-boots"
+      ]
+    }
+  }
+]
