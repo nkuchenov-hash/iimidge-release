@@ -933,3 +933,14 @@ body[data-section="today"] #day-context-advice:empty{display:none}
 .day-storage-details summary .day-disclosure svg,.day-disclosure svg{display:block;width:20px;height:20px;stroke-width:1.6;flex:none}
 
 .seasonal-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 14px;padding:12px 0;border-top:1px solid var(--line,#ddd);border-bottom:1px solid var(--line,#ddd)}.seasonal-entry small,.seasonal-reference small{display:block;color:var(--muted,#777);font-size:12px;margin-top:4px}.reference-like{background:transparent;border:0;color:inherit;font-size:23px;min-width:40px;min-height:40px;cursor:pointer}.reference-like.active{color:#8e353e}.seasonal-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:100%;gap:3px}.seasonal-pieces img{width:100%;height:100%;object-fit:contain;min-height:0}.seasonal-reference{padding:10px 0;border-bottom:1px solid var(--line,#ddd)}
+
+/* Photo-first reference gallery: shared type, no letterboxing, accessible favorite. */
+body[data-section="looks"] #look-results .reference-gallery .collection-image.reference-image{aspect-ratio:3/4;background:transparent;border:0;border-radius:0}
+body[data-section="looks"] #look-results .reference-gallery .collection-image.reference-image img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+body[data-section="looks"] #look-results .reference-gallery .collection-caption.reference-caption{display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 0 0;font-size:var(--ui-body,16px);font-weight:400;line-height:1.4;color:var(--ink)}
+body[data-section="looks"] #look-results .reference-gallery .reference-caption-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+body[data-section="looks"] #look-results .reference-gallery .reference-caption-copy small{font-size:var(--ui-text,15px);line-height:1.4;color:var(--muted)}
+button.reference-like,body[data-section="looks"] #look-results .collection-caption button.reference-like{display:inline-flex;align-items:center;justify-content:center;flex:0 0 var(--ui-control-size,44px);width:var(--ui-control-size,44px);min-width:var(--ui-control-size,44px);height:var(--ui-control-size,44px);min-height:var(--ui-control-size,44px);padding:0;border:0;background:transparent;cursor:pointer;color:var(--ink)}
+button.reference-like svg,body[data-section="looks"] #look-results .collection-caption button.reference-like svg{width:26px;height:26px;flex:none}
+button.reference-like.active,body[data-section="looks"] #look-results .collection-caption button.reference-like.active{color:#d92742}
+button.reference-like:focus-visible{outline:2px solid currentColor;outline-offset:1px}
