@@ -19,12 +19,23 @@ test('real asynchronous registry loader admits every published asset into galler
  vm.runInContext(md,ctx);
  const fn=lib.split('\n').find(l=>l.startsWith('function existingModelRenders('));
  vm.runInContext(fn,ctx);
- vm.runInContext(tr.slice(tr.indexOf('function publishedLookOptions()'),tr.indexOf('function allStyleOptions()')),ctx);
+ vm.runInContext(tr.slice(tr.indexOf('function groupPublishedPairs('),tr.indexOf('function allStyleOptions()')),ctx);
  vm.runInContext(app.slice(app.indexOf('function collectionRows(){'),app.indexOf('function draftLookRows(){')),ctx);
  await vm.runInContext('loadPublishedRenders()',ctx);
  const rows=vm.runInContext('collectionRows()',ctx);
- assert.equal(rows.length,m.length,'every registry row must reach the collection');
- assert.equal(new Set(rows.map(r=>r.rendered.image_uri)).size,m.length);
+ const visible=rows.flatMap(r=>r.paired_renders?Object.values(r.paired_renders):[r.rendered]);
+ assert.equal(visible.length,m.length,'every registry photo must be present in a standalone or paired collection entry');
+ assert.deepEqual([...new Set(visible.map(r=>r.image_uri))].sort(),m.map(r=>r.image_uri).sort());
+ const pairIds=[...new Set(m.filter(r=>r.review?.pair_id&&r.review?.pair?.passed===true).map(r=>r.review.pair_id))];
+ for(const id of pairIds){
+  const pair=m.filter(r=>r.review?.pair_id===id);
+  if(pair.length!==2||!pair.some(r=>r.scene==='indoor')||!pair.some(r=>r.scene==='outdoor'))continue;
+  const grouped=rows.filter(r=>r.pair_id===id);
+  assert.equal(grouped.length,1,'verified pair must be one collection entry');
+  assert.equal(grouped[0].paired_renders.indoor.image_uri,pair.find(r=>r.scene==='indoor').image_uri);
+  assert.equal(grouped[0].paired_renders.outdoor.image_uri,pair.find(r=>r.scene==='outdoor').image_uri);
+ }
+ assert.equal(rows.length,visible.length-rows.filter(r=>r.paired_renders).length,'paired variants must not duplicate gallery entries');
  assert.ok(renders>0,'gallery refreshed after fetch');
  const bad=vm.runInContext('filterPublishedRenderRows([{verified:true,source_key:"x",outfit_key:"x",image_uri:"model-looks/verified/../../secret.webp"}])',ctx);assert.equal(bad.length,0);
 });
