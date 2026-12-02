@@ -107,7 +107,7 @@ async function seedDemoModel(){
   for(const key of ['hair_color','skin_tone','eye_color'])if(!appearance[key]||sources[key]==='photo'){appearance[key]=DEMO_APPEARANCE[key];sources[key]='photo'}
   appearance.hair_description=DEMO_APPEARANCE.hair_description;appearance.silhouette_description=DEMO_APPEARANCE.silhouette_description;
   state.profile={...p,demo_model_initialized:true,model_photos:[...retained,{id:DEMO_PHOTO_ID,uri:DEMO_PHOTO,analysis:DEMO_APPEARANCE}],selected_model_photo_id:DEMO_PHOTO_ID,model_reference_uri:DEMO_PHOTO,avatar_uri:DEMO_PHOTO,model_reference_revision:DEMO_PHOTO_ID,appearance,appearance_sources:sources};
-  invalidateRender();outfitRenders.clear();outfitJobs.clear();outfitQueue.length=0;dayKey='';await persist();return true;
+  outfitJobs.clear();outfitQueue.length=0;dayKey='';await persist();return true;
  }
  if(p.demo_model_initialized){if(p.selected_model_photo_id===DEMO_PHOTO_ID&&(!p.display_name||p.display_name==='Демо')){state.profile={...p,display_name:'Алиса Вельская'};await persist();return true}return false}
  const existing=profilePhotoState(p);
@@ -218,7 +218,7 @@ async function profileSaveGroup(group,f){
   const changed=uri!==(p.model_reference_uri||null)||(selected?.id||null)!==(p.selected_model_photo_id||null)||gender!==(p.model_gender||'');
   const revision=uri?(changed?uid():p.model_reference_revision||uid()):null;
   await putState('profile',{...p,model_gender:gender,appearance,model_photos:draft.photos,appearance_sources:draft.sources||p.appearance_sources||{},selected_model_photo_id:selected?.id||null,model_reference_uri:uri,avatar_uri:uri,model_reference_revision:revision});
-  if(changed){invalidateRender();outfitRenders.clear();outfitJobs.clear();outfitQueue.length=0;dayKey='';}
+  if(changed){outfitJobs.clear();outfitQueue.length=0;dayKey='';}
  }else return;
  profileBack();notify('Сохранено');
 }
