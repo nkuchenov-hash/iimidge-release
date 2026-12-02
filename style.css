@@ -1004,10 +1004,12 @@ body[data-section="today"] .home-published>.section-title h1{font-size:clamp(23p
 body[data-section="today"] .home-published>.section-title .quiet{white-space:nowrap;flex:none;min-height:0;padding:0;border:0;background:transparent;font-size:15px}
 .home-heading-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .home-heading-actions .day-carousel-controls{margin:0;gap:2px}
-.home-scene-switch{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;padding:3px;gap:2px;background:#ffffffed;border:1px solid #fff9;border-radius:999px;max-width:calc(100% - 12px);white-space:nowrap;box-shadow:0 1px 5px #0000000c}
-.home-scene-switch button{border:0;border-radius:999px;background:transparent;color:var(--ink,#222);font:inherit;font-size:var(--ui-text,15px);line-height:1.2;font-weight:400;padding:8px 11px;min-height:36px;white-space:nowrap}
+.home-scene-switch{position:absolute;top:8px;right:8px;left:auto;transform:none;z-index:3;display:flex;align-items:center;padding:2px;gap:2px;background:#ffffffed;border:0;border-radius:20px;box-shadow:0 1px 5px #0000000c}
+.home-scene-switch button{display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink,#222);line-height:1}
+.home-scene-switch button svg{width:18px;height:18px;display:block}
 .home-scene-switch button.active{background:#242424;color:#fff}
-.home-scene-switch button:disabled{opacity:.42;cursor:default}
+.home-scene-switch button:disabled{opacity:.3;cursor:default}
+.home-scene-switch button:focus-visible{outline:2px solid #444;outline-offset:2px}
 .home-ready-visual .home-gap-overlay{top:auto;bottom:10px}
 .home-ready-visual{position:relative;isolation:isolate;width:100%;min-width:0}
 #day-carousel .ready-look-card{border:0;padding:0;align-self:start;display:flex;flex-direction:column;gap:0;min-width:0}
@@ -1035,4 +1037,17 @@ body[data-section="today"] .home-published>.section-title .quiet{white-space:now
  body[data-section="today"] #day-carousel.has-next-preview::after{content:none;display:none}
  body[data-section="today"] .day-outfit-details{margin:8px 0 18px}
  body[data-section="today"] .day-outfit-details:empty{display:none}
+}
+
+/* Same margins and full-width canvas for every slide, even when height is constrained. */
+.day-card-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 0;min-width:0}
+body[data-section="today"] #day-carousel .day-card-caption .day-card-title{padding:0;margin:0;min-width:0}
+.day-card-caption .day-carousel-controls{margin:0;flex-shrink:0;white-space:nowrap}
+@media(max-width:600px){
+ body[data-section="today"] .home-published>.section-title{flex-wrap:nowrap;align-items:baseline;gap:8px;margin:0 0 12px}
+ body[data-section="today"] .home-published>.section-title h1{min-width:0;font-size:23px}
+ body[data-section="today"] #day-carousel .ready-look-card{flex:0 0 100%;width:100%;scroll-snap-align:start}
+ body[data-section="today"] #day-carousel .ready-look-image{height:var(--day-photo-height,auto);aspect-ratio:2/3;width:100%;overflow:hidden}
+ body[data-section="today"] #day-carousel .ready-look-image img{width:100%;height:100%;object-fit:contain}
+ body[data-section="today"] .day-card-caption .day-carousel-controls button{min-height:24px;width:24px}
 }
