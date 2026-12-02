@@ -1,29 +1,26 @@
 'use strict';
-// A single library of durable plans. A scan is keyed by the item revision and its styling metadata.
-function wardrobePlanRevision(g){return JSON.stringify([g.asset?.asset_blob_sha||g.asset?.processed_uri||'',g.profile||{}])}
+function wardrobePlanRevision(g){return JSON.stringify([REGISTRY_QUALITY.version,g.asset?.asset_blob_sha||g.asset?.processed_uri||'',g.profile||{}])}
+function qualityRevision(ids){return JSON.stringify([...ids].sort().map(id=>[id,wardrobePlanRevision(getBy('garments',id))]))}
+function planQualityCurrent(p){return p.quality_passed===true&&p.quality_version===REGISTRY_QUALITY.version&&p.quality_revision===qualityRevision(p.garment_ids)}
 function currentPlans(){return (state.outfit_plans||[]).filter(p=>Array.isArray(p.garment_ids)&&renderEligible(p.garment_ids)&&p.source_key===outfitSourceKey(p.garment_ids))}
 function existingModelRenders(){return [...(state.outfit_renders||[]),...outfitRenders.values(),...(typeof PREBUILT_RENDERS!=='undefined'&&demo?PREBUILT_RENDERS:[])]}
 async function refreshOutfitLibrary(changedIds=[],explicit=false){
- if(!explicit&&!changedIds.length)return;
- if(!local){const [renders,library]=await Promise.all([api('/try-on/renders'),api('/outfit-plans')]);state.outfit_renders=renders;state.outfit_plans=library.plans;state.outfit_processed=library.processed}
+ if(!local){const [renders,library,budget]=await Promise.all([api('/try-on/renders'),api('/outfit-plans'),api('/try-on/budget')]);state.outfit_budget=budget;state.outfit_renders=renders;state.outfit_plans=library.plans;state.outfit_processed=library.processed}
  state.outfit_plans=state.outfit_plans||[];state.outfit_processed=state.outfit_processed||{};
  if(local)for(const g of state.garments)fillStyleEstimates(g.profile);
  const active=state.garments.filter(g=>g.availability==='available'&&catalogUsable(g));
  const dirty=active.filter(g=>changedIds.includes(g.id)&&state.outfit_processed[g.id]!==wardrobePlanRevision(g));
  if(!explicit&&!dirty.length)return;
- const existing=new Set([...state.outfit_plans.map(p=>p.source_key),...existingModelRenders().map(r=>r.source_key)]);
- const added=[],processed={};
- const add=plans=>{for(const p of plans){if(!p.complete||!renderEligible(p.garment_ids))continue;const source_key=outfitSourceKey(p.garment_ids);if(existing.has(source_key))continue;existing.add(source_key);added.push({...p,source_key,id:uid()})}};
- if(explicit)add(await calculateStyle('',null,{limit:24}));
- for(const g of dirty){
-   const opts={locked_ids:[g.id],limit:6};
-   let plans=(await calculateStyle('',null,opts)).filter(p=>p.garment_ids.includes(g.id)&&p.complete);
-   if(!plans.length)plans=(await calculateStyle('Прогулка · На улице',{feels_like_c:3,temperature_c:3},opts)).filter(p=>p.garment_ids.includes(g.id)&&p.complete);
-   if(!plans.length)plans=(await calculateStyle('Прогулка · На улице',{feels_like_c:-5,temperature_c:-5},opts)).filter(p=>p.garment_ids.includes(g.id)&&p.complete);
-   add(plans);processed[g.id]=wardrobePlanRevision(g);
- }
- if(local){state.outfit_plans.push(...added);Object.assign(state.outfit_processed,processed);await persist()}
- else {for(let i=0;i<added.length;i+=100)await api('/outfit-plans','POST',{plans:added.slice(i,i+100),processed:{}});const result=await api('/outfit-plans','POST',{plans:[],processed});state.outfit_plans=result.plans;state.outfit_processed=result.processed}
+ const existing=new Map(state.outfit_plans.map(p=>[p.source_key,p])),added=new Map(),processed={};
+ const add=plans=>{for(const p of plans){if(!p.complete||!p.quality_passed||!renderEligible(p.garment_ids))continue;const source_key=outfitSourceKey(p.garment_ids),quality_revision=qualityRevision(p.garment_ids),prior=added.get(source_key)||existing.get(source_key);if(prior&&prior.quality_revision===quality_revision&&prior.quality_passed&&Number(prior.score)>=p.score)continue;added.set(source_key,{...prior,...p,source_key,quality_revision,id:prior?.id||uid()})}};
+ 
+ // Scan across seasonal contexts; each incremental scan locks the changed item. No result count quota.
+ const scan=async opts=>{add(await calculateRegistryStyle('',null,opts));add(await calculateRegistryStyle('Прогулка · На улице',{feels_like_c:3,temperature_c:3},opts));add(await calculateRegistryStyle('Прогулка · На улице',{feels_like_c:-5,temperature_c:-5},opts))};
+ if(explicit){await scan({});for(const g of active)processed[g.id]=wardrobePlanRevision(g)}
+ else for(const g of dirty){await scan({locked_ids:[g.id]});processed[g.id]=wardrobePlanRevision(g)}
+ const updates=[...added.values()];
+ if(local){for(const p of updates)existing.set(p.source_key,p);state.outfit_plans=[...existing.values()];Object.assign(state.outfit_processed,processed);await persist()}
+ else {for(let i=0;i<updates.length;i+=100)await api('/outfit-plans','POST',{plans:updates.slice(i,i+100),processed:{},return_library:false});const result=await api('/outfit-plans','POST',{plans:[],processed});state.outfit_plans=result.plans;state.outfit_processed=result.processed}
  dayKey='';
 }
 function styleAttributeFields(p){
@@ -128,3 +125,5 @@ function importPublishedPlanRegistry(){
  })();
  return publishedPlanImport;
 }
+
+async function calculateRegistryStyle(prompt,w,opts){return calculateStyle(prompt,w,{...opts,registry:true})}
