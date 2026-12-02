@@ -609,8 +609,8 @@ button.profile-tone-clear[hidden]{display:none!important}
 /* Mobile editorial layout contract: captions must not touch the fixed navigation.
    Status metadata belongs in the outfit detail, never above the home carousel. */
 @media(max-width:600px){
- body[data-section="today"] #day-carousel{--day-nav-clearance:20px;padding-bottom:var(--day-nav-clearance);box-sizing:border-box}
- body[data-section="today"] #day-carousel .day-card-title{min-height:0;margin:0;padding:12px 0 0;line-height:1.3}
+ body[data-section="today"] #day-carousel{--day-nav-clearance:4px;padding-bottom:var(--day-nav-clearance);box-sizing:border-box}
+ body[data-section="today"] #day-carousel .day-card-title{min-height:0;margin:0;padding:8px 0 0;line-height:1.3}
  body[data-section="today"] #day-carousel .ready-look-image{aspect-ratio:2/3;height:auto;width:100%;padding:0;border:0}
  body[data-section="today"] .day-outfit-details{margin:0 0 18px}
 }
