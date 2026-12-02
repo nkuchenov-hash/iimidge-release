@@ -4757,7 +4757,19 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "needs_review",
+      "attempts": [
+        {
+          "generation_id": "7e0a2adf-a0ef-4a83-987d-9e278a2885aa",
+          "status": "rejected",
+          "reason": "Wrong outfit: camel coat, grey knit, jeans, ankle boots and backpack instead of selected trench, blazer, blouse, trousers, loafers, bag and gloves; scenery instead of transparent background."
+        },
+        {
+          "generation_id": "668d76f3-c534-462e-aad6-c3e7277a3e14",
+          "status": "rejected",
+          "reason": "Wrong garments and accessories: charcoal coat, grey sweater, scarf and black bag; street scenery; not the specified paired outfit."
+        }
+      ]
     }
   ],
   "review_policy": {
