@@ -95,10 +95,20 @@ const profileField=(name,label,value='',attrs='')=>'<label class="profile-field"
 const profileSelect=(name,label,values,current)=>'<label class="profile-field"><span>'+label+'</span><select name="'+name+'">'+values.map(([v,n])=>'<option value="'+esc(v)+'" '+(String(current??'')===String(v)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
 
 
-const DEMO_PHOTO='profile-assets/demo-blonde.webp',DEMO_PHOTO_ID='demo-blonde-20261202';
-const DEMO_APPEARANCE={hair_color:'#C9AB79',skin_tone:'#E2B69D',eye_color:'#83929A',undertone:'',contrast:'balanced',hair_description:'Светлый блонд, длинные прямые волосы',silhouette_description:'Визуально вытянутый стройный силуэт',source:'reviewed_photo'};
+const LEGACY_DEMO_PHOTO='profile-assets/demo-blonde.webp',LEGACY_DEMO_PHOTO_ID='demo-blonde-20261202';
+const DEMO_PHOTO='profile-assets/demo-model-full-20261202.webp',DEMO_PHOTO_ID='demo-model-full-20261202';
+const DEMO_APPEARANCE={hair_color:'#C9AB79',skin_tone:'#E2B69D',eye_color:'#6F7B78',undertone:'',contrast:'balanced',hair_description:'Светлый блонд, длинные прямые волосы',silhouette_description:'Визуально вытянутый стройный силуэт',source:'reviewed_photo'};
 async function seedDemoModel(){
  if(!local||!demo)return false;const p=state.profile||{};
+ const oldSelection=p.model_reference_uri===LEGACY_DEMO_PHOTO&&(p.selected_model_photo_id===LEGACY_DEMO_PHOTO_ID||!p.selected_model_photo_id);
+ if(oldSelection){
+  const retained=(p.model_photos||[]).filter(x=>x.id!==LEGACY_DEMO_PHOTO_ID&&x.uri!==LEGACY_DEMO_PHOTO&&x.id!==DEMO_PHOTO_ID);
+  const appearance={...(p.appearance||{})},sources={...(p.appearance_sources||{})};
+  for(const key of ['hair_color','skin_tone','eye_color'])if(!appearance[key]||sources[key]==='photo'){appearance[key]=DEMO_APPEARANCE[key];sources[key]='photo'}
+  appearance.hair_description=DEMO_APPEARANCE.hair_description;appearance.silhouette_description=DEMO_APPEARANCE.silhouette_description;
+  state.profile={...p,demo_model_initialized:true,model_photos:[...retained,{id:DEMO_PHOTO_ID,uri:DEMO_PHOTO,analysis:DEMO_APPEARANCE}],selected_model_photo_id:DEMO_PHOTO_ID,model_reference_uri:DEMO_PHOTO,avatar_uri:DEMO_PHOTO,model_reference_revision:DEMO_PHOTO_ID,appearance,appearance_sources:sources};
+  invalidateRender();outfitRenders.clear();outfitJobs.clear();outfitQueue.length=0;dayKey='';await persist();return true;
+ }
  if(p.demo_model_initialized){if(p.selected_model_photo_id===DEMO_PHOTO_ID&&(!p.display_name||p.display_name==='Демо')){state.profile={...p,display_name:'Алиса Вельская'};await persist();return true}return false}
  const existing=profilePhotoState(p);
  if(existing.photos.length){state.profile={...p,demo_model_initialized:true};await persist();return false}
