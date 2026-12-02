@@ -157,12 +157,7 @@ button:has(img):hover{background-color:transparent}
 #nav button,.tabs button{flex-shrink:0}
 @media(max-width:600px){#nav button{flex:1 1 0;min-width:0}}
 
-/* Stable content geometry with and without scrollable overflow. */
-html{scrollbar-gutter:stable;overflow-y:auto}
-dialog,.pick{scrollbar-gutter:stable;overflow-y:auto}
-@supports not (scrollbar-gutter:stable){
- html,dialog,.pick{overflow-y:scroll}
-}
+
 
 /* Hover must never alter any font metrics or layout geometry. */
 @media(hover:hover) and (pointer:fine){
@@ -364,7 +359,7 @@ body[data-section="looks"] #look-results .empty{background:transparent;min-heigh
 body[data-section="looks"] .draft-menu{display:grid;gap:0}
 body[data-section="looks"] .draft-menu button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:white;text-align:left;padding:14px 0}
 body[data-section="looks"] .draft-menu small{color:var(--muted)}
-html:has(body[data-section="looks"]){scrollbar-gutter:auto;scrollbar-width:thin}
+
 @media(max-width:600px){
  body[data-section="looks"]:is([data-subsection="library"],[data-subsection="references"]){--looks-gutter:14px;--looks-sticky-top:60px}
  body[data-section="looks"] .look-header .look-top{min-height:46px;gap:6px}
@@ -380,3 +375,21 @@ html:has(body[data-section="looks"]){scrollbar-gutter:auto;scrollbar-width:thin}
 
 /* Fast garment galleries: no per-image filter pipeline or off-screen painting. */
 .tile .catalog-photo img{filter:none!important;transform:none!important}.tile .catalog-photo::before,.tile .catalog-photo::after{background-image:none!important}.tile .catalog-photo{contain:layout paint}.tile{content-visibility:auto;contain-intrinsic-size:auto 270px}
+
+/* Design system: invariant scroll geometry, restrained rectangular scrollbar. */
+:root{--scroll-size:6px;--scroll-thumb:#a6a6a6;--scroll-thumb-active:#747474;--scroll-track:transparent}
+html{overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track)}
+dialog,.pick{overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track)}
+*{scrollbar-color:var(--scroll-thumb) var(--scroll-track)}
+@supports selector(::-webkit-scrollbar){
+ html,dialog,.pick{scrollbar-width:auto}
+ *::-webkit-scrollbar{width:var(--scroll-size);height:var(--scroll-size)}
+ *::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:var(--scroll-track)}
+ *::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border:0;border-radius:0}
+ *::-webkit-scrollbar-thumb:hover,*::-webkit-scrollbar-thumb:active{background:var(--scroll-thumb-active)}
+}
+@supports not (scrollbar-gutter:stable){html,dialog,.pick{overflow-y:scroll}}
+/* Horizontal swipe galleries retain their deliberate hidden indicators. */
+.day-plans,.day-look-grid,#day-carousel,.tabs{scrollbar-width:none}
+.day-plans::-webkit-scrollbar,.day-look-grid::-webkit-scrollbar,#day-carousel::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+@media(forced-colors:active){html,dialog,.pick,*{scrollbar-color:auto}}
