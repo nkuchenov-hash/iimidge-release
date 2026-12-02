@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
+const store=fs.readFileSync('store.js','utf8'),raw=fs.readFileSync('raw-uploads.js','utf8');
+const accepted=JSON.parse(raw.match(/const ACCEPTED_CATALOG_23=(\[.*?\]);\nfunction applyAcceptedCatalog23/s)[1]);
+const rules=new Function(store.slice(store.indexOf('function catalogReconstructed'),store.indexOf('function catalogDemo'))+'\n'+store.slice(store.indexOf('function styleEngine'),store.indexOf('function ruleVariants'))+'\nreturn {styleEngine,catalogVerified};')();
+const gs=accepted.map(x=>({id:'catalog-raw-'+x.key,name:x.name,availability:'available',asset:{background_removed:true,processed_uri:'catalog/studio/'+x.file,asset_blob_sha:x.asset_sha,review:x.review},profile:{category:x.category,subtype:x.subtype,primary_color:x.color,style_tags:['Повседневный']}}));
+const verified=gs.filter(rules.catalogVerified);
+const plans=rules.styleEngine(verified,{},'',null,rules.catalogVerified).filter(x=>x.complete&&x.garment_ids.length<=8).slice(0,6).map(p=>{const ids=[...p.garment_ids].sort();const items=p.garment_ids.map(id=>verified.find(g=>g.id===id));for(const g of items){const b=fs.readFileSync(g.asset.processed_uri);const hash=crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');if(hash!==g.asset.asset_blob_sha)throw Error('Asset hash mismatch: '+g.name)}return {title:p.title,ids,source_key:JSON.stringify(ids.map(id=>[id,verified.find(g=>g.id===id).asset.asset_blob_sha])),items:items.map(g=>({name:g.name,path:g.asset.processed_uri}))}});
+if(plans.length!==6)throw Error('Expected six complete outfit plans');
+process.stdout.write(JSON.stringify(plans));
