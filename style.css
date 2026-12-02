@@ -931,3 +931,5 @@ body[data-section="today"] #day-context-advice:empty{display:none}
 
 /* Use the same vector chevron geometry throughout the Today screen. */
 .day-storage-details summary .day-disclosure svg,.day-disclosure svg{display:block;width:20px;height:20px;stroke-width:1.6;flex:none}
+
+.seasonal-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 14px;padding:12px 0;border-top:1px solid var(--line,#ddd);border-bottom:1px solid var(--line,#ddd)}.seasonal-entry small,.seasonal-reference small{display:block;color:var(--muted,#777);font-size:12px;margin-top:4px}.reference-like{background:transparent;border:0;color:inherit;font-size:23px;min-width:40px;min-height:40px;cursor:pointer}.reference-like.active{color:#8e353e}.seasonal-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:100%;gap:3px}.seasonal-pieces img{width:100%;height:100%;object-fit:contain;min-height:0}.seasonal-reference{padding:10px 0;border-bottom:1px solid var(--line,#ddd)}
