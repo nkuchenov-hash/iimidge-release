@@ -322,7 +322,34 @@
               "catalog-raw-02-black-turtleneck",
               "catalog-raw-11-black-trousers",
               "catalog-raw-24-tall-black-boots"
-            ]
+            ],
+            "quality_gate": {
+              "version": 1,
+              "raw_width": 1024,
+              "raw_height": 1536,
+              "final_width": 1024,
+              "final_height": 1536,
+              "raw_alpha": true,
+              "final_alpha": true,
+              "final_format": "WEBP",
+              "visual_detail": "pass",
+              "no_upscale": true,
+              "method": "manual source and normalized asset inspection, Pillow dimensions and alpha bounds, visual check on application gray surface",
+              "raw_sha256": "eb12120f6dbdc91730250eb5fc560688aa3e8921ee08dcd6826eb7a2d9ad66cc",
+              "final_sha256": "106a1f4403d79930526a465a1d23b3627cafeea44b4de970d57946fd3ed775e5",
+              "raw_bbox": [
+                318,
+                104,
+                694,
+                1449
+              ],
+              "final_bbox": [
+                327,
+                111,
+                695,
+                1427
+              ]
+            }
           },
           "published_path": "model-looks/verified/106a1f4403d79930526a465a1.webp"
         }
@@ -648,7 +675,34 @@
               "catalog-raw-06-cream-knit",
               "catalog-raw-12-light-jeans",
               "catalog-raw-24-tall-black-boots"
-            ]
+            ],
+            "quality_gate": {
+              "version": 1,
+              "raw_width": 1024,
+              "raw_height": 1536,
+              "final_width": 1024,
+              "final_height": 1536,
+              "raw_alpha": true,
+              "final_alpha": true,
+              "final_format": "WEBP",
+              "visual_detail": "pass",
+              "no_upscale": true,
+              "method": "manual source and normalized asset inspection, Pillow dimensions and alpha bounds, visual check on application gray surface",
+              "raw_sha256": "66f590d50de72e75cf4471947a6169731b6e3135414a9b86a477022e28b880ff",
+              "final_sha256": "1b724d8eb9138a04c6b9de5cb0c165b5e5b43fa658c7cdfa9b6e09bdf1764896",
+              "raw_bbox": [
+                253,
+                19,
+                748,
+                1519
+              ],
+              "final_bbox": [
+                294,
+                107,
+                730,
+                1428
+              ]
+            }
           },
           "published_path": "model-looks/verified/1b724d8eb9138a04c6b9de5cb.webp"
         }
@@ -1014,7 +1068,34 @@
                 "catalog-raw-14-black-slipdress",
                 "catalog-raw-19-navy-blazer",
                 "catalog-raw-22-black-loafers"
-              ]
+              ],
+              "quality_gate": {
+                "version": 1,
+                "raw_width": 1024,
+                "raw_height": 1536,
+                "final_width": 1024,
+                "final_height": 1536,
+                "raw_alpha": true,
+                "final_alpha": true,
+                "final_format": "WEBP",
+                "visual_detail": "pass",
+                "no_upscale": true,
+                "method": "manual source and normalized asset inspection, Pillow dimensions and alpha bounds, visual check on application gray surface",
+                "raw_sha256": "1363994d2447ad02f34e9ba3a0e22b3d61a2876854097cfe615d019f1e94f138",
+                "final_sha256": "b28f988114451a860aca9541354279ebdfc510d9be505ab4ed91ccc3d891a9de",
+                "raw_bbox": [
+                  249,
+                  17,
+                  769,
+                  1523
+                ],
+                "final_bbox": [
+                  284,
+                  107,
+                  740,
+                  1428
+                ]
+              }
             },
             "published_path": "model-looks/verified/b28f988114451a860aca9541.webp"
           }
@@ -1339,7 +1420,7 @@
                     "name": "Светлые джинсы",
                     "asset_revision": "10c2a62d31235cc85cd29bdcc39981461416de84",
                     "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
-                    "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6b9924ab8b73a",
+                    "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6e3e5b302c15742eb6b9924ab8b73a",
                     "profile": {
                       "category": "Низ"
                     }
@@ -1460,7 +1541,34 @@
                 "catalog-raw-06-cream-knit",
                 "catalog-raw-12-light-jeans",
                 "catalog-raw-21-white-sneakers"
-              ]
+              ],
+              "quality_gate": {
+                "version": 1,
+                "raw_width": 1024,
+                "raw_height": 1536,
+                "final_width": 1024,
+                "final_height": 1536,
+                "raw_alpha": true,
+                "final_alpha": true,
+                "final_format": "WEBP",
+                "visual_detail": "pass",
+                "no_upscale": true,
+                "method": "manual source and normalized asset inspection, Pillow dimensions and alpha bounds, visual check on application gray surface",
+                "raw_sha256": "19185a88eb543a5edc209c7b2571939856de4040f22b983b091d70950041cd86",
+                "final_sha256": "d781f998be288e4ab92eecc7714a19e440bb31eec7950985d4c4846adfe13e3a",
+                "raw_bbox": [
+                  257,
+                  30,
+                  748,
+                  1507
+                ],
+                "final_bbox": [
+                  292,
+                  107,
+                  731,
+                  1428
+                ]
+              }
             },
             "published_path": "model-looks/verified/d781f998be288e4ab92eecc77.webp"
           }
@@ -1520,7 +1628,7 @@
             "name": "Светлые джинсы",
             "asset_revision": "10c2a62d31235cc85cd29bdcc39981461416de84",
             "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
-            "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6b9924ab8b73a",
+            "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6e3e5b302c15742eb6b9924ab8b73a",
             "profile": {
               "category": "Низ"
             }
