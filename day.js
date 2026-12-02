@@ -113,7 +113,12 @@ function selectHomePairs(rows,w,wardrobe,plan){
 function homeSceneForPair(pair){const preferred=daySceneChoices.get(pair.key);return preferred&&pair[preferred]?preferred:pair.outdoor?'outdoor':'indoor'}
 function homeVisiblePair(pair){const scene=homeSceneForPair(pair),p=pair[scene];return {...p,pairKey:pair.key,pair_base_ids:pair.base,pair_scene:scene,contextMatched:true,title:pair.indoor?.title||pair.outdoor?.title||'Образ',garment_ids:p.garment_ids,unavailable:false}}
 function homeSceneSwitch(pair,scene){
- return '<div class="home-scene-switch" role="group" aria-label="Версия образа">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" '+(!pair[key]?'disabled title="Нет подходящей версии"':'data-action="day-pair-scene:'+esc(encodeURIComponent(pair.key))+':'+key+'"')+'>'+label+'</button>').join('')+'</div>';
+ const paths={outdoor:'M12 22V10M8 14l4-4 4 4M5 10l7-7 7 7M3 19h18',indoor:'M3 11l9-8 9 8M5 10v11h14V10M9 21v-7h6v7'};
+ return '<div class="home-scene-switch" role="group" aria-label="Версия образа">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-label="'+label+'" aria-pressed="'+(scene===key)+'" title="'+(pair[key]?label:'Нет подходящей версии')+'" '+(!pair[key]?'disabled':'data-action="day-pair-scene:'+esc(encodeURIComponent(pair.key))+':'+key+'"')+'>'+icon(paths[key])+'</button>').join('')+'</div>';
+}
+function homeCardCounter(i){
+ if(dayPairs.length<=1)return '';
+ return '<div class="day-carousel-controls" aria-label="Переключение образов"><button type="button" data-day-step="-1" aria-label="Предыдущий образ" '+(i===0?'disabled':'')+'>'+icon('M15 18l-6-6 6-6')+'</button><span>'+(i+1)+' / '+dayPairs.length+'</span><button type="button" data-day-step="1" aria-label="Следующий образ" '+(i===dayPairs.length-1?'disabled':'')+'>'+icon('M9 18l6-6-6-6')+'</button></div>';
 }
 function homeSetPairScene(value){
  const split=value.lastIndexOf(':'),key=decodeURIComponent(value.slice(0,split)),scene=value.slice(split+1),index=dayPairs.findIndex(p=>p.key===key);
@@ -129,10 +134,9 @@ function todayOutfitSection(){
  if(fallback){homeCoverageQueue(fallback);const i=dayPairs.findIndex(p=>p.key===pairedKey(fallback.garment_ids));if(i>0)dayPairs.unshift(...dayPairs.splice(i,1));}
  if(!dayPairs.some(p=>p.key===daySelectedPairKey))daySelectedPairKey=dayPairs[0]?.key||null;
  dayVisibleLooks=dayPairs.map(homeVisiblePair);
- const controls=dayPairs.length>1?'<div class="day-carousel-controls"><button type="button" data-day-step="-1" aria-label="Предыдущий образ">'+icon('M15 18l-6-6 6-6')+'</button><span id="day-carousel-count" aria-live="polite">'+(dayCurrentIndex()+1)+' / '+dayPairs.length+'</span><button type="button" data-day-step="1" aria-label="Следующий образ">'+icon('M9 18l6-6-6-6')+'</button></div>':'';
  const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':homeCoverageMarkup(plan,w,'outdoor',fallback,missing);
  const current=dayVisibleLooks[dayCurrentIndex()];
- return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1><div class="home-heading-actions">'+controls+button('Все луки','look:library','quiet')+'</div></div>'+cards+(current?'<div class="day-outfit-details" id="day-outfit-details" data-index="'+dayCurrentIndex()+'">'+dayOutfitDescription(current,dayCurrentIndex())+'</div>':'')+'<div id="day-wardrobe-gaps">'+(current?homeCoverageMarkup(plan,w,'outdoor',null,current,false):'')+'</div></section>';
+ return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:library','quiet')+'</div>'+cards+(current?'<div class="day-outfit-details" id="day-outfit-details" data-index="'+dayCurrentIndex()+'">'+dayOutfitDescription(current,dayCurrentIndex())+'</div>':'')+'<div id="day-wardrobe-gaps">'+(current?homeCoverageMarkup(plan,w,'outdoor',null,current,false):'')+'</div></section>';
 }
 /* Home coverage: verified photo -> wearable composition -> explicit wardrobe gaps. */
 function homeWeatherKnown(w){return Number.isFinite(w?.feels_like_c??w?.temperature_c)}
@@ -264,7 +268,7 @@ function dayOutfitCard(p,i){
  const pair=dayPairs[i],r=matchingRender(p.garment_ids,p.rendered);if(!r||!pair)return '';
  const gaps=p.pair_scene==='outdoor'?homeGapAdvice(selectedPlan(),todayComfortWeather(selectedPlan()),'outdoor',p).filter(g=>!g.owned).slice(0,2):[];
  const pills=gaps.map(homeGapButton).join('');
- return '<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title)+'"></button>'+homeSceneSwitch(pair,p.pair_scene)+(pills?'<div class="home-gap-overlay">'+pills+'</div>':'')+'</div><h3 class="day-card-title">'+esc(p.title)+'</h3></article>';
+ return '<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title)+'"></button>'+homeSceneSwitch(pair,p.pair_scene)+(pills?'<div class="home-gap-overlay">'+pills+'</div>':'')+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(p.title)+'</h3>'+homeCardCounter(i)+'</div></article>';
 }
 
 function dayCurrentIndex(){return Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey))}
@@ -322,37 +326,20 @@ function updateDayCarousel(track){
  daySelectedPairKey=dayPairs[index]?.key||null;
  const box=track.closest('.home-published'),counter=box.querySelector('#day-carousel-count');
  if(counter)counter.textContent=(index+1)+' / '+cards.length;const detail=box.querySelector('#day-outfit-details');if(detail&&detail.dataset.index!==String(index)){detail.dataset.index=String(index);detail.innerHTML=dayOutfitDescription(dayVisibleLooks[index],index);dayUpdateAdvice(index)}
- const prev=box.querySelector('[data-day-step="-1"]'),next=box.querySelector('[data-day-step="1"]');
- if(prev)prev.disabled=index===0;if(next)next.disabled=index===cards.length-1;
 }
 function fitDayCarousel(restore=false){
  const track=dayCarouselTrack();if(!track||!dayMobile())return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
- const trackWidth=track.clientWidth;
- const maxWidth=trackWidth;
- const nav=document.getElementById('nav'),fold=nav?.getBoundingClientRect().top||window.innerHeight;
- const top=track.getBoundingClientRect().top+window.scrollY;
- // Mobile layout contract: image + actual caption + bottom breathing room fit together.
- const clearance=parseFloat(getComputedStyle(track).getPropertyValue('--day-nav-clearance'));
- const bottomGap=Number.isFinite(clearance)?Math.max(0,clearance):4;
- const room=fold-top;
- track.style.setProperty('--day-track-width',trackWidth+'px');
- let width=Math.max(1,Math.floor(maxWidth));
+ const width=track.clientWidth,nav=document.getElementById('nav'),fold=nav?.getBoundingClientRect().top||window.innerHeight;
+ const top=track.getBoundingClientRect().top+window.scrollY,room=fold-top;
+ const clearance=parseFloat(getComputedStyle(track).getPropertyValue('--day-nav-clearance')),bottomGap=Number.isFinite(clearance)?Math.max(0,clearance):4;
+ track.style.setProperty('--day-track-width',width+'px');
  track.style.setProperty('--day-card-width',width+'px');
- // Keep the native 2:3 ratio and measure wrapped titles, not an assumed line height.
- if(room>=260){
-  for(let pass=0;pass<4;pass++){
-   const titleHeight=Math.max(0,...cards.map(c=>c.querySelector('.day-card-title')?.getBoundingClientRect().height||0));
-   const next=Math.max(1,Math.floor(Math.min(width,(room-titleHeight-bottomGap)*2/3)));
-   if(next===width)break;
-   width=next;track.style.setProperty('--day-card-width',width+'px');
-  }
- }
- track.classList.toggle('has-next-preview',cards.length>1);
- if(restore){
- const index=Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey));
- track.scrollTo({left:daySnapOffset(track,cards,index),behavior:'instant'});
- }
+ const captionHeight=Math.max(0,...cards.map(c=>(c.querySelector('.day-card-caption')||c.querySelector('.day-card-title'))?.getBoundingClientRect().height||0));
+ const photoHeight=room>=260?Math.max(1,Math.floor(Math.min(width*1.5,room-captionHeight-bottomGap))):Math.floor(width*1.5);
+ track.style.setProperty('--day-photo-height',photoHeight+'px');
+ track.classList.remove('has-next-preview');
+ if(restore){const index=Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey));track.scrollTo({left:daySnapOffset(track,cards,index),behavior:'instant'})}
  updateDayCarousel(track);
 }
 function scheduleDayCarousel(restore=true){cancelAnimationFrame(dayCarouselFrame);dayCarouselFrame=requestAnimationFrame(()=>fitDayCarousel(restore))}
