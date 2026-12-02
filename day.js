@@ -9,7 +9,7 @@ function planPrompt(plan){return plan?[plan.title,plan.kind,plan.place,plan.time
 function readyLook(p){return p&&p.garment_ids?.length&&p.garment_ids.every(id=>getBy('garments',id)?.availability==='available'&&catalogUsable(getBy('garments',id)))}
 function daySignature(){return JSON.stringify([selectedPlan(),weatherAt(selectedPlan()),state.garments.map(g=>[g.id,g.availability,g.favorite,g.profile]),state.preferences.preferred_styles])}
 function localDayLooks(){
- const plan=selectedPlan(),sig=daySignature();
+ const plan=selectedPlan(),sig=daySignature();if(sig===dayKey)return;
  dayKey=sig;dayLooks=[];const curated=demoModelOptions(plan,weatherAt(plan));const variants=ruleVariants(planPrompt(plan),weatherAt(plan));dayLooks=[...curated,...variants.filter(p=>!curated.some(x=>outfitKey(x.garment_ids)===outfitKey(p.garment_ids)))].slice(0,3);
 }
 async function refreshDayLooks(){dayKey='';localDayLooks();render()}

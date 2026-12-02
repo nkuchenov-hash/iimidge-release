@@ -459,9 +459,9 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const slot=c==="верх"?"top":c==="низ"?"bottom":c.includes("платье")?"dress":c==="обувь"?"shoe":c==="верхняя одежда"?"outer":c==="сумка"?"bag":c.startsWith("аксессуар")?"access":"other";
  const family=/черн|black|графит/.test(h)?"black":/бел|молоч|крем|white/.test(h)?"light":/беж|кэмел|корич|brown|camel|taupe/.test(h)?"earth":/сер|gray|grey/.test(h)?"grey":/син|голуб|blue|navy/.test(h)?"blue":/хаки|олив|зелен|green/.test(h)?"green":/крас|борд|red/.test(h)?"red":"unknown";
  const f=/блейзер|жакет|блуз|лофер|платье-комбинац|тренч|пальто|широкие брюки/.test(k)?4:/худи|свитшот|кед|брюки на завяз|пуховик|парка|рюкзак|бейсбол/.test(k)?1:/рубаш|ботильон|сапог|водолаз|юбк|кардиган/.test(k)?3:Number(a.formality)||2;
- const knit=/кардиган|свитер|водолаз|бини|шарф|вареж/.test(k), volume=explicit.volume||(/широк|oversize|оверсайз|свитшот|худи|пуховик/.test(k)?"relaxed":/прямые|водолаз|футболк/.test(k)?"regular":"unknown");
- const surface=explicit.surface|| (knit?"knit":/деним|джинс/.test(k)?"denim":/кожан|ботильон|лофер|сапог/.test(k)?"leather-like":/платье-комбинац/.test(k)?"smooth":"unknown");
- return {g,a,k,slot,f,family,volume,surface,knit,pattern:explicit.pattern||(/полоск/.test(k)?"stripe":/клетк/.test(k)?"check":/принт|узор/.test(k)?"print":"unknown"),warm:/свитер|водолаз|свитшот|худи|кардиган|пуховик|парк|пальто|сапог|ботильон|ботин/.test(k),winter:/пуховик|парка/.test(k),blazer:/блейзер|жакет/.test(k),cardigan:/кардиган/.test(k)};
+ const knit=/кардиган|свитер|водолаз|бини|шарф|вареж/.test(k), volume=(explicit.volume&&explicit.volume!=='unknown'?explicit.volume:null)||(/широк|oversize|оверсайз|свитшот|худи|пуховик/.test(k)?"relaxed":/прямые|водолаз|футболк/.test(k)?"regular":"unknown");
+ const surface=(explicit.surface&&explicit.surface!=='unknown'?explicit.surface:null)|| (knit?"knit":/деним|джинс/.test(k)?"denim":/кожан|ботильон|лофер|сапог/.test(k)?"leather-like":/платье-комбинац/.test(k)?"smooth":"unknown");
+ return {g,a,k,slot,f,family,volume,surface,knit,pattern:(explicit.pattern&&explicit.pattern!=='unknown'?explicit.pattern:null)||(/полоск/.test(k)?"stripe":/клетк/.test(k)?"check":/принт|узор/.test(k)?"print":"unknown"),warm:explicit.warmth&&explicit.warmth!=='unknown'?['warm','insulated'].includes(explicit.warmth):/свитер|водолаз|свитшот|худи|кардиган|пуховик|парк|пальто|сапог|ботильон|ботин/.test(k),winter:/пуховик|парка/.test(k),blazer:/блейзер|жакет/.test(k),cardigan:/кардиган/.test(k)};
  });
  if([...locked].some(id=>!list.some(x=>x.g.id===id)))return [];
  const slot=s=>list.filter(x=>x.slot===s), tops=slot("top"),bottoms=slot("bottom"),dresses=slot("dress"),shoes=slot("shoe"),outers=slot("outer"),bags=slot("bag"),acc=slot("access"), neutral=new Set(["black","light","earth","grey"]);
@@ -481,7 +481,7 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const color=weights.color*((pairs?sum/pairs:0)-Math.max(0,families.size-3)*.35);
  const formality=weights.formality*(1-core.reduce((n,x)=>n+Math.abs(x.f-target),0)/Math.max(1,core.length)/3);
  const shape=balanced?weights.shape*.5:0,texture=textures.size>=2?weights.texture:0,pattern=pat.length>1?-weights.pattern:pat.length===1?.2:0,layer=core.length>=4&&core.some(x=>x.slot==="outer"||x.cardigan)?weights.layer*.5:0;
- let weather=0;if(outdoor){for(const x of core){if(t<5&&x.slot==="top"&&!x.warm)weather-=1;if(t<=0&&x.slot==="shoe"&&!x.warm)weather-=2;if(t>=22&&x.warm)weather-=1;if(w.raining&&["shoe","outer"].includes(x.slot)&&!x.a.rain_suitable)weather-=1;if(w.wind_kph>25&&x.slot==="outer"&&x.a.wind_suitable===false)weather-=1}}weather-=missing.length*weights.weather;
+ let weather=0;if(outdoor){for(const x of core){if(x.a.temperature_confirmed&&x.a.temperature_range&&(t<x.a.temperature_range.min_c||t>x.a.temperature_range.max_c))weather-=weights.weather;if(t<5&&x.slot==="top"&&!x.warm)weather-=1;if(t<=0&&x.slot==="shoe"&&!x.warm)weather-=2;if(t>=22&&x.warm)weather-=1;if(w.raining&&["shoe","outer"].includes(x.slot)&&!x.a.rain_suitable)weather-=1;if(w.wind_kph>25&&x.slot==="outer"&&x.a.wind_suitable===false)weather-=1}}weather-=missing.length*weights.weather;
  const preference=items.reduce((n,x)=>n+(x.g.favorite?.12:0)+((x.a.style_tags||[]).some(z=>knownPrefs.includes(norm(z)))?.12:0)+Math.min(.08,(x.g.days_idle||0)*.004),0)*weights.preference;
  const trend=Math.min(weights.trend,trend_ids.length*.22),special=title==="Цветовой акцент"?(accents.length===1?1.3:-1):title==="Тональная палитра"?(families.size<=2?1:-.7):title==="Фактурный casual"?textures.size*.15:title==="Многослойный город"?(core.length>=4?1:-.8):0;
  const score={color,formality,shape,texture,pattern,layer,weather,preference,trend,special,feedback:fav.has(key(items))?1.5:0};
@@ -493,7 +493,7 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  for(const d of dresses)for(const sh of shoes)base.push([d,sh]);
  const candidates=new Map(),add=(items,title,target)=>{if(items.length>8||new Set(items.map(x=>x.g.id)).size!==items.length||[...locked].some(id=>!items.some(x=>x.g.id===id)))return;const k=key(items);if(reject.has(k))return;const v=assess(items,title,target);const modeKey=title+'|'+k;const old=candidates.get(modeKey);if(!old||v.score>old.v.score)candidates.set(modeKey,{items,title,target,v,k})};
  for(const [title,target] of modes){
- const ordered=base.map(items=>({items,s:assess(items,title,target).score})).sort((a,b)=>b.s-a.s);
+ const requiredBase=[...locked].filter(id=>list.some(g=>g.g.id===id&&['top','bottom','dress','shoe'].includes(g.slot)&&!g.cardigan));const ordered=base.filter(items=>requiredBase.every(id=>items.some(g=>g.g.id===id))).map(items=>({items,s:assess(items,title,target).score})).sort((a,b)=>b.s-a.s);
  const beam=ordered.slice(0,Math.max(300,Math.min(1500,(options.limit||24)*25)));
  for(const {items} of beam){
  const over=climate==="hot"?[]:outers.filter(x=>climate==="cold"?x.winter:climate==="cool"?!x.blazer:climate==="unknown"?!x.winter:true);
@@ -503,10 +503,10 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  for(const v of variants){
  let full=[...v];
  const best=arr=>arr.filter(x=>!full.includes(x)).map(x=>({x,s:full.reduce((n,y)=>n+pair(x,y),0)/full.length-Math.abs(x.f-target)*.16})).sort((a,b)=>b.s-a.s)[0];
- const bag=best(bags.filter(x=>target<3.3||x.f>=2));if(bag&&bag.s>.3)full.push(bag.x);
+ const lockedBag=bags.find(x=>locked.has(x.g.id));const bag=lockedBag?{x:lockedBag,s:1}:best(bags.filter(x=>target<3.3||x.f>=2));if(bag&&bag.s>.3)full.push(bag.x);
  if(outdoor&&t<8)for(const re of [/шапка|бини/,/шарф/,/перчат|вареж/]){const e=best(acc.filter(x=>re.test(x.k)));if(e&&e.s>.05&&full.length<8)full.push(e.x)}
  // Include both accessorized and plain plans when useful; diversity removes cosmetic-only differences.
- add(full,title,target);if(full.length!==v.length)add(v,title,target);
+ add(full,title,target);if(full.length!==v.length)add(v,title,target);for(const extra of acc.filter(x=>locked.has(x.g.id)&&!full.includes(x)))if(full.length<8)add([...full,extra],title,target);
  }
  }
  }
