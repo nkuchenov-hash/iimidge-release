@@ -24,9 +24,7 @@ function dayHome(){
  const forecast=fc?Math.round(fc.min)+'° / '+Math.round(fc.max)+'°':w?'Сейчас':'Укажите город';
  const dateLabel=new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',weekday:'long'}).format(new Date());
  return '<div class="day-top"><div><div class="day-date">'+esc(dateLabel)+'</div><h1>Что наденем сегодня?</h1></div><button class="day-weather" data-action="day-weather"><strong>'+esc(temp)+'</strong><span>'+esc(city)+'</span><small>'+esc(forecast)+'</small></button></div>'+
- publishedHome()+
- '<section class="day-section day-recs"><div class="section-title"><div><h2>'+esc(plan?'Для '+(plan.kind==='Семинар'?'семинара':plan.kind==='Прогулка'?'прогулки':plan.title.toLowerCase()):'Образы на сегодня')+'</h2><p class="muted">'+(dayBusy?'Подбираем…':dayLooks.some(p=>p.source==='ai')?'Рекомендации стилиста':dayLooks.some(p=>p.source==='demo-editorial'||p.garment_ids.some(id=>catalogDemo(getBy('garments',id))))?'Демонстрационные образы':'Подбор по правилам · без ИИ')+'</p></div>'+button('Обновить ↻','day-refresh','quiet')+'</div>'+
- (dayLooks.length?dayRenderCards():empty('Добавьте вещи','Для подбора нужен гардероб.',button('Добавить','garment:new','primary')))+ '</section>'+
+ todayOutfitSection()+
  '<section class="day-section home-plans"><div class="section-title"><h2>Планы на день</h2>'+button('+ Добавить','day-plan:new','quiet')+'</div><div class="day-plans">'+(plans.length?plans.map(p=>'<button class="day-plan '+(p.id===plan?.id?'active':'')+'" data-action="day-select:'+esc(p.id)+'"><span>'+esc(p.time||'В течение дня')+'</span><strong>'+esc(p.title)+'</strong><small>'+esc(p.place||p.kind)+'</small></button>').join(''):'<button class="day-plan home-plan-empty" data-action="day-plan:new"><strong>Добавить событие</strong></button>')+'</div>'+(plan?'<div class="plan-detail"><span>'+esc(w?'На '+(plan.time||'сегодня')+': '+Math.round(w.feels_like_c??w.temperature_c)+'° ощущается':'Прогноз не загружен')+'</span>'+button('Изменить','day-plan:'+plan.id,'quiet')+'</div>':'')+'</section>'+
  '<section class="day-section stylist-entry"><div><h2>Персональный стилист</h2><p>Спросите, что надеть, или уточните образ под свои планы.</p></div><form id="day-ask"><input name="message" aria-label="Вопрос стилисту" placeholder="Например, что надеть на семинар?" required><button type="submit" aria-label="Отправить">↑</button></form></section>'+
  '<div class="section recent"><div class="section-title"><h2>Мой гардероб</h2>'+button('Все вещи →','nav:wardrobe','quiet')+'</div><div class="grid">'+state.garments.slice(0,4).map(garmentCard).join('')+'</div></div>';
@@ -52,3 +50,31 @@ async function initDay(){if(local){state.day_plans=state.day_plans||[]}else{stat
 async function restoreDayWeather(){const city=state.profile.home_city;if(!city||(!demo&&!state.preferences.use_weather))return;const cached=state.weather_cache;if(cached?.city===city&&Date.now()-cached.savedAt<30*60*1000&&cached.forecast?.date===date()){dayForecast=cached.forecast;weather=dayForecast.current;dayKey='';render();return}try{await fetchDayWeather(city,true)}catch{/* No fabricated weather, no blocking startup. */}}
 
 function dayRenderCards(){dayLooks.forEach(p=>requestOutfitRender(p));const shown=new Set(publishedLookOptions().map(p=>outfitKey(p.garment_ids)));const ready=dayLooks.map((p,i)=>shown.has(outfitKey(p.garment_ids))?'':readyOutfitCard(p,'day-open:'+i)).filter(Boolean),drafts=dayLooks.map((p,i)=>matchingRender(p.garment_ids,p.rendered)?'':draftOutfitRow(p,'day-open:'+i)).filter(Boolean);return (ready.length?'<div class="ready-look-grid">'+ready.join('')+'</div>':'<p class="note">'+(shown.size?'Готовые образы выше. Отдельная визуализация под планы и погоду пока недоступна.':'Нет проверенных визуализаций для сегодняшних планов.')+'</p>')+(drafts.length?'<details class="style-drafts"><summary>Черновики · '+drafts.length+'</summary>'+drafts.join('')+'</details>':'')}
+
+let dayScene=null,dayVisibleLooks=[];
+function dayOutfitCandidates(){
+ const w=weatherAt(selectedPlan()),cold=w&&Number(w.feels_like_c??w.temperature_c)<=15;
+ const all=[...dayLooks,...publishedLookOptions()].filter(p=>p.complete!==false&&renderEligible(p.garment_ids));
+ const outer=state.garments.filter(g=>g.availability==='available'&&catalogUsable(g)&&g.profile.category==='Верхняя одежда');
+ const hasOuter=p=>p.garment_ids.some(id=>getBy('garments',id)?.profile?.category==='Верхняя одежда');
+ const dedup=rows=>[...new Map(rows.map(p=>[outfitKey(p.garment_ids),p])).values()];
+ const indoors=dedup(all.filter(p=>!hasOuter(p)));
+ const warmOuter=outer.filter(g=>!cold||/пуховик|парка|пальто|дубл[её]н|зимн|утепл/i.test(g.profile.subtype+' '+g.name));
+ const outside=all.filter(p=>hasOuter(p)&&(!cold||p.garment_ids.some(id=>warmOuter.some(g=>g.id===id))));
+ if(!cold&&w)outside.push(...indoors);
+ if(cold&&warmOuter.length){for(const base of indoors.filter(p=>p.garment_ids.length<8&&p.garment_ids.some(id=>/брюк|джинс/i.test(getBy('garments',id)?.profile?.subtype||''))).slice(0,3)){
+ const coat=warmOuter[0],ids=[...base.garment_ids,coat.id];outside.push({title:base.title,note:base.note,garment_ids:ids,complete:true,source:'day-layered'});
+ }}
+ return {indoor:indoors,outdoor:dedup(outside)};
+}
+function todayOutfitSection(){
+ const options=dayOutfitCandidates();
+ const ready=rows=>rows.filter(p=>matchingRender(p.garment_ids,p.rendered));
+ const indoor=ready(options.indoor),outdoor=ready(options.outdoor);
+ const scene=dayScene||(outdoor.length?'outdoor':'indoor');
+ const candidates=options[scene];candidates.slice(0,3).forEach(p=>requestOutfitRender(p));
+ dayVisibleLooks=scene==='outdoor'?outdoor:indoor;
+ const tabs='<div class="day-scene-tabs" role="group" aria-label="Образы на сегодня">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" data-action="day-scene:'+key+'">'+label+'</button>').join('')+'</div>';
+ const cards=dayVisibleLooks.length?'<div class="ready-look-grid">'+dayVisibleLooks.map((p,i)=>readyOutfitCard(p,'day-scene-open:'+i)).join('')+'</div>':'<div class="day-scene-empty">'+(dayBusy?'Подбираем образ…':candidates.length&&autoRenderAvailable()?'Готовим образы…':'Пока нет готовых образов')+'</div>';
+ return '<section class="day-section home-published"><div class="section-title"><h2>Готовые образы на сегодня</h2>'+button('Все луки','look:builder','quiet')+'</div>'+tabs+cards+'</section>';
+}
