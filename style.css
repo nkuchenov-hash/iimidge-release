@@ -321,3 +321,19 @@ body[data-section="today"] .day-weather{gap:6px;max-width:66%;min-height:36px;fo
 
 /* Collection-first look navigation */
 .look-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}.look-top>*:first-child{flex:1;min-width:0}.look-top>button{flex:none;min-width:42px;font-size:22px;padding:4px 12px}.look-toolbar{display:flex;align-items:center;gap:8px;margin:10px 0 16px}.look-toolbar input{flex:1;min-width:0}.collection-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.collection-look{min-width:0}.collection-image{display:flex;width:100%;aspect-ratio:3/4;align-items:center;justify-content:center;overflow:hidden;padding:0;border:0;background:#eee;color:#555}.collection-image img{width:100%;height:100%;object-fit:contain;display:block}.collection-caption{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:7px 0}.collection-caption button{border:0;background:none;color:inherit;padding:0;min-height:0;text-align:left;font-size:inherit}.collection-caption small{font-size:12px;color:#777}.look-extra{margin-top:24px;color:inherit}.look-characteristics{margin:14px 0}.look-characteristics>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:8px 0;border-bottom:1px solid #ddd;font-size:13px}.look-characteristics>div span:first-child{color:#777}.look-characteristics>div span:last-child{text-align:right;overflow-wrap:anywhere}@media(min-width:850px){.collection-gallery{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px 16px}}
+/* Compact look-library navigation and a unified photo gallery. */
+body[data-section="looks"] .look-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px;border-bottom:1px solid var(--line);position:sticky;top:60px;background:#fff;z-index:4}
+body[data-section="looks"] .look-top .tabs{position:static;flex:0 1 auto;display:flex;justify-content:flex-start;gap:20px;min-width:0;margin:0;padding:0;border:0;overflow:visible}
+body[data-section="looks"] .look-top .tabs button{flex:0 0 auto;min-height:44px;padding:8px 0;white-space:nowrap;font-size:14px}
+.look-icons{display:flex;align-items:center;gap:3px;flex-shrink:0;margin-left:auto}
+.look-icons .look-icon{display:grid;place-items:center;width:34px;height:36px;min-height:36px;min-width:34px;padding:0;border:0;background:rgba(125,125,125,.09);color:var(--ink);border-radius:0}
+.look-icons .look-icon.active{background:rgba(125,125,125,.23)}.look-icon svg{width:18px;height:18px}
+.look-search-row{padding:0 0 10px}.look-search-row input{width:100%;min-height:40px}
+.collection-pieces{display:grid;width:100%;height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:3px;padding:7px;overflow:hidden}
+.collection-pieces img{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.collection-pieces.large{height:auto;aspect-ratio:3/4;background:var(--paper)}
+.collection-image.reference-image img{object-fit:cover}.reference-full{object-fit:contain;max-height:70vh}
+.collection-caption{padding:5px 0 0;line-height:1.3}.collection-caption small:empty{display:none}
+.reference-gallery .collection-caption{font-size:13px;color:var(--muted)}
+@media(max-width:600px){body[data-section="looks"] .look-top .tabs{gap:16px}body[data-section="looks"] .look-top .tabs button{font-size:13px}.look-icons .look-icon{width:31px;min-width:31px;height:34px;min-height:34px}.look-icons{gap:3px}.collection-gallery{gap:12px 4px;margin:0 -14px}.collection-caption{padding:5px 8px}.look-extra{margin-top:14px}}
+@media(max-width:350px){body[data-section="looks"] .look-top .tabs{gap:10px}.look-icons .look-icon{width:28px;min-width:28px}}
