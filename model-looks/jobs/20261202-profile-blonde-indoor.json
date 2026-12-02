@@ -423,7 +423,33 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "specified",
+      "attempts": [
+        {
+          "generation_id": "371ed394-8e9c-4765-b84a-910583be6a5d",
+          "status": "rejected",
+          "reason_codes": [
+            "model_identity_mismatch",
+            "reference_transport_unconfirmed"
+          ],
+          "composition": {
+            "single_person": "pass",
+            "single_view": "pass",
+            "single_outfit": "pass",
+            "full_body": "pass",
+            "no_collage": "pass",
+            "no_unselected_items": "pass"
+          },
+          "raw_image": {
+            "width": 1024,
+            "height": 1536,
+            "mode": "RGBA",
+            "alpha_min": 0,
+            "alpha_max": 254
+          },
+          "review": "Visual comparison with current profile reference shows a different face; the generator's actual receipt of repository image bytes is not confirmed. No publication."
+        }
+      ]
     },
     {
       "id": "Городская классика-indoor",
