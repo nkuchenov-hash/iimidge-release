@@ -103,5 +103,14 @@
         "reference_sample_height": 144
       }
     }
+  },
+  "model_appearance": {
+    "reference": "selected_profile_photo",
+    "acceptance": "overall_resemblance",
+    "exact_facial_identity_required": false,
+    "allow": "Minor differences in facial features, expression and hair arrangement are not a standalone rejection reason.",
+    "preserve": "Overall appearance, selected model gender, hair color and general silhouette. Aim to reproduce the selected profile model.",
+    "pair_requirement": "Keep paired indoor/outdoor variants visually consistent; no change to the selected base garments.",
+    "garment_identity_unchanged": true
   }
 }

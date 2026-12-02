@@ -282,7 +282,19 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "specified",
+      "attempts": [
+        {
+          "generation_id": "16d8a1c2-b275-4989-83f3-d7af74057900",
+          "status": "rejected",
+          "reason_codes": [
+            "collage",
+            "multiple_outfits",
+            "incorrect_composition"
+          ],
+          "note": "Raw 2x5 collage. Do not crop or publish."
+        }
+      ]
     },
     {
       "id": "Повседневный casual-indoor",
@@ -447,7 +459,13 @@
             "alpha_min": 0,
             "alpha_max": 254
           },
-          "review": "Visual comparison with current profile reference shows a different face; the generator's actual receipt of repository image bytes is not confirmed. No publication."
+          "review": "Visual comparison with current profile reference shows a different face; the generator's actual receipt of repository image bytes is not confirmed. No publication.",
+          "reassessment": {
+            "model_appearance": "pass_overall_resemblance",
+            "face_difference_is_not_blocking": true,
+            "status": "pending_remaining_checks_and_asset_import",
+            "note": "Owner revised model appearance criterion on 2026-12-02. Exact face match is not required. Garment identity, clean alpha, provenance and asset import still require completion."
+          }
         }
       ]
     },
