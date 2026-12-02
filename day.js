@@ -12,11 +12,7 @@ function localDayLooks(){
  const plan=selectedPlan(),sig=daySignature();if(sig===dayKey)return;
  dayKey=sig;dayLooks=[];const curated=demoModelOptions(plan,weatherAt(plan));const variants=ruleVariants(planPrompt(plan),weatherAt(plan));dayLooks=[...curated,...variants.filter(p=>!curated.some(x=>outfitKey(x.garment_ids)===outfitKey(p.garment_ids)))].slice(0,3);
 }
-async function refreshDayLooks(){
- const plan=selectedPlan(),sig=daySignature();
- if(local||!(state.capabilities.text_configured||state.capabilities.ai_configured)){dayKey='';localDayLooks();render();return}
- dayBusy=true;render();try{const result=await api('/outfits/recommendations','POST',{prompt:planPrompt(plan),weather:weatherAt(plan),locked_ids:[],excluded_ids:[]},120000);if(daySignature()===sig){dayLooks=result.filter(readyLook).map(p=>({...p,source:'ai'}));dayKey=sig}}finally{dayBusy=false;render()}
-}
+async function refreshDayLooks(){dayKey='';localDayLooks();render()}
 function thumbnailLook(p){const r=matchingRender(p.garment_ids,p.rendered);return r?'<img class="look-photo" src="'+esc(r.image_uri)+'" alt="Визуализация образа">':''}
 function dayHome(){
  const plans=plansToday(),plan=selectedPlan();if(!dayBusy&&(!dayLooks.length||daySignature()!==dayKey))localDayLooks();

@@ -1,0 +1,446 @@
+{
+  "version": "2.0.0",
+  "updated": "2026-12-02",
+  "status": "editorial heuristics; not validated by professional panel",
+  "sources": {
+    "fit": "https://fashionhistory.fitnyc.edu/dictionary/",
+    "formality": "https://www.permanentstyle.com/2017/05/seven-levels-of-formality.html",
+    "vogue": "https://www.vogue.com/article/fall-winter-2026-fashion-trends",
+    "elle": "https://www.elle.com/fashion/shopping/a70408855/how-to-layering-clothes-tips/",
+    "gq": "https://www.gq.com/story/ultimate-wardrobe-fall-winter-2026-edition",
+    "bazaar": "https://www.harpersbazaar.com/fashion/fashion-week/a70735627/fall-2026-runway-trends/"
+  },
+  "rules": [
+    {
+      "id": "color.01",
+      "domain": "color",
+      "text": "Цветовая температура и насыщенность оцениваются отдельно; название цвета не гарантирует точное совпадение.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "color.02",
+      "domain": "color",
+      "text": "Монохром: вариации светлоты и фактуры вместо обязательного точного совпадения.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "color.03",
+      "domain": "color",
+      "text": "Родственные цвета создают плавный переход; контраст допустим, если поддержан нейтральной основой или повтором.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "color.04",
+      "domain": "color",
+      "text": "Не вводить абсолютные запреты на чёрный с коричневым или синим.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "color.05",
+      "domain": "color",
+      "text": "Учитывать распределение цвета по площади, а не только число оттенков.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "shape.01",
+      "domain": "shape",
+      "text": "Баланс объёма верха и низа, длины слоёв и визуального веса обуви.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "shape.02",
+      "domain": "shape",
+      "text": "Широкий верх и широкий низ допустимы при намеренном силуэте; не объявлять это ошибкой без примерки.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "shape.03",
+      "domain": "shape",
+      "text": "Сравнивать длину жакета с линией талии и подолом, учитывая фактическую посадку.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "shape.04",
+      "domain": "shape",
+      "text": "Не делать вывод о типе фигуры по имени, полу или одной фотографии.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "texture.01",
+      "domain": "texture",
+      "text": "Контраст гладкого и рельефного, матового и блестящего может создать глубину.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "texture.02",
+      "domain": "texture",
+      "text": "Не выдавать визуально похожую поверхность за подтверждённый состав ткани.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "texture.03",
+      "domain": "texture",
+      "text": "Сохранять физическую совместимость толщины слоёв и свободу движения.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "formality.01",
+      "domain": "formality",
+      "text": "Различать спортивный, повседневный, smart casual, деловой и вечерний контекст.",
+      "kind": "heuristic",
+      "source_ids": [
+        "formality"
+      ]
+    },
+    {
+      "id": "formality.02",
+      "domain": "formality",
+      "text": "Формальность определяется всем комплектом, в особенности обувью и верхним слоем.",
+      "kind": "heuristic",
+      "source_ids": [
+        "formality"
+      ]
+    },
+    {
+      "id": "formality.03",
+      "domain": "formality",
+      "text": "Смешивать формальность намеренно, но не подменять строгий дресс-код.",
+      "kind": "heuristic",
+      "source_ids": [
+        "formality"
+      ]
+    },
+    {
+      "id": "formality.04",
+      "domain": "formality",
+      "text": "Black tie, white tie и униформу проверять отдельно; не заявлять соответствие без подтверждения.",
+      "kind": "heuristic",
+      "source_ids": [
+        "formality"
+      ]
+    },
+    {
+      "id": "layer.01",
+      "domain": "layer",
+      "text": "Слой у тела, промежуточный и внешний слой должны иметь естественный порядок.",
+      "kind": "heuristic",
+      "source_ids": [
+        "vogue",
+        "elle",
+        "gq"
+      ]
+    },
+    {
+      "id": "layer.02",
+      "domain": "layer",
+      "text": "Открытый кардиган требует базового верха; не добавлять невидимую вещь ради количества.",
+      "kind": "heuristic",
+      "source_ids": [
+        "vogue",
+        "elle",
+        "gq"
+      ]
+    },
+    {
+      "id": "layer.03",
+      "domain": "layer",
+      "text": "Верхняя одежда должна вмещать предыдущие слои; неизвестную посадку отмечать.",
+      "kind": "heuristic",
+      "source_ids": [
+        "vogue",
+        "elle",
+        "gq"
+      ]
+    },
+    {
+      "id": "layer.04",
+      "domain": "layer",
+      "text": "Учитывать помещение, улицу, температуру, ветер и осадки; отделять теплоизоляцию от эстетики.",
+      "kind": "heuristic",
+      "source_ids": [
+        "vogue",
+        "elle",
+        "gq"
+      ]
+    },
+    {
+      "id": "pattern.01",
+      "domain": "pattern",
+      "text": "Один доминирующий рисунок проще сочетать; два допустимы при различии масштаба и общей палитре.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "pattern.02",
+      "domain": "pattern",
+      "text": "Не выводить наличие принта только из цвета.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "pattern.03",
+      "domain": "pattern",
+      "text": "Сохранять направление, масштаб и расположение рисунка при визуализации.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "accessory.01",
+      "domain": "accessory",
+      "text": "Сумка, обувь и аксессуары должны поддерживать назначение образа.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "accessory.02",
+      "domain": "accessory",
+      "text": "Не требовать совпадения металла или кожи во всех деталях.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "accessory.03",
+      "domain": "accessory",
+      "text": "Не добавлять ремень, украшения, очки и сумку, отсутствующие в выбранном комплекте.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "capsule.01",
+      "domain": "capsule",
+      "text": "Сначала использовать имеющиеся вещи и различать необходимый пробел от необязательного дополнения.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "capsule.02",
+      "domain": "capsule",
+      "text": "Пользу покупки измерять числом новых допустимых сочетаний на одинаковых условиях.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "capsule.03",
+      "domain": "capsule",
+      "text": "Различать дубли и вариации одного образа; не увеличивать число луков заменой одной мелочи.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "personal.01",
+      "domain": "personal",
+      "text": "Приоритет явных предпочтений, запретов, комфорта и контекста пользователя.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "personal.02",
+      "domain": "personal",
+      "text": "Избранное и история носки — слабые сигналы, а не запреты.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "personal.03",
+      "domain": "personal",
+      "text": "Оценки конкретных образов хранить отдельно от оценок вещей; не переносить неприязнь к одному образу на все его вещи.",
+      "kind": "heuristic",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "trend.01",
+      "domain": "trend",
+      "text": "Тренд — сезонное наблюдение, не универсальный закон.",
+      "kind": "heuristic",
+      "source_ids": [
+        "vogue",
+        "elle",
+        "gq"
+      ]
+    },
+    {
+      "id": "trend.02",
+      "domain": "trend",
+      "text": "Отделять редакционное свидетельство от маркетинговой статьи и простого совпадения слов в заголовке.",
+      "kind": "heuristic",
+      "source_ids": [
+        "vogue",
+        "elle",
+        "gq"
+      ]
+    },
+    {
+      "id": "trend.03",
+      "domain": "trend",
+      "text": "Сопоставлять сезон, дату, несколько независимых издателей и применимость к гардеробу.",
+      "kind": "heuristic",
+      "source_ids": [
+        "vogue",
+        "elle",
+        "gq"
+      ]
+    },
+    {
+      "id": "trend.04",
+      "domain": "trend",
+      "text": "Тренд не может отменять ограничения погоды, посадки и дресс-кода.",
+      "kind": "heuristic",
+      "source_ids": [
+        "vogue",
+        "elle",
+        "gq"
+      ]
+    },
+    {
+      "id": "identity.01",
+      "domain": "identity",
+      "text": "Использовать только проверенные доступные вещи; фиксировать версии исходных фотографий.",
+      "kind": "gate",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "identity.02",
+      "domain": "identity",
+      "text": "Проверять состав, цвет, силуэт, принты, характерные швы и фурнитуру каждого предмета.",
+      "kind": "gate",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "identity.03",
+      "domain": "identity",
+      "text": "Рендер: один человек в полный рост, без коллажа, надписей и незаявленных предметов.",
+      "kind": "gate",
+      "source_ids": [
+        "fit"
+      ]
+    },
+    {
+      "id": "identity.04",
+      "domain": "identity",
+      "text": "Отличать визуальную интерпретацию от точного измерения посадки; публиковать только после проверки.",
+      "kind": "gate",
+      "source_ids": [
+        "fit"
+      ]
+    }
+  ],
+  "labels": {
+    "color": "Цвет и палитра",
+    "shape": "Силуэт и пропорции",
+    "texture": "Материалы и фактуры",
+    "formality": "Формальность и повод",
+    "layer": "Слои и климат",
+    "pattern": "Принты",
+    "accessory": "Аксессуары",
+    "capsule": "Капсула и покупки",
+    "personal": "Персонализация",
+    "trend": "Тренды",
+    "identity": "Достоверность и визуализация"
+  },
+  "weights": {
+    "color": 3,
+    "formality": 2.4,
+    "shape": 1.2,
+    "texture": 0.65,
+    "pattern": 0.8,
+    "layer": 0.8,
+    "weather": 3.5,
+    "preference": 0.6,
+    "trend": 0.45
+  },
+  "trend_seeds": [
+    {
+      "id": "fw26-layering",
+      "title": "Осмысленная многослойность",
+      "season": "2026-FW",
+      "reviewed_at": "2026-12-02",
+      "expires_at": "2027-03-01",
+      "status": "editorial-reviewed",
+      "sources": [
+        "https://www.vogue.com/article/fall-winter-2026-fashion-trends",
+        "https://www.elle.com/fashion/shopping/a70408855/how-to-layering-clothes-tips/",
+        "https://www.gq.com/story/ultimate-wardrobe-fall-winter-2026-edition"
+      ],
+      "rule": "layering",
+      "note": "Сочетание трикотажа и базовых слоёв; использовать только при подходящей посадке и погоде."
+    },
+    {
+      "id": "fw26-tonal-light",
+      "title": "Светлая тональная многослойность",
+      "season": "2026-FW",
+      "reviewed_at": "2026-12-02",
+      "expires_at": "2027-03-01",
+      "status": "editorial-reviewed",
+      "sources": [
+        "https://www.harpersbazaar.com/fashion/fashion-week/a70735627/fall-2026-runway-trends/",
+        "https://www.elle.com/fashion/shopping/a70408855/how-to-layering-clothes-tips/"
+      ],
+      "rule": "light-tonal",
+      "note": "Светлые нейтральные слои как осознанный приём, не требование."
+    }
+  ]
+}
