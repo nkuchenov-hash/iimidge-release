@@ -632,3 +632,28 @@ img.outfit-contact-ready{background-image:var(--outfit-contact-shadow);backgroun
  .profile-identity-copy h2{font-size:24px;line-height:1.15}
  .profile-identity-copy .quiet{min-height:44px}
 }
+
+
+/* Selected reference: large single-photo stage; small tiles are navigation only. */
+.profile-photo-gallery{display:block;width:100%;min-width:0}
+.profile-photo-stage{position:relative;width:100%;height:clamp(320px,64vh,580px);height:clamp(320px,64dvh,580px);background:#f0f0ef;overflow:hidden}
+.profile-photo-stage>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.profile-photo-selected{position:absolute;bottom:12px;left:12px;display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--ink,#191919);color:#fff;font-size:13px;line-height:1.2}
+.profile-photo-selected svg{width:17px;height:17px}
+.profile-photo-toolbar{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.profile-photo-count{font-size:13px;color:var(--muted);margin-right:auto;white-space:nowrap}
+.profile-photo-upload{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:14px;cursor:pointer;margin:0;padding:0 6px}
+.profile-photo-upload svg{width:20px;height:20px;flex:none}
+.profile-photo-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.profile-photo-upload:focus-within{outline:1px solid var(--ink)}
+.profile-photo-delete{margin-left:0}
+.profile-photo-strip{display:flex;overflow-x:auto;gap:8px;padding:2px 2px 8px;scrollbar-width:thin}
+.profile-photo-thumb{position:relative;flex:0 0 74px;width:74px;height:98px;padding:0;border:1px solid var(--line);background:#f0f0ef;overflow:hidden}
+.profile-photo-thumb.selected{outline:2px solid var(--ink);outline-offset:-2px}
+.profile-photo-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.profile-photo-thumb .photo-selected-mark{width:20px;height:20px;right:4px;bottom:4px}
+.profile-photo-thumb .photo-selected-mark svg{width:14px;height:14px}
+.profile-photo-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;background:#f4f4f3;padding:20px;text-align:center}
+.profile-photo-empty>svg{width:34px;height:34px;color:var(--muted)}
+.profile-photo-empty p{font-size:15px;margin:12px 0}
+@media(max-width:600px){.profile-photo-stage{height:auto;aspect-ratio:3/4;max-height:68dvh;min-height:290px}.profile-photo-toolbar{gap:4px}.profile-photo-upload{font-size:14px}}
