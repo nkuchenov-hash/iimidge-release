@@ -4699,6 +4699,18 @@
       "pose_angle_framing": "non_blocking",
       "independent_admission": true,
       "required": "same base garment identities and overall model appearance"
+    },
+    "color_gate": {
+      "version": 1,
+      "method": "AI selects three corresponding separate diffuse material patches per garment; deterministic sRGB D65 CIELAB pixel measurements; independent visual color judgment; compare final normalized asset",
+      "thresholds": {
+        "pass_delta_e76": 12,
+        "review_delta_e76": 18,
+        "pass_delta_l": 10,
+        "pass_delta_chroma": 9
+      },
+      "threshold_status": "provisional, requires calibration against actual wardrobe images",
+      "admission": "New manual candidates must include actual measured patch evidence; missing or uncertain evidence requires review; never infer measurements from descriptions. Historical approvals are not automatically revoked."
     }
   }
 }
