@@ -46,5 +46,52 @@
       "Металлические элементы шнурков и мелкие детали обуви требуют сверки; независимая проверка по политике 2.1 не завершена."
     ]
   },
-  "evaluation_source": "manual_editorial_review_of_generated_candidate"
+  "evaluation_source": "manual_editorial_review_of_generated_candidate",
+  "pair_base_ids": [
+    "catalog-raw-01-white-tee",
+    "catalog-raw-15-grey-lounge-pants",
+    "catalog-raw-17-red-hoodie",
+    "catalog-raw-21-white-sneakers"
+  ],
+  "variants": {
+    "indoor": {
+      "scene": "indoor",
+      "garment_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-15-grey-lounge-pants",
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-21-white-sneakers"
+      ],
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+      "image_uri": "model-looks/review/camel-red-casual-indoor.webp",
+      "status": "review_candidate",
+      "review": {
+        "status": "pending",
+        "reasons": [
+          "Нейтральный фон ещё не приведён к обязательному прозрачному RGBA.",
+          "Футболка видна только у горловины; мелкие детали обуви и посадки требуют проверки."
+        ]
+      }
+    },
+    "outdoor": {
+      "scene": "outdoor",
+      "garment_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-15-grey-lounge-pants",
+        "catalog-raw-08-camel-coat",
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-21-white-sneakers"
+      ],
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+      "image_uri": "model-looks/review/camel-red-casual-demo.webp",
+      "status": "review_candidate",
+      "review": {
+        "status": "pending",
+        "reasons": [
+          "Футболка частично скрыта; её крой нельзя полностью подтвердить.",
+          "Металлические элементы шнурков и мелкие детали обуви требуют сверки; независимая проверка по политике 2.1 не завершена."
+        ]
+      }
+    }
+  }
 }

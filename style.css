@@ -869,3 +869,5 @@ dialog#modal.workspace-dialog #modal-content>.section-title:first-child h2{margi
  .reference-workspace-body,.builder-pick-scroll,.builder-stylist-body,.builder-suggestions-scroll{padding-top:12px}
  .builder-methods{margin-top:8px}.builder-method{min-height:80px}
 }
+
+.builder-pair-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 0 8px}.builder-pair-tabs button{min-height:44px;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);font-size:15px;padding:8px}.builder-pair-tabs button.active{border-bottom-color:var(--ink);color:var(--ink);font-weight:500}.builder-pair-caption{font-size:13px;color:var(--muted);margin:8px 0}
