@@ -35,3 +35,42 @@ function readStyleAttributes(f,prior){const out={...(prior||{}),evidence:{...(pr
 
 const GARMENT_TYPE_ESTIMATES=[["surface","knit","кардиган|свитер|водолаз|бини|вареж"],["surface","denim","джинс|деним"],["surface","leather-like","кожан"],["pattern","stripe","полоск"],["pattern","check","клетк"],["volume","oversized","оверсайз|oversize"],["volume","relaxed","широк|свободн"],["volume","regular","прямые"],["warmth","insulated","пуховик|утеплен|утеплён"],["warmth","warm","пальто|парка|свитер"],["warmth","moderate","кардиган|водолаз|свитшот|худи"],["warmth","light","футболка|топ|платье-комбинац"],["layer","middle","кардиган|свитер|свитшот|худи"],["layer","base","футболка|блуза|рубашка|водолаз"]];
 function fillStyleEstimates(p){const a=p.style_attributes||{},out={...a,evidence:{...(a.evidence||{})}},k=String(p.subtype||'').toLowerCase();for(const [field,value,pattern] of GARMENT_TYPE_ESTIMATES){if(!Object.hasOwn(out.evidence,field)&&(!out[field]||out[field]==='unknown')&&new RegExp(pattern).test(k)){out[field]=value;out.evidence[field]='type_estimate'}}if(!Object.hasOwn(out.evidence,'layer')&&(!out.layer||out.layer==='unknown')){if(p.category==='Верхняя одежда'){out.layer='outer';out.evidence.layer='type_estimate'}else if(String(p.category||'').startsWith('Аксессуар')||p.category==='Сумка'){out.layer='accessory';out.evidence.layer='type_estimate'}}p.style_attributes=out;return p}
+
+// Paired outfit policy v1: only removable outdoor layers may differ.
+function pairedKind(g){return String((g?.profile?.subtype||'')+' '+(g?.name||'')).toLowerCase()}
+function pairedOuter(g){return g?.profile?.category==='Верхняя одежда'&&!/блейзер|жакет|пиджак/i.test(pairedKind(g))}
+function pairedAccessory(g){return /^аксессуар/i.test(g?.profile?.category||'')&&/шапка|бини|шарф|перчат|вареж|ушанк|балаклав/i.test(pairedKind(g))}
+function pairedBase(ids){return ids.filter(id=>{const g=getBy('garments',id);return g&&!pairedOuter(g)&&!pairedAccessory(g)})}
+function pairedKey(ids){return outfitKey(pairedBase(ids))}
+function pairedCompatible(inside,outside){return !!inside?.length&&inside.every(id=>outside.includes(id))&&pairedKey(inside)===pairedKey(outside)&&outside.every(id=>inside.includes(id)||pairedOuter(getBy('garments',id))||pairedAccessory(getBy('garments',id)))}
+function pairedWeatherOK(ids,w){
+ const items=ids.map(id=>getBy('garments',id)).filter(Boolean),outer=items.filter(pairedOuter),t=w?.feels_like_c??w?.temperature_c;
+ if(!Number.isFinite(t))return outer.length>0;
+ if(t<15&&!outer.length)return false;
+ if(t<10&&!outer.some(g=>(t<=0?/пуховик|парка|дубл[её]н|зимн|утепл/i:/пуховик|парка|пальто|дубл[её]н|зимн|утепл/i).test(pairedKind(g))))return false;
+ if(t<=5&&(!items.some(g=>g.profile?.category==='Верх'&&/свитер|водолаз|свитшот|худи|кардиган|джемпер/i.test(pairedKind(g)))||items.some(g=>/юбк|платье/i.test(pairedKind(g)))))return false;
+ if(t<=0&&!items.some(g=>g.profile?.category==='Обувь'&&/ботин|ботильон|сапог/i.test(pairedKind(g))))return false;
+ if(t>=22&&outer.length)return false;
+ return true;
+}
+function buildPairedOutfits(rows,w){
+ const groups=new Map(),valid=p=>p&&p.complete!==false&&renderEligible(p.garment_ids),photo=p=>!!p&&!!matchingRender(p.garment_ids,p.rendered);
+ const dedup=[...new Map(rows.filter(valid).map(p=>[outfitKey(p.garment_ids),p])).values()];
+ for(const p of dedup){
+  const base=pairedBase(p.garment_ids);if(!renderEligible(base))continue;
+  const key=outfitKey(base);let group=groups.get(key);
+  if(!group){group={key,base,indoor:null,outdoor:null};groups.set(key,group)}
+  const isBase=outfitKey(p.garment_ids)===key;
+  if(isBase){if(!group.indoor||photo(p))group.indoor=p}
+  else if(pairedCompatible(base,p.garment_ids)&&pairedWeatherOK(p.garment_ids,w)&&(!group.outdoor||photo(p)&&!photo(group.outdoor)))group.outdoor=p;
+ }
+ const result=[];
+ for(const g of groups.values()){
+  if(!g.indoor&&!g.outdoor)continue;
+  if(!g.indoor){const p=g.outdoor;g.indoor={title:p.title,garment_ids:g.base,note:'Основа того же образа без верхней одежды и уличных аксессуаров.',complete:true}}
+  if(!g.outdoor&&pairedWeatherOK(g.base,w))g.outdoor={...g.indoor,garment_ids:[...g.base]};
+  if(g.outdoor&&!pairedCompatible(g.indoor.garment_ids,g.outdoor.garment_ids))throw Error('Несовместимая пара');
+  if(photo(g.indoor)||photo(g.outdoor))result.push(g);
+ }
+ return result.sort((a,b)=>Number(photo(b.outdoor))-Number(photo(a.outdoor))||Number(photo(b.indoor)&&photo(b.outdoor))-Number(photo(a.indoor)&&photo(a.outdoor)));
+}
