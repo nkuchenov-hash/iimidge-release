@@ -175,7 +175,7 @@ function homeCoverageQueue(p){
  if(!p||!p.quality_passed||local||state.preferences?.outfit_generation_mode!=='auto'||!autoRenderAvailable()||budgetRoom()<=0)return;
  const key=outfitSourceKey(p.garment_ids);if(outfitJobs.has(key)||matchingRender(p.garment_ids,p.rendered))return;
  // One priority candidate, deduplicated against normal/manual/worker requests.
- requestOutfitRender(p,true);
+ requestOutfitRender({...p,home_priority:true},true);
 }
 const HOME_GAP_COPY={
  head:['Шапку-то в такую погоду не забыли?','Добавить шапку','Аксессуар','Шапка'],
@@ -214,7 +214,7 @@ function homePartialPieces(plan,w){
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  const p=draft||partial,gaps=homeGapAdvice(plan,w,scene,p);
  if(draft)homeCoverageQueue(draft);
- const status=draft?(local?'Фото пока не создано · генерация доступна в подключённом приложении':renderStatus(draft.garment_ids)):'';
+ const status=draft?(local?'Фото пока не создано · генерация доступна в подключённом приложении':state.preferences?.outfit_generation_mode!=='auto'?'Состав готов · автогенерацию можно включить в профиле':budgetRoom()<=0?'Состав готов · лимит визуализаций исчерпан или не настроен':renderStatus(draft.garment_ids)):'';
  const photos=p?'<div class="seasonal-pieces home-coverage-pieces">'+p.garment_ids.map(id=>getBy('garments',id)).filter(Boolean).map(g=>'<div class="day-piece-photo">'+photo(g)+'</div>').join('')+'</div>':'';
  const image=!draft&&partial&&!partial.unranked&&showGap?matchingRender(partial.garment_ids,partial.rendered):null;
  const overlay=gaps.filter(g=>!g.owned).slice(0,2).map(homeGapButton).join('');
