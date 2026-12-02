@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "updated": "2026-12-02",
   "status": "editorial heuristics; not validated by professional panel",
   "sources": {
@@ -11,6 +11,34 @@
     "bazaar": "https://www.harpersbazaar.com/fashion/fashion-week/a70735627/fall-2026-runway-trends/"
   },
   "rules": [
+    {
+      "id": "appearance.01",
+      "domain": "color",
+      "text": "Оценивать палитру портретной зоны с учётом подтверждённых оттенков волос, кожи и глаз. Цвет волос сам по себе не определяет цветотип.",
+      "kind": "heuristic",
+      "source_ids": []
+    },
+    {
+      "id": "appearance.02",
+      "domain": "color",
+      "text": "Мягкий, средний или выраженный контраст подбирается с учётом контраста внешности и предпочтения пользователя; это мягкая рекомендация, не запрет.",
+      "kind": "heuristic",
+      "source_ids": []
+    },
+    {
+      "id": "appearance.03",
+      "domain": "color",
+      "text": "Тёплые, холодные и нейтральные оттенки оцениваются отдельно; не выводить подтон кожи из волос или пола. Неизвестные свойства не штрафуются.",
+      "kind": "heuristic",
+      "source_ids": []
+    },
+    {
+      "id": "appearance.04",
+      "domain": "color",
+      "text": "При изменении цвета волос, референса или подтверждённой палитры пересчитывать рейтинг, не меняя состав сохранённых луков автоматически.",
+      "kind": "heuristic",
+      "source_ids": []
+    },
     {
       "id": "color.01",
       "domain": "color",
