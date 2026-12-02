@@ -80,27 +80,30 @@
     "reject_uncertainty": true
   },
   "presentation": {
-    "version": "1.1",
+    "version": "1.2",
     "surface": "#F3F3F3",
     "contact_shadow": {
       "enabled": true,
-      "method": "Soft diffused studio shadow and restrained dense contact shadow immediately below each sole; separate from source pixels, cached per asset.",
+      "method": "Trace actual lower alpha contour of each sole at 288px sample height. Dense contact band overlaps the sole edge; faint diffuse ambient layer stays centered at the contact line. No detached shadow.",
       "source_pixels_unchanged": true,
       "skip_opaque_or_clipped_images": true,
       "no_outline": true,
       "no_detached_shadow": true,
       "parameters": {
-        "soft_opacity": 0.11,
-        "contact_opacity": 0.17,
+        "soft_opacity": 0.075,
+        "contact_opacity": 0.24,
         "soft_blur": [
-          2.25,
-          1.15
+          1.65,
+          0.7
         ],
         "contact_blur": [
-          0.65,
-          0.4
+          0.32,
+          0.22
         ],
-        "reference_sample_height": 144
+        "reference_sample_height": 144,
+        "alpha_sample_height": 288,
+        "contact_offset": -0.12,
+        "contact_stroke": 0.95
       }
     }
   },
