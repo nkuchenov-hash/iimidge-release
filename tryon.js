@@ -2,10 +2,10 @@
 // A selected outfit is a set of wardrobe IDs, not a manually positioned collage.
 let tryonReference=null, tryonResult=null, tryonContext=null;
 function outfitKey(ids){return JSON.stringify([...new Set(ids)].sort())}
-function matchingRender(ids,rendered){return rendered?.image_uri&&outfitKey(ids)===rendered.outfit_key?rendered:null}
-function currentRender(ids){return matchingRender(ids,tryonResult)||matchingRender(ids,proposal?.rendered)||demoModelLook(ids)}
+function matchingRender(ids,rendered){return readyRender(ids,rendered)?rendered:readyRender(ids,outfitRenders.get(outfitSourceKey(ids)))?outfitRenders.get(outfitSourceKey(ids)):null}
+function currentRender(ids){return matchingRender(ids,tryonResult)||matchingRender(ids,proposal?.rendered)}
 function personPreview(ids,rendered=null,compact=false){
- const r=matchingRender(ids,rendered)||demoModelLook(ids);return r?'<div class="person-preview"><img src="'+esc(r.image_uri)+'" alt="Виртуальная примерка выбранного образа"><span class="render-label">'+(r.demo?'Демо-образ':'ИИ-визуализация')+'</span></div>':
+ const r=matchingRender(ids,rendered);return r?'<div class="person-preview"><img src="'+esc(r.image_uri)+'" alt="Виртуальная примерка выбранного образа"><span class="render-label">'+(r.demo?'Демо-образ':'ИИ-визуализация')+'</span></div>':
  '<div class="model-empty'+(compact?' compact':'')+'"><div class="model-empty-inner">'+icon('M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M8 11l-3 7 3 1 1-3v6m6-11 4 7-3 1-1-3v6M9 10h6')+'<h2>Образ на модели</h2><p>'+ (local?'Для фотореалистичной примерки требуется подключение ИИ.':'Посмотрите, как выбранные вещи выглядят вместе.')+'</p></div></div>';
 }
 function outfitStrip(ids,editable=false){
@@ -14,8 +14,8 @@ function outfitStrip(ids,editable=false){
 }
 function recommendationView(){
  if(!proposal?.garment_ids?.length)return empty('Подберите образ','Выберите повод, остальное подберёт стилист.',button('Подобрать','suggest','primary'));
- const ids=proposal.garment_ids;const r=currentRender(ids);
- return (r?'<div class="model-stage">'+personPreview(ids,r)+'</div>':'<div class="fit-notice">'+icon('M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M8 11l-3 7 3 1 1-3v6m6-11 4 7-3 1-1-3v6M9 10h6')+'<span>Образ на модели'+(local?' · ИИ не подключён':'')+'</span></div>')+ '<div class="recommendation-title"><div><h2>'+esc(proposal.title)+'</h2><p>'+esc((ids.some(id=>catalogDemo(getBy('garments',id)))?'Демонстрационный образ · ':'')+(proposal.note||'Сочетание из вашего гардероба'))+'</p></div></div><div class="content-actions">'+button(r?'Обновить примерку':'Примерить образ','tryon-open','primary')+button('Другой образ','suggest','quiet')+'</div><div class="section-title pieces-title"><h3>Вещи в образе</h3>'+button('Состав','pick','quiet')+'</div>'+outfitStrip(ids,true)+'<div class="content-actions">'+button('Сохранить','save-look','primary')+button('Для мероприятия','event','quiet')+'</div>';
+ const ids=proposal.garment_ids;requestOutfitRender(proposal);const r=currentRender(ids);
+ return (r?'<div class="model-stage">'+personPreview(ids,r)+'</div>':'<div class="fit-notice">'+icon('M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M8 11l-3 7 3 1 1-3v6m6-11 4 7-3 1-1-3v6M9 10h6')+'<span>'+esc(renderStatus(ids))+'</span></div>')+ '<div class="recommendation-title"><div><h2>'+esc(proposal.title)+'</h2><p>'+esc((ids.some(id=>catalogDemo(getBy('garments',id)))?'Демонстрационный образ · ':'')+(proposal.note||'Сочетание из вашего гардероба'))+'</p></div></div><div class="content-actions">'+(r?button('Примерить на себе','tryon-open','primary'):autoRenderAvailable()?button('Повторить генерацию','render-retry','primary'):'')+button('Другой образ','suggest','quiet')+'</div><div class="section-title pieces-title"><h3>Вещи в образе</h3>'+button('Состав','pick','quiet')+'</div>'+outfitStrip(ids,true)+'<div class="content-actions">'+(r?button('Сохранить','save-look','primary'):'')+button('Для мероприятия','event','quiet')+'</div>';
 }
 function replacePieceForm(id){
  const g=getBy('garments',id);if(!g||!proposal)return;
@@ -38,11 +38,23 @@ async function runTryon(form){
  const data=new FormData(form),target=String(data.get('target')||'self'),file=data.get('person'),ctx=tryonContext;
  if(target==='self'&&file?.size)tryonReference=file;
  if(target==='self'&&!tryonReference)throw Error('Добавьте фото в полный рост');
- const ids=ctx.ids;if(ids.some(id=>!catalogVerified(getBy('garments',id))))throw Error('Требуется проверка точности вещей');const key=outfitKey(ids),body=new FormData();body.set('garment_ids',ids.join(','));body.set('occasion',ctx.title||'');body.set('target',target);
+ const ids=ctx.ids;if(ids.some(id=>!catalogVerified(getBy('garments',id))))throw Error('Требуется проверка точности вещей');const key=outfitKey(ids),body=new FormData();body.set('garment_ids',ids.join(','));body.set('occasion',ctx.title||'');body.set('target',target);if(!ctx.garmentId)body.set('verify_outfit','true');
  if(target==='self')body.set('person',tryonReference,tryonReference.name||'person.jpg');
  const submitButton=form.querySelector('button[type=submit]');submitButton.textContent='Создаём изображение…';
- try{const r=await api('/try-on','POST',body,300000);if(!r.image_uri)throw Error('Сервер не вернул изображение');const result={image_uri:r.image_uri,outfit_key:key,target};
- if(ctx.garmentId){close();modal(ctx.title,personPreview(ids,result)+button('К вещи','garment:'+ctx.garmentId,'quiet'));return}
+ try{const r=await api('/try-on','POST',body,300000);if(!r.image_uri)throw Error('Сервер не вернул изображение');const result={image_uri:r.image_uri,outfit_key:key,target,source_key:r.source_key,verified:r.verified};
+ if(ctx.garmentId){close();modal(ctx.title,'<img class="raw-original" src="'+esc(r.image_uri)+'" alt="Примерка вещи">'+button('К вещи','garment:'+ctx.garmentId,'quiet'));return}
  if(!proposal||outfitKey(proposal.garment_ids)!==key)throw Error('Состав образа изменился');
  tryonResult=result;proposal.rendered=result;close();render()}finally{if(submitButton.isConnected)submitButton.textContent='Сгенерировать образ'}
 }
+
+// Render-first contract: an outfit image belongs to exact current garment revisions.
+let outfitRenders=new Map(),outfitJobs=new Map(),outfitQueue=[],outfitRunning=false;
+function outfitSourceKey(ids){return JSON.stringify([...new Set(ids)].sort().map(id=>{const g=getBy('garments',id);return [id,g?.asset?.asset_blob_sha||g?.asset?.processed_uri||'']}))}
+function renderEligible(ids){return ids.length>=2&&ids.length<=8&&ids.every(id=>{const g=getBy('garments',id);return g?.availability==='available'&&catalogUsable(g)})}
+function autoRenderAvailable(){return !local&&!!state.capabilities.tryon_configured&&!!state.capabilities.vision_configured}
+function requestOutfitRender(p,retry=false){const ids=p?.garment_ids||[];if(!autoRenderAvailable()||!renderEligible(ids)||p.complete===false)return;const key=outfitSourceKey(ids);if(outfitRenders.has(key)||(!retry&&outfitJobs.has(key)))return;outfitJobs.set(key,{status:'queued'});outfitQueue.push({key,ids:[...ids],title:p.title||p.name||''});queueMicrotask(runOutfitQueue)}
+async function runOutfitQueue(){if(outfitRunning)return;outfitRunning=true;try{while(outfitQueue.length){const j=outfitQueue.shift();if(j.key!==outfitSourceKey(j.ids)||!renderEligible(j.ids)){outfitJobs.delete(j.key);continue}outfitJobs.set(j.key,{status:'running'});if(section==='looks'||section==='today')render();try{const fd=new FormData();fd.set('garment_ids',j.ids.join(','));fd.set('target','model');fd.set('occasion',j.title.slice(0,200));fd.set('verify_outfit','true');const x=await api('/try-on','POST',fd,300000);if(!x.image_uri||x.source_key!==j.key||!x.verified)throw Error('Рендер не прошёл проверку соответствия');outfitRenders.set(j.key,{image_uri:x.image_uri,outfit_key:outfitKey(j.ids),source_key:j.key,target:'model',verified:true});outfitJobs.set(j.key,{status:'ready'})}catch(e){outfitJobs.set(j.key,{status:'failed',error:String(e.message||e)})}if(section==='looks'||section==='today')render()}}finally{outfitRunning=false}}
+function renderStatus(ids){const j=outfitJobs.get(outfitSourceKey(ids));return j?.status==='failed'?'Не прошёл генерацию или проверку':j?.status==='running'?'Создаём образ на модели…':j?.status==='queued'?'В очереди на визуализацию':!autoRenderAvailable()?'Генератор образов не подключён':'Ожидает визуализации'}
+function readyRender(ids,r){return !!r?.verified&&r.source_key===outfitSourceKey(ids)&&r.outfit_key===outfitKey(ids)&&!!r.image_uri&&ids.every(id=>catalogUsable(getBy('garments',id)))}
+function readyOutfitCard(p,action){const ids=p.garment_ids,r=matchingRender(ids,p.rendered);if(!r)return '';return '<article class="ready-look-card"><button class="ready-look-image" data-action="'+esc(action)+'"><img loading="lazy" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><div class="ready-look-copy"><h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.note||p.notes||'')+'</p>'+button('Открыть образ',action,'quiet')+'</div></article>'}
+function draftOutfitRow(p,action){return '<div class="line-item draft-look"><div><h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.complete===false?'Неполный комплект':renderStatus(p.garment_ids))+' · '+p.garment_ids.length+' вещей</p></div>'+button('Состав',action,'quiet')+'</div>'}

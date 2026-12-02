@@ -113,3 +113,22 @@ input,select,textarea,.filters input,.filters select,.stylist-entry input{font-s
  #nav button[aria-current="page"]:hover,.tabs button.active:hover{font-weight:600}
 }
 #nav button:active,.tabs button:active{background:transparent}
+/* 0.7.2 — one common desktop content axis, model-first cards. */
+@media(min-width:601px){
+ :root{--content-width:1280px;--content-pad:clamp(24px,4vw,48px)}
+ .top,#nav{padding-left:max(var(--content-pad),calc((100vw - var(--content-width))/2 + var(--content-pad)));padding-right:max(var(--content-pad),calc((100vw - var(--content-width))/2 + var(--content-pad)))}
+ #main{width:100%;max-width:var(--content-width);padding-inline:var(--content-pad);margin-inline:auto}
+ #nav{gap:32px}
+ #nav button{font-size:15px}
+}
+.ready-look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}
+.ready-look-card{min-width:0;border-bottom:1px solid var(--line);padding-bottom:14px}
+.ready-look-image{border:0;padding:0;width:100%;display:block;aspect-ratio:2/3;background:#f3f3f3;overflow:hidden}
+.ready-look-image img{display:block;width:100%;height:100%;object-fit:contain}
+.ready-look-copy{padding:12px 0;display:grid;gap:8px}
+.ready-look-copy p{font-size:14px;color:var(--muted);line-height:1.45}
+.draft-look h3{font-size:15px}.draft-look .quiet{white-space:nowrap;min-width:65px}
+.draft-status{padding:16px;background:#f4f4f4;margin:12px 0}
+.style-drafts{margin-top:22px}.style-drafts summary{cursor:pointer;padding:12px 0}
+@media(min-width:601px) and (max-width:900px){.ready-look-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ready-look-grid{grid-template-columns:1fr;gap:20px;margin-top:14px}.ready-look-image{aspect-ratio:3/4}.ready-look-copy h3{font-size:19px}.ready-look-copy p{font-size:15px}#main{padding-bottom:110px}.draft-look{align-items:center}}
