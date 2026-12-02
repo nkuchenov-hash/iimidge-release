@@ -988,7 +988,6 @@ body[data-section="looks"] #look-results .reference-hashtags button.reference-ha
 /* Today's outfit: warm, actionable wardrobe hints, never a fake garment. */
 .home-coverage-visual{position:relative;isolation:isolate;width:100%;margin:12px 0}
 .home-coverage-photo{display:block;width:100%;max-height:62vh;object-fit:contain;background:#f7f5f4}
-.home-coverage-pieces{padding-bottom:54px}
 .home-gap-overlay{position:absolute;bottom:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;z-index:2}
 button.home-gap-pill{display:inline-flex;align-items:center;justify-content:center;background:#f7c4d6;color:#502239;border:1px solid #e8a9c1;border-radius:999px;min-height:44px;padding:8px 15px;font-size:14px;font-weight:600;line-height:1.2;box-shadow:0 2px 8px #50223912;white-space:normal;text-align:center}
 button.home-gap-pill:focus-visible{outline:2px solid #502239;outline-offset:3px}
@@ -1000,3 +999,5 @@ button.home-gap-pill:focus-visible{outline:2px solid #502239;outline-offset:3px}
 
 .home-ready-visual{position:relative;isolation:isolate;width:100%;min-width:0}
 .home-ready-visual .ready-look-image{width:100%}
+
+.home-coverage-visual{margin:0 auto 12px;max-width:100%;overflow:hidden}.home-coverage-photo{width:100%;height:min(68dvh,720px);max-height:none;object-fit:contain;display:block}.home-preview-label{position:absolute;top:12px;left:12px;background:#fff;color:#292329;font-size:14px;padding:7px 12px;border-radius:20px;box-shadow:0 1px 5px #0001}
