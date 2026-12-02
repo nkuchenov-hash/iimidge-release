@@ -67,7 +67,7 @@ let styleWorker=null,styleJobId=0,styleRefreshTimer=null;
 function styleInput(prompt,currentWeather,options){
  const votes=state.style_feedback||{};
  const garments=state.garments.filter(g=>g.availability==='available'&&catalogUsable(g)).map(g=>({id:g.id,name:g.name,profile:g.profile,favorite:!!g.favorite,days_idle:g.days_idle||0,availability:g.availability}));
- const input={garments,preferences:state.preferences,prompt,weather:currentWeather,options:{limit:24,liked_keys:Object.keys(votes).filter(k=>votes[k]===1),rejected_keys:Object.keys(votes).filter(k=>votes[k]===-1),...options}};
+ const input={garments,preferences:state.preferences,prompt,weather:currentWeather,options:{limit:24,appearance:{...(state.profile.appearance||{})},liked_keys:Object.keys(votes).filter(k=>votes[k]===1),rejected_keys:Object.keys(votes).filter(k=>votes[k]===-1),...options}};
  return {input,key:JSON.stringify(input)};
 }
 function styleRefresh(){
@@ -86,7 +86,7 @@ function queueStyle(input,key){
  stylePending.set(key,{id,key,promise,resolve});
  try{
  if(!styleWorker){
- styleWorker=new Worker(new URL('style-worker.js?v=0902',document.baseURI));
+ styleWorker=new Worker(new URL('style-worker.js?v=0923',document.baseURI));
  styleWorker.onmessage=({data})=>{
  const job=[...stylePending.values()].find(j=>j.id===data.id);if(!job)return;
  stylePending.delete(job.key);if(styleCache.size>=24)styleCache.delete(styleCache.keys().next().value);
