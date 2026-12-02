@@ -69,43 +69,21 @@ async function restoreDayWeather(){const city=state.profile.home_city;if(!city||
 function dayRenderCards(){dayLooks.forEach(p=>requestOutfitRender(p));const shown=new Set(publishedLookOptions().map(p=>outfitKey(p.garment_ids)));const ready=dayLooks.map((p,i)=>shown.has(outfitKey(p.garment_ids))?'':readyOutfitCard(p,'day-open:'+i)).filter(Boolean),drafts=dayLooks.map((p,i)=>matchingRender(p.garment_ids,p.rendered)?'':draftOutfitRow(p,'day-open:'+i)).filter(Boolean);return (ready.length?'<div class="ready-look-grid">'+ready.join('')+'</div>':'<p class="note">'+(shown.size?'Готовые образы выше. Отдельная визуализация под планы и погоду пока недоступна.':'Нет проверенных визуализаций для сегодняшних планов.')+'</p>')+(drafts.length?'<details class="style-drafts"><summary>Черновики · '+drafts.length+'</summary>'+drafts.join('')+'</details>':'')}
 
 let dayScene=null,dayVisibleLooks=[];
-function dayOutfitCandidates(){
- const plan=selectedPlan(),w=weatherAt(plan),temp=w?.feels_like_c??w?.temperature_c,cold=Number.isFinite(temp)&&temp<15;
- const gs=p=>p.garment_ids.map(id=>getBy('garments',id)).filter(Boolean);
- const kind=g=>String((g.profile?.subtype||'')+' '+g.name).toLowerCase();
- const outer=g=>g.profile?.category==='Верхняя одежда'&&!/блейзер|жакет|пиджак/i.test(kind(g));
- const warmOuter=g=>outer(g)&&(temp<=0?/пуховик|парка|дубл[её]н|зимн|утепл/i.test(kind(g)):/пуховик|парка|пальто|дубл[её]н|зимн|утепл/i.test(kind(g)));
- const valid=p=>p.complete!==false&&renderEligible(p.garment_ids);
- const dedup=rows=>[...new Map(rows.map(p=>[outfitKey(p.garment_ids),p])).values()];
- const published=publishedLookOptions(),insideRules=ruleVariants(planPrompt(plan),null);
- const indoors=dedup([...insideRules,...dayLooks,...published].filter(p=>valid(p)&&!gs(p).some(outer)));
- const outside=dedup([...dayLooks,...ruleVariants(planPrompt(plan),w),...published].filter(p=>{
-  if(!valid(p)||!Number.isFinite(temp))return false;
-  const items=gs(p);
-  if(cold&&!items.some(warmOuter))return false;
-  if(temp<=5&&(!items.some(g=>g.profile?.category==='Верх'&&/свитер|водолаз|свитшот|худи|кардиган|джемпер/i.test(kind(g)))||items.some(g=>/юбк|платье/i.test(kind(g)))))return false;
-  if(temp<=0&&!items.some(g=>g.profile?.category==='Обувь'&&/ботин|ботильон|сапог/i.test(kind(g))))return false;
-  if(temp>=22&&items.some(outer))return false;
-  return true;
- }));
- return {indoor:indoors,outdoor:outside};
-}
+let dayPairs=[],daySelectedPairKey=null;
+function dayOutfitPairs(){const plan=selectedPlan(),w=weatherAt(plan);return buildPairedOutfits([...currentPlans(),...dayLooks,...publishedLookOptions()],w)}
 function todayOutfitSection(){
- const options=dayOutfitCandidates();
- const ready=rows=>rows.filter(p=>matchingRender(p.garment_ids,p.rendered));
- const indoor=ready(options.indoor),outdoor=ready(options.outdoor);
- const scene=dayScene||'outdoor';
- const candidates=options[scene];if(autoRenderAvailable()){for(const group of [candidates,options[scene==='indoor'?'outdoor':'indoor']])group.filter(p=>!matchingRender(p.garment_ids,p.rendered)).slice(0,5).forEach(p=>requestOutfitRender(p))}
- dayVisibleLooks=scene==='outdoor'?outdoor:indoor;
+ dayPairs=dayOutfitPairs();const scene=dayScene||'outdoor';
+ if(!dayPairs.some(p=>p.key===daySelectedPairKey))daySelectedPairKey=dayPairs[0]?.key||null;
+ dayVisibleLooks=dayPairs.map(pair=>({...pair[scene],pairKey:pair.key,title:pair[scene]?.title||pair.indoor?.title||pair.outdoor?.title||'Образ',garment_ids:pair[scene]?.garment_ids||[],unavailable:!pair[scene]||!matchingRender(pair[scene].garment_ids,pair[scene].rendered)}));
  const tabs='<div class="day-scene-tabs" role="group" aria-label="Образы на сегодня">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" data-action="day-scene:'+key+'">'+label+'</button>').join('')+'</div>';
  const controls=dayVisibleLooks.length>1?'<div class="day-carousel-controls"><button type="button" data-day-step="-1" aria-label="Предыдущий образ">'+icon('M15 18l-6-6 6-6')+'</button><span id="day-carousel-count" aria-live="polite">1 / '+dayVisibleLooks.length+'</span><button type="button" data-day-step="1" aria-label="Следующий образ">'+icon('M9 18l6-6-6-6')+'</button></div>':'';
- const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-scene="'+scene+'" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':'<div class="day-scene-empty">'+((dayBusy||styleStatus()==='pending')?'Подбираем образ…':styleStatus()==='error'?'Не удалось выполнить подбор':candidates.length&&autoRenderAvailable()?'Готовим образы…':'Пока нет готовых образов')+'</div>';
+ const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-scene="'+scene+'" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':'<div class="day-scene-empty">'+((dayBusy||styleStatus()==='pending')?'Подбираем образ…':'Пока нет готовых образов')+'</div>';
  return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:builder','quiet')+'</div>'+ '<div class="day-scene-bar">'+tabs+controls+'</div>'+cards+(dayVisibleLooks.length?'<div class="day-outfit-details" id="day-outfit-details" data-index="0">'+dayOutfitDescription(dayVisibleLooks[0],0)+'</div>':'')+'</section>';
 }
 
-function dayOutfitCard(p,i){const r=matchingRender(p.garment_ids,p.rendered);if(!r)return '';return '<article class="ready-look-card"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><h3 class="day-card-title">'+esc(p.title||p.name)+'</h3></article>'}
-function dayOutfitDescription(p,i){const note=p?.note||p?.notes||'';return note?'<p>'+esc(note)+'</p>':''}
-const daySlidePosition={indoor:0,outdoor:0};
+function dayOutfitCard(p,i){const r=matchingRender(p.garment_ids,p.rendered);if(!r)return '<article class="ready-look-card"><div class="ready-look-image day-pair-pending"><span>'+esc(p.garment_ids.length?'Фото этой версии ещё не готово':'Нет подходящего наружного слоя')+'</span></div><h3 class="day-card-title">'+esc(p.title)+'</h3></article>';return '<article class="ready-look-card"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><h3 class="day-card-title">'+esc(p.title||p.name)+'</h3></article>'}
+function dayOutfitDescription(p,i){const note=p?.unavailable?'':p?.note||p?.notes||'';return note?'<p>'+esc(note)+'</p>':''}
+
 let dayCarouselFrame=0;
 function dayMobile(){return matchMedia('(max-width:600px)').matches}
 function dayCarouselTrack(){return document.getElementById('day-carousel')}
@@ -114,7 +92,7 @@ function updateDayCarousel(track){
  if(!track||!track.isConnected||!dayMobile())return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
  const left=track.scrollLeft;const index=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-left)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-left)?i:best,0);
- daySlidePosition[track.dataset.scene]=index;
+ daySelectedPairKey=dayPairs[index]?.key||null;
  const box=track.closest('.home-published'),counter=box.querySelector('#day-carousel-count');
  if(counter)counter.textContent=(index+1)+' / '+cards.length;const detail=box.querySelector('#day-outfit-details');if(detail&&detail.dataset.index!==String(index)){detail.dataset.index=String(index);detail.innerHTML=dayOutfitDescription(dayVisibleLooks[index],index)}
  const prev=box.querySelector('[data-day-step="-1"]'),next=box.querySelector('[data-day-step="1"]');
@@ -127,20 +105,18 @@ function fitDayCarousel(restore=false){
  const maxWidth=trackWidth-(peek?peek+gap:0);
  const nav=document.getElementById('nav'),fold=nav?.getBoundingClientRect().top||window.innerHeight;
  const top=track.getBoundingClientRect().top+window.scrollY;
- const available=Math.max(0,fold-top-60);
+ const available=Math.max(0,fold-top-40);
  const width=Math.max(1,Math.floor(Math.min(maxWidth,Math.max(trackWidth*.84,available*2/3))));
  track.style.setProperty('--day-card-width',width+'px');
  track.style.setProperty('--day-track-width',trackWidth+'px');
  track.classList.toggle('has-next-preview',cards.length>1);
  if(restore){
- const index=Math.min(cards.length-1,daySlidePosition[track.dataset.scene]||0);
+ const index=Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey));
  track.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:'instant'});
  }
- const details=track.closest('.home-published')?.querySelector('#day-outfit-details');
- if(details){const end=track.getBoundingClientRect().bottom+window.scrollY;details.style.setProperty('--day-detail-gap',Math.max(14,Math.ceil(fold-end+10))+'px')}
  updateDayCarousel(track);
 }
 function scheduleDayCarousel(restore=true){cancelAnimationFrame(dayCarouselFrame);dayCarouselFrame=requestAnimationFrame(()=>fitDayCarousel(restore))}
 document.addEventListener('scroll',e=>{if(e.target.id==='day-carousel')updateDayCarousel(e.target)},true);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-day-step]');if(!b)return;const track=dayCarouselTrack();if(!track)return;const cards=dayCarouselCards(track),n=Math.max(0,Math.min(cards.length-1,(daySlidePosition[track.dataset.scene]||0)+Number(b.dataset.dayStep)));if(!cards[n])return;track.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-day-step]');if(!b)return;const track=dayCarouselTrack();if(!track)return;const cards=dayCarouselCards(track),n=Math.max(0,Math.min(cards.length-1,Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey))+Number(b.dataset.dayStep)));if(!cards[n])return;track.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
 window.addEventListener('resize',()=>scheduleDayCarousel(true),{passive:true});
