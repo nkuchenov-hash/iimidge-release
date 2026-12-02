@@ -259,10 +259,11 @@ function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  const image=preview?matchingRender(preview.garment_ids,preview.rendered):null;
  const overlay=homePreviewActions(preview,draft,gaps);
  const card=image?'<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="'+(draft?'day-draft-open':'day-weather-gap')+'"><img src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Образ')+'"></button>'+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div><h3 class="day-card-title">'+esc(preview.title||'Образ')+'</h3></article>':'';
- const visual=card?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+scene+'" aria-label="Образ">'+card+'</div>':'';
+ const placeholder=showGap&&!card?'<article class="ready-look-card"><div class="home-ready-visual"><div class="ready-look-image home-photo-placeholder" role="img" aria-label="Фото образа недоступно">'+icon('M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8h.01')+'</div>'+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(draft?.title||partial?.title||'Образ на сегодня')+'</h3></div></article>':'';
+ const visual=(card||placeholder)?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+scene+'" aria-label="Образ">'+ (card||placeholder)+'</div>':'';
  const pending=draft&&showGap?'<div class="home-outfit-status"><span>Нужны дополнения</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нужны дополнения</span></div>':'';
  const advice=gaps.length?'<section class="day-lower-section home-gap-advice"><h3>Дополнить гардероб</h3><div class="home-gap-actions">'+gaps.map(g=>g.owned?'<span class="home-gap-unavailable">'+esc(homeGapCopy(g)[0])+' · недоступно</span>':homeGapButton(g)).join('')+'</div></section>':'';
- return visual+pending+advice+(!visual&&showGap&&!gaps.length?(scene==='outdoor'&&!homeWeatherKnown(w)?button('Уточнить погоду','day-weather','quiet'):'<p class="note">'+(draft?'Фото не готово':'Нет подходящего образа')+'</p>'):'');
+ return visual+pending+advice+(!image&&showGap&&!gaps.length?(scene==='outdoor'&&!homeWeatherKnown(w)?button('Уточнить погоду','day-weather','quiet'):''):'');
 }
 function dayOutfitCard(p,i){
  const pair=dayPairs[i],r=matchingRender(p.garment_ids,p.rendered);if(!r||!pair)return '';
