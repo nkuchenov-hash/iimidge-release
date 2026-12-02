@@ -146,3 +146,6 @@ button:has(img):hover{background-color:transparent}
  .catalog-photo.catalog-shadow-ready:hover::before{scale:1.035;transform-origin:center}
 }
 .catalog-photo.catalog-shadow-ready::before{transition:scale 180ms ease-out}
+
+/* Restore collapsed wardrobe filters; grouping remains the default. */
+.catalog-filter{margin:0 0 20px}.catalog-filter summary .catalog-total{display:block;font-size:14px;margin:0;font-weight:400}.catalog-filter summary #ward-count{display:inline}.catalog-filter .catalog-controls{display:none}.catalog-filter[open] .catalog-controls{display:flex;padding:8px 0 12px;justify-content:flex-end;flex-wrap:wrap}.catalog-filter .catalog-controls input{max-width:none;min-width:160px}.catalog-filter .catalog-controls select{flex:0 1 auto}.catalog-filter summary:hover{color:var(--ink);background:transparent}@media(max-width:600px){.catalog-filter{margin-bottom:14px}.catalog-filter[open] .catalog-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.catalog-filter .catalog-controls input{min-width:0}}
