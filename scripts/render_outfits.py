@@ -68,7 +68,6 @@ for plan in plans:
         except Exception as e:
             print("Generation or review failed",type(e).__name__,plan["title"])
 manifest.write_text(json.dumps(approved,ensure_ascii=False,indent=2)+"\n")
-(ROOT/"model-demo.js").write_text("'use strict';\nconst PREBUILT_RENDERS="+json.dumps(approved,ensure_ascii=False)+";\nfunction demoModelLook(){return null}\nfunction demoModelOptions(){return []}\n")
 print(f"Verified {len(approved)}/{len(plans)} renders")
 if len(approved)!=len(plans):
     print("Some outfits remain drafts; not claiming complete generation.")
