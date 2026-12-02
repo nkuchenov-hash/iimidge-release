@@ -104,3 +104,12 @@ input,select,textarea,.filters input,.filters select,.stylist-entry input{font-s
 
 /* Compact catalog controls and garment-type groups */
 .catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0 24px}.catalog-total{font-size:14px;white-space:nowrap;flex:none}.catalog-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1;min-width:0}.catalog-controls input,.catalog-controls select{width:auto;min-width:0;height:40px;min-height:40px;margin:0;font-size:14px;padding:8px 12px;border:1px solid #dedede;background:#fff;color:#191919;border-radius:0}.catalog-controls input{flex:1;max-width:320px}.catalog-controls select{flex:0 1 auto;padding-right:24px}.ward-group{margin:0 0 28px}.ward-group-heading{display:flex;align-items:baseline;gap:10px;padding:0 0 10px}.ward-group-heading h2{font-size:20px;font-weight:500;line-height:1.2;margin:0}.ward-group-heading span{font-size:13px;color:#777}.ward-group .grid{margin-top:0}.ward-group+.ward-group{border-top:1px solid #eee;padding-top:20px}@media(max-width:1050px){.catalog-toolbar{display:block}.catalog-total{margin-bottom:10px}.catalog-controls{justify-content:flex-start}.catalog-controls input{max-width:none}}@media(max-width:600px){.catalog-toolbar{margin:10px 0 16px}.catalog-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.catalog-controls input{grid-column:span 2}.catalog-controls select,.catalog-controls input{width:100%;font-size:14px;min-height:42px;padding:8px}.catalog-controls #filter{grid-column:span 2}.ward-group-heading h2{font-size:17px}.ward-group{margin-bottom:20px}.ward-group+.ward-group{padding-top:15px}.ward-group .grid{margin-inline:0}}
+
+/* Navigation states — typography instead of a hover background. */
+#nav button,.tabs button{font-weight:400;background:transparent}
+#nav button[aria-current="page"],.tabs button.active{font-weight:600;color:var(--ink);background:transparent}
+@media(hover:hover) and (pointer:fine){
+ #nav button:hover,.tabs button:hover{color:var(--ink);font-weight:500;background:transparent}
+ #nav button[aria-current="page"]:hover,.tabs button.active:hover{font-weight:600}
+}
+#nav button:active,.tabs button:active{background:transparent}
