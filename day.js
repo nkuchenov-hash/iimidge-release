@@ -82,7 +82,7 @@ function todayOutfitSection(){
  const tabs='<div class="day-scene-tabs" role="group" aria-label="Образы на сегодня">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" data-action="day-scene:'+key+'">'+label+'</button>').join('')+'</div>';
  const controls=dayVisibleLooks.length>1?'<div class="day-carousel-controls"><button type="button" data-day-step="-1" aria-label="Предыдущий образ">'+icon('M15 18l-6-6 6-6')+'</button><span id="day-carousel-count" aria-live="polite">1 / '+dayVisibleLooks.length+'</span><button type="button" data-day-step="1" aria-label="Следующий образ">'+icon('M9 18l6-6-6-6')+'</button></div>':'';
  const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-scene="'+scene+'" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':'<div class="day-scene-empty">'+((dayBusy||styleStatus()==='pending')?'Подбираем образ…':'Нет проверенных пар образов для этой погоды')+'</div>';
- return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:library','quiet')+'</div>'+ '<div class="day-scene-bar">'+tabs+controls+'</div>'+(testMode&&dayPairs.length?'<p class="note" style="margin:0 0 8px">Тестовые образы · предварительная приёмка</p>':'')+cards+(dayVisibleLooks.length?'<div class="day-outfit-details" id="day-outfit-details" data-index="0">'+dayOutfitDescription(dayVisibleLooks[0],0)+'</div>':'')+'</section>';
+ return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:library','quiet')+'</div>'+ '<div class="day-scene-bar">'+tabs+controls+'</div>'+cards+(dayVisibleLooks.length?'<div class="day-outfit-details" id="day-outfit-details" data-index="0">'+dayOutfitDescription(dayVisibleLooks[0],0)+'</div>':'')+'</section>';
 }
 
 function dayOutfitCard(p,i){const r=p.testPreview?p:p.garment_ids.length?matchingRender(p.garment_ids,p.rendered):null;if(!r)return '<article class="ready-look-card">'+(p.garment_ids.length?'<button class="ready-look-image day-pair-pending" data-action="day-scene-open:'+i+'"><span>Фото этой версии ещё не готово</span></button>':'<div class="ready-look-image day-pair-pending"><span>Нет подходящего наружного слоя</span></div>')+'<h3 class="day-card-title">'+esc(p.title)+'</h3></article>';return '<article class="ready-look-card"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><h3 class="day-card-title">'+esc(p.title||p.name)+'</h3></article>'}
@@ -109,10 +109,21 @@ function fitDayCarousel(restore=false){
  const maxWidth=trackWidth-(peek?peek+gap:0);
  const nav=document.getElementById('nav'),fold=nav?.getBoundingClientRect().top||window.innerHeight;
  const top=track.getBoundingClientRect().top+window.scrollY;
- const available=Math.max(0,fold-top-40);
- const width=Math.max(1,Math.floor(Math.min(maxWidth,Math.max(trackWidth*.84,available*2/3))));
- track.style.setProperty('--day-card-width',width+'px');
+ // Mobile layout contract: image + actual caption + bottom breathing room fit together.
+ const bottomGap=parseFloat(getComputedStyle(track).getPropertyValue('--day-nav-clearance'))||20;
+ const room=fold-top;
  track.style.setProperty('--day-track-width',trackWidth+'px');
+ let width=Math.max(1,Math.floor(maxWidth));
+ track.style.setProperty('--day-card-width',width+'px');
+ // Keep the native 2:3 ratio and measure wrapped titles, not an assumed line height.
+ if(room>=260){
+  for(let pass=0;pass<4;pass++){
+   const titleHeight=Math.max(0,...cards.map(c=>c.querySelector('.day-card-title')?.getBoundingClientRect().height||0));
+   const next=Math.max(1,Math.floor(Math.min(width,(room-titleHeight-bottomGap)*2/3)));
+   if(next===width)break;
+   width=next;track.style.setProperty('--day-card-width',width+'px');
+  }
+ }
  track.classList.toggle('has-next-preview',cards.length>1);
  if(restore){
  const index=Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey));
