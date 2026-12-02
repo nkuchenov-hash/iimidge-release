@@ -126,13 +126,13 @@ function todayOutfitSection(){
  const plan=selectedPlan(),w=todayComfortWeather(plan),rows=publishedLookOptions();dayPairs=selectHomePairs(rows,w,state.garments,plan);
  const outdoorReady=dayPairs.some(p=>p.outdoor);
  const fallback=!outdoorReady?recommendationDraft(plan,w,'outdoor'):null,missing=!outdoorReady&&!fallback?incompleteWeatherLook(plan,w):null;
- if(fallback)homeCoverageQueue(fallback);
+ if(fallback){homeCoverageQueue(fallback);const i=dayPairs.findIndex(p=>p.key===pairedKey(fallback.garment_ids));if(i>0)dayPairs.unshift(...dayPairs.splice(i,1));}
  if(!dayPairs.some(p=>p.key===daySelectedPairKey))daySelectedPairKey=dayPairs[0]?.key||null;
  dayVisibleLooks=dayPairs.map(homeVisiblePair);
  const controls=dayPairs.length>1?'<div class="day-carousel-controls"><button type="button" data-day-step="-1" aria-label="Предыдущий образ">'+icon('M15 18l-6-6 6-6')+'</button><span id="day-carousel-count" aria-live="polite">'+(dayCurrentIndex()+1)+' / '+dayPairs.length+'</span><button type="button" data-day-step="1" aria-label="Следующий образ">'+icon('M9 18l6-6-6-6')+'</button></div>':'';
  const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':homeCoverageMarkup(plan,w,'outdoor',fallback,missing);
  const current=dayVisibleLooks[dayCurrentIndex()];
- return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1><div class="home-heading-actions">'+controls+button('Все луки','look:library','quiet')+'</div></div>'+cards+(current?'<div class="day-outfit-details" id="day-outfit-details" data-index="'+dayCurrentIndex()+'">'+dayOutfitDescription(current,dayCurrentIndex())+'</div>':'')+(current?homeCoverageMarkup(plan,w,'outdoor',null,current,false):'')+'</section>';
+ return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1><div class="home-heading-actions">'+controls+button('Все луки','look:library','quiet')+'</div></div>'+cards+(current?'<div class="day-outfit-details" id="day-outfit-details" data-index="'+dayCurrentIndex()+'">'+dayOutfitDescription(current,dayCurrentIndex())+'</div>':'')+'<div id="day-wardrobe-gaps">'+(current?homeCoverageMarkup(plan,w,'outdoor',null,current,false):'')+'</div></section>';
 }
 /* Home coverage: verified photo -> wearable composition -> explicit wardrobe gaps. */
 function homeWeatherKnown(w){return Number.isFinite(w?.feels_like_c??w?.temperature_c)}
@@ -296,7 +296,7 @@ function dayContextAdvice(p){
  if(!rows.length)return '';
  return '<section class="day-lower-section day-context"><h2>Дополнения на сегодня</h2>'+rows.map(x=>{const g=getBy('garments',x.garment_id);return g?'<button class="day-advice-item" data-action="garment:'+esc(g.id)+'"><span class="day-piece-photo">'+photo(g)+'</span><span><strong>'+esc(g.name)+'</strong><small>'+esc(dayStoragePath(g))+' · под одежду</small></span></button>':''}).join('')+'</section>';
 }
-function dayUpdateAdvice(index=dayCurrentIndex()){const el=document.getElementById('day-context-advice');if(el)el.innerHTML=dayContextAdvice(dayVisibleLooks[index])}
+function dayUpdateAdvice(index=dayCurrentIndex()){const p=dayVisibleLooks[index],el=document.getElementById('day-context-advice');if(el)el.innerHTML=dayContextAdvice(p);const gaps=document.getElementById('day-wardrobe-gaps');if(gaps)gaps.innerHTML=p?homeCoverageMarkup(selectedPlan(),todayComfortWeather(selectedPlan()),'outdoor',null,p,false):''}
 async function dayChooseOrWear(index,mark){
  const p=dayVisibleLooks[index];if(!p||p.unavailable||!readyLook(p)||!matchingRender(p.garment_ids,p.rendered)||p.pair_scene==='outdoor'&&!outfitWeatherReady(p.garment_ids,todayComfortWeather(selectedPlan())))return;
  if(mark){if(dayChoice()?.pairKey!==p.pairKey||dayChoice()?.scene!==p.pair_scene)return;const worn=dayWornIds(),ids=[...new Set([...p.garment_ids,...(p.weather_additions||[]).map(x=>x.garment_id)])].filter(id=>!worn.has(id));if(ids.length)await wearGarments(ids,(state.looks||[]).find(l=>outfitKey(l.garment_ids)===outfitKey(p.garment_ids))?.id||null);notify('Носка отмечена')}
