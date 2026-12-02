@@ -500,5 +500,419 @@
       "weather_review": "Indoor outfit",
       "publish_only_after_identity_and_framing_review": true
     }
-  ]
+  ],
+  "pair_policy": {
+    "version": 1,
+    "rule": "Exact indoor base IDs retained outdoors; only outdoor coat and removable weather accessories may be added. No replacement of shoes, bags, tops, bottoms or dresses. Render both views using same model and framing.",
+    "pairs": [
+      {
+        "pair_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-11-black-trousers\",\"catalog-raw-23-brown-ankle-boots\"]",
+        "base_ids": [
+          "catalog-raw-02-black-turtleneck",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-23-brown-ankle-boots"
+        ],
+        "variants": [
+          {
+            "scene": "outdoor",
+            "garment_ids": [
+              "catalog-raw-02-black-turtleneck",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-10-olive-puffer",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-30-taupe-beanie",
+              "catalog-raw-26-black-leather-gloves"
+            ],
+            "title": "Тёплый городской минимализм",
+            "status": "awaiting_generation"
+          },
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-02-black-turtleneck",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-23-brown-ankle-boots"
+            ],
+            "title": "Тёплый городской минимализм",
+            "status": "awaiting_generation"
+          }
+        ]
+      },
+      {
+        "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-11-black-trousers\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-28-brown-bag"
+        ],
+        "variants": [
+          {
+            "scene": "outdoor",
+            "garment_ids": [
+              "catalog-raw-06-cream-knit",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-08-camel-coat",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-25-cream-scarf",
+              "catalog-raw-28-brown-bag",
+              "catalog-raw-26-black-leather-gloves"
+            ],
+            "title": "Мягкая городская классика",
+            "status": "awaiting_generation"
+          },
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-06-cream-knit",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-28-brown-bag"
+            ],
+            "title": "Мягкая городская классика",
+            "status": "awaiting_generation"
+          }
+        ]
+      },
+      {
+        "pair_key": "[\"catalog-raw-03-grey-sweatshirt\",\"catalog-raw-12-light-jeans\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-29-black-backpack\"]",
+        "base_ids": [
+          "catalog-raw-03-grey-sweatshirt",
+          "catalog-raw-12-light-jeans",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-29-black-backpack"
+        ],
+        "variants": [
+          {
+            "scene": "outdoor",
+            "garment_ids": [
+              "catalog-raw-03-grey-sweatshirt",
+              "catalog-raw-12-light-jeans",
+              "catalog-raw-20-khaki-parka",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-29-black-backpack",
+              "catalog-raw-30-taupe-beanie"
+            ],
+            "title": "Утилитарный casual",
+            "status": "awaiting_generation"
+          },
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-03-grey-sweatshirt",
+              "catalog-raw-12-light-jeans",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-29-black-backpack"
+            ],
+            "title": "Утилитарный casual",
+            "status": "awaiting_generation"
+          }
+        ]
+      },
+      {
+        "pair_key": "[\"catalog-raw-11-black-trousers\",\"catalog-raw-17-red-hoodie\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-29-black-backpack\"]",
+        "base_ids": [
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-17-red-hoodie",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-29-black-backpack"
+        ],
+        "variants": [
+          {
+            "scene": "outdoor",
+            "garment_ids": [
+              "catalog-raw-17-red-hoodie",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-10-olive-puffer",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-29-black-backpack",
+              "catalog-raw-26-black-leather-gloves"
+            ],
+            "title": "Цветовой акцент",
+            "status": "awaiting_generation"
+          },
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-17-red-hoodie",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-29-black-backpack"
+            ],
+            "title": "Цветовой акцент",
+            "status": "awaiting_generation"
+          }
+        ]
+      },
+      {
+        "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-23-brown-ankle-boots\"]",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-12-light-jeans",
+          "catalog-raw-23-brown-ankle-boots"
+        ],
+        "variants": [
+          {
+            "scene": "outdoor",
+            "garment_ids": [
+              "catalog-raw-06-cream-knit",
+              "catalog-raw-12-light-jeans",
+              "catalog-raw-20-khaki-parka",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-25-cream-scarf",
+              "catalog-raw-31-cream-mittens"
+            ],
+            "title": "Северный минимализм",
+            "status": "awaiting_generation"
+          },
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-06-cream-knit",
+              "catalog-raw-12-light-jeans",
+              "catalog-raw-23-brown-ankle-boots"
+            ],
+            "title": "Северный минимализм",
+            "status": "awaiting_generation"
+          }
+        ]
+      },
+      {
+        "pair_key": "[\"catalog-raw-11-black-trousers\",\"catalog-raw-16-white-blouse\",\"catalog-raw-22-black-loafers\",\"catalog-raw-28-brown-bag\"]",
+        "base_ids": [
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-16-white-blouse",
+          "catalog-raw-22-black-loafers",
+          "catalog-raw-28-brown-bag"
+        ],
+        "variants": [
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-16-white-blouse",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-22-black-loafers",
+              "catalog-raw-28-brown-bag"
+            ],
+            "title": "Современная классика",
+            "status": "awaiting_generation"
+          }
+        ],
+        "requires_weather_layer": true
+      },
+      {
+        "pair_key": "[\"catalog-raw-04-blue-striped-shirt\",\"catalog-raw-11-black-trousers\",\"catalog-raw-19-navy-blazer\",\"catalog-raw-22-black-loafers\"]",
+        "base_ids": [
+          "catalog-raw-04-blue-striped-shirt",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-19-navy-blazer",
+          "catalog-raw-22-black-loafers"
+        ],
+        "variants": [
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-04-blue-striped-shirt",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-19-navy-blazer",
+              "catalog-raw-22-black-loafers"
+            ],
+            "title": "Городской smart casual",
+            "status": "awaiting_generation"
+          }
+        ],
+        "requires_weather_layer": true
+      },
+      {
+        "pair_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-11-black-trousers\",\"catalog-raw-22-black-loafers\",\"catalog-raw-28-brown-bag\"]",
+        "base_ids": [
+          "catalog-raw-02-black-turtleneck",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-22-black-loafers",
+          "catalog-raw-28-brown-bag"
+        ],
+        "variants": [
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-02-black-turtleneck",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-22-black-loafers",
+              "catalog-raw-28-brown-bag"
+            ],
+            "title": "Монохромный минимализм",
+            "status": "awaiting_generation"
+          }
+        ],
+        "requires_weather_layer": true
+      },
+      {
+        "pair_key": "[\"catalog-raw-03-grey-sweatshirt\",\"catalog-raw-12-light-jeans\",\"catalog-raw-21-white-sneakers\",\"catalog-raw-29-black-backpack\"]",
+        "base_ids": [
+          "catalog-raw-03-grey-sweatshirt",
+          "catalog-raw-12-light-jeans",
+          "catalog-raw-21-white-sneakers",
+          "catalog-raw-29-black-backpack"
+        ],
+        "variants": [
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-03-grey-sweatshirt",
+              "catalog-raw-12-light-jeans",
+              "catalog-raw-21-white-sneakers",
+              "catalog-raw-29-black-backpack"
+            ],
+            "title": "Расслабленный casual",
+            "status": "awaiting_generation"
+          }
+        ],
+        "requires_weather_layer": true
+      },
+      {
+        "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-13-beige-skirt\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-13-beige-skirt",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-28-brown-bag"
+        ],
+        "variants": [
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-06-cream-knit",
+              "catalog-raw-13-beige-skirt",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-28-brown-bag"
+            ],
+            "title": "Мягкая элегантность",
+            "status": "awaiting_generation"
+          }
+        ],
+        "requires_weather_layer": true
+      },
+      {
+        "pair_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\"]",
+        "base_ids": [
+          "catalog-raw-02-black-turtleneck",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-24-tall-black-boots"
+        ],
+        "variants": [
+          {
+            "scene": "outdoor",
+            "garment_ids": [
+              "catalog-raw-02-black-turtleneck",
+              "catalog-raw-10-olive-puffer",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-24-tall-black-boots"
+            ],
+            "title": "Городской минимализм",
+            "status": "published"
+          },
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-02-black-turtleneck",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-24-tall-black-boots"
+            ],
+            "title": "Городской минимализм",
+            "status": "awaiting_generation"
+          }
+        ]
+      },
+      {
+        "pair_key": "[\"catalog-raw-01-white-tee\",\"catalog-raw-05-beige-cardigan\",\"catalog-raw-13-beige-skirt\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+        "base_ids": [
+          "catalog-raw-01-white-tee",
+          "catalog-raw-05-beige-cardigan",
+          "catalog-raw-13-beige-skirt",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-28-brown-bag"
+        ],
+        "variants": [
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-01-white-tee",
+              "catalog-raw-05-beige-cardigan",
+              "catalog-raw-13-beige-skirt",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-28-brown-bag"
+            ],
+            "title": "Городской минимализм",
+            "status": "published"
+          }
+        ],
+        "requires_weather_layer": true
+      },
+      {
+        "pair_key": "[\"catalog-raw-14-black-slipdress\",\"catalog-raw-19-navy-blazer\",\"catalog-raw-22-black-loafers\"]",
+        "base_ids": [
+          "catalog-raw-14-black-slipdress",
+          "catalog-raw-19-navy-blazer",
+          "catalog-raw-22-black-loafers"
+        ],
+        "variants": [
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-14-black-slipdress",
+              "catalog-raw-19-navy-blazer",
+              "catalog-raw-22-black-loafers"
+            ],
+            "title": "Smart casual",
+            "status": "published"
+          }
+        ],
+        "requires_weather_layer": true
+      },
+      {
+        "pair_key": "[\"catalog-raw-01-white-tee\",\"catalog-raw-15-grey-lounge-pants\",\"catalog-raw-21-white-sneakers\",\"catalog-raw-28-brown-bag\"]",
+        "base_ids": [
+          "catalog-raw-01-white-tee",
+          "catalog-raw-15-grey-lounge-pants",
+          "catalog-raw-21-white-sneakers",
+          "catalog-raw-28-brown-bag"
+        ],
+        "variants": [
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-01-white-tee",
+              "catalog-raw-15-grey-lounge-pants",
+              "catalog-raw-21-white-sneakers",
+              "catalog-raw-28-brown-bag"
+            ],
+            "title": "Повседневный casual",
+            "status": "published"
+          }
+        ],
+        "requires_weather_layer": true
+      },
+      {
+        "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-21-white-sneakers\"]",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-12-light-jeans",
+          "catalog-raw-21-white-sneakers"
+        ],
+        "variants": [
+          {
+            "scene": "indoor",
+            "garment_ids": [
+              "catalog-raw-06-cream-knit",
+              "catalog-raw-12-light-jeans",
+              "catalog-raw-21-white-sneakers"
+            ],
+            "title": "Мягкий casual",
+            "status": "published"
+          }
+        ],
+        "requires_weather_layer": true
+      }
+    ]
+  }
 }
