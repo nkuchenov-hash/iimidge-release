@@ -4,6 +4,8 @@ from pathlib import Path
 import requests
 from PIL import Image
 
+raise SystemExit("BLOCKED: legacy batch renderer lacks the current independent RGBA, identity and pair quality gates; use the strict server generation pipeline.")
+
 ROOT=Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
 plans=json.loads(subprocess.check_output(["node","scripts/outfit_plans.cjs"],text=True))

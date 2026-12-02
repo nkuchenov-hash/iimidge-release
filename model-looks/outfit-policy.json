@@ -144,5 +144,18 @@
     "requires_note": true,
     "occluded_not_accepted": true,
     "conditions": "Recognizable original item, same major hardware type, placement and overall color; no invented or missing major hardware, changed closure type or substitution."
+  },
+  "quality_gate": {
+    "version": 1,
+    "raw_width": 1024,
+    "raw_height": 1536,
+    "final_width": 1024,
+    "final_height": 1536,
+    "raw_alpha": true,
+    "final_alpha": true,
+    "final_format": "WEBP",
+    "no_upscale": true,
+    "visual_detail": "pass",
+    "rule": "Reject low-resolution, opaque, blurry or insufficiently detailed source images before publication. No upscaling or background replacement to salvage invalid source. All normal UI routes including demos use the same verified gate. Prior explicitly approved owner records are preserved only under their existing exact whitelist."
   }
 }
