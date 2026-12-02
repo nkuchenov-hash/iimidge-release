@@ -78,5 +78,17 @@
       "cropping a collage into individual images"
     ],
     "reject_uncertainty": true
+  },
+  "presentation": {
+    "version": "1.0",
+    "surface": "#F3F3F3",
+    "contact_shadow": {
+      "enabled": true,
+      "method": "derive separate soft contact shadow from lower opaque shoe contours; render behind transparent image; cache per asset",
+      "source_pixels_unchanged": true,
+      "skip_opaque_or_clipped_images": true,
+      "no_outline": true,
+      "no_detached_shadow": true
+    }
   }
 }

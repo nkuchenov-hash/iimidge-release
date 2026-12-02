@@ -41,3 +41,29 @@ function catalogApplyShadow(img){
 }
 // Automatic canvas processing is disabled; helpers retained for explicit use.
 if(typeof module!=='undefined')module.exports={catalogShadowGeometry,catalogShadowKind,catalogShadowSvg};
+
+/* Outfit contact shadow: computed once from the bottom of the alpha silhouette. */
+const outfitShadowCache=new Map();
+function outfitContactGeometry(rgba,w,h){
+ let l=w,r=-1,t=h,b=-1,count=0;const bottom=new Int16Array(w).fill(-1);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(rgba[(y*w+x)*4+3]<128)continue;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);bottom[x]=y;count++}
+ if(count<30||count>w*h*.8||l===0||r===w-1||t===0||b>=h-1||b-t<h*.45)return null;
+ const feet=[];let run=null,threshold=b-Math.max(3,Math.round((b-t)*.055));
+ for(let x=l;x<=r+1;x++){if(x<=r&&bottom[x]>=threshold){if(!run)run={l:x,r:x,b:bottom[x]};else{run.r=x;run.b=Math.max(run.b,bottom[x])}}else if(run){if(run.r-run.l>=1)feet.push(run);run=null}}
+ return feet.length?{w,h,feet}:null;
+}
+function outfitContactSvg(g){
+ const ellipses=g.feet.map(f=>{const x=(f.l+f.r+1)/2,y=f.b+.8,rx=Math.max(2.2,(f.r-f.l+1)*.7);return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(rx+2)+'" ry="1.7" opacity=".14" filter="url(#soft)"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry=".65" opacity=".20" filter="url(#near)"/>'}).join('');
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+g.w+' '+g.h+'"><defs><filter id="soft" x="-80%" y="-250%" width="260%" height="600%"><feGaussianBlur stdDeviation="1.7 .85"/></filter><filter id="near" x="-80%" y="-250%" width="260%" height="600%"><feGaussianBlur stdDeviation=".55 .35"/></filter></defs><g fill="#343434">'+ellipses+'</g></svg>';
+}
+function applyOutfitContact(img){
+ if(!img.matches('.ready-look-image img,.collection-image:not(.reference-image) img,.person-preview img,img.outfit-detail-photo')||!img.complete||!img.naturalWidth)return;
+ const key=img.currentSrc||img.src;if(img.dataset.outfitShadow===key)return;img.dataset.outfitShadow=key;
+ let val=outfitShadowCache.get(key);
+ if(val===undefined){try{const h=144,w=Math.max(1,Math.round(h*img.naturalWidth/img.naturalHeight)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);const geo=outfitContactGeometry(ctx.getImageData(0,0,w,h).data,w,h);val=geo?'url("data:image/svg+xml,'+encodeURIComponent(outfitContactSvg(geo))+'")':null;if(outfitShadowCache.size>=128)outfitShadowCache.clear();outfitShadowCache.set(key,val)}catch{return}}
+ if(val){img.style.setProperty('--outfit-contact-shadow',val);img.classList.add('outfit-contact-ready')}
+}
+if(typeof document!=='undefined'){
+ document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)applyOutfitContact(e.target)},true);
+ document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.ready-look-image img,.collection-image:not(.reference-image) img,.person-preview img,img.outfit-detail-photo').forEach(applyOutfitContact),{once:true});
+}

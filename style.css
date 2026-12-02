@@ -614,3 +614,6 @@ button.profile-tone-clear[hidden]{display:none!important}
  body[data-section="today"] #day-carousel .ready-look-image{aspect-ratio:2/3;height:auto;width:100%;padding:0;border:0}
  body[data-section="today"] .day-outfit-details{margin:0 0 18px}
 }
+
+/* Studio contact shadow follows actual soles; never a silhouette-wide drop shadow. */
+img.outfit-contact-ready{background-image:var(--outfit-contact-shadow);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:transparent}
