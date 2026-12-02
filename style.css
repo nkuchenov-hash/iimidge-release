@@ -973,3 +973,14 @@ body[data-section="stylist"] .chat-disclaimer{margin:8px 0 0;text-align:left}
  body[data-section="stylist"] .chat-starters button{min-height:56px}
  body[data-section="stylist"] .stylist-chat.chat-is-empty .chat-dock,body[data-section="stylist"] .chat-dock{bottom:var(--chat-nav-height);padding:8px 0 10px}
 }
+
+/* Reference cards: favorite overlays the photo; taxonomy is expressed as plain hashtags. */
+body[data-section="looks"] #look-results .reference-photo{position:relative;width:100%;isolation:isolate}
+body[data-section="looks"] #look-results .reference-photo-favorite{position:absolute;top:6px;right:6px;z-index:2}
+body[data-section="looks"] #look-results .reference-photo-favorite button.reference-like{color:#fff;background:transparent;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 1px 3px #0009)}
+body[data-section="looks"] #look-results .reference-photo-favorite button.reference-like svg{width:26px;height:26px;stroke-width:1.8}
+body[data-section="looks"] #look-results .reference-photo-favorite button.reference-like.active{color:#fff}
+body[data-section="looks"] #look-results .reference-gallery .reference-caption{display:block}
+body[data-section="looks"] #look-results .reference-hashtags{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}
+body[data-section="looks"] #look-results .reference-hashtags button.reference-hashtag{font-size:var(--ui-text,15px);line-height:1.4;color:var(--muted);padding:4px 0;min-height:32px;border:0;background:transparent;overflow-wrap:anywhere}
+body[data-section="looks"] #look-results .reference-hashtags button.reference-hashtag.active{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
