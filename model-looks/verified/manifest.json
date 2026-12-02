@@ -1872,5 +1872,288 @@
       },
       "review_scope": "Visual resemblance of visible garments, with documented natural occlusion and minor variations; no claim of hidden construction or exact physical fit."
     }
+  },
+  {
+    "title": "Мягкая элегантность",
+    "scene": "indoor",
+    "garment_ids": [
+      "catalog-raw-01-white-tee",
+      "catalog-raw-05-beige-cardigan",
+      "catalog-raw-13-beige-skirt",
+      "catalog-raw-23-brown-ankle-boots",
+      "catalog-raw-28-brown-bag"
+    ],
+    "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+    "image_uri": "model-looks/verified/7531bcc5151c440b8ce23770.webp",
+    "complete": true,
+    "note": "Белая футболка · Бежевый кардиган · Бежевая юбка · Тёмно-коричневые ботильоны · Коричневая сумка",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-01-white-tee\",\"catalog-raw-05-beige-cardigan\",\"catalog-raw-13-beige-skirt\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+    "review": {
+      "status": "verified",
+      "method": "manual_visual_comparison",
+      "rule_version": "2.1",
+      "background": "transparent-rgba-v1",
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "spec_id": "36d3181cc80e8d94d1d230fa00e69c87fe9e29cfbad257660ef71db8663392d1",
+      "spec": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-01-white-tee",
+          "catalog-raw-05-beige-cardigan",
+          "catalog-raw-13-beige-skirt",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-28-brown-bag"
+        ],
+        "occasion": "Мягкая элегантность",
+        "stylist_note": "Белая футболка · Бежевый кардиган · Бежевая юбка · Тёмно-коричневые ботильоны · Коричневая сумка",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-01-white-tee",
+            "name": "Белая футболка",
+            "asset_revision": "be2b294781e96af22fb4d052436d85c8405f4dab",
+            "asset_path": "catalog/studio/01-white-tee-alpha-v16.webp",
+            "file_sha256": "59d6c2412720237e8aa7dee76fc6ca93c260cde8e73b581667f364a08ddb597d",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-05-beige-cardigan",
+            "name": "Бежевый кардиган",
+            "asset_revision": "e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c",
+            "asset_path": "catalog/studio/05-beige-cardigan-alpha-v29.webp",
+            "file_sha256": "279e763277a2b612205c5a506719f67fff0fb6543eddd501c60cf2e8e0641039",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-13-beige-skirt",
+            "name": "Бежевая юбка",
+            "asset_revision": "f9673d42714763a240805fdbecaa4a2c331fec73",
+            "asset_path": "catalog/studio/13-beige-skirt-alpha-v25.webp",
+            "file_sha256": "f4e1891bc8b4036d68af7999fd475cef4a3616d049605518c77a8417ef98265c",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-23-brown-ankle-boots",
+            "name": "Тёмно-коричневые ботильоны",
+            "asset_revision": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+            "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+            "file_sha256": "987814586f16ba4a74a5c71164be7db1758a63c14b940d38a7044aa3db781341",
+            "profile": {
+              "category": "Обувь"
+            }
+          },
+          {
+            "reference_index": 6,
+            "garment_id": "catalog-raw-28-brown-bag",
+            "name": "Коричневая сумка",
+            "asset_revision": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+            "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+            "file_sha256": "d8752215a37e0b6f9a8fd780dc003c2eefec726bd46636abb4292d95161df4ae",
+            "profile": {
+              "category": "Сумка"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "composition_gate": {
+        "method": "separate_manual_raw_image_review",
+        "checks": {
+          "single_person": "pass",
+          "single_view": "pass",
+          "single_outfit": "pass",
+          "single_canvas": "pass",
+          "no_collage": "pass",
+          "no_grid_or_panels": "pass",
+          "full_body": "pass",
+          "no_layout_or_text": "pass",
+          "no_external_shadow": "pass"
+        },
+        "reasons": []
+      },
+      "composition": {
+        "single_person": "pass",
+        "single_view": "pass",
+        "single_outfit": "pass",
+        "single_canvas": "pass",
+        "no_collage": "pass",
+        "no_grid_or_panels": "pass",
+        "full_body": "pass",
+        "no_layout_or_text": "pass",
+        "no_unselected_items": "pass",
+        "no_external_shadow": "pass"
+      },
+      "items": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "White plain crewneck cotton tee visible across front; sleeves hidden by cardigan."
+        },
+        {
+          "id": "catalog-raw-05-beige-cardigan",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Taupe-beige V-neck fuzzy knit, five brown buttons, dropped shoulder, ribbed cuffs and hem. Natural drape and lighting make the knit appear somewhat darker."
+        },
+        {
+          "id": "catalog-raw-13-beige-skirt",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Plain beige A-line midi skirt, wide waistband and smooth material, natural drape."
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "minor",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Dark brown ankle boots, low block heel and almond toe; zip and leather construction recognizable."
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Brown leather slouch bag with two handles, small gold rings and central seam; natural sag."
+        }
+      ],
+      "visual": {
+        "passed": true,
+        "reason": "Full-body standalone portrait, visually checked on gray application surface; no external shadow or clipped body."
+      },
+      "quality_gate": {
+        "version": 1,
+        "raw_width": 1024,
+        "raw_height": 1536,
+        "final_width": 1024,
+        "final_height": 1536,
+        "raw_alpha": true,
+        "final_alpha": true,
+        "final_format": "WEBP",
+        "visual_detail": "pass",
+        "no_upscale": true,
+        "method": "Pillow dimensions, alpha bounds, visual comparison on gray surface",
+        "raw_sha256": "1ea7800653234f5a6a6f50771122afdf225e97b596bbc30f9ed33af043b0e80e",
+        "final_sha256": "7531bcc5151c440b8ce23770c305d47188d0e127f70baf336cb07df7cb01945b",
+        "raw_bbox": [
+          187,
+          11,
+          731,
+          1527
+        ],
+        "final_bbox": [
+          275,
+          107,
+          749,
+          1428
+        ]
+      },
+      "model_appearance": "pass_overall_resemblance",
+      "jewelry_warnings": [
+        "Small incidental earrings, non-blocking."
+      ],
+      "reasons": [],
+      "generation_id": "651102a0-acac-4941-b7f7-0c269fedf8dd",
+      "image_sha256": "7531bcc5151c440b8ce23770c305d47188d0e127f70baf336cb07df7cb01945b",
+      "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+      "pair_scene": "indoor",
+      "pair_base_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-05-beige-cardigan",
+        "catalog-raw-13-beige-skirt",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-28-brown-bag"
+      ]
+    }
   }
 ]
