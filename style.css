@@ -149,3 +149,10 @@ button:has(img):hover{background-color:transparent}
 
 /* Restore collapsed wardrobe filters; grouping remains the default. */
 .catalog-filter{margin:0 0 20px}.catalog-filter summary .catalog-total{display:block;font-size:14px;margin:0;font-weight:400}.catalog-filter summary #ward-count{display:inline}.catalog-filter .catalog-controls{display:none}.catalog-filter[open] .catalog-controls{display:flex;padding:8px 0 12px;justify-content:flex-end;flex-wrap:wrap}.catalog-filter .catalog-controls input{max-width:none;min-width:160px}.catalog-filter .catalog-controls select{flex:0 1 auto}.catalog-filter summary:hover{color:var(--ink);background:transparent}@media(max-width:600px){.catalog-filter{margin-bottom:14px}.catalog-filter[open] .catalog-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.catalog-filter .catalog-controls input{min-width:0}}
+
+/* Reserve the widest label state so hover and selection cannot reflow navigation. */
+#nav button .nav-label,.tabs button .nav-label{display:inline-grid;white-space:nowrap;vertical-align:middle;line-height:inherit;text-align:center}
+#nav button .nav-label>span,.tabs button .nav-label>span,#nav button .nav-label::after,.tabs button .nav-label::after{grid-area:1/1;white-space:nowrap}
+#nav button .nav-label::after,.tabs button .nav-label::after{content:attr(data-label);font-weight:600;visibility:hidden;pointer-events:none}
+#nav button,.tabs button{flex-shrink:0}
+@media(max-width:600px){#nav button{flex:1 1 0;min-width:0}}
