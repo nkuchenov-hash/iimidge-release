@@ -228,3 +228,10 @@ small{font-size:var(--ui-text)}
  .ready-look-image{aspect-ratio:2/3}
  .home-plans .day-plan{min-height:54px}
 }
+
+.day-scene-tabs{display:flex;gap:24px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.day-scene-tabs button{min-height:44px;border:0;padding:8px 0;background:transparent;color:var(--muted);font-size:15px;font-weight:400}
+.day-scene-tabs button:hover{background:transparent;color:var(--ink)}
+.day-scene-tabs button.active{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);text-shadow:.18px 0 currentColor}
+.day-scene-empty{padding:24px 0;color:var(--muted)}
+@media(max-width:600px){.home-published .section-title h2{font-size:19px;line-height:1.25}.home-published .section-title{gap:8px}.home-published .section-title .quiet{white-space:nowrap;flex:none}.day-scene-tabs{margin-bottom:8px}.day-scene-tabs button{min-height:38px}}
