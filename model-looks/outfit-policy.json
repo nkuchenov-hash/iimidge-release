@@ -1,0 +1,38 @@
+{
+  "rule_version": "2.0",
+  "background": {
+    "surface": "#F3F3F3",
+    "format": "WebP RGBA",
+    "width": 1024,
+    "height": 1536,
+    "foreground_height_target": 0.86,
+    "no_external_shadow": true
+  },
+  "composition": [
+    "single_person",
+    "single_view",
+    "full_body",
+    "no_layout_or_text",
+    "no_unselected_items",
+    "no_external_shadow"
+  ],
+  "item_checks": [
+    "silhouette",
+    "proportions",
+    "color",
+    "texture",
+    "pattern",
+    "seams",
+    "hardware",
+    "detail_count",
+    "no_invented_details",
+    "source_sufficient"
+  ],
+  "minor_allowed": [
+    "proportions",
+    "texture",
+    "seams"
+  ],
+  "pair_rule": "Same exact base garment IDs, source revisions, model and framing. Only removable weather layers can be added; never substitute shoes, bottoms or bags.",
+  "publish_rule": "Composition, per-item checks, and alpha/visual review must pass under rule 2.0. Reject uncertain identity, invented details, collages and unverified references. No unapproved candidate can enter ready gallery."
+}
