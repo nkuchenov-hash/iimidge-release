@@ -116,7 +116,7 @@ input,select,textarea,.filters input,.filters select,.stylist-entry input{font-s
 /* 0.7.2 — one common desktop content axis, model-first cards. */
 @media(min-width:601px){
  :root{--content-width:1280px;--content-pad:clamp(24px,4vw,48px)}
- .top,#nav{padding-left:max(var(--content-pad),calc((100vw - var(--content-width))/2 + var(--content-pad)));padding-right:max(var(--content-pad),calc((100vw - var(--content-width))/2 + var(--content-pad)))}
+ .top,#nav{padding-left:max(var(--content-pad),calc((100% - var(--content-width))/2 + var(--content-pad)));padding-right:max(var(--content-pad),calc((100% - var(--content-width))/2 + var(--content-pad)))}
  #main{width:100%;max-width:var(--content-width);padding-inline:var(--content-pad);margin-inline:auto}
  #nav{gap:32px}
  #nav button{font-size:15px}
@@ -156,3 +156,10 @@ button:has(img):hover{background-color:transparent}
 #nav button .nav-label::after,.tabs button .nav-label::after{content:attr(data-label);font-weight:600;visibility:hidden;pointer-events:none}
 #nav button,.tabs button{flex-shrink:0}
 @media(max-width:600px){#nav button{flex:1 1 0;min-width:0}}
+
+/* Stable content geometry with and without scrollable overflow. */
+html{scrollbar-gutter:stable;overflow-y:auto}
+dialog,.pick{scrollbar-gutter:stable;overflow-y:auto}
+@supports not (scrollbar-gutter:stable){
+ html,dialog,.pick{overflow-y:scroll}
+}
