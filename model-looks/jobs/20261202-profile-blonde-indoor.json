@@ -2969,7 +2969,7 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified",
+      "status": "verified",
       "attempts": [
         {
           "generation_id": "3b4fb995-9dd3-4521-b1b7-36fa4052b56b",
@@ -2983,8 +2983,732 @@
               "Small hoop earrings are incidental, non-blocking."
             ]
           }
+        },
+        {
+          "generation_id": "b1ae15b1-6ded-4e57-88ed-16cbec5a161c",
+          "status": "verified_manual",
+          "review": {
+            "status": "verified",
+            "method": "manual_visual_comparison",
+            "rule_version": "2.1",
+            "background": "transparent-rgba-v1",
+            "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-26-black-leather-gloves\",\"cf482fb8068a9e6ce032156b3ff314c771795e58\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+            "spec_id": "345e2943689095b30ae6b238df53c032690053bb2046e90d54cebf120615f497",
+            "spec": {
+              "rule_version": "2.1",
+              "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-26-black-leather-gloves\",\"cf482fb8068a9e6ce032156b3ff314c771795e58\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+              "scene": "outdoor",
+              "base_ids": [
+                "catalog-raw-06-cream-knit",
+                "catalog-raw-11-black-trousers",
+                "catalog-raw-23-brown-ankle-boots",
+                "catalog-raw-28-brown-bag"
+              ],
+              "occasion": "Городская классика",
+              "stylist_note": "Молочный свитер · Пальто кэмел · Чёрные брюки · Тёмно-коричневые ботильоны · Чёрные кожаные перчатки · Коричневая сумка",
+              "output": {
+                "images": 1,
+                "persons": 1,
+                "outfits": 1,
+                "views": 1,
+                "width": 1024,
+                "height": 1536,
+                "format": "RGBA",
+                "surface": "#F3F3F3",
+                "foreground_height": 0.86
+              },
+              "reference_role": "model",
+              "model_reference": {
+                "path": "profile-assets/demo-blonde.webp",
+                "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+                "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+              },
+              "items": [
+                {
+                  "reference_index": 2,
+                  "garment_id": "catalog-raw-06-cream-knit",
+                  "name": "Молочный свитер",
+                  "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+                  "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+                  "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+                  "profile": {
+                    "category": "Верх"
+                  }
+                },
+                {
+                  "reference_index": 3,
+                  "garment_id": "catalog-raw-08-camel-coat",
+                  "name": "Пальто кэмел",
+                  "asset_revision": "d64a36447c1c25d449b5eec3324915d8b9f24b7b",
+                  "asset_path": "catalog/studio/08-camel-coat-alpha-v25.webp",
+                  "file_sha256": "e68b9c4163ce0a8a2ebfe79f312ea503382bfc8d5bf528a174ca931f6d1d5197",
+                  "profile": {
+                    "category": "Верхняя одежда"
+                  }
+                },
+                {
+                  "reference_index": 4,
+                  "garment_id": "catalog-raw-11-black-trousers",
+                  "name": "Чёрные брюки",
+                  "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+                  "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+                  "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+                  "profile": {
+                    "category": "Низ"
+                  }
+                },
+                {
+                  "reference_index": 5,
+                  "garment_id": "catalog-raw-23-brown-ankle-boots",
+                  "name": "Тёмно-коричневые ботильоны",
+                  "asset_revision": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+                  "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+                  "file_sha256": "987814586f16ba4a74a5c71164be7db1758a63c14b940d38a7044aa3db781341",
+                  "profile": {
+                    "category": "Обувь"
+                  }
+                },
+                {
+                  "reference_index": 6,
+                  "garment_id": "catalog-raw-26-black-leather-gloves",
+                  "name": "Чёрные кожаные перчатки",
+                  "asset_revision": "cf482fb8068a9e6ce032156b3ff314c771795e58",
+                  "asset_path": "catalog/studio/26-black-leather-gloves-alpha-v41.webp",
+                  "file_sha256": "a066572c3d2f7a2579d375c0d23b8c0c8d7d6b1f7f30cd50dfaa2f748f5ca7c8",
+                  "profile": {
+                    "category": "Аксессуары"
+                  }
+                },
+                {
+                  "reference_index": 7,
+                  "garment_id": "catalog-raw-28-brown-bag",
+                  "name": "Коричневая сумка",
+                  "asset_revision": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+                  "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+                  "file_sha256": "d8752215a37e0b6f9a8fd780dc003c2eefec726bd46636abb4292d95161df4ae",
+                  "profile": {
+                    "category": "Сумка"
+                  }
+                }
+              ],
+              "prohibitions": [
+                "collage",
+                "grid",
+                "diptych",
+                "contact sheet",
+                "split screen",
+                "multiple models",
+                "comparison",
+                "labels",
+                "interface",
+                "cropping a collage into individual images"
+              ],
+              "paired_indoor_reference": "model-looks/verified/4fc246ab41e7807a3f1e3ed3.webp"
+            },
+            "composition_gate": {
+              "method": "separate_manual_raw_image_review",
+              "checks": {
+                "single_person": "pass",
+                "single_view": "pass",
+                "single_outfit": "pass",
+                "single_canvas": "pass",
+                "no_collage": "pass",
+                "no_grid_or_panels": "pass",
+                "full_body": "pass",
+                "no_layout_or_text": "pass",
+                "no_external_shadow": "pass"
+              },
+              "reasons": []
+            },
+            "composition": {
+              "single_person": "pass",
+              "single_view": "pass",
+              "single_outfit": "pass",
+              "single_canvas": "pass",
+              "no_collage": "pass",
+              "no_grid_or_panels": "pass",
+              "full_body": "pass",
+              "no_layout_or_text": "pass",
+              "no_unselected_items": "pass",
+              "no_external_shadow": "pass"
+            },
+            "items": [
+              {
+                "id": "catalog-raw-06-cream-knit",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "pass",
+                  "color": "pass",
+                  "texture": "minor",
+                  "pattern": "pass",
+                  "seams": "occluded",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Cream crewneck knit and ribbed hem visible; shoulders and sleeves hidden naturally by coat. Slight knit detail differences."
+              },
+              {
+                "id": "catalog-raw-08-camel-coat",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "minor",
+                  "color": "pass",
+                  "texture": "pass",
+                  "pattern": "pass",
+                  "seams": "pass",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Camel mid-calf coat with broad notched lapels, two black buttons and slanted welt pockets; natural drape."
+              },
+              {
+                "id": "catalog-raw-11-black-trousers",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "minor",
+                  "color": "pass",
+                  "texture": "pass",
+                  "pattern": "pass",
+                  "seams": "pass",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Black wide straight pleated trousers with natural folds; waistband partly concealed."
+              },
+              {
+                "id": "catalog-raw-23-brown-ankle-boots",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "pass",
+                  "color": "pass",
+                  "texture": "pass",
+                  "pattern": "pass",
+                  "seams": "occluded",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Dark brown ankle boots, low block heel and rounded almond toe; zipper beneath trouser hem."
+              },
+              {
+                "id": "catalog-raw-26-black-leather-gloves",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "pass",
+                  "color": "pass",
+                  "texture": "minor",
+                  "pattern": "pass",
+                  "seams": "occluded",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Black leather gloves worn on both hands; fine back stitching partly obscured by pose."
+              },
+              {
+                "id": "catalog-raw-28-brown-bag",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "minor",
+                  "color": "pass",
+                  "texture": "pass",
+                  "pattern": "pass",
+                  "seams": "pass",
+                  "hardware": "minor",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Brown leather shoulder bag with two handles and small gold ring attachment, center seam; natural sag and slight hardware rendering differences."
+              }
+            ],
+            "visual": {
+              "passed": true,
+              "reason": "Full-length isolated silhouette checked on #F3F3F3; clean transparent background; no visible clipping or external shadow."
+            },
+            "quality_gate": {
+              "version": 1,
+              "raw_width": 1024,
+              "raw_height": 1536,
+              "final_width": 1024,
+              "final_height": 1536,
+              "raw_alpha": true,
+              "final_alpha": true,
+              "final_format": "WEBP",
+              "visual_detail": "pass",
+              "no_upscale": true,
+              "method": "Pillow dimensions and alpha bounds; manual visual comparison on application surface",
+              "raw_sha256": "1af41f03e021d016412fab2a9dcf1aebea37412bcd435d07d3446e45c550a468",
+              "final_sha256": "5a4e5e9feba5b8133a9dad632ef6182d4519fa4d0c872385e71ec8a3ad2e381a",
+              "raw_bbox": [
+                174,
+                9,
+                770,
+                1533
+              ],
+              "final_bbox": [
+                253,
+                107,
+                770,
+                1428
+              ]
+            },
+            "model_appearance": "pass_overall_resemblance",
+            "jewelry_warnings": [
+              "Small incidental earrings, non-blocking."
+            ],
+            "reasons": [],
+            "generation_id": "b1ae15b1-6ded-4e57-88ed-16cbec5a161c",
+            "image_sha256": "5a4e5e9feba5b8133a9dad632ef6182d4519fa4d0c872385e71ec8a3ad2e381a",
+            "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+            "pair_scene": "outdoor",
+            "pair_base_ids": [
+              "catalog-raw-06-cream-knit",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-28-brown-bag"
+            ],
+            "pair": {
+              "passed": true,
+              "reason": "Same recognizable base garments, footwear and bag; coat and gloves added. Pose and framing differ naturally and are non-blocking under owner-approved policy."
+            }
+          }
         }
-      ]
+      ],
+      "specification": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-26-black-leather-gloves\",\"cf482fb8068a9e6ce032156b3ff314c771795e58\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+        "scene": "outdoor",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-28-brown-bag"
+        ],
+        "occasion": "Городская классика",
+        "stylist_note": "Молочный свитер · Пальто кэмел · Чёрные брюки · Тёмно-коричневые ботильоны · Чёрные кожаные перчатки · Коричневая сумка",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-06-cream-knit",
+            "name": "Молочный свитер",
+            "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+            "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+            "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-08-camel-coat",
+            "name": "Пальто кэмел",
+            "asset_revision": "d64a36447c1c25d449b5eec3324915d8b9f24b7b",
+            "asset_path": "catalog/studio/08-camel-coat-alpha-v25.webp",
+            "file_sha256": "e68b9c4163ce0a8a2ebfe79f312ea503382bfc8d5bf528a174ca931f6d1d5197",
+            "profile": {
+              "category": "Верхняя одежда"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-11-black-trousers",
+            "name": "Чёрные брюки",
+            "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+            "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+            "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-23-brown-ankle-boots",
+            "name": "Тёмно-коричневые ботильоны",
+            "asset_revision": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+            "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+            "file_sha256": "987814586f16ba4a74a5c71164be7db1758a63c14b940d38a7044aa3db781341",
+            "profile": {
+              "category": "Обувь"
+            }
+          },
+          {
+            "reference_index": 6,
+            "garment_id": "catalog-raw-26-black-leather-gloves",
+            "name": "Чёрные кожаные перчатки",
+            "asset_revision": "cf482fb8068a9e6ce032156b3ff314c771795e58",
+            "asset_path": "catalog/studio/26-black-leather-gloves-alpha-v41.webp",
+            "file_sha256": "a066572c3d2f7a2579d375c0d23b8c0c8d7d6b1f7f30cd50dfaa2f748f5ca7c8",
+            "profile": {
+              "category": "Аксессуары"
+            }
+          },
+          {
+            "reference_index": 7,
+            "garment_id": "catalog-raw-28-brown-bag",
+            "name": "Коричневая сумка",
+            "asset_revision": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+            "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+            "file_sha256": "d8752215a37e0b6f9a8fd780dc003c2eefec726bd46636abb4292d95161df4ae",
+            "profile": {
+              "category": "Сумка"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ],
+        "paired_indoor_reference": "model-looks/verified/4fc246ab41e7807a3f1e3ed3.webp"
+      },
+      "spec_id": "345e2943689095b30ae6b238df53c032690053bb2046e90d54cebf120615f497",
+      "result": {
+        "title": "Городская классика",
+        "scene": "outdoor",
+        "garment_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-08-camel-coat",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-26-black-leather-gloves",
+          "catalog-raw-28-brown-bag"
+        ],
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-26-black-leather-gloves\",\"cf482fb8068a9e6ce032156b3ff314c771795e58\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+        "image_uri": "model-looks/verified/5a4e5e9feba5b8133a9dad63.webp",
+        "complete": true,
+        "note": "Молочный свитер · Пальто кэмел · Чёрные брюки · Тёмно-коричневые ботильоны · Чёрные кожаные перчатки · Коричневая сумка",
+        "target": "model",
+        "demo": true,
+        "verified": true,
+        "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-08-camel-coat\",\"catalog-raw-11-black-trousers\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-26-black-leather-gloves\",\"catalog-raw-28-brown-bag\"]",
+        "review": {
+          "status": "verified",
+          "method": "manual_visual_comparison",
+          "rule_version": "2.1",
+          "background": "transparent-rgba-v1",
+          "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-26-black-leather-gloves\",\"cf482fb8068a9e6ce032156b3ff314c771795e58\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+          "spec_id": "345e2943689095b30ae6b238df53c032690053bb2046e90d54cebf120615f497",
+          "spec": {
+            "rule_version": "2.1",
+            "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-26-black-leather-gloves\",\"cf482fb8068a9e6ce032156b3ff314c771795e58\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+            "scene": "outdoor",
+            "base_ids": [
+              "catalog-raw-06-cream-knit",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-23-brown-ankle-boots",
+              "catalog-raw-28-brown-bag"
+            ],
+            "occasion": "Городская классика",
+            "stylist_note": "Молочный свитер · Пальто кэмел · Чёрные брюки · Тёмно-коричневые ботильоны · Чёрные кожаные перчатки · Коричневая сумка",
+            "output": {
+              "images": 1,
+              "persons": 1,
+              "outfits": 1,
+              "views": 1,
+              "width": 1024,
+              "height": 1536,
+              "format": "RGBA",
+              "surface": "#F3F3F3",
+              "foreground_height": 0.86
+            },
+            "reference_role": "model",
+            "model_reference": {
+              "path": "profile-assets/demo-blonde.webp",
+              "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+              "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+            },
+            "items": [
+              {
+                "reference_index": 2,
+                "garment_id": "catalog-raw-06-cream-knit",
+                "name": "Молочный свитер",
+                "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+                "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+                "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+                "profile": {
+                  "category": "Верх"
+                }
+              },
+              {
+                "reference_index": 3,
+                "garment_id": "catalog-raw-08-camel-coat",
+                "name": "Пальто кэмел",
+                "asset_revision": "d64a36447c1c25d449b5eec3324915d8b9f24b7b",
+                "asset_path": "catalog/studio/08-camel-coat-alpha-v25.webp",
+                "file_sha256": "e68b9c4163ce0a8a2ebfe79f312ea503382bfc8d5bf528a174ca931f6d1d5197",
+                "profile": {
+                  "category": "Верхняя одежда"
+                }
+              },
+              {
+                "reference_index": 4,
+                "garment_id": "catalog-raw-11-black-trousers",
+                "name": "Чёрные брюки",
+                "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+                "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+                "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+                "profile": {
+                  "category": "Низ"
+                }
+              },
+              {
+                "reference_index": 5,
+                "garment_id": "catalog-raw-23-brown-ankle-boots",
+                "name": "Тёмно-коричневые ботильоны",
+                "asset_revision": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+                "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+                "file_sha256": "987814586f16ba4a74a5c71164be7db1758a63c14b940d38a7044aa3db781341",
+                "profile": {
+                  "category": "Обувь"
+                }
+              },
+              {
+                "reference_index": 6,
+                "garment_id": "catalog-raw-26-black-leather-gloves",
+                "name": "Чёрные кожаные перчатки",
+                "asset_revision": "cf482fb8068a9e6ce032156b3ff314c771795e58",
+                "asset_path": "catalog/studio/26-black-leather-gloves-alpha-v41.webp",
+                "file_sha256": "a066572c3d2f7a2579d375c0d23b8c0c8d7d6b1f7f30cd50dfaa2f748f5ca7c8",
+                "profile": {
+                  "category": "Аксессуары"
+                }
+              },
+              {
+                "reference_index": 7,
+                "garment_id": "catalog-raw-28-brown-bag",
+                "name": "Коричневая сумка",
+                "asset_revision": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+                "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+                "file_sha256": "d8752215a37e0b6f9a8fd780dc003c2eefec726bd46636abb4292d95161df4ae",
+                "profile": {
+                  "category": "Сумка"
+                }
+              }
+            ],
+            "prohibitions": [
+              "collage",
+              "grid",
+              "diptych",
+              "contact sheet",
+              "split screen",
+              "multiple models",
+              "comparison",
+              "labels",
+              "interface",
+              "cropping a collage into individual images"
+            ],
+            "paired_indoor_reference": "model-looks/verified/4fc246ab41e7807a3f1e3ed3.webp"
+          },
+          "composition_gate": {
+            "method": "separate_manual_raw_image_review",
+            "checks": {
+              "single_person": "pass",
+              "single_view": "pass",
+              "single_outfit": "pass",
+              "single_canvas": "pass",
+              "no_collage": "pass",
+              "no_grid_or_panels": "pass",
+              "full_body": "pass",
+              "no_layout_or_text": "pass",
+              "no_external_shadow": "pass"
+            },
+            "reasons": []
+          },
+          "composition": {
+            "single_person": "pass",
+            "single_view": "pass",
+            "single_outfit": "pass",
+            "single_canvas": "pass",
+            "no_collage": "pass",
+            "no_grid_or_panels": "pass",
+            "full_body": "pass",
+            "no_layout_or_text": "pass",
+            "no_unselected_items": "pass",
+            "no_external_shadow": "pass"
+          },
+          "items": [
+            {
+              "id": "catalog-raw-06-cream-knit",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "pass",
+                "color": "pass",
+                "texture": "minor",
+                "pattern": "pass",
+                "seams": "occluded",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Cream crewneck knit and ribbed hem visible; shoulders and sleeves hidden naturally by coat. Slight knit detail differences."
+            },
+            {
+              "id": "catalog-raw-08-camel-coat",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "minor",
+                "color": "pass",
+                "texture": "pass",
+                "pattern": "pass",
+                "seams": "pass",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Camel mid-calf coat with broad notched lapels, two black buttons and slanted welt pockets; natural drape."
+            },
+            {
+              "id": "catalog-raw-11-black-trousers",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "minor",
+                "color": "pass",
+                "texture": "pass",
+                "pattern": "pass",
+                "seams": "pass",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Black wide straight pleated trousers with natural folds; waistband partly concealed."
+            },
+            {
+              "id": "catalog-raw-23-brown-ankle-boots",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "pass",
+                "color": "pass",
+                "texture": "pass",
+                "pattern": "pass",
+                "seams": "occluded",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Dark brown ankle boots, low block heel and rounded almond toe; zipper beneath trouser hem."
+            },
+            {
+              "id": "catalog-raw-26-black-leather-gloves",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "pass",
+                "color": "pass",
+                "texture": "minor",
+                "pattern": "pass",
+                "seams": "occluded",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Black leather gloves worn on both hands; fine back stitching partly obscured by pose."
+            },
+            {
+              "id": "catalog-raw-28-brown-bag",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "minor",
+                "color": "pass",
+                "texture": "pass",
+                "pattern": "pass",
+                "seams": "pass",
+                "hardware": "minor",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Brown leather shoulder bag with two handles and small gold ring attachment, center seam; natural sag and slight hardware rendering differences."
+            }
+          ],
+          "visual": {
+            "passed": true,
+            "reason": "Full-length isolated silhouette checked on #F3F3F3; clean transparent background; no visible clipping or external shadow."
+          },
+          "quality_gate": {
+            "version": 1,
+            "raw_width": 1024,
+            "raw_height": 1536,
+            "final_width": 1024,
+            "final_height": 1536,
+            "raw_alpha": true,
+            "final_alpha": true,
+            "final_format": "WEBP",
+            "visual_detail": "pass",
+            "no_upscale": true,
+            "method": "Pillow dimensions and alpha bounds; manual visual comparison on application surface",
+            "raw_sha256": "1af41f03e021d016412fab2a9dcf1aebea37412bcd435d07d3446e45c550a468",
+            "final_sha256": "5a4e5e9feba5b8133a9dad632ef6182d4519fa4d0c872385e71ec8a3ad2e381a",
+            "raw_bbox": [
+              174,
+              9,
+              770,
+              1533
+            ],
+            "final_bbox": [
+              253,
+              107,
+              770,
+              1428
+            ]
+          },
+          "model_appearance": "pass_overall_resemblance",
+          "jewelry_warnings": [
+            "Small incidental earrings, non-blocking."
+          ],
+          "reasons": [],
+          "generation_id": "b1ae15b1-6ded-4e57-88ed-16cbec5a161c",
+          "image_sha256": "5a4e5e9feba5b8133a9dad632ef6182d4519fa4d0c872385e71ec8a3ad2e381a",
+          "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+          "pair_scene": "outdoor",
+          "pair_base_ids": [
+            "catalog-raw-06-cream-knit",
+            "catalog-raw-11-black-trousers",
+            "catalog-raw-23-brown-ankle-boots",
+            "catalog-raw-28-brown-bag"
+          ],
+          "pair": {
+            "passed": true,
+            "reason": "Same recognizable base garments, footwear and bag; coat and gloves added. Pose and framing differ naturally and are non-blocking under owner-approved policy."
+          }
+        }
+      }
     },
     {
       "id": "Графичный casual-outdoor",
@@ -3297,6 +4021,11 @@
         "simple rings"
       ],
       "instruction": "Discourage during generation; record in jewelry_warnings, not rejection reasons or no_unselected_items failure. No change to garment identity or image quality gates. Jewelry is a separate future styling feature."
+    },
+    "scene_pairing": {
+      "pose_angle_framing": "non_blocking",
+      "independent_admission": true,
+      "required": "same base garment identities and overall model appearance"
     }
   }
 }
