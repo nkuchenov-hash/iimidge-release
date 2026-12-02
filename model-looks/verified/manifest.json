@@ -1005,5 +1005,255 @@
         ]
       }
     }
+  },
+  {
+    "title": "Городская классика",
+    "scene": "indoor",
+    "garment_ids": [
+      "catalog-raw-06-cream-knit",
+      "catalog-raw-11-black-trousers",
+      "catalog-raw-23-brown-ankle-boots",
+      "catalog-raw-28-brown-bag"
+    ],
+    "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+    "image_uri": "model-looks/verified/4fc246ab41e7807a3f1e3ed3.webp",
+    "complete": true,
+    "note": "Молочный свитер · Чёрные брюки · Тёмно-коричневые ботильоны · Коричневая сумка",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-11-black-trousers\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+    "review": {
+      "status": "verified",
+      "method": "manual_visual_comparison",
+      "rule_version": "2.1",
+      "background": "transparent-rgba-v1",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "spec_id": "4a49c54a1d00f28c0c3a5b1d8ff3a3f911fa9b192ceb72975ad4891b35883892",
+      "spec": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-28-brown-bag"
+        ],
+        "occasion": "Городская классика",
+        "stylist_note": "Молочный свитер · Чёрные брюки · Тёмно-коричневые ботильоны · Коричневая сумка",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-06-cream-knit",
+            "name": "Молочный свитер",
+            "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+            "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+            "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-11-black-trousers",
+            "name": "Чёрные брюки",
+            "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+            "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+            "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-23-brown-ankle-boots",
+            "name": "Тёмно-коричневые ботильоны",
+            "asset_revision": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+            "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+            "file_sha256": "987814586f16ba4a74a5c71164be7db1758a63c14b940d38a7044aa3db781341",
+            "profile": {
+              "category": "Обувь"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-28-brown-bag",
+            "name": "Коричневая сумка",
+            "asset_revision": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+            "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+            "file_sha256": "d8752215a37e0b6f9a8fd780dc003c2eefec726bd46636abb4292d95161df4ae",
+            "profile": {
+              "category": "Сумка"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "composition_gate": {
+        "method": "separate_manual_raw_image_review",
+        "checks": {
+          "single_person": "pass",
+          "single_view": "pass",
+          "single_outfit": "pass",
+          "single_canvas": "pass",
+          "no_collage": "pass",
+          "no_grid_or_panels": "pass",
+          "full_body": "pass",
+          "no_layout_or_text": "pass",
+          "no_external_shadow": "pass"
+        },
+        "reasons": []
+      },
+      "composition": {
+        "single_person": "pass",
+        "single_view": "pass",
+        "single_outfit": "pass",
+        "single_canvas": "pass",
+        "no_collage": "pass",
+        "no_grid_or_panels": "pass",
+        "full_body": "pass",
+        "no_layout_or_text": "pass",
+        "no_unselected_items": "pass",
+        "no_external_shadow": "pass"
+      },
+      "items": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Cream crewneck knit, raglan seams and long ribbed cuffs preserved; natural folds and slight knit texture differences."
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Black full-length tailored trousers with pleats and wide straight legs; natural pose folds."
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Dark brown ankle boots with matching low block heel and rounded almond toe; zipper naturally hidden under trouser hem."
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Brown slouchy bag with curved top, two rounded handles, center seam and gold ring attachment. Shape is recognizable; minor hardware and attachment rendering differences accepted in outfit images."
+        }
+      ],
+      "visual": {
+        "passed": true,
+        "reason": "Full length image, transparent corners, complete silhouette, visually checked on gray surface."
+      },
+      "quality_gate": {
+        "version": 1,
+        "raw_width": 1024,
+        "raw_height": 1536,
+        "final_width": 1024,
+        "final_height": 1536,
+        "raw_alpha": true,
+        "final_alpha": true,
+        "final_format": "WEBP",
+        "visual_detail": "pass",
+        "no_upscale": true,
+        "method": "Pillow source/normalized dimensions and alpha bounds, manual comparison on application gray surface",
+        "raw_sha256": "80cca3e31147d6b00e18afbf295154aa10d9c443acef6119002e8835b9864a12",
+        "final_sha256": "4fc246ab41e7807a3f1e3ed3683edc0451bf1f8bbbb91848faba3cd480c15709",
+        "raw_bbox": [
+          185,
+          15,
+          769,
+          1526
+        ],
+        "final_bbox": [
+          256,
+          107,
+          767,
+          1428
+        ]
+      },
+      "model_appearance": "pass_overall_resemblance",
+      "reasons": [],
+      "generation_id": "046ed383-334b-4642-a04b-94f1f006e59c",
+      "image_sha256": "4fc246ab41e7807a3f1e3ed3683edc0451bf1f8bbbb91848faba3cd480c15709",
+      "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+      "pair_scene": "indoor",
+      "pair_base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-28-brown-bag"
+      ]
+    }
   }
 ]
