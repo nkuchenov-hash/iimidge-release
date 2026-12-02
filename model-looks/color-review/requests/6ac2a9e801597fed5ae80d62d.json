@@ -1,0 +1,224 @@
+{
+  "job_id": "Графичный casual-indoor",
+  "source_key": "[[\"catalog-raw-03-grey-sweatshirt\",\"ec0676f2e3542cafe1483e259b0a6c00e5c653a9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"]]",
+  "reference_ids": [
+    "catalog-raw-03-grey-sweatshirt",
+    "catalog-raw-12-light-jeans",
+    "catalog-raw-23-brown-ankle-boots",
+    "catalog-raw-29-black-backpack"
+  ],
+  "reference_paths": [
+    "catalog/studio/03-grey-sweatshirt-alpha-v25.webp",
+    "catalog/studio/12-light-jeans-alpha-v16.webp",
+    "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+    "catalog/studio/29-black-backpack-alpha-v43.webp"
+  ],
+  "reference_blob_shas": [
+    "ec0676f2e3542cafe1483e259b0a6c00e5c653a9",
+    "10c2a62d31235cc85cd29bdcc39981461416de84",
+    "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+    "8ba9fbc585320443dadcb881f325a41af9532e25"
+  ],
+  "image_path": "model-looks/review/6ac2a9e801597fed5ae80d62d.webp",
+  "image_sha256": "6ac2a9e801597fed5ae80d62d210a0afe5993ed67f7b2d1e68c858fc566d2b5d",
+  "locator": {
+    "items": [
+      {
+        "id": "catalog-raw-03-grey-sweatshirt",
+        "status": "pass",
+        "observation": "Manually located visually corresponding material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              350,
+              280,
+              400,
+              320
+            ],
+            "render": [
+              480,
+              230,
+              515,
+              255
+            ]
+          },
+          {
+            "source": [
+              520,
+              330,
+              570,
+              370
+            ],
+            "render": [
+              535,
+              270,
+              570,
+              295
+            ]
+          },
+          {
+            "source": [
+              460,
+              490,
+              510,
+              530
+            ],
+            "render": [
+              460,
+              330,
+              495,
+              355
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-12-light-jeans",
+        "status": "pass",
+        "observation": "Manually located visually corresponding material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              360,
+              440,
+              410,
+              480
+            ],
+            "render": [
+              435,
+              470,
+              465,
+              495
+            ]
+          },
+          {
+            "source": [
+              605,
+              475,
+              655,
+              515
+            ],
+            "render": [
+              565,
+              495,
+              600,
+              520
+            ]
+          },
+          {
+            "source": [
+              610,
+              690,
+              660,
+              730
+            ],
+            "render": [
+              570,
+              710,
+              600,
+              735
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-23-brown-ankle-boots",
+        "status": "pass",
+        "observation": "Manually located visually corresponding material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              195,
+              420,
+              225,
+              450
+            ],
+            "render": [
+              367,
+              904,
+              381,
+              912
+            ]
+          },
+          {
+            "source": [
+              590,
+              420,
+              620,
+              450
+            ],
+            "render": [
+              565,
+              893,
+              579,
+              901
+            ]
+          },
+          {
+            "source": [
+              330,
+              595,
+              360,
+              625
+            ],
+            "render": [
+              561,
+              911,
+              576,
+              919
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-29-black-backpack",
+        "status": "pass",
+        "observation": "Manually located visually corresponding material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              440,
+              360,
+              485,
+              400
+            ],
+            "render": [
+              333,
+              632,
+              360,
+              648
+            ]
+          },
+          {
+            "source": [
+              560,
+              400,
+              605,
+              440
+            ],
+            "render": [
+              370,
+              645,
+              396,
+              661
+            ]
+          },
+          {
+            "source": [
+              540,
+              730,
+              585,
+              770
+            ],
+            "render": [
+              331,
+              715,
+              356,
+              731
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

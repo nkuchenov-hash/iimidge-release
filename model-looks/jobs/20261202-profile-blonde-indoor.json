@@ -2809,7 +2809,25 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "needs_review",
+      "attempts": [
+        {
+          "generation_id": "ae793d4d-f5cb-466c-9799-fda8e8d2e8b4",
+          "status": "color_review_pending",
+          "image_uri": "model-looks/review/6ac2a9e801597fed5ae80d62d.webp",
+          "review": {
+            "composition": "single_full_body",
+            "raw_width": 1024,
+            "raw_height": 1536,
+            "alpha": true,
+            "raw_sha256": "234b32dee5587275326527076b09119698541cf8479c4cba64c3f5f25cad6f22",
+            "color_request": "model-looks/color-review/requests/6ac2a9e801597fed5ae80d62d.json",
+            "jewelry_warnings": [
+              "Small incidental earrings"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "Цветовой акцент-indoor",
