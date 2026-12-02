@@ -109,8 +109,8 @@ function todayOutfitSection(){
  const tabs='<div class="day-scene-tabs" role="group" aria-label="Образы на сегодня">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" data-action="day-scene:'+key+'">'+label+'</button>').join('')+'</div>';
  const controls=dayVisibleLooks.length>1?'<div class="day-carousel-controls"><button type="button" data-day-step="-1" aria-label="Предыдущий образ">'+icon('M15 18l-6-6 6-6')+'</button><span id="day-carousel-count" aria-live="polite">1 / '+dayVisibleLooks.length+'</span><button type="button" data-day-step="1" aria-label="Следующий образ">'+icon('M9 18l6-6-6-6')+'</button></div>':'';
  const fallback=!dayVisibleLooks.length?recommendationDraft(selectedPlan(),todayComfortWeather(selectedPlan()),scene):null,missing=!dayVisibleLooks.length&&!fallback&&scene==='outdoor'?incompleteWeatherLook(selectedPlan(),todayComfortWeather(selectedPlan())):null;
- const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-scene="'+scene+'" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':'<div class="day-scene-empty">'+(fallback?'Комплект на сегодня':scene==='outdoor'&&!homeWeatherKnown(todayComfortWeather(selectedPlan()))?'Уточняем погоду':'Подготовим гардероб к текущим условиям')+homeCoverageMarkup(selectedPlan(),todayComfortWeather(selectedPlan()),scene,fallback,missing)+'</div>';
- return '<section class="day-section home-published"><div class="section-title"><h1>'+esc(dayVisibleLooks.length?selection.heading:fallback?'Что наденем сегодня?':scene==='outdoor'&&!homeWeatherKnown(todayComfortWeather(selectedPlan()))?'Уточняем погоду':'Дополним образ?')+'</h1>'+button('Все луки','look:library','quiet')+'</div>'+ '<div class="day-scene-bar">'+tabs+controls+'</div>'+cards+(dayVisibleLooks.length&&scene==='outdoor'?homeCoverageMarkup(selectedPlan(),todayComfortWeather(selectedPlan()),scene,null,dayVisibleLooks[dayCurrentIndex()],false):'')+(dayVisibleLooks.length?'<div class="day-outfit-details" id="day-outfit-details" data-index="'+dayCurrentIndex()+'">'+dayOutfitDescription(dayVisibleLooks[dayCurrentIndex()],dayCurrentIndex())+'</div>':'')+'</section>';
+ const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-scene="'+scene+'" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':homeCoverageMarkup(selectedPlan(),todayComfortWeather(selectedPlan()),scene,fallback,missing);
+ return '<section class="day-section home-published"><div class="section-title"><h1>'+esc('Что наденем сегодня?')+'</h1>'+button('Все луки','look:library','quiet')+'</div>'+ '<div class="day-scene-bar">'+tabs+controls+'</div>'+cards+(dayVisibleLooks.length&&scene==='outdoor'?homeCoverageMarkup(selectedPlan(),todayComfortWeather(selectedPlan()),scene,null,dayVisibleLooks[dayCurrentIndex()],false):'')+(dayVisibleLooks.length?'<div class="day-outfit-details" id="day-outfit-details" data-index="'+dayCurrentIndex()+'">'+dayOutfitDescription(dayVisibleLooks[dayCurrentIndex()],dayCurrentIndex())+'</div>':'')+'</section>';
 }
 
 
@@ -184,22 +184,22 @@ function homeCoverageQueue(p){
  requestOutfitRender({...p,home_priority:true},true);
 }
 const HOME_GAP_COPY={
- head:['Шапку-то в такую погоду не забыли?','Добавить шапку','Аксессуар','Шапка'],
- neck:['А шарф есть? С ним будет уютнее.','Добавить шарф','Аксессуар','Шарф'],
- hands:['Руки тоже хочется держать в тепле. Есть перчатки?','Добавить перчатки','Аксессуар','Перчатки'],
- legs:['Под брюки сегодня пригодится тёплый слой.','Добавить термобельё','Низ','Термобельё'],
- tights:['К юбке сегодня пригодятся тёплые колготки.','Добавить колготки','Аксессуар','Колготки'],
- socks:['Не забудьте про тёплые носки.','Добавить носки','Аксессуар','Носки'],
- umbrella:['Кажется, сегодня без зонта не обойтись. У вас есть?','Добавить зонт','Аксессуар','Зонт'],
- raincoat:['В такой ветер зонт может не спасти. Есть дождевик?','Добавить дождевик','Верхняя одежда','Дождевик'],
- outer:['А что наденем поверх? Добавьте сезонную куртку или пальто.','Добавить верхнюю одежду','Верхняя одежда',''],
- middle:['Может, у вас есть ещё тёплый свитер?','Добавить свитер','Верх','Свитер'],
- wintershoe:['Надеюсь, у вас есть тёплые ботинки! Покажите их.','Добавить ботинки','Обувь','Ботинки'],
- deepouter:['Для такого мороза нужна проверенная тёплая верхняя одежда.','Добавить зимнюю куртку','Верхняя одежда',''],
- deepshoe:['Есть обувь для сильного мороза? Уточним её температурный диапазон.','Добавить зимнюю обувь','Обувь',''],
- shoe:['А обувь? Покажите, в чём любите ходить.','Добавить обувь','Обувь',''],
- top:['Покажите ещё пару любимых вещей для верха.','Добавить верх','Верх',''],
- bottom:['Какие брюки или юбки у вас ещё есть?','Добавить низ','Низ','']
+ head:['Шапка','Добавить шапку','Аксессуар','Шапка'],
+ neck:['Шарф','Добавить шарф','Аксессуар','Шарф'],
+ hands:['Перчатки','Добавить перчатки','Аксессуар','Перчатки'],
+ legs:['Термобельё','Добавить термобельё','Низ','Термобельё'],
+ tights:['Колготки','Добавить колготки','Аксессуар','Колготки'],
+ socks:['Носки','Добавить носки','Аксессуар','Носки'],
+ umbrella:['Зонт','Добавить зонт','Аксессуар','Зонт'],
+ raincoat:['Дождевик','Добавить дождевик','Верхняя одежда','Дождевик'],
+ outer:['Верхняя одежда','Добавить куртку','Верхняя одежда',''],
+ middle:['Свитер','Добавить свитер','Верх','Свитер'],
+ wintershoe:['Ботинки','Добавить ботинки','Обувь','Ботинки'],
+ deepouter:['Зимняя одежда','Добавить зимнюю куртку','Верхняя одежда',''],
+ deepshoe:['Зимняя обувь','Добавить зимнюю обувь','Обувь',''],
+ shoe:['Обувь','Добавить обувь','Обувь',''],
+ top:['Верх','Добавить верх','Верх',''],
+ bottom:['Низ','Добавить низ','Низ','']
 };
 function homeGapCopy(g){return HOME_GAP_COPY[g.key]||[g.reason,'Добавить вещь','','']}
 function homeGapButton(g){if(g.owned)return '';return '<button type="button" class="home-gap-pill" data-action="home-add:'+esc(g.key)+'">+ '+esc(homeGapCopy(g)[1])+'</button>'}
@@ -209,7 +209,7 @@ function homeAddGarment(key){
  const root=document.querySelector('#modal');if(!root)return;
  const title=root.querySelector('h2');if(title)title.textContent=item[1];
  const form=root.querySelector('form');if(!form)return;
- const hint=document.createElement('p');hint.className='note';hint.textContent='Сфотографируйте свою вещь. После обработки сможем использовать её в новых образах.';form.prepend(hint);
+ 
  if(!local){const cat=form.querySelector('[name=category]'),sub=form.querySelector('[name=subtype]');if(cat&&item[2])cat.value=item[2];if(sub&&item[3])sub.value=item[3]}
 }
 function homePartialPieces(plan,w){
@@ -226,23 +226,19 @@ function homePreviewPhoto(plan,w,scene,target){
  return options.filter(p=>!ids.length||pairedKey(ids)===pairedKey(p.garment_ids)||p.garment_ids.filter(id=>wanted.has(id)).length>=Math.ceil(Math.min(ids.length,p.garment_ids.length)*.6)).sort((a,b)=>score(b)-score(a))[0]||null;
 }
 function homePreviewActions(preview,draft,gaps){
- const buttons=gaps.filter(g=>!g.owned).slice(0,2).map(homeGapButton);
- if(draft&&preview){const shown=new Set(preview.garment_ids);for(const id of draft.garment_ids.filter(id=>!shown.has(id))){const g=getBy('garments',id);if(!g||buttons.length>=2)continue;buttons.push('<button type="button" class="home-gap-pill" data-action="garment:'+esc(id)+'">'+esc('Добавим в новую версию: '+g.name)+'</button>')}}
- return buttons.join('');
+ return gaps.filter(g=>!g.owned).slice(0,2).map(homeGapButton).join('');
 }
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  const p=draft||partial,gaps=homeGapAdvice(plan,w,scene,p);
  if(draft)homeCoverageQueue(draft);
- const status=draft?(local?'Новая фотография ещё не создана':state.preferences?.outfit_generation_mode!=='auto'?'Для новой фотографии включите автогенерацию':budgetRoom()<=0?'Лимит визуализаций пока недоступен':renderStatus(draft.garment_ids)):'';
  const preview=showGap&&p?homePreviewPhoto(plan,w,scene,p):null;
  const image=preview?matchingRender(preview.garment_ids,preview.rendered):null;
  const overlay=homePreviewActions(preview,draft,gaps);
- const visual=image?'<div class="home-coverage-visual"><img class="home-coverage-photo" src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Основа образа')+'"><div class="home-preview-label">Фото до дополнений</div>'+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div>':'';
- const hidden=draft?.weather_additions||[];
- const body=draft?visual+'<h3>'+esc(draft.title||'Образ из гардероба')+'</h3><p class="note">'+esc(status)+(image?' · на фото предыдущая версия':'')+'</p>'+button('Посмотреть состав','day-draft-open','quiet')+(hidden.length?'<p class="note">Дополнительно: '+esc(hidden.map(x=>getBy('garments',x.garment_id)?.name||x.title).join(', '))+'</p>':''):partial&&showGap?visual+'<h3>Дополним образ?</h3><p class="note">'+(image?'На фото основа образа. Для текущей погоды нужны дополнения.':'Пока нет фотографии подходящего образа.')+'</p>':'';
- const advice=gaps.length?'<section class="day-lower-section home-gap-advice"><h3>Дополним гардероб?</h3>'+gaps.map(g=>'<div class="home-gap-row"><p>'+esc(g.owned?g.title+' уже есть, но сейчас недоступна эта вещь.':homeGapCopy(g)[0])+'</p>'+homeGapButton(g)+'</div>').join('')+'</section>':'';
- const insufficient=!draft&&showGap&&!gaps.length&&scene==='outdoor'&&homeWeatherKnown(w)?'<p class="note">Пока не нашли подтверждённый комплект для такой погоды. Уточните свойства одежды или добавьте другие вещи.</p>'+button('Добавить вещь','garment:new','quiet'):'';
- return body+advice+insufficient;
+ const card=image?'<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="day-draft-open"><img src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Образ')+'"></button>'+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div><h3 class="day-card-title">'+esc(preview.title||'Образ')+'</h3></article>':'';
+ const visual=card?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+scene+'" aria-label="Образ">'+card+'</div>':'';
+ const pending=draft&&showGap?'<div class="home-outfit-status"><span>Нужны дополнения</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нужны дополнения</span></div>':'';
+ const advice=gaps.length?'<section class="day-lower-section home-gap-advice"><h3>Дополнить гардероб</h3><div class="home-gap-actions">'+gaps.map(g=>g.owned?'<span class="home-gap-unavailable">'+esc(homeGapCopy(g)[0])+' · недоступно</span>':homeGapButton(g)).join('')+'</div></section>':'';
+ return visual+pending+advice+(!visual&&showGap&&!gaps.length?'<p class="note">'+(draft?'Фото не готово':'Нет подходящего образа')+'</p>':'');
 }
 function dayOutfitCard(p,i){const r=p.garment_ids.length?matchingRender(p.garment_ids,p.rendered):null;if(!r)return '<article class="ready-look-card">'+(p.garment_ids.length?'<button class="ready-look-image day-pair-pending" data-action="day-scene-open:'+i+'"><span>Фото этой версии ещё не готово</span></button>':'<div class="ready-look-image day-pair-pending"><span>Нет подходящего наружного слоя</span></div>')+'<h3 class="day-card-title">'+esc(p.title)+'</h3></article>';const gaps=p.pair_scene==='outdoor'?homeGapAdvice(selectedPlan(),todayComfortWeather(selectedPlan()),'outdoor',p).filter(g=>!g.owned).slice(0,2):[];const pills=gaps.map(homeGapButton).join('');return '<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button>'+(pills?'<div class="home-gap-overlay">'+pills+'</div>':'')+'</div><h3 class="day-card-title">'+esc(p.title||p.name)+'</h3></article>'}
 
@@ -295,7 +291,7 @@ function daySnapOffset(track,cards,index){
  return Math.max(0,Math.min(max,left-(track.clientWidth-c.offsetWidth)/2));
 }
 function updateDayCarousel(track){
- if(!track||!track.isConnected||!dayMobile())return;
+ if(!track||!track.isConnected||!dayMobile()||track.dataset.preview==='true')return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
  const left=track.scrollLeft;const index=cards.reduce((best,c,i)=>Math.abs(daySnapOffset(track,cards,i)-left)<Math.abs(daySnapOffset(track,cards,best)-left)?i:best,0);
  daySelectedPairKey=dayPairs[index]?.key||null;
