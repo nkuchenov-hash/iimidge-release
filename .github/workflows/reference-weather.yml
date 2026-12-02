@@ -1,0 +1,20 @@
+name: Reference weather regression
+on:
+  push:
+    paths:
+      - 'app.js'
+      - 'scripts/reference-weather.test.cjs'
+      - '.github/workflows/reference-weather.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js
+      - run: node --test scripts/reference-weather.test.cjs
