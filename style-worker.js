@@ -1,5 +1,5 @@
 'use strict';
-importScripts('style-expert.js?v=0954');
+importScripts('style-expert.js?v=0958');
 self.onmessage=({data})=>{
  const {id,garments,preferences,prompt,weather,options}=data;
  try{const start=performance.now();const rows=expertPlans(garments,preferences,prompt,weather,()=>true,options);self.postMessage({id,rows,elapsed_ms:performance.now()-start})}

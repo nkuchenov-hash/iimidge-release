@@ -21,7 +21,7 @@ function dayHome(){
  const fc=dayTestWeather?null:dayForecast,w=weatherAt(plan),current=dayTestWeather||fc?.current||weather||w,city=dayTestWeather?'Тест':fc?.city||state.profile.home_city||'Ваш город';
  const dateLabel=new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',weekday:'long'}).format(new Date());
  const upper=todayOutfitSection();
- return '<div class="day-top"><div class="day-date">'+esc(dateLabel)+'</div>'+weatherCompact(current,city,fc)+'</div>'+upper+dayPlansSection()+'<div id="day-context-advice">'+dayContextAdvice(dayVisibleLooks[dayCurrentIndex()])+'</div>';
+ return '<div class="day-top"><div class="day-date">'+esc(dateLabel)+'</div>'+weatherCompact(current,city,fc)+'</div>'+upper+dayPlansSection()+seasonalIntro()+'<div id="day-context-advice">'+dayContextAdvice(dayVisibleLooks[dayCurrentIndex()])+'</div>';
 }
 
 function planDialog(id){
