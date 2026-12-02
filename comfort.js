@@ -10,7 +10,7 @@ const comfortTypes=[
  ['socks','Тёплые носки',/термоноск|шерст.*носк|т[её]пл.*носк/i]
 ];
 function comfortKind(g){return String((g?.profile?.subtype||'')+' '+(g?.name||''))}
-function comfortMatches(g,kind){return comfortTypes.find(x=>x[0]===kind)?.[2].test(comfortKind(g))&&g.profile?.style_attributes?.warmth!=='light'}
+function comfortMatches(g,kind){const k=comfortKind(g),warm=g.profile?.style_attributes?.warmth;if(!comfortTypes.find(x=>x[0]===kind)?.[2].test(k)||warm==='light')return false;if(/колгот/i.test(k)&&['legs','tights'].includes(kind))return /термо|утепл|т[её]пл|шерст/i.test(k)||['warm','insulated'].includes(warm);return true}
 function weatherEnvelope(samples){
  const rows=samples.filter(w=>Number.isFinite(w?.feels_like_c??w?.temperature_c));if(!rows.length)return null;
  const cold=rows.reduce((a,b)=>(b.feels_like_c??b.temperature_c)<(a.feels_like_c??a.temperature_c)?b:a);
