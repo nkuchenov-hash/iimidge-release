@@ -37,7 +37,7 @@ function recommendationScore(p,ctx){
  const prompt=formal?'Офис':evening?'Ресторан':sport?'Спорт':casual?'Прогулка':'';
  const exact=evaluateComposition(ids,ctx.wardrobe,prefs,ctx.appearance,prompt,null);if(!exact)return null;
  const review=p.rendered?.review?.style_assessment?.post;if(review?.status==='assessed'&&review.decision==='reject')return null;
- let score=exact.intrinsic, reasons=[];
+ let score=exact.intrinsic, reasons=[];const taste=referenceTasteBonus(prefs,[...tags,exact.title]);if(taste>0){score+=taste;reasons.push('Близко к понравившимся референсам')}
  if(review?.status==='assessed'&&review.decision==='accept'){score+=2;reasons.push('Экспертная оценка ИИ')}
  if(formal||evening||sport||casual){score+=exact.score_breakdown.formality*1.5;reasons.push('Подходит по формальности для выбранного события')}
  if((prefs.preferred_styles||[]).map(recommendationNorm).some(x=>tags.some(t=>matches(t,x)))){score+=1.2;reasons.push('Любимый стиль')}

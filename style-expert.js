@@ -478,6 +478,12 @@ function appearancePaletteScore(items,appearance={}){
 }
 const REGISTRY_QUALITY={version:'registry-v1',min_score:3.4,min_color:0.6,min_formality:0.9};
 function qualifiedOutfit(v){const b=v.breakdown;const intrinsic=b.color+b.formality+b.shape+b.texture+b.pattern+b.layer;return !v.missing.length&&b.weather>=-1&&b.color>=REGISTRY_QUALITY.min_color&&b.formality>=REGISTRY_QUALITY.min_formality&&intrinsic>=REGISTRY_QUALITY.min_score}
+// Explicit reference likes are soft, reversible preferences, never implicit dislikes.
+const TASTE_LABELS={'smart-casual':'Smart casual',casual:'Casual',minimal:'Минимализм',classic:'Классика',street:'Streetwear',sport:'Sport',outdoor:'Outdoor',resort:'Resort',utility:'Utility'};
+function referenceTasteTags(value){const s=String(value||'').toLowerCase(),out=[];if(/smart[ -]?casual|смарт.?кэжуал/.test(s))out.push('smart-casual');else if(/casual|кэжуал|повседнев/.test(s))out.push('casual');for(const [k,re] of [['minimal',/минимал|minimal/],['classic',/классик|делов|classic/],['street',/streetwear|стритвир/],['sport',/sport|спорт/],['outdoor',/outdoor|поход/],['resort',/resort|курорт/],['utility',/utility/]])if(re.test(s))out.push(k);return out}
+function learnedTaste(prefs){const counts={};for(const record of Object.values(prefs?.reference_likes||{})){if(!record||!Array.isArray(record.tags))continue;for(const k of new Set(record.tags))if(Object.hasOwn(TASTE_LABELS,k))counts[k]=(counts[k]||0)+1}return counts}
+function referenceTasteBonus(prefs,tags){const counts=learnedTaste(prefs),keys=referenceTasteTags(tags.join(' '));return Math.min(.9,keys.reduce((sum,k)=>sum+Math.min(.45,(counts[k]||0)*.15),0))}
+
 function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const norm=x=>String(x??"").toLowerCase().replace(/ё/g,"е"), q=norm(prompt),t=Number.isFinite(w?.feels_like_c)?w.feels_like_c:Number.isFinite(w?.temperature_c)?w.temperature_c:null, indoor=/в помещении|indoor/.test(q)&&!/на улице|outdoor/.test(q);
  const weights=STYLE_POLICY.weights,excluded=new Set(options.excluded_ids||[]),locked=new Set(options.locked_ids||[]),reject=new Set(options.rejected_keys||[]),fav=new Set(options.liked_keys||[]),key=items=>JSON.stringify(items.map(x=>x.g.id).sort());
@@ -512,7 +518,7 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const preference=items.reduce((n,x)=>n+(x.g.favorite?.12:0)+((x.a.style_tags||[]).some(z=>knownPrefs.includes(norm(z)))?.12:0)+Math.min(.08,(x.g.days_idle||0)*.004),0)*weights.preference;
  const trend=Math.min(weights.trend,trend_ids.length*.22),special=title==="Цветовой акцент"?(accents.length===1?1.3:-1):title==="Тональная палитра"?(families.size<=2?1:-.7):title==="Фактурный casual"?textures.size*.15:title==="Многослойный город"?(core.length>=4?1:-.8):0;
  const appearance=appearancePaletteScore(items,options.appearance||{});
- const score={color,formality,shape,texture,pattern,layer,weather,preference,trend,special,appearance,feedback:fav.has(key(items))?1.5:0};
+ const taste=referenceTasteBonus(prefs,[title,...items.flatMap(x=>x.a.style_tags||[])]);const score={color,formality,shape,texture,pattern,layer,weather,preference,trend,special,appearance,taste,feedback:fav.has(key(items))?1.5:0};
  return {score:Object.values(score).reduce((a,b)=>a+b,0),breakdown:score,missing,trend_ids,colors:[...new Set(items.map(x=>x.a.primary_color).filter(Boolean))],balanced,textures:[...textures],formalitySpread:Math.max(...form)-Math.min(...form)};
  }
  if(Array.isArray(options.exact_ids)){
