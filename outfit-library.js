@@ -88,3 +88,43 @@ function buildPairedOutfits(rows,w,wardrobe=[]){
  }
  return result.sort((a,b)=>Number(photo(b.outdoor))-Number(photo(a.outdoor))||Number(photo(b.indoor)&&photo(b.outdoor))-Number(photo(a.indoor)&&photo(a.outdoor)));
 }
+
+/* Startup must not depend on AI availability or a remote plan download. */
+async function initializeLookLibrary(){
+ state.outfit_plans=Array.isArray(state.outfit_plans)?state.outfit_plans:[];
+ state.outfit_renders=Array.isArray(state.outfit_renders)?state.outfit_renders:[];
+ state.outfit_processed=state.outfit_processed&&typeof state.outfit_processed==='object'&&!Array.isArray(state.outfit_processed)?state.outfit_processed:{};
+}
+function mergePublishedPlanRegistry(rows){
+ if(!local||!demo||!Array.isArray(rows))return false;
+ const seen=new Set(state.outfit_plans.map(p=>p.source_key));
+ const usedIds=new Set(state.outfit_plans.map(p=>p.id));
+ let changed=false;
+ for(const p of rows){
+  if(!p||p.complete!==true||!Array.isArray(p.garment_ids)||new Set(p.garment_ids).size!==p.garment_ids.length||!renderEligible(p.garment_ids))continue;
+  const key=outfitSourceKey(p.garment_ids);
+  if(p.source_key!==key||seen.has(key))continue;
+  const id=typeof p.id==='string'&&!usedIds.has(p.id)?p.id:uid();
+  // Registry plans are drafts; image verification is performed by the separate render registry.
+  const {rendered,image_uri,verified,review,...draft}=p;
+  state.outfit_plans.push({...draft,id,source_key:key});
+  seen.add(key);usedIds.add(id);changed=true;
+ }
+ return changed;
+}
+let publishedPlanImport=null;
+function importPublishedPlanRegistry(){
+ if(!local||!demo)return Promise.resolve(false);
+ if(publishedPlanImport)return publishedPlanImport;
+ publishedPlanImport=(async()=>{
+  try{
+   const response=await fetch('style-generation-plan.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)});
+   if(!response.ok)return false;
+   const body=await response.json();
+   if(!mergePublishedPlanRegistry(body?.plans))return false;
+   await persist();return true;
+  }catch(e){console.warn('Outfit plan registry import unavailable',e);return false}
+  finally{publishedPlanImport=null}
+ })();
+ return publishedPlanImport;
+}

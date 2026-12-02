@@ -5,6 +5,10 @@ on:
       - 'style-expert.js'
       - 'style-policy.json'
       - 'store.js'
+      - 'app.js'
+      - 'index.html'
+      - 'outfit-library.js'
+      - 'scripts/outfit-startup.test.cjs'
       - 'raw-uploads.js'
       - 'scripts/outfit_plans.cjs'
       - '.github/workflows/style-regression.yml'
@@ -20,5 +24,6 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/outfit_plans.cjs --test
-      - run: node --check app.js && node --check day.js && node --check tryon.js
+      - run: node --check app.js && node --check day.js && node --check tryon.js && node --check outfit-library.js
+      - run: node --test scripts/outfit-startup.test.cjs
       - run: node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('style-policy.json'));const js=fs.readFileSync('style-expert.js','utf8');const q=new Function(js+';return STYLE_POLICY')();require('node:assert/strict').deepEqual(p,q);console.log('Shared style policy identical')"
