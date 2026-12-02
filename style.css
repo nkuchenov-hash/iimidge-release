@@ -314,3 +314,7 @@ body[data-section="today"] .day-weather{gap:6px;max-width:66%;min-height:36px;fo
 
 /* Compact natural title-to-description spacing; no forced empty footer. */
 @media(max-width:600px){body[data-section="today"] #day-carousel .day-card-title{min-height:0;padding:10px 0 0}body[data-section="today"] .day-outfit-details{margin:8px 0 18px}body[data-section="today"] .day-outfit-details:empty{display:none}body[data-section="today"] #day-carousel .day-pair-pending{aspect-ratio:2/3;width:100%;height:auto;border:0}}
+
+/* Shared garment and outfit media surface. New transparent images use exactly this background. */
+:root{--catalog-surface:#f3f3f3}.photo,.tile .photo,.look-grid .photo,.ready-look-image,.editorial,.preview-img{background:var(--catalog-surface)}
+@media(max-width:600px){body[data-section="today"] #day-carousel .ready-look-image{background:var(--catalog-surface)}body[data-section="today"] .day-scene-empty{min-height:0;padding:24px 0;background:transparent;color:var(--muted);text-align:left}}
