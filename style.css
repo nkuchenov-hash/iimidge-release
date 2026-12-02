@@ -394,3 +394,20 @@ dialog,.pick{overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scroll
 .day-plans,.day-look-grid,#day-carousel,.tabs{scrollbar-width:none}
 .day-plans::-webkit-scrollbar,.day-look-grid::-webkit-scrollbar,#day-carousel::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
 @media(forced-colors:active){html,dialog,.pick,*{scrollbar-color:auto}}
+
+/* Shared local navigation and contextual action controls. */
+:root{--ui-text:15px;--ui-control-size:44px;--ui-icon-size:20px;--ui-tab-gap:16px;--ui-tab-height:48px}
+button.context-icon{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 var(--ui-control-size);width:var(--ui-control-size)!important;min-width:var(--ui-control-size)!important;height:var(--ui-control-size)!important;min-height:var(--ui-control-size)!important;padding:0!important;border:0!important;border-radius:0;background:transparent!important;color:var(--ink);box-shadow:none}
+button.context-icon svg{width:var(--ui-icon-size);height:var(--ui-icon-size);flex:none}
+button.context-icon:hover,button.context-icon:focus-visible{color:var(--ink);background:rgba(125,125,125,.06)!important}
+button.context-icon:is(.active,[aria-expanded="true"],[aria-pressed="true"]) svg{stroke-width:2.2}
+.tabs button,.local-tabs button{font-size:var(--ui-text);min-height:var(--ui-tab-height);font-weight:400;line-height:1.2}
+.tabs button.active,.local-tabs button.active{font-weight:600;color:var(--ink);box-shadow:inset 0 -1.5px 0 var(--ink)}
+.tabs button .nav-label{display:inline-grid;white-space:nowrap;line-height:inherit}
+.tabs button .nav-label>span,.tabs button .nav-label::after{grid-area:1/1;white-space:nowrap}
+.tabs button .nav-label::after{content:attr(data-label);font-weight:600;visibility:hidden;pointer-events:none}
+body[data-section="looks"] .look-header .look-top{min-height:var(--ui-tab-height);gap:4px}
+body[data-section="looks"] .look-header .tabs{position:static;display:flex;align-items:stretch;justify-content:flex-start;gap:var(--ui-tab-gap);flex:0 1 auto;min-width:0;margin:0;padding:0;border:0;overflow:visible}
+body[data-section="looks"] .look-header .tabs button{flex:0 0 auto;font-size:var(--ui-text);min-height:var(--ui-tab-height);padding:0;line-height:1.2}
+body[data-section="looks"] .look-header .look-icons{display:flex;align-items:center;justify-content:flex-end;gap:0;flex:0 0 calc(3 * var(--ui-control-size));margin-left:auto}
+@media(max-width:350px){body[data-section="looks"] .look-header .look-top{flex-wrap:wrap;gap:0}body[data-section="looks"] .look-header .tabs{gap:12px}body[data-section="looks"] .look-header .look-icons{flex-basis:100%;margin-left:0;justify-content:flex-end;min-height:44px}}
