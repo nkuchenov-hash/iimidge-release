@@ -120,7 +120,7 @@ function homeSetPairScene(value){
  if(index<0||!['indoor','outdoor'].includes(scene)||!dayPairs[index][scene])return;
  daySceneChoices.set(key,scene);daySelectedPairKey=key;dayVisibleLooks[index]=homeVisiblePair(dayPairs[index]);
  const track=document.getElementById('day-carousel'),card=track?.children[index];
- if(card){card.outerHTML=dayOutfitCard(dayVisibleLooks[index],index);const detail=document.getElementById('day-outfit-details');if(detail){detail.dataset.index=String(index);detail.innerHTML=dayOutfitDescription(dayVisibleLooks[index],index)}dayUpdateAdvice(index);const counter=document.getElementById('day-carousel-count');if(counter)counter.textContent=(index+1)+' / '+dayPairs.length;}
+ if(card){const left=track.scrollLeft;card.outerHTML=dayOutfitCard(dayVisibleLooks[index],index);track.scrollLeft=left;const detail=document.getElementById('day-outfit-details');if(detail){detail.dataset.index=String(index);detail.innerHTML=dayOutfitDescription(dayVisibleLooks[index],index)}dayUpdateAdvice(index);const counter=document.getElementById('day-carousel-count');if(counter)counter.textContent=(index+1)+' / '+dayPairs.length;}
 }
 function todayOutfitSection(){
  const plan=selectedPlan(),w=todayComfortWeather(plan),rows=publishedLookOptions();dayPairs=selectHomePairs(rows,w,state.garments,plan);
@@ -328,8 +328,8 @@ function updateDayCarousel(track){
 function fitDayCarousel(restore=false){
  const track=dayCarouselTrack();if(!track||!dayMobile())return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
- const trackWidth=track.clientWidth,gap=12,peek=cards.length>1?Math.max(20,Math.min(32,Math.round(trackWidth*.07))):0;
- const maxWidth=trackWidth-(cards.length>2?2*(peek+gap):cards.length===2?peek+gap:0);
+ const trackWidth=track.clientWidth;
+ const maxWidth=trackWidth;
  const nav=document.getElementById('nav'),fold=nav?.getBoundingClientRect().top||window.innerHeight;
  const top=track.getBoundingClientRect().top+window.scrollY;
  // Mobile layout contract: image + actual caption + bottom breathing room fit together.
