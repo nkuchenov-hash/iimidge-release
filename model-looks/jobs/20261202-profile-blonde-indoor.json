@@ -3218,7 +3218,37 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "needs_review",
+      "attempts": [
+        {
+          "generation_id": "90d68e4e-5603-4216-a452-2ce4376b3917",
+          "status": "color_review_pending",
+          "image_uri": "model-looks/review/e75dfec743b09521b744adec.webp",
+          "review": {
+            "composition": "single_full_body",
+            "raw_width": 1024,
+            "raw_height": 1536,
+            "alpha": true,
+            "raw_sha256": "837aae49cbc903ef4beb639a2c0cce163fb6599f6cd457ba7c3b8d36995bcb23",
+            "raw_bbox": [
+              238,
+              3,
+              754,
+              1527
+            ],
+            "final_bbox": [
+              288,
+              107,
+              735,
+              1428
+            ],
+            "color_request": "model-looks/color-review/requests/e75dfec743b09521b744adec.json",
+            "weather_additions": [
+              "Gloves or mittens in cold weather; thermal base layer and insulated footwear if necessary."
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "Мягкая элегантность-outdoor",

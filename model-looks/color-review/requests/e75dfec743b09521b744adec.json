@@ -1,0 +1,328 @@
+{
+  "job_id": "Северный casual-outdoor",
+  "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"]]",
+  "reference_ids": [
+    "catalog-raw-06-cream-knit",
+    "catalog-raw-10-olive-puffer",
+    "catalog-raw-12-light-jeans",
+    "catalog-raw-24-tall-black-boots",
+    "catalog-raw-25-cream-scarf",
+    "catalog-raw-30-taupe-beanie"
+  ],
+  "reference_paths": [
+    "catalog/studio/06-cream-knit-alpha-v29.webp",
+    "catalog/studio/10-olive-puffer-alpha-v36.webp",
+    "catalog/studio/12-light-jeans-alpha-v16.webp",
+    "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+    "catalog/studio/25-cream-scarf-alpha-v47.webp",
+    "catalog/studio/30-taupe-beanie-alpha-v28.webp"
+  ],
+  "reference_blob_shas": [
+    "093b05078061129047dd650fd028dabf22b10c69",
+    "080b0d44cffbcdc778c8ce20fcbf7a78046febf9",
+    "10c2a62d31235cc85cd29bdcc39981461416de84",
+    "840d9e8d973cd2753283a6fe47673630a98f24de",
+    "52441437c882083a134774efddf68b4c8a8b960a",
+    "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0"
+  ],
+  "image_path": "model-looks/review/e75dfec743b09521b744adec.webp",
+  "image_sha256": "e75dfec743b09521b744adecca09ed328ba0f05a6f26d99bf472df87e51ebdd1",
+  "locator": {
+    "items": [
+      {
+        "id": "catalog-raw-06-cream-knit",
+        "status": "pass",
+        "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              370,
+              310,
+              420,
+              360
+            ],
+            "render": [
+              505,
+              258,
+              525,
+              276
+            ]
+          },
+          {
+            "source": [
+              460,
+              420,
+              510,
+              470
+            ],
+            "render": [
+              505,
+              300,
+              525,
+              320
+            ]
+          },
+          {
+            "source": [
+              570,
+              510,
+              620,
+              560
+            ],
+            "render": [
+              505,
+              410,
+              525,
+              430
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-10-olive-puffer",
+        "status": "pass",
+        "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              340,
+              405,
+              380,
+              445
+            ],
+            "render": [
+              405,
+              310,
+              435,
+              330
+            ]
+          },
+          {
+            "source": [
+              620,
+              520,
+              660,
+              560
+            ],
+            "render": [
+              575,
+              382,
+              605,
+              398
+            ]
+          },
+          {
+            "source": [
+              390,
+              765,
+              430,
+              800
+            ],
+            "render": [
+              380,
+              481,
+              410,
+              498
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-12-light-jeans",
+        "status": "pass",
+        "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              360,
+              440,
+              410,
+              480
+            ],
+            "render": [
+              400,
+              545,
+              430,
+              565
+            ]
+          },
+          {
+            "source": [
+              605,
+              475,
+              655,
+              515
+            ],
+            "render": [
+              555,
+              560,
+              585,
+              580
+            ]
+          },
+          {
+            "source": [
+              610,
+              690,
+              660,
+              730
+            ],
+            "render": [
+              550,
+              610,
+              580,
+              630
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-24-tall-black-boots",
+        "status": "pass",
+        "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              245,
+              200,
+              275,
+              240
+            ],
+            "render": [
+              410,
+              745,
+              435,
+              770
+            ]
+          },
+          {
+            "source": [
+              300,
+              300,
+              330,
+              340
+            ],
+            "render": [
+              420,
+              780,
+              445,
+              805
+            ]
+          },
+          {
+            "source": [
+              535,
+              330,
+              565,
+              370
+            ],
+            "render": [
+              529,
+              750,
+              554,
+              775
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-25-cream-scarf",
+        "status": "pass",
+        "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              260,
+              480,
+              295,
+              515
+            ],
+            "render": [
+              495,
+              220,
+              520,
+              233
+            ]
+          },
+          {
+            "source": [
+              310,
+              535,
+              345,
+              570
+            ],
+            "render": [
+              575,
+              253,
+              590,
+              273
+            ]
+          },
+          {
+            "source": [
+              640,
+              490,
+              675,
+              525
+            ],
+            "render": [
+              587,
+              289,
+              607,
+              307
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-30-taupe-beanie",
+        "status": "pass",
+        "observation": "Manually located visually comparable opaque material patches; numerical result pending.",
+        "patches": [
+          {
+            "source": [
+              370,
+              380,
+              410,
+              420
+            ],
+            "render": [
+              479,
+              91,
+              493,
+              100
+            ]
+          },
+          {
+            "source": [
+              540,
+              400,
+              580,
+              440
+            ],
+            "render": [
+              513,
+              90,
+              528,
+              100
+            ]
+          },
+          {
+            "source": [
+              550,
+              650,
+              590,
+              690
+            ],
+            "render": [
+              542,
+              113,
+              558,
+              123
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
