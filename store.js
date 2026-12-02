@@ -61,8 +61,54 @@ async function saveGarment(old,draft,fields){const p={...draft.profile,...fields
 async function wearGarments(ids,look_id=null){if(local){for(let id of ids){let g=state.garments.find(g=>g.id===id);if(g&&!state.wear.some(w=>w.date===date()&&w.garment_ids.includes(id)))g.wears=(g.wears||0)+1}state.wear.push({id:uid(),date:date(),garment_ids:ids,look_id});await persist()}else{await api('/wear-log','POST',{garment_ids:ids,look_id,date:date(),source:look_id?'look':'manual'});await load()}}
 let suggestionCursor=0;
 
-function ruleVariants(prompt='',currentWeather=null,options={}){const votes=state.style_feedback||{};return expertPlans(state.garments,state.preferences,prompt,currentWeather,catalogUsable,{limit:24,liked_keys:Object.keys(votes).filter(k=>votes[k]===1),rejected_keys:Object.keys(votes).filter(k=>votes[k]===-1),...options})}
-function ruleLook(prompt='',currentWeather=null){const a=ruleVariants(prompt,currentWeather);return a[suggestionCursor++%Math.max(1,a.length)]||{title:'Нет доступных вещей',garment_ids:[],note:'Добавьте вещи, прошедшие проверку точности'};}
-async function suggest(prompt,weather){return ruleLook(prompt,weather)}
-
+// Calculation jobs are deduplicated and never run on the UI thread.
+const styleCache=new Map(),stylePending=new Map();
+let styleWorker=null,styleJobId=0,styleRefreshTimer=null;
+function styleInput(prompt,currentWeather,options){
+ const votes=state.style_feedback||{};
+ const garments=state.garments.filter(g=>g.availability==='available'&&catalogUsable(g)).map(g=>({id:g.id,name:g.name,profile:g.profile,favorite:!!g.favorite,days_idle:g.days_idle||0,availability:g.availability}));
+ const input={garments,preferences:state.preferences,prompt,weather:currentWeather,options:{limit:24,liked_keys:Object.keys(votes).filter(k=>votes[k]===1),rejected_keys:Object.keys(votes).filter(k=>votes[k]===-1),...options}};
+ return {input,key:JSON.stringify(input)};
+}
+function styleRefresh(){
+ if(styleRefreshTimer!==null)return;
+ styleRefreshTimer=setTimeout(()=>{styleRefreshTimer=null;if(typeof render==='function'&&(section==='today'||section==='looks'&&look==='builder'))render()},0);
+}
+function styleFail(error){
+ const jobs=[...stylePending.values()];stylePending.clear();
+ for(const j of jobs){styleCache.set(j.key,{rows:[],error});j.resolve([])}
+ if(styleWorker)styleWorker.terminate();styleWorker=null;styleRefresh();
+}
+function queueStyle(input,key){
+ if(styleCache.has(key))return Promise.resolve(styleCache.get(key).rows);
+ if(stylePending.has(key))return stylePending.get(key).promise;
+ let resolve;const promise=new Promise(r=>resolve=r),id=++styleJobId;
+ stylePending.set(key,{id,key,promise,resolve});
+ try{
+ if(!styleWorker){
+ styleWorker=new Worker(new URL('style-worker.js?v=0902',document.baseURI));
+ styleWorker.onmessage=({data})=>{
+ const job=[...stylePending.values()].find(j=>j.id===data.id);if(!job)return;
+ stylePending.delete(job.key);if(styleCache.size>=24)styleCache.delete(styleCache.keys().next().value);
+ const rows=Array.isArray(data.rows)?data.rows:[];styleCache.set(job.key,{rows,error:data.error||null,elapsed_ms:data.elapsed_ms});job.resolve(rows);styleRefresh();
+ };
+ styleWorker.onerror=e=>styleFail(e.message||'Не удалось запустить подбор');
+ styleWorker.onmessageerror=()=>styleFail('Ошибка передачи данных');
+ }
+ styleWorker.postMessage({id,...input});
+ }catch(e){styleFail(String(e.message||e))}
+ return promise;
+}
+function ruleVariants(prompt='',currentWeather=null,options={}){
+ const {input,key}=styleInput(prompt,currentWeather,options);
+ if(styleCache.has(key))return styleCache.get(key).rows;
+ queueStyle(input,key);return [];
+}
+function styleStatus(){return stylePending.size?'pending':[...styleCache.values()].some(x=>x.error)?'error':'ready'}
+function ruleLook(prompt='',currentWeather=null){const rows=ruleVariants(prompt,currentWeather);return rows[suggestionCursor++%Math.max(1,rows.length)]||{title:'Подбор образа',garment_ids:[],note:'Подбор ещё не готов'};}
+async function suggest(prompt='',currentWeather=null){
+ const {input,key}=styleInput(prompt,currentWeather,{});
+ const rows=await queueStyle(input,key);
+ return rows[suggestionCursor++%Math.max(1,rows.length)]||{title:'Нет доступных сочетаний',garment_ids:[],note:'Не удалось подобрать образ из доступных вещей.'};
+}
 function styleEngine(gs,prefs,prompt,w,eligible){return expertPlans(gs,prefs,prompt,w,eligible,{limit:24})}
