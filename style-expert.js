@@ -1,6 +1,6 @@
 'use strict';
 const STYLE_POLICY={
-  "version": "2.0.0",
+  "version": "2.1.0",
   "updated": "2026-12-02",
   "status": "editorial heuristics; not validated by professional panel",
   "sources": {
@@ -12,6 +12,10 @@ const STYLE_POLICY={
     "bazaar": "https://www.harpersbazaar.com/fashion/fashion-week/a70735627/fall-2026-runway-trends/"
   },
   "rules": [
+    {"id":"appearance.01","domain":"color","text":"Оценивать палитру портретной зоны с учётом подтверждённых оттенков волос, кожи и глаз. Цвет волос сам по себе не определяет цветотип.","kind":"heuristic","source_ids":[]},
+    {"id":"appearance.02","domain":"color","text":"Мягкий, средний или выраженный контраст подбирается с учётом контраста внешности и предпочтения пользователя; это мягкая рекомендация, не запрет.","kind":"heuristic","source_ids":[]},
+    {"id":"appearance.03","domain":"color","text":"Тёплые, холодные и нейтральные оттенки оцениваются отдельно; не выводить подтон кожи из волос или пола. Неизвестные свойства не штрафуются.","kind":"heuristic","source_ids":[]},
+    {"id":"appearance.04","domain":"color","text":"При изменении цвета волос, референса или подтверждённой палитры пересчитывать рейтинг, не меняя состав сохранённых луков автоматически.","kind":"heuristic","source_ids":[]},
     {
       "id": "color.01",
       "domain": "color",
@@ -451,6 +455,27 @@ function editorialSignals(snapshot,now){
  const terms=[["layering","Многослойность",/\blayer(?:ing|ed|s)?\b/i],["knitwear","Трикотаж",/\b(?:knitwear|sweaters?|cardigans?)\b/i],["tailoring","Костюмный крой",/\b(?:tailoring|tailored|blazers?)\b/i],["denim","Деним",/\b(?:denim|jeans)\b/i],["boots","Сапоги",/\bboots\b/i],["leather","Кожа",/\bleather\b/i],["color","Цветовые акценты",/\b(?:colorblocking|colourblocking|burgundy|purple|red)\b/i]];
  const allowed=new Set(["Vogue","GQ","FashionUnited"]);return terms.flatMap(([id,title,re])=>{const found=(snapshot?.articles||[]).filter(x=>allowed.has(x.source)&&typeof x.title==="string"&&re.test(x.title)&&Number.isFinite(Date.parse(x.published_at))&&Date.parse(x.published_at)<=now&&now-Date.parse(x.published_at)<=30*86400000);const publishers=[...new Set(found.map(x=>x.source))];return found.length?[{id,title,status:"headline-signal-unreviewed",publisher_count:publishers.length,sources:found.map(x=>({source:x.source,title:x.title,url:x.url,published_at:x.published_at})),weight:0}]:[]});
 }
+// Appearance is a low-weight editorial ranking feature; never an eligibility gate.
+function appearancePaletteScore(items,appearance={}){
+ const hair=appearance.hair_color||'',skin=appearance.skin_tone||'',eye=appearance.eye_color||'',tone=appearance.undertone||'',contrast=appearance.contrast||'balanced';
+ const parse=x=>/^#[0-9a-f]{6}$/i.test(x||'')?[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255):null;
+ const light=x=>{const c=parse(x);return c?.reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0)};
+ const h=light(hair),s=light(skin),eyeLight=light(eye);
+ const portrait=items.filter(x=>['top','dress','outer'].includes(x.slot)||x.slot==='access'&&/шапка|бини|шарф/.test(x.k));
+ const visible=portrait.filter(x=>parse(x.a?.color_hex));
+ if(!visible.length||h===undefined&&s===undefined&&eyeLight===undefined&&!['warm','cool'].includes(tone))return 0;
+ const actual=h!==undefined&&s!==undefined?Math.abs(h-s):null;
+ const target=contrast==='soft'?.24:contrast==='strong'?.67:actual!==null?Math.max(.25,Math.min(.67,actual)):.42;
+ let score=0;
+ for(const x of visible){
+   const c=parse(x.a.color_hex),l=light(x.a.color_hex);
+   const refs=[h,s,eyeLight].filter(Number.isFinite);
+   if(refs.length){const diff=refs.reduce((n,r)=>n+Math.abs(l-r),0)/refs.length;score+=.6*(1-Math.abs(diff-target)*2)}
+   const spread=Math.max(...c)-Math.min(...c);
+   if(spread>.12&&['warm','cool'].includes(tone)){const warmth=c[0]-c[2];if(Math.abs(warmth)>.1)score+=(tone==='warm'?warmth>0:warmth<0)?.18:-.18;}
+ }
+ return Math.max(-.6,Math.min(.6,score/visible.length));
+}
 function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const norm=x=>String(x??"").toLowerCase().replace(/ё/g,"е"), q=norm(prompt),t=Number.isFinite(w?.feels_like_c)?w.feels_like_c:Number.isFinite(w?.temperature_c)?w.temperature_c:null, indoor=/в помещении|indoor/.test(q)&&!/на улице|outdoor/.test(q);
  const weights=STYLE_POLICY.weights,excluded=new Set(options.excluded_ids||[]),locked=new Set(options.locked_ids||[]),reject=new Set(options.rejected_keys||[]),fav=new Set(options.liked_keys||[]),key=items=>JSON.stringify(items.map(x=>x.g.id).sort());
@@ -484,7 +509,8 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  let weather=0;if(outdoor){for(const x of core){if(x.a.temperature_confirmed&&x.a.temperature_range&&(t<x.a.temperature_range.min_c||t>x.a.temperature_range.max_c))weather-=weights.weather;if(t<5&&x.slot==="top"&&!x.warm)weather-=1;if(t<=0&&x.slot==="shoe"&&!x.warm)weather-=2;if(t>=22&&x.warm)weather-=1;if(w.raining&&["shoe","outer"].includes(x.slot)&&!x.a.rain_suitable)weather-=1;if(w.wind_kph>25&&x.slot==="outer"&&x.a.wind_suitable===false)weather-=1}}weather-=missing.length*weights.weather;
  const preference=items.reduce((n,x)=>n+(x.g.favorite?.12:0)+((x.a.style_tags||[]).some(z=>knownPrefs.includes(norm(z)))?.12:0)+Math.min(.08,(x.g.days_idle||0)*.004),0)*weights.preference;
  const trend=Math.min(weights.trend,trend_ids.length*.22),special=title==="Цветовой акцент"?(accents.length===1?1.3:-1):title==="Тональная палитра"?(families.size<=2?1:-.7):title==="Фактурный casual"?textures.size*.15:title==="Многослойный город"?(core.length>=4?1:-.8):0;
- const score={color,formality,shape,texture,pattern,layer,weather,preference,trend,special,feedback:fav.has(key(items))?1.5:0};
+ const appearance=appearancePaletteScore(items,options.appearance||{});
+ const score={color,formality,shape,texture,pattern,layer,weather,preference,trend,special,appearance,feedback:fav.has(key(items))?1.5:0};
  return {score:Object.values(score).reduce((a,b)=>a+b,0),breakdown:score,missing,trend_ids,colors:[...new Set(items.map(x=>x.a.primary_color).filter(Boolean))],balanced,textures:[...textures],formalitySpread:Math.max(...form)-Math.min(...form)};
  }
  // Build bases from every eligible garment. Bound search by ranking intermediate bases, not by arbitrary per-category truncation.
