@@ -621,8 +621,8 @@ img.outfit-contact-ready{background-image:var(--outfit-contact-shadow);backgroun
 #profile-analysis-status:empty,#profile-analysis-description:empty{display:none}
 
 /* Profile display portrait is independent of the full-body model reference. */
-.profile-identity .profile-portrait{position:relative;display:block;aspect-ratio:1;width:100%;overflow:hidden;background:var(--paper)}
-.profile-identity .profile-portrait>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 12%}
+.profile-identity .profile-portrait{position:relative;display:block;aspect-ratio:3/4;width:100%;overflow:hidden;background:var(--paper)}
+.profile-identity .profile-portrait>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 
 .profile-identity .profile-portrait>svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .profile-identity-copy h2{font-size:clamp(23px,2.4vw,30px);line-height:1.15;letter-spacing:-.025em}
