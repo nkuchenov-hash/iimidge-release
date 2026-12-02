@@ -2165,5 +2165,1309 @@
       "review_scope": "Visual resemblance of visible garments, with documented natural occlusion and minor variations; no claim of hidden construction or exact physical fit.",
       "pair_id": "camel-red-casual-20261202"
     }
+  },
+  {
+    "title": "Мягкий casual",
+    "scene": "outdoor",
+    "garment_ids": [
+      "catalog-raw-06-cream-knit",
+      "catalog-raw-12-light-jeans",
+      "catalog-raw-18-brown-leather-jacket",
+      "catalog-raw-21-white-sneakers"
+    ],
+    "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+    "image_uri": "model-looks/verified/6763721482b5794052e3c077.webp",
+    "complete": true,
+    "note": "Молочный свитер · Светлые джинсы · Коричневая кожаная куртка · Белые кеды",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-18-brown-leather-jacket\",\"catalog-raw-21-white-sneakers\"]",
+    "review": {
+      "status": "verified",
+      "method": "manual_visual_comparison",
+      "rule_version": "2.1",
+      "background": "transparent-rgba-v1",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+      "spec_id": "017947725be58d6ef7e4989cd6caee67ee7c2ccb07185d92d7985184e7464540",
+      "spec": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-18-brown-leather-jacket\",\"61dedad6e18d079014cd19fa4f89978189153823\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+        "scene": "outdoor",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-12-light-jeans",
+          "catalog-raw-21-white-sneakers"
+        ],
+        "occasion": "Мягкий casual",
+        "stylist_note": "Молочный свитер · Светлые джинсы · Коричневая кожаная куртка · Белые кеды",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-06-cream-knit",
+            "name": "Молочный свитер",
+            "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+            "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+            "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-12-light-jeans",
+            "name": "Светлые джинсы",
+            "asset_revision": "10c2a62d31235cc85cd29bdcc39981461416de84",
+            "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+            "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6e3e5b302c15742eb6b9924ab8b73a",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "garment_id": "catalog-raw-18-brown-leather-jacket",
+            "name": "Коричневая кожаная куртка",
+            "asset_revision": "61dedad6e18d079014cd19fa4f89978189153823",
+            "asset_path": "catalog/studio/18-brown-leather-jacket-alpha-v39.webp",
+            "file_sha256": "e14d3a157a8837f4c05a7bb01dc7292bc5e6ac72ea478fbe22d061e6e507f1b6",
+            "profile": {
+              "category": "Верхняя одежда"
+            },
+            "reference_index": 4
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-21-white-sneakers",
+            "name": "Белые кеды",
+            "asset_revision": "73d0df0bc79e869f873c1ef134d86dfe890e8f92",
+            "asset_path": "catalog/studio/21-white-sneakers-alpha-v38.webp",
+            "file_sha256": "6aa541dce4b3426d3548a13bf445bc99ab6715a858edfa2c02b6f21f28c71c71",
+            "profile": {
+              "category": "Обувь"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ],
+        "paired_indoor_reference": "model-looks/verified/d781f998be288e4ab92eecc77.webp"
+      },
+      "composition_gate": {
+        "method": "separate_manual_raw_image_review",
+        "checks": {
+          "single_person": "pass",
+          "single_view": "pass",
+          "single_outfit": "pass",
+          "single_canvas": "pass",
+          "no_collage": "pass",
+          "no_grid_or_panels": "pass",
+          "full_body": "pass",
+          "no_layout_or_text": "pass",
+          "no_external_shadow": "pass"
+        },
+        "reasons": []
+      },
+      "composition": {
+        "single_person": "pass",
+        "single_view": "pass",
+        "single_outfit": "pass",
+        "single_canvas": "pass",
+        "no_collage": "pass",
+        "no_grid_or_panels": "pass",
+        "full_body": "pass",
+        "no_layout_or_text": "pass",
+        "no_unselected_items": "pass",
+        "no_external_shadow": "pass"
+      },
+      "items": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Cream crewneck, ribbed hem and cuffs, recognizable raglan knit; slight texture variation. Sleeves naturally concealed by jacket."
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Light blue straight denim, matching wash, fly and five-pocket construction; minor folds and wash variation."
+        },
+        {
+          "id": "catalog-raw-18-brown-leather-jacket",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Dark brown leather jacket with pointed collar, central silver zipper, horizontal chest seam, slanted welt pockets and snap cuffs retained; worn open over knit."
+        },
+        {
+          "id": "catalog-raw-21-white-sneakers",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "minor",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "White low-top lace-up trainers with matching rounded toe and sole. Minor simplified toe seam and partly obscured side details."
+        }
+      ],
+      "visual": {
+        "passed": true,
+        "reason": "Single complete full-length person reviewed on application gray surface, original alpha and native detail confirmed."
+      },
+      "quality_gate": {
+        "version": 1,
+        "raw_width": 1024,
+        "raw_height": 1536,
+        "final_width": 1024,
+        "final_height": 1536,
+        "raw_alpha": true,
+        "final_alpha": true,
+        "final_format": "WEBP",
+        "visual_detail": "pass",
+        "no_upscale": true,
+        "method": "Pillow alpha bounds and native resolution; manual visible-item comparison; normalized WebP Git blob verified",
+        "raw_sha256": "2accca9909ca19296a61147da538daae2b8b6fc830c335056b2c82d93448ea05",
+        "final_sha256": "6763721482b5794052e3c077a0b544d5e9183d7b5c28d10fe3af0a19463f0e07",
+        "raw_bbox": [
+          265,
+          17,
+          753,
+          1518
+        ],
+        "final_bbox": [
+          297,
+          107,
+          726,
+          1428
+        ]
+      },
+      "model_appearance": "pass_overall_resemblance",
+      "reasons": [],
+      "generation_id": "bb952835-8d1a-4005-a24b-f495d05193e6",
+      "image_sha256": "6763721482b5794052e3c077a0b544d5e9183d7b5c28d10fe3af0a19463f0e07",
+      "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+      "pair_scene": "outdoor",
+      "pair_base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-21-white-sneakers"
+      ],
+      "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-21-white-sneakers\"]",
+      "pair": {
+        "passed": true,
+        "reason": "Same sweater, jeans and white sneakers; removable leather jacket added."
+      }
+    }
+  },
+  {
+    "title": "Джинсовая классика",
+    "scene": "indoor",
+    "garment_ids": [
+      "catalog-raw-06-cream-knit",
+      "catalog-raw-12-light-jeans",
+      "catalog-raw-23-brown-ankle-boots",
+      "catalog-raw-28-brown-bag"
+    ],
+    "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+    "image_uri": "model-looks/verified/26a425e0ea4b9b2a157309a7.webp",
+    "complete": true,
+    "note": "Молочный свитер · Светлые джинсы · Тёмно-коричневые ботильоны · Коричневая сумка",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+    "review": {
+      "status": "verified",
+      "method": "manual_visual_comparison",
+      "rule_version": "2.1",
+      "background": "transparent-rgba-v1",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "spec_id": "f0a2ef364ff8191616089611ed2b94b5606d957b2218e65fa6c97aae8a59e283",
+      "spec": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-12-light-jeans",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-28-brown-bag"
+        ],
+        "occasion": "Джинсовая классика",
+        "stylist_note": "Молочный свитер · Светлые джинсы · Тёмно-коричневые ботильоны · Коричневая сумка",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-06-cream-knit",
+            "name": "Молочный свитер",
+            "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+            "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+            "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-12-light-jeans",
+            "name": "Светлые джинсы",
+            "asset_revision": "10c2a62d31235cc85cd29bdcc39981461416de84",
+            "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+            "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6e3e5b302c15742eb6b9924ab8b73a",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-23-brown-ankle-boots",
+            "name": "Тёмно-коричневые ботильоны",
+            "asset_revision": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+            "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+            "file_sha256": "987814586f16ba4a74a5c71164be7db1758a63c14b940d38a7044aa3db781341",
+            "profile": {
+              "category": "Обувь"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-28-brown-bag",
+            "name": "Коричневая сумка",
+            "asset_revision": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+            "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+            "file_sha256": "d8752215a37e0b6f9a8fd780dc003c2eefec726bd46636abb4292d95161df4ae",
+            "profile": {
+              "category": "Сумка"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "composition_gate": {
+        "method": "separate_manual_raw_image_review",
+        "checks": {
+          "single_person": "pass",
+          "single_view": "pass",
+          "single_outfit": "pass",
+          "single_canvas": "pass",
+          "no_collage": "pass",
+          "no_grid_or_panels": "pass",
+          "full_body": "pass",
+          "no_layout_or_text": "pass",
+          "no_external_shadow": "pass"
+        },
+        "reasons": []
+      },
+      "composition": {
+        "single_person": "pass",
+        "single_view": "pass",
+        "single_outfit": "pass",
+        "single_canvas": "pass",
+        "no_collage": "pass",
+        "no_grid_or_panels": "pass",
+        "full_body": "pass",
+        "no_layout_or_text": "pass",
+        "no_unselected_items": "pass",
+        "no_external_shadow": "pass"
+      },
+      "items": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Cream crewneck, ribbed hem and cuffs, recognizable raglan knit; slight texture variation."
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Light blue straight denim, matching wash, fly and five-pocket construction; minor folds and wash variation."
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Dark brown ankle boots with low block heel and rounded almond toe; side zip partly concealed by trouser hem."
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Soft brown bag, rounded twin handles, curved top, central seam and gold rings retained. Small rendering differences in handle attachments and natural drape."
+        }
+      ],
+      "visual": {
+        "passed": true,
+        "reason": "Single complete full-length person reviewed on application gray surface, original alpha and native detail confirmed."
+      },
+      "quality_gate": {
+        "version": 1,
+        "raw_width": 1024,
+        "raw_height": 1536,
+        "final_width": 1024,
+        "final_height": 1536,
+        "raw_alpha": true,
+        "final_alpha": true,
+        "final_format": "WEBP",
+        "visual_detail": "pass",
+        "no_upscale": true,
+        "method": "Pillow alpha bounds and native resolution; manual visible-item comparison; normalized WebP Git blob verified",
+        "raw_sha256": "1a6a0e06e3c96c54f1002849f3215187f59dbc18de806fa93b8c21b1751f0bde",
+        "final_sha256": "26a425e0ea4b9b2a157309a72466b0fec400aa2b840c0f06a26250fcb44693dc",
+        "raw_bbox": [
+          204,
+          18,
+          800,
+          1509
+        ],
+        "final_bbox": [
+          248,
+          107,
+          776,
+          1428
+        ]
+      },
+      "model_appearance": "pass_overall_resemblance",
+      "reasons": [],
+      "generation_id": "f3b6822d-eeca-40de-a4fc-d65118c54c39",
+      "image_sha256": "26a425e0ea4b9b2a157309a72466b0fec400aa2b840c0f06a26250fcb44693dc",
+      "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+      "pair_scene": "indoor",
+      "pair_base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-28-brown-bag"
+      ],
+      "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+      "pair": {
+        "passed": null,
+        "status": "awaiting_outdoor"
+      }
+    }
+  },
+  {
+    "title": "Деловой минимализм",
+    "scene": "indoor",
+    "garment_ids": [
+      "catalog-raw-02-black-turtleneck",
+      "catalog-raw-11-black-trousers",
+      "catalog-raw-19-navy-blazer",
+      "catalog-raw-22-black-loafers",
+      "catalog-raw-28-brown-bag"
+    ],
+    "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+    "image_uri": "model-looks/verified/5515e29027ee2bacb2ca873d.webp",
+    "complete": true,
+    "note": "Чёрная водолазка · Чёрные брюки · Тёмно-синий блейзер · Чёрные лоферы с золотистой фурнитурой · Коричневая сумка",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-11-black-trousers\",\"catalog-raw-19-navy-blazer\",\"catalog-raw-22-black-loafers\",\"catalog-raw-28-brown-bag\"]",
+    "review": {
+      "status": "verified",
+      "method": "manual_visual_comparison",
+      "rule_version": "2.1",
+      "background": "transparent-rgba-v1",
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "spec_id": "47368b7eb397958579281aa6d9a0cce4126b86631d0e145472c7f04dc2805749",
+      "spec": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-02-black-turtleneck",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-19-navy-blazer",
+          "catalog-raw-22-black-loafers",
+          "catalog-raw-28-brown-bag"
+        ],
+        "occasion": "Деловой минимализм",
+        "stylist_note": "Чёрная водолазка · Чёрные брюки · Тёмно-синий блейзер · Чёрные лоферы с золотистой фурнитурой · Коричневая сумка",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-02-black-turtleneck",
+            "name": "Чёрная водолазка",
+            "asset_revision": "5d696cb645b0043db0ecb1372828f0be049e1340",
+            "asset_path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+            "file_sha256": "218090e8fd25a8e4113d5d815577e5f9691cf7e81bf2cacfa436df3ac01649d8",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-11-black-trousers",
+            "name": "Чёрные брюки",
+            "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+            "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+            "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-19-navy-blazer",
+            "name": "Тёмно-синий блейзер",
+            "asset_revision": "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa",
+            "asset_path": "catalog/studio/19-navy-blazer-alpha-v36.webp",
+            "file_sha256": "4db5eb9530b75e84b8d775262a890d5720b8c92247725ffd75329cc70a6aec33",
+            "profile": {
+              "category": "Верхняя одежда"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-22-black-loafers",
+            "name": "Чёрные лоферы с золотистой фурнитурой",
+            "asset_revision": "e4246a3b41d9628fe4541c883e23487bce2ab26b",
+            "asset_path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+            "file_sha256": "dc374ce1b876cb7fcd9178aa2401078ff3d0c904e8b939a33e33dea285ad6a4e",
+            "profile": {
+              "category": "Обувь"
+            }
+          },
+          {
+            "reference_index": 6,
+            "garment_id": "catalog-raw-28-brown-bag",
+            "name": "Коричневая сумка",
+            "asset_revision": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+            "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+            "file_sha256": "d8752215a37e0b6f9a8fd780dc003c2eefec726bd46636abb4292d95161df4ae",
+            "profile": {
+              "category": "Сумка"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "composition_gate": {
+        "method": "separate_manual_raw_image_review",
+        "checks": {
+          "single_person": "pass",
+          "single_view": "pass",
+          "single_outfit": "pass",
+          "single_canvas": "pass",
+          "no_collage": "pass",
+          "no_grid_or_panels": "pass",
+          "full_body": "pass",
+          "no_layout_or_text": "pass",
+          "no_external_shadow": "pass"
+        },
+        "reasons": []
+      },
+      "composition": {
+        "single_person": "pass",
+        "single_view": "pass",
+        "single_outfit": "pass",
+        "single_canvas": "pass",
+        "no_collage": "pass",
+        "no_grid_or_panels": "pass",
+        "full_body": "pass",
+        "no_layout_or_text": "pass",
+        "no_unselected_items": "pass",
+        "no_external_shadow": "pass"
+      },
+      "items": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "minor",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Plain black roll-neck top, recognizable long-sleeve silhouette and color; ribbed hem and cuffs more pronounced than the catalog."
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Black tailored straight wide-leg trousers with front pleats. Natural folds, waistband partly concealed."
+        },
+        {
+          "id": "catalog-raw-19-navy-blazer",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Navy single-breasted blazer with notch lapels, two gold front buttons, chest welt pocket and two flap pockets."
+        },
+        {
+          "id": "catalog-raw-22-black-loafers",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Black loafers with low heel and gold bar across vamp; minor end fitting geometry difference permitted."
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Soft brown bag, rounded twin handles, curved top, central seam and gold rings retained. Small rendering differences in handle attachments and natural drape."
+        }
+      ],
+      "visual": {
+        "passed": true,
+        "reason": "Single complete full-length person reviewed on application gray surface, original alpha and native detail confirmed."
+      },
+      "quality_gate": {
+        "version": 1,
+        "raw_width": 1024,
+        "raw_height": 1536,
+        "final_width": 1024,
+        "final_height": 1536,
+        "raw_alpha": true,
+        "final_alpha": true,
+        "final_format": "WEBP",
+        "visual_detail": "pass",
+        "no_upscale": true,
+        "method": "Pillow alpha bounds and native resolution; manual visible-item comparison; normalized WebP Git blob verified",
+        "raw_sha256": "303b5eacf37816c061e90749ef35f2d629e07c134213d33c65355b0ec9d1ca76",
+        "final_sha256": "5515e29027ee2bacb2ca873d5359e51f08017409627e37e4f090f7d97c2c885f",
+        "raw_bbox": [
+          187,
+          15,
+          813,
+          1522
+        ],
+        "final_bbox": [
+          237,
+          107,
+          786,
+          1428
+        ]
+      },
+      "model_appearance": "pass_overall_resemblance",
+      "reasons": [],
+      "generation_id": "1d21c7e3-51bc-45b1-a771-06213434ebde",
+      "image_sha256": "5515e29027ee2bacb2ca873d5359e51f08017409627e37e4f090f7d97c2c885f",
+      "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+      "pair_scene": "indoor",
+      "pair_base_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-19-navy-blazer",
+        "catalog-raw-22-black-loafers",
+        "catalog-raw-28-brown-bag"
+      ],
+      "pair_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-11-black-trousers\",\"catalog-raw-19-navy-blazer\",\"catalog-raw-22-black-loafers\",\"catalog-raw-28-brown-bag\"]",
+      "pair": {
+        "passed": null,
+        "status": "awaiting_outdoor"
+      }
+    }
+  },
+  {
+    "title": "Тёплый минимализм",
+    "scene": "indoor",
+    "garment_ids": [
+      "catalog-raw-06-cream-knit",
+      "catalog-raw-11-black-trousers",
+      "catalog-raw-24-tall-black-boots",
+      "catalog-raw-28-brown-bag"
+    ],
+    "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+    "image_uri": "model-looks/verified/e3d0b59699b3fe14a17209f5.webp",
+    "complete": true,
+    "note": "Молочный свитер · Чёрные брюки · Высокие тёмно-коричневые сапоги · Коричневая сумка",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\",\"catalog-raw-28-brown-bag\"]",
+    "review": {
+      "status": "verified",
+      "method": "manual_visual_comparison",
+      "rule_version": "2.1",
+      "background": "transparent-rgba-v1",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "spec_id": "bb1878afc20cb0bed5fc4114c12b7db5375c97c883afada54751ba0603e616d4",
+      "spec": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-24-tall-black-boots",
+          "catalog-raw-28-brown-bag"
+        ],
+        "occasion": "Тёплый минимализм",
+        "stylist_note": "Молочный свитер · Чёрные брюки · Высокие тёмно-коричневые сапоги · Коричневая сумка",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-06-cream-knit",
+            "name": "Молочный свитер",
+            "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+            "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+            "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-11-black-trousers",
+            "name": "Чёрные брюки",
+            "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+            "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+            "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-24-tall-black-boots",
+            "name": "Высокие тёмно-коричневые сапоги",
+            "asset_revision": "840d9e8d973cd2753283a6fe47673630a98f24de",
+            "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+            "file_sha256": "296570ec21606ca42c49662bb3fa43c4d5d3db14bed31985bf6d8804edebdd85",
+            "profile": {
+              "category": "Обувь"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-28-brown-bag",
+            "name": "Коричневая сумка",
+            "asset_revision": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+            "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+            "file_sha256": "d8752215a37e0b6f9a8fd780dc003c2eefec726bd46636abb4292d95161df4ae",
+            "profile": {
+              "category": "Сумка"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "composition_gate": {
+        "method": "separate_manual_raw_image_review",
+        "checks": {
+          "single_person": "pass",
+          "single_view": "pass",
+          "single_outfit": "pass",
+          "single_canvas": "pass",
+          "no_collage": "pass",
+          "no_grid_or_panels": "pass",
+          "full_body": "pass",
+          "no_layout_or_text": "pass",
+          "no_external_shadow": "pass"
+        },
+        "reasons": []
+      },
+      "composition": {
+        "single_person": "pass",
+        "single_view": "pass",
+        "single_outfit": "pass",
+        "single_canvas": "pass",
+        "no_collage": "pass",
+        "no_grid_or_panels": "pass",
+        "full_body": "pass",
+        "no_layout_or_text": "pass",
+        "no_unselected_items": "pass",
+        "no_external_shadow": "pass"
+      },
+      "items": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Cream crewneck, ribbed hem and cuffs, recognizable raglan knit; slight texture variation."
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Black tailored straight wide-leg trousers with front pleats. Natural folds, waistband partly concealed."
+        },
+        {
+          "id": "catalog-raw-24-tall-black-boots",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Dark brown tall unadorned shafts, rounded toes, ankle folds and block heels; small heel proportion variation."
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Soft brown bag, rounded twin handles, curved top, central seam and gold rings retained. Small rendering differences in handle attachments and natural drape."
+        }
+      ],
+      "visual": {
+        "passed": true,
+        "reason": "Single complete full-length person reviewed on application gray surface, original alpha and native detail confirmed."
+      },
+      "quality_gate": {
+        "version": 1,
+        "raw_width": 1024,
+        "raw_height": 1536,
+        "final_width": 1024,
+        "final_height": 1536,
+        "raw_alpha": true,
+        "final_alpha": true,
+        "final_format": "WEBP",
+        "visual_detail": "pass",
+        "no_upscale": true,
+        "method": "Pillow alpha bounds and native resolution; manual visible-item comparison; normalized WebP Git blob verified",
+        "raw_sha256": "bcbc3f991ea11b5fa93eb753407cf213be5add6595034cc2cc03bfaacdc07cf8",
+        "final_sha256": "e3d0b59699b3fe14a17209f5671be61c117d77b6ee9f0930a4b0ff19c3c65761",
+        "raw_bbox": [
+          204,
+          19,
+          768,
+          1522
+        ],
+        "final_bbox": [
+          264,
+          107,
+          760,
+          1428
+        ]
+      },
+      "model_appearance": "pass_overall_resemblance",
+      "reasons": [],
+      "generation_id": "e872ddd7-c56a-4bfc-9082-ec09149d0a60",
+      "image_sha256": "e3d0b59699b3fe14a17209f5671be61c117d77b6ee9f0930a4b0ff19c3c65761",
+      "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+      "pair_scene": "indoor",
+      "pair_base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-24-tall-black-boots",
+        "catalog-raw-28-brown-bag"
+      ],
+      "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\",\"catalog-raw-28-brown-bag\"]",
+      "pair": {
+        "passed": null,
+        "status": "awaiting_outdoor"
+      }
+    }
+  },
+  {
+    "title": "Контрастный denim",
+    "scene": "indoor",
+    "garment_ids": [
+      "catalog-raw-02-black-turtleneck",
+      "catalog-raw-12-light-jeans",
+      "catalog-raw-23-brown-ankle-boots",
+      "catalog-raw-28-brown-bag"
+    ],
+    "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+    "image_uri": "model-looks/verified/22e0e0a3525bd78996916f32.webp",
+    "complete": true,
+    "note": "Чёрная водолазка · Светлые джинсы · Тёмно-коричневые ботильоны · Коричневая сумка",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-12-light-jeans\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+    "review": {
+      "status": "verified",
+      "method": "manual_visual_comparison",
+      "rule_version": "2.1",
+      "background": "transparent-rgba-v1",
+      "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+      "spec_id": "f414361e7240480f37341cd8f38243ea3985000e01c53634b77efd6c4a18781b",
+      "spec": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-02-black-turtleneck",
+          "catalog-raw-12-light-jeans",
+          "catalog-raw-23-brown-ankle-boots",
+          "catalog-raw-28-brown-bag"
+        ],
+        "occasion": "Контрастный denim",
+        "stylist_note": "Чёрная водолазка · Светлые джинсы · Тёмно-коричневые ботильоны · Коричневая сумка",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-02-black-turtleneck",
+            "name": "Чёрная водолазка",
+            "asset_revision": "5d696cb645b0043db0ecb1372828f0be049e1340",
+            "asset_path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+            "file_sha256": "218090e8fd25a8e4113d5d815577e5f9691cf7e81bf2cacfa436df3ac01649d8",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-12-light-jeans",
+            "name": "Светлые джинсы",
+            "asset_revision": "10c2a62d31235cc85cd29bdcc39981461416de84",
+            "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+            "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6e3e5b302c15742eb6b9924ab8b73a",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-23-brown-ankle-boots",
+            "name": "Тёмно-коричневые ботильоны",
+            "asset_revision": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+            "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+            "file_sha256": "987814586f16ba4a74a5c71164be7db1758a63c14b940d38a7044aa3db781341",
+            "profile": {
+              "category": "Обувь"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-28-brown-bag",
+            "name": "Коричневая сумка",
+            "asset_revision": "02d3b831fc9019aa30a6529a31f67adac50956ac",
+            "asset_path": "catalog/studio/28-brown-bag-alpha-v34.webp",
+            "file_sha256": "d8752215a37e0b6f9a8fd780dc003c2eefec726bd46636abb4292d95161df4ae",
+            "profile": {
+              "category": "Сумка"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "composition_gate": {
+        "method": "separate_manual_raw_image_review",
+        "checks": {
+          "single_person": "pass",
+          "single_view": "pass",
+          "single_outfit": "pass",
+          "single_canvas": "pass",
+          "no_collage": "pass",
+          "no_grid_or_panels": "pass",
+          "full_body": "pass",
+          "no_layout_or_text": "pass",
+          "no_external_shadow": "pass"
+        },
+        "reasons": []
+      },
+      "composition": {
+        "single_person": "pass",
+        "single_view": "pass",
+        "single_outfit": "pass",
+        "single_canvas": "pass",
+        "no_collage": "pass",
+        "no_grid_or_panels": "pass",
+        "full_body": "pass",
+        "no_layout_or_text": "pass",
+        "no_unselected_items": "pass",
+        "no_external_shadow": "pass"
+      },
+      "items": [
+        {
+          "id": "catalog-raw-02-black-turtleneck",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "minor",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Plain black roll-neck top, recognizable long-sleeve silhouette and color; ribbed hem and cuffs more pronounced than the catalog."
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Light blue straight denim, matching wash, fly and five-pocket construction; minor folds and wash variation."
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Dark brown ankle boots with low block heel and rounded almond toe; side zip partly concealed by trouser hem."
+        },
+        {
+          "id": "catalog-raw-28-brown-bag",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Soft brown bag, rounded twin handles, curved top, central seam and gold rings retained. Small rendering differences in handle attachments and natural drape."
+        }
+      ],
+      "visual": {
+        "passed": true,
+        "reason": "Single complete full-length person reviewed on application gray surface, original alpha and native detail confirmed."
+      },
+      "quality_gate": {
+        "version": 1,
+        "raw_width": 1024,
+        "raw_height": 1536,
+        "final_width": 1024,
+        "final_height": 1536,
+        "raw_alpha": true,
+        "final_alpha": true,
+        "final_format": "WEBP",
+        "visual_detail": "pass",
+        "no_upscale": true,
+        "method": "Pillow alpha bounds and native resolution; manual visible-item comparison; normalized WebP Git blob verified",
+        "raw_sha256": "7ca513b330c282bc50c2d49b7f0c1525f4b0ccc45b2f7669e977dc6a58bb79d6",
+        "final_sha256": "22e0e0a3525bd78996916f32605c38d4deca2df15c609f0eba02d3bed9f11052",
+        "raw_bbox": [
+          203,
+          29,
+          753,
+          1520
+        ],
+        "final_bbox": [
+          268,
+          107,
+          755,
+          1428
+        ]
+      },
+      "model_appearance": "pass_overall_resemblance",
+      "reasons": [],
+      "generation_id": "83de5744-f39d-4117-b0ab-68a6488a72bf",
+      "image_sha256": "22e0e0a3525bd78996916f32605c38d4deca2df15c609f0eba02d3bed9f11052",
+      "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+      "pair_scene": "indoor",
+      "pair_base_ids": [
+        "catalog-raw-02-black-turtleneck",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-28-brown-bag"
+      ],
+      "pair_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-12-light-jeans\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+      "pair": {
+        "passed": null,
+        "status": "awaiting_outdoor"
+      }
+    }
   }
 ]
