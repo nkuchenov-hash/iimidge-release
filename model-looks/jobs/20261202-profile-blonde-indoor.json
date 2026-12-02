@@ -2988,7 +2988,7 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified",
+      "status": "needs_review",
       "attempts": [
         {
           "generation_id": "12c14779-2f9f-4f88-82a6-ed08dc4acb2d",
@@ -2999,6 +2999,34 @@
               "Collage instead of one full-body image."
             ],
             "jewelry_warnings": []
+          }
+        },
+        {
+          "generation_id": "80bd2d34-0ca0-4edd-b971-58d284bf21e7",
+          "status": "color_review_pending",
+          "image_uri": "model-looks/review/30036d55df70ff830db091ca.webp",
+          "review": {
+            "composition": "single_full_body",
+            "raw_width": 1024,
+            "raw_height": 1536,
+            "alpha": true,
+            "raw_sha256": "3d922f3cb93ed27ba3b94e172aae97f7bc68511c229d708edeeae9f4be738aa1",
+            "raw_bbox": [
+              185,
+              14,
+              729,
+              1519
+            ],
+            "final_bbox": [
+              273,
+              107,
+              750,
+              1428
+            ],
+            "color_request": "model-looks/color-review/requests/30036d55df70ff830db091ca.json",
+            "jewelry_warnings": [
+              "Small incidental earrings"
+            ]
           }
         }
       ]

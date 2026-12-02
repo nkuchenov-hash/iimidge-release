@@ -1,0 +1,276 @@
+{
+  "job_id": "Современная классика-indoor",
+  "source_key": "[[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-16-white-blouse\",\"b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+  "reference_ids": [
+    "catalog-raw-11-black-trousers",
+    "catalog-raw-16-white-blouse",
+    "catalog-raw-19-navy-blazer",
+    "catalog-raw-22-black-loafers",
+    "catalog-raw-28-brown-bag"
+  ],
+  "reference_paths": [
+    "catalog/studio/11-black-trousers-alpha-v29.webp",
+    "catalog/studio/16-white-blouse-alpha-v26.webp",
+    "catalog/studio/19-navy-blazer-alpha-v36.webp",
+    "catalog/studio/22-black-loafers-alpha-v49.webp",
+    "catalog/studio/28-brown-bag-alpha-v34.webp"
+  ],
+  "reference_blob_shas": [
+    "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+    "b2e8af0013ae4b8e1af6b3bace9654c00cf8c80f",
+    "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa",
+    "e4246a3b41d9628fe4541c883e23487bce2ab26b",
+    "02d3b831fc9019aa30a6529a31f67adac50956ac"
+  ],
+  "image_path": "model-looks/review/30036d55df70ff830db091ca.webp",
+  "image_sha256": "30036d55df70ff830db091ca42f9f22fe4bc90ddc0a6529ce8453ba781dfdbce",
+  "locator": {
+    "items": [
+      {
+        "id": "catalog-raw-11-black-trousers",
+        "status": "pass",
+        "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+        "patches": [
+          {
+            "source": [
+              360,
+              390,
+              400,
+              430
+            ],
+            "render": [
+              470,
+              555,
+              490,
+              580
+            ]
+          },
+          {
+            "source": [
+              620,
+              500,
+              660,
+              540
+            ],
+            "render": [
+              610,
+              550,
+              630,
+              575
+            ]
+          },
+          {
+            "source": [
+              620,
+              730,
+              660,
+              770
+            ],
+            "render": [
+              595,
+              765,
+              615,
+              790
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-16-white-blouse",
+        "status": "pass",
+        "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+        "patches": [
+          {
+            "source": [
+              380,
+              360,
+              420,
+              400
+            ],
+            "render": [
+              520,
+              250,
+              533,
+              265
+            ]
+          },
+          {
+            "source": [
+              580,
+              450,
+              620,
+              490
+            ],
+            "render": [
+              554,
+              280,
+              568,
+              295
+            ]
+          },
+          {
+            "source": [
+              380,
+              580,
+              420,
+              620
+            ],
+            "render": [
+              539,
+              350,
+              551,
+              365
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-19-navy-blazer",
+        "status": "pass",
+        "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+        "patches": [
+          {
+            "source": [
+              320,
+              460,
+              360,
+              500
+            ],
+            "render": [
+              410,
+              335,
+              430,
+              355
+            ]
+          },
+          {
+            "source": [
+              640,
+              440,
+              680,
+              480
+            ],
+            "render": [
+              625,
+              300,
+              645,
+              320
+            ]
+          },
+          {
+            "source": [
+              610,
+              720,
+              650,
+              760
+            ],
+            "render": [
+              615,
+              460,
+              635,
+              480
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-22-black-loafers",
+        "status": "pass",
+        "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+        "patches": [
+          {
+            "source": [
+              190,
+              550,
+              212,
+              565
+            ],
+            "render": [
+              365,
+              914,
+              375,
+              921
+            ]
+          },
+          {
+            "source": [
+              460,
+              620,
+              482,
+              635
+            ],
+            "render": [
+              573,
+              916,
+              584,
+              923
+            ]
+          },
+          {
+            "source": [
+              790,
+              535,
+              812,
+              550
+            ],
+            "render": [
+              589,
+              917,
+              599,
+              924
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-28-brown-bag",
+        "status": "pass",
+        "observation": "Manually located comparable material patches in wardrobe photo and normalized portrait; quantitative result pending.",
+        "patches": [
+          {
+            "source": [
+              230,
+              620,
+              260,
+              650
+            ],
+            "render": [
+              300,
+              710,
+              320,
+              726
+            ]
+          },
+          {
+            "source": [
+              650,
+              620,
+              680,
+              650
+            ],
+            "render": [
+              392,
+              711,
+              412,
+              727
+            ]
+          },
+          {
+            "source": [
+              360,
+              780,
+              390,
+              810
+            ],
+            "render": [
+              331,
+              748,
+              351,
+              764
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
