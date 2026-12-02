@@ -66,11 +66,26 @@ function readyRender(ids,r){return r?.target==='model'&&(outfitReviewPassed(ids,
 function readyOutfitCard(p,action){const ids=p.garment_ids,r=matchingRender(ids,p.rendered);if(!r)return '';return '<article class="ready-look-card"><button class="ready-look-image" data-action="'+esc(action)+'"><img loading="lazy" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><div class="ready-look-copy"><h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.note||p.notes||'')+'</p>'+button('Открыть образ',action,'quiet')+'</div></article>'}
 function draftOutfitRow(p,action){return '<div class="line-item draft-look"><div><h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.complete===false?'Неполный комплект':renderStatus(p.garment_ids))+' · '+p.garment_ids.length+' вещей</p></div>'+button('Состав',action,'quiet')+'</div>'}
 
+function groupPublishedPairs(options){
+ const groups=new Map();
+ for(const p of options){const r=p.rendered,id=r?.review?.pair_id;if(typeof id!=='string'||!id||r.review.pair?.passed!==true||!['indoor','outdoor'].includes(r.scene))continue;const g=groups.get(id)||[];g.push(p);groups.set(id,g)}
+ const skip=new Set(),merged=new Map();
+ for(const list of groups.values()){
+  if(list.length!==2)continue;const indoor=list.find(p=>p.rendered.scene==='indoor'),outdoor=list.find(p=>p.rendered.scene==='outdoor');if(!indoor||!outdoor)continue;
+  const i=indoor.rendered,o=outdoor.rendered;
+  if(outfitKey(o.review.pair_base_ids||[])!==outfitKey(indoor.garment_ids)||o.review.pair_key!==i.outfit_key||i.review.pair_key!==i.outfit_key||!indoor.garment_ids.every(id=>outdoor.garment_ids.includes(id)))continue;
+  if(i.review.spec?.model_reference?.file_sha256!==o.review.spec?.model_reference?.file_sha256)continue;
+  let is,os;try{is=JSON.parse(i.source_key);os=new Map(JSON.parse(o.source_key))}catch{continue}
+  if(!is.every(([id,rev])=>os.get(id)===rev))continue;
+  skip.add(indoor);merged.set(outdoor,{...outdoor,paired_renders:{indoor:i,outdoor:o},pair_id:o.review.pair_id})
+ }
+ return options.filter(p=>!skip.has(p)).map(p=>merged.get(p)||p);
+}
 function publishedLookOptions(){
  const rows=existingModelRenders(),seen=new Set(),plans=currentPlans();
- return rows.flatMap(r=>{let ids;try{ids=JSON.parse(r.outfit_key)}catch{return []}if(!Array.isArray(ids)||!renderEligible(ids)||!readyRender(ids,r)||seen.has(r.source_key))return [];seen.add(r.source_key);
+ return groupPublishedPairs(rows.flatMap(r=>{let ids;try{ids=JSON.parse(r.outfit_key)}catch{return []}if(!Array.isArray(ids)||!renderEligible(ids)||!readyRender(ids,r)||seen.has(r.source_key))return [];seen.add(r.source_key);
  const p=plans.find(p=>p.source_key===r.source_key);
- return [{...(p||{}),title:r.title||p?.title||'Образ из гардероба',note:r.note||p?.note||'Сочетание из проверенных вещей. Посадка и погодная пригодность требуют проверки.',garment_ids:ids,rendered:r,complete:true,source:'published-look'}]});
+ return [{...(p||{}),title:r.title||p?.title||'Образ из гардероба',note:r.note||p?.note||'Сочетание из проверенных вещей. Посадка и погодная пригодность требуют проверки.',garment_ids:ids,rendered:r,complete:true,source:'published-look'}]}));
 }
 function allStyleOptions(){const ready=publishedLookOptions(),drafts=currentPlans().filter(p=>!ready.some(r=>outfitKey(r.garment_ids)===outfitKey(p.garment_ids)));return [...ready,...drafts]}
 function publishedHome(){const ready=publishedLookOptions();return ready.length?'<section class="day-section home-published"><div class="section-title"><h2>Образы</h2>'+button('Все луки','look:library','quiet')+'</div><p class="home-weather-note">Без учёта погоды</p><div class="ready-look-grid">'+ready.map((p,i)=>readyOutfitCard(p,'published-open:'+i)).join('')+'</div></section>':''}
