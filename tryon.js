@@ -44,7 +44,7 @@ async function runTryon(form){
  try{const r=await api('/try-on','POST',body,300000);if(!r.image_uri)throw Error('Сервер не вернул изображение');const result={...r,outfit_key:key,target};
  if(ctx.garmentId){close();modal(ctx.title,'<img class="raw-original" src="'+esc(r.image_uri)+'" alt="Примерка вещи">'+button('К вещи','garment:'+ctx.garmentId,'quiet'));return}
  if(!proposal||outfitKey(proposal.garment_ids)!==key)throw Error('Состав образа изменился');
- if(target==='model'&&r.verified){await refreshGenerationStatus();if(!renderMatchesActiveModel(result))throw Error('Модель изменилась или визуализация не входит в актуальный реестр');}tryonResult=result;proposal.rendered=result;close();render()}finally{if(submitButton.isConnected)submitButton.textContent='Сгенерировать образ'}
+ if(target==='model'&&r.verified){await refreshGenerationStatus();if(!renderIsRegistered(result))throw Error('Визуализация не входит в проверенный реестр');}tryonResult=result;proposal.rendered=result;close();render()}finally{if(submitButton.isConnected)submitButton.textContent='Сгенерировать образ'}
 }
 
 // Render-first contract: an outfit image belongs to exact current garment revisions.
@@ -72,26 +72,14 @@ const OUTFIT_ITEM_CHECKS=['silhouette','proportions','color','texture','pattern'
 function outfitQualityPassed(r){const q=r?.review?.quality_gate;return q?.version===1&&q.raw_width===1024&&q.raw_height===1536&&q.final_width===1024&&q.final_height===1536&&q.raw_alpha===true&&q.final_alpha===true&&q.final_format==='WEBP'&&q.visual_detail==='pass'&&q.no_upscale===true}
 function outfitReviewPassed(ids,r){if(!outfitQualityPassed(r))return false;const v=r?.review;if(!v||v.rule_version!==OUTFIT_RULE_VERSION||v.status!=='verified'||v.background!=='transparent-rgba-v1'||v.source_key!==r.source_key||typeof v.spec_id!=='string'||!v.spec_id||v.spec?.rule_version!==OUTFIT_RULE_VERSION||v.spec?.source_key!==r.source_key||v.spec?.output?.images!==1||v.spec?.output?.persons!==1||v.spec?.output?.outfits!==1||v.spec?.output?.views!==1||!Array.isArray(v.spec?.items)||v.spec.items.length!==ids.length||outfitKey(v.spec.items.map(x=>x.garment_id))!==outfitKey(ids)||!v.spec.items.every(x=>typeof x.file_sha256==='string'&&/^[a-f0-9]{64}$/.test(x.file_sha256))||!Array.isArray(v.composition_gate?.reasons)||v.composition_gate.reasons.length||!OUTFIT_RAW_CHECKS.every(k=>v.composition_gate?.checks?.[k]==='pass')||v.visual?.passed!==true||!Array.isArray(v.reasons)||v.reasons.length||!OUTFIT_COMPOSITION_CHECKS.every(k=>v.composition?.[k]==='pass'))return false;const rows=v.items;if(!Array.isArray(rows)||rows.length!==ids.length||new Set(rows.map(x=>x.id)).size!==ids.length)return false;return ids.every(id=>{const x=rows.find(y=>y.id===id);return x&&OUTFIT_ITEM_CHECKS.every(k=>x.checks?.[k]==='pass'||(((['proportions','texture','seams'].includes(k)&&['minor','occluded'].includes(x.checks?.[k]))||(k==='hardware'&&x.checks?.[k]==='minor'))&&typeof x.notes==='string'&&x.notes.trim().length>0))})}
 function ownerApprovedDemo(ids,r){return !!(local&&demo&&r?.demo&&r?.review?.method==='owner_approval'&&typeof OWNER_APPROVED_DEMO!=='undefined'&&OWNER_APPROVED_DEMO.some(x=>x.image_uri===r.image_uri&&x.outfit_key===outfitKey(ids)&&x.source_key===r.source_key&&x.review.approval_id===r.review.approval_id))}
-function renderMatchesActiveModel(r){
- const p=state.profile||{},uri=p.model_reference_uri,revision=p.model_reference_revision;
- if(!uri||!revision)return false;
- if(local){
-  const legacyDemo=demo&&uri==='profile-assets/demo-blonde.webp'&&p.selected_model_photo_id==='demo-blonde-20261202'&&revision==='demo-blonde-20261202';
-  const currentDemo=demo&&uri==='profile-assets/demo-model-full-20261202.webp'&&p.selected_model_photo_id==='demo-model-full-20261202'&&revision==='demo-model-full-20261202';
-  if(currentDemo){
-   if(r?.review?.spec?.model_reference?.file_sha256==='b12a46d9de19e419305c8169cc8cb4e1be27c351eaffca5f9ec2060d94dd0043')return true;
-   // Built-in portrait-to-full-body demo migration: preserve exact previously admitted release images.
-   // Their original reference evidence remains unchanged. Never apply this to personal profiles.
-   const known=typeof RELEASE_VERIFIED_RENDERS!=='undefined'?RELEASE_VERIFIED_RENDERS:[];
-   return known.some(x=>x.image_uri===r?.image_uri&&x.source_key===r.source_key&&x.outfit_key===r.outfit_key&&x.review?.method===r.review?.method&&x.review?.spec?.model_reference?.file_sha256===r.review?.spec?.model_reference?.file_sha256)&&
-    (r?.review?.method==='owner_approval'||r?.review?.spec?.model_reference?.file_sha256==='779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03');
-  }
-  if(legacyDemo)return r?.review?.method==='owner_approval'||r?.review?.spec?.model_reference?.file_sha256==='779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03';
-  return false;
- }
- return !!r?.review?.model_reference_hash&&(state.outfit_renders||[]).some(x=>x.image_uri===r.image_uri&&x.review?.model_reference_hash===r.review.model_reference_hash);
+// Historical admission is independent of the currently selected generation model.
+function renderIsRegistered(r){
+ if(!r?.image_uri)return false;
+ const matches=x=>x.image_uri===r.image_uri&&x.source_key===r.source_key&&x.outfit_key===r.outfit_key;
+ if(local)return !!(demo&&typeof PREBUILT_RENDERS!=='undefined'&&PREBUILT_RENDERS.some(matches))|| (state.outfit_renders||[]).some(matches);
+ return !!r.review?.model_reference_hash&&(state.outfit_renders||[]).some(x=>matches(x)&&x.review?.model_reference_hash===r.review.model_reference_hash);
 }
-function readyRender(ids,r){return r?.target==='model'&&renderMatchesActiveModel(r)&&(outfitReviewPassed(ids,r)||ownerApprovedDemo(ids,r))&&!!r?.verified&&r.source_key===outfitSourceKey(ids)&&r.outfit_key===outfitKey(ids)&&!!r.image_uri&&ids.every(id=>catalogUsable(getBy('garments',id)))}
+function readyRender(ids,r){return r?.target==='model'&&renderIsRegistered(r)&&(outfitReviewPassed(ids,r)||ownerApprovedDemo(ids,r))&&!!r?.verified&&r.source_key===outfitSourceKey(ids)&&r.outfit_key===outfitKey(ids)&&!!r.image_uri&&ids.every(id=>catalogUsable(getBy('garments',id)))}
 function readyOutfitCard(p,action){const ids=p.garment_ids,r=matchingRender(ids,p.rendered);if(!r)return '';return '<article class="ready-look-card"><button class="ready-look-image" data-action="'+esc(action)+'"><img loading="lazy" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><div class="ready-look-copy"><h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.note||p.notes||'')+'</p>'+button('Открыть образ',action,'quiet')+'</div></article>'}
 function draftOutfitRow(p,action){return '<div class="line-item draft-look"><div><h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.complete===false?'Неполный комплект':renderStatus(p.garment_ids))+' · '+p.garment_ids.length+' вещей</p></div>'+button('Состав',action,'quiet')+'</div>'}
 
