@@ -113,7 +113,7 @@ function selectHomePairs(rows,w,wardrobe,plan){
 function homeSceneForPair(pair){const preferred=daySceneChoices.get(pair.key);return preferred&&pair[preferred]?preferred:pair.outdoor?'outdoor':'indoor'}
 function homeVisiblePair(pair){const scene=homeSceneForPair(pair),p=pair[scene];return {...p,pairKey:pair.key,pair_base_ids:pair.base,pair_scene:scene,contextMatched:true,title:pair.indoor?.title||pair.outdoor?.title||'Образ',garment_ids:p.garment_ids,unavailable:false}}
 function homeSceneSwitch(pair,scene){
- const paths={outdoor:'M12 22V10M8 14l4-4 4 4M5 10l7-7 7 7M3 19h18',indoor:'M3 11l9-8 9 8M5 10v11h14V10M9 21v-7h6v7'};
+ const paths={outdoor:'M12 3L6 11h3l-5 7h7v4h2v-4h7l-5-7h3L12 3z',indoor:'M3 11l9-8 9 8M5 10v11h14V10M9 21v-7h6v7'};
  return '<div class="home-scene-switch" role="group" aria-label="Версия образа">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-label="'+label+'" aria-pressed="'+(scene===key)+'" title="'+(pair[key]?label:'Нет подходящей версии')+'" '+(!pair[key]?'disabled':'data-action="day-pair-scene:'+esc(encodeURIComponent(pair.key))+':'+key+'"')+'>'+icon(paths[key])+'</button>').join('')+'</div>';
 }
 function homeCardCounter(i){
