@@ -205,8 +205,10 @@ async function profileSaveGroup(group,f){
   const analysis=profilePhotoDraft?.photos.find(x=>x.id===profilePhotoDraft.selected)?.analysis||{};const appearance={...(p.appearance||{}),hair_description:analysis.hair_description||'',silhouette_description:analysis.silhouette_description||'',undertone:v('undertone'),contrast:v('contrast')};
   for(const k of ['hair_color','skin_tone','eye_color'])appearance[k]=profileColorValid(v(k))?v(k):'';
   const gender=v('model_gender'),draft=profilePhotoDraft||profilePhotoState(p),selected=draft.photos.find(x=>x.id===draft.selected),uri=selected?.uri||null;
-  const revision=uri!==(p.model_reference_uri||null)||gender!==(p.model_gender||'')?uid():p.model_reference_revision||null;
+  const changed=uri!==(p.model_reference_uri||null)||(selected?.id||null)!==(p.selected_model_photo_id||null)||gender!==(p.model_gender||'');
+  const revision=uri?(changed?uid():p.model_reference_revision||uid()):null;
   await putState('profile',{...p,model_gender:gender,appearance,model_photos:draft.photos,appearance_sources:draft.sources||p.appearance_sources||{},selected_model_photo_id:selected?.id||null,model_reference_uri:uri,avatar_uri:uri,model_reference_revision:revision});
+  if(changed){invalidateRender();outfitRenders.clear();outfitJobs.clear();outfitQueue.length=0;dayKey='';}
  }else return;
  profileBack();notify('Сохранено');
 }
