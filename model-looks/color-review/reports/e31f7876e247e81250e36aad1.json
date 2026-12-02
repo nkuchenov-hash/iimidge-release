@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "passed": false,
+  "items": [
+    {
+      "id": "catalog-raw-06-cream-knit",
+      "observation": "Visually corresponding material areas; numerical review still pending.",
+      "patches": [
+        {
+          "source": [
+            370,
+            310,
+            420,
+            360
+          ],
+          "render": [
+            490,
+            270,
+            525,
+            295
+          ],
+          "source_lab": [
+            82.5,
+            0.97,
+            9.8
+          ],
+          "render_lab": [
+            84.47,
+            2.14,
+            8.75
+          ],
+          "delta_e76": 2.53,
+          "delta_l": 1.98,
+          "delta_chroma": 0.84
+        },
+        {
+          "source": [
+            460,
+            420,
+            510,
+            470
+          ],
+          "render": [
+            490,
+            315,
+            525,
+            340
+          ],
+          "source_lab": [
+            86.12,
+            0.66,
+            8.81
+          ],
+          "render_lab": [
+            80.97,
+            1.87,
+            9.67
+          ],
+          "delta_e76": 5.36,
+          "delta_l": 5.15,
+          "delta_chroma": 1.01
+        },
+        {
+          "source": [
+            570,
+            510,
+            620,
+            560
+          ],
+          "render": [
+            490,
+            375,
+            525,
+            400
+          ],
+          "source_lab": [
+            78.65,
+            0.95,
+            10.82
+          ],
+          "render_lab": [
+            81.97,
+            1.89,
+            9.68
+          ],
+          "delta_e76": 3.63,
+          "delta_l": 3.32,
+          "delta_chroma": 1.0
+        }
+      ],
+      "median_delta_e76": 3.63,
+      "status": "pass"
+    },
+    {
+      "id": "catalog-raw-08-camel-coat",
+      "observation": "Visually corresponding material areas; numerical review still pending.",
+      "patches": [
+        {
+          "source": [
+            365,
+            640,
+            420,
+            690
+          ],
+          "render": [
+            350,
+            615,
+            390,
+            655
+          ],
+          "source_lab": [
+            46.82,
+            15.0,
+            28.08
+          ],
+          "render_lab": [
+            51.22,
+            12.42,
+            25.0
+          ],
+          "delta_e76": 5.96,
+          "delta_l": 4.4,
+          "delta_chroma": 3.92
+        },
+        {
+          "source": [
+            610,
+            720,
+            665,
+            770
+          ],
+          "render": [
+            630,
+            620,
+            660,
+            660
+          ],
+          "source_lab": [
+            47.04,
+            15.04,
+            28.28
+          ],
+          "render_lab": [
+            59.51,
+            11.25,
+            25.54
+          ],
+          "delta_e76": 13.32,
+          "delta_l": 12.47,
+          "delta_chroma": 4.12
+        },
+        {
+          "source": [
+            390,
+            820,
+            445,
+            870
+          ],
+          "render": [
+            345,
+            685,
+            380,
+            725
+          ],
+          "source_lab": [
+            45.81,
+            14.75,
+            27.09
+          ],
+          "render_lab": [
+            50.33,
+            12.48,
+            25.0
+          ],
+          "delta_e76": 5.47,
+          "delta_l": 4.52,
+          "delta_chroma": 2.9
+        }
+      ],
+      "median_delta_e76": 5.96,
+      "status": "review"
+    },
+    {
+      "id": "catalog-raw-12-light-jeans",
+      "observation": "Visually corresponding material areas; numerical review still pending.",
+      "patches": [
+        {
+          "source": [
+            350,
+            460,
+            405,
+            510
+          ],
+          "render": [
+            365,
+            775,
+            400,
+            805
+          ],
+          "source_lab": [
+            74.69,
+            -2.82,
+            -8.42
+          ],
+          "render_lab": [
+            53.39,
+            -1.73,
+            -8.63
+          ],
+          "delta_e76": 21.33,
+          "delta_l": 21.3,
+          "delta_chroma": 0.08
+        },
+        {
+          "source": [
+            600,
+            520,
+            655,
+            570
+          ],
+          "render": [
+            530,
+            775,
+            565,
+            805
+          ],
+          "source_lab": [
+            75.51,
+            -2.59,
+            -7.43
+          ],
+          "render_lab": [
+            53.41,
+            -1.61,
+            -9.37
+          ],
+          "delta_e76": 22.2,
+          "delta_l": 22.09,
+          "delta_chroma": 1.64
+        },
+        {
+          "source": [
+            610,
+            730,
+            665,
+            780
+          ],
+          "render": [
+            515,
+            845,
+            550,
+            875
+          ],
+          "source_lab": [
+            64.18,
+            -3.58,
+            -13.79
+          ],
+          "render_lab": [
+            55.79,
+            -1.74,
+            -9.06
+          ],
+          "delta_e76": 9.81,
+          "delta_l": 8.4,
+          "delta_chroma": 5.02
+        }
+      ],
+      "median_delta_e76": 21.33,
+      "status": "fail"
+    },
+    {
+      "id": "catalog-raw-21-white-sneakers",
+      "observation": "Visually corresponding material areas; numerical review still pending.",
+      "patches": [
+        {
+          "source": [
+            155,
+            545,
+            180,
+            560
+          ],
+          "render": [
+            333,
+            908,
+            355,
+            918
+          ],
+          "source_lab": [
+            87.41,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            88.62,
+            0.83,
+            1.95
+          ],
+          "delta_e76": 2.44,
+          "delta_l": 1.22,
+          "delta_chroma": 2.12
+        },
+        {
+          "source": [
+            365,
+            640,
+            390,
+            655
+          ],
+          "render": [
+            545,
+            906,
+            565,
+            917
+          ],
+          "source_lab": [
+            88.98,
+            0.36,
+            -0.98
+          ],
+          "render_lab": [
+            86.92,
+            0.66,
+            2.45
+          ],
+          "delta_e76": 4.01,
+          "delta_l": 2.05,
+          "delta_chroma": 1.5
+        }
+      ],
+      "status": "review",
+      "reason": "Patch includes transparent edges"
+    },
+    {
+      "id": "catalog-raw-25-cream-scarf",
+      "observation": "Visually corresponding material areas; numerical review still pending.",
+      "patches": [
+        {
+          "source": [
+            260,
+            480,
+            295,
+            515
+          ],
+          "render": [
+            415,
+            285,
+            440,
+            305
+          ],
+          "source_lab": [
+            81.04,
+            3.97,
+            15.48
+          ],
+          "render_lab": [
+            81.32,
+            2.28,
+            9.6
+          ],
+          "delta_e76": 6.13,
+          "delta_l": 0.28,
+          "delta_chroma": 6.12
+        },
+        {
+          "source": [
+            310,
+            535,
+            345,
+            570
+          ],
+          "render": [
+            415,
+            325,
+            440,
+            345
+          ],
+          "source_lab": [
+            87.92,
+            2.89,
+            12.39
+          ],
+          "render_lab": [
+            80.97,
+            2.22,
+            9.6
+          ],
+          "delta_e76": 7.52,
+          "delta_l": 6.95,
+          "delta_chroma": 2.87
+        },
+        {
+          "source": [
+            640,
+            490,
+            675,
+            525
+          ],
+          "render": [
+            415,
+            365,
+            440,
+            385
+          ],
+          "source_lab": [
+            73.97,
+            4.68,
+            19.03
+          ],
+          "render_lab": [
+            80.97,
+            2.22,
+            9.69
+          ],
+          "delta_e76": 11.92,
+          "delta_l": 6.99,
+          "delta_chroma": 9.66
+        }
+      ],
+      "median_delta_e76": 7.52,
+      "status": "review"
+    }
+  ],
+  "reasons": [
+    "catalog-raw-08-camel-coat: review color difference",
+    "catalog-raw-12-light-jeans: fail color difference",
+    "catalog-raw-21-white-sneakers: Patch includes transparent edges",
+    "catalog-raw-25-cream-scarf: review color difference"
+  ],
+  "thresholds": {
+    "pass_delta_e76": 12.0,
+    "review_delta_e76": 18.0,
+    "pass_delta_l": 10.0,
+    "pass_delta_chroma": 9.0
+  },
+  "method": "sRGB D65 CIELAB, three separate opaque diffuse patches, no unproven lighting correction",
+  "job_id": "Мягкий casual-outdoor",
+  "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"]]",
+  "image_sha256": "e31f7876e247e81250e36aad1058e0253f978dd88b648abfb61eabee082c5e6f"
+}
