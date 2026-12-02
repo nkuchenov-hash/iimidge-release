@@ -77,8 +77,10 @@ function renderMatchesActiveModel(r){
  if(!uri||!revision)return false;
  if(local){
   const legacyDemo=demo&&uri==='profile-assets/demo-blonde.webp'&&p.selected_model_photo_id==='demo-blonde-20261202'&&revision==='demo-blonde-20261202';
-  if(!legacyDemo)return false;
-  return r?.review?.method==='owner_approval'||r?.review?.spec?.model_reference?.file_sha256==='779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03';
+  const currentDemo=demo&&uri==='profile-assets/demo-model-full-20261202.webp'&&p.selected_model_photo_id==='demo-model-full-20261202'&&revision==='demo-model-full-20261202';
+  if(currentDemo)return r?.review?.spec?.model_reference?.file_sha256==='b12a46d9de19e419305c8169cc8cb4e1be27c351eaffca5f9ec2060d94dd0043';
+  if(legacyDemo)return r?.review?.method==='owner_approval'||r?.review?.spec?.model_reference?.file_sha256==='779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03';
+  return false;
  }
  return !!r?.review?.model_reference_hash&&(state.outfit_renders||[]).some(x=>x.image_uri===r.image_uri&&x.review?.model_reference_hash===r.review.model_reference_hash);
 }
