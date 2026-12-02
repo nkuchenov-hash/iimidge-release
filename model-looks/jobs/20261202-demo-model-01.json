@@ -79,7 +79,8 @@
         "unselected items",
         "invented details"
       ],
-      "status": "specified"
+      "status": "specified",
+      "candidate_sha256": "f27912f23acfc84a837d5f3e8bbd2bbfa0e3cf40cc75ea34fe01feb37042929e"
     },
     {
       "id": "Деним и графит-outdoor",
@@ -103,8 +104,8 @@
         "surface": "#F3F3F3",
         "foreground_height": 0.86
       },
-      "model_reference_revision": "demo-model-20261202-01",
-      "person_reference_sha256": "d93fe78c5767d47e2c05230bc9290749cf6e69c8ddfeddf35233f1e79758da91",
+      "model_reference_revision": "demo-model-20261202-02",
+      "person_reference_sha256": "f27912f23acfc84a837d5f3e8bbd2bbfa0e3cf40cc75ea34fe01feb37042929e",
       "reference_role": "approved_indoor",
       "items": [
         {
@@ -174,7 +175,8 @@
         "unselected items",
         "invented details"
       ],
-      "status": "specified"
+      "status": "specified",
+      "approved_indoor_reference_sha256": "f27912f23acfc84a837d5f3e8bbd2bbfa0e3cf40cc75ea34fe01feb37042929e"
     },
     {
       "id": "Молочный трикотаж-indoor",
