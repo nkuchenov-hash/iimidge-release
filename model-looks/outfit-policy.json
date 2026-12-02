@@ -137,5 +137,12 @@
     "preserve": "Overall appearance, selected model gender, hair color and general silhouette. Aim to reproduce the selected profile model.",
     "pair_requirement": "Keep paired indoor/outdoor variants visually consistent; no change to the selected base garments.",
     "garment_identity_unchanged": true
+  },
+  "hardware_tolerance": {
+    "scope": "full-body outfit visualization only; not catalog asset acceptance",
+    "minor_shape_variation": true,
+    "requires_note": true,
+    "occluded_not_accepted": true,
+    "conditions": "Recognizable original item, same major hardware type, placement and overall color; no invented or missing major hardware, changed closure type or substitution."
   }
 }

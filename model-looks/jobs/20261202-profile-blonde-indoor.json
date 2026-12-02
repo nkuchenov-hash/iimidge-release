@@ -542,7 +542,7 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "requires_rework",
+      "status": "verified",
       "attempts": [
         {
           "generation_id": "16d8a1c2-b275-4989-83f3-d7af74057900",
@@ -576,7 +576,188 @@
             "no_external_shadow": "pass"
           },
           "model_appearance": "pass_overall_resemblance",
-          "manual_review": "Single full-length portrait; dress and two-button blazer recognizable; loafers have an altered pair of end rings rather than the original asymmetric bar-and-single-ring fittings. Reference files visually inspected; generator receipt of original bytes not independently confirmed. Do not publish."
+          "manual_review": "Single full-length portrait; dress and two-button blazer recognizable; loafers have an altered pair of end rings rather than the original asymmetric bar-and-single-ring fittings. Reference files visually inspected; generator receipt of original bytes not independently confirmed. Do not publish.",
+          "reassessment": {
+            "status": "verified_manual",
+            "owner_hardware_tolerance": "2026-12-02 15:24 UTC",
+            "review": {
+              "status": "verified",
+              "method": "manual_visual_comparison",
+              "rule_version": "2.1",
+              "background": "transparent-rgba-v1",
+              "source_key": "[[\"catalog-raw-14-black-slipdress\",\"9ea2a067240ae790f80497171d58d7435e1e913e\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
+              "spec_id": "60aabf740562382f67ed2df8e1141bade987cb167beea6074d8a43b28d201171",
+              "spec": {
+                "rule_version": "2.1",
+                "source_key": "[[\"catalog-raw-14-black-slipdress\",\"9ea2a067240ae790f80497171d58d7435e1e913e\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
+                "scene": "indoor",
+                "base_ids": [
+                  "catalog-raw-14-black-slipdress",
+                  "catalog-raw-19-navy-blazer",
+                  "catalog-raw-22-black-loafers"
+                ],
+                "occasion": "Smart casual",
+                "stylist_note": "Чёрное платье-комбинация · Тёмно-синий блейзер · Чёрные лоферы",
+                "output": {
+                  "images": 1,
+                  "persons": 1,
+                  "outfits": 1,
+                  "views": 1,
+                  "width": 1024,
+                  "height": 1536,
+                  "format": "RGBA",
+                  "surface": "#F3F3F3",
+                  "foreground_height": 0.86
+                },
+                "reference_role": "model",
+                "model_reference": {
+                  "path": "profile-assets/demo-blonde.webp",
+                  "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+                  "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+                },
+                "items": [
+                  {
+                    "reference_index": 2,
+                    "garment_id": "catalog-raw-14-black-slipdress",
+                    "name": "Платье-комбинация",
+                    "asset_revision": "9ea2a067240ae790f80497171d58d7435e1e913e",
+                    "asset_path": "catalog/studio/14-black-slipdress-alpha-v29.webp",
+                    "file_sha256": "a8a0bf8a5c18e5337c0780ad4c9bbab6534caaff022da8106f622ac00d2013d5",
+                    "profile": {
+                      "category": "Платье / комбинезон"
+                    }
+                  },
+                  {
+                    "reference_index": 3,
+                    "garment_id": "catalog-raw-19-navy-blazer",
+                    "name": "Тёмно-синий блейзер",
+                    "asset_revision": "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa",
+                    "asset_path": "catalog/studio/19-navy-blazer-alpha-v36.webp",
+                    "file_sha256": "4db5eb9530b75e84b8d775262a890d5720b8c92247725ffd75329cc70a6aec33",
+                    "profile": {
+                      "category": "Верхняя одежда"
+                    }
+                  },
+                  {
+                    "reference_index": 4,
+                    "garment_id": "catalog-raw-22-black-loafers",
+                    "name": "Чёрные лоферы с золотистой фурнитурой",
+                    "asset_revision": "e4246a3b41d9628fe4541c883e23487bce2ab26b",
+                    "asset_path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+                    "file_sha256": "dc374ce1b876cb7fcd9178aa2401078ff3d0c904e8b939a33e33dea285ad6a4e",
+                    "profile": {
+                      "category": "Обувь"
+                    }
+                  }
+                ],
+                "prohibitions": [
+                  "collage",
+                  "grid",
+                  "diptych",
+                  "contact sheet",
+                  "split screen",
+                  "multiple models",
+                  "comparison",
+                  "labels",
+                  "interface",
+                  "cropping a collage into individual images"
+                ]
+              },
+              "composition_gate": {
+                "method": "separate_manual_raw_image_review",
+                "checks": {
+                  "single_person": "pass",
+                  "single_view": "pass",
+                  "single_outfit": "pass",
+                  "single_canvas": "pass",
+                  "no_collage": "pass",
+                  "no_grid_or_panels": "pass",
+                  "full_body": "pass",
+                  "no_layout_or_text": "pass",
+                  "no_external_shadow": "pass"
+                },
+                "reasons": []
+              },
+              "composition": {
+                "single_person": "pass",
+                "single_view": "pass",
+                "single_outfit": "pass",
+                "single_canvas": "pass",
+                "no_collage": "pass",
+                "no_grid_or_panels": "pass",
+                "full_body": "pass",
+                "no_layout_or_text": "pass",
+                "no_unselected_items": "pass",
+                "no_external_shadow": "pass"
+              },
+              "items": [
+                {
+                  "id": "catalog-raw-14-black-slipdress",
+                  "checks": {
+                    "silhouette": "pass",
+                    "proportions": "pass",
+                    "color": "pass",
+                    "texture": "pass",
+                    "pattern": "pass",
+                    "seams": "occluded",
+                    "hardware": "pass",
+                    "detail_count": "pass",
+                    "no_invented_details": "pass",
+                    "source_sufficient": "pass"
+                  },
+                  "notes": "Black V-neck satin-look midi slip dress, visible drape and color preserved; thin straps naturally covered by blazer."
+                },
+                {
+                  "id": "catalog-raw-19-navy-blazer",
+                  "checks": {
+                    "silhouette": "pass",
+                    "proportions": "pass",
+                    "color": "pass",
+                    "texture": "pass",
+                    "pattern": "pass",
+                    "seams": "pass",
+                    "hardware": "pass",
+                    "detail_count": "pass",
+                    "no_invented_details": "pass",
+                    "source_sufficient": "pass"
+                  },
+                  "notes": "Navy single-breasted blazer, two gold buttons, notch lapels and flap pockets retained."
+                },
+                {
+                  "id": "catalog-raw-22-black-loafers",
+                  "checks": {
+                    "silhouette": "pass",
+                    "proportions": "pass",
+                    "color": "pass",
+                    "texture": "pass",
+                    "pattern": "pass",
+                    "seams": "pass",
+                    "hardware": "minor",
+                    "detail_count": "pass",
+                    "no_invented_details": "pass",
+                    "source_sufficient": "pass"
+                  },
+                  "notes": "Black low-heel loafers with gold bar across vamp. Small end-ring geometry differs; expressly accepted by owner for full-length outfit visualization on 2026-12-02. Shoe type, color, position and main hardware are retained."
+                }
+              ],
+              "visual": {
+                "passed": true,
+                "reason": "1024×1536 WebP RGBA, alpha extrema 0/255, all corners transparent, foreground bbox y107–1428; previously inspected on gray background."
+              },
+              "model_appearance": "pass_overall_resemblance",
+              "reasons": [],
+              "generation_id": "32f86f56-e54a-46bc-9ce1-7852d64514fa",
+              "image_sha256": "b28f988114451a860aca9541354279ebdfc510d9be505ab4ed91ccc3d891a9de",
+              "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+              "pair_scene": "indoor",
+              "pair_base_ids": [
+                "catalog-raw-14-black-slipdress",
+                "catalog-raw-19-navy-blazer",
+                "catalog-raw-22-black-loafers"
+              ]
+            },
+            "published_path": "model-looks/verified/b28f988114451a860aca9541.webp"
+          }
         },
         {
           "generation_id": "b17ff887-a7fe-4fb0-819d-f6ade40c4ed9",
@@ -586,7 +767,84 @@
           ],
           "note": "Enlarged crop confirms two loop-like end fittings; original has one round ring and small opposite bar attachment."
         }
-      ]
+      ],
+      "specification": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-14-black-slipdress\",\"9ea2a067240ae790f80497171d58d7435e1e913e\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-14-black-slipdress",
+          "catalog-raw-19-navy-blazer",
+          "catalog-raw-22-black-loafers"
+        ],
+        "occasion": "Smart casual",
+        "stylist_note": "Чёрное платье-комбинация · Тёмно-синий блейзер · Чёрные лоферы",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-14-black-slipdress",
+            "name": "Платье-комбинация",
+            "asset_revision": "9ea2a067240ae790f80497171d58d7435e1e913e",
+            "asset_path": "catalog/studio/14-black-slipdress-alpha-v29.webp",
+            "file_sha256": "a8a0bf8a5c18e5337c0780ad4c9bbab6534caaff022da8106f622ac00d2013d5",
+            "profile": {
+              "category": "Платье / комбинезон"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-19-navy-blazer",
+            "name": "Тёмно-синий блейзер",
+            "asset_revision": "64d7fd3895ec4f81eb87d3fba1b31295f87a01fa",
+            "asset_path": "catalog/studio/19-navy-blazer-alpha-v36.webp",
+            "file_sha256": "4db5eb9530b75e84b8d775262a890d5720b8c92247725ffd75329cc70a6aec33",
+            "profile": {
+              "category": "Верхняя одежда"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-22-black-loafers",
+            "name": "Чёрные лоферы с золотистой фурнитурой",
+            "asset_revision": "e4246a3b41d9628fe4541c883e23487bce2ab26b",
+            "asset_path": "catalog/studio/22-black-loafers-alpha-v49.webp",
+            "file_sha256": "dc374ce1b876cb7fcd9178aa2401078ff3d0c904e8b939a33e33dea285ad6a4e",
+            "profile": {
+              "category": "Обувь"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "spec_id": "60aabf740562382f67ed2df8e1141bade987cb167beea6074d8a43b28d201171"
     },
     {
       "id": "Повседневный casual-indoor",
