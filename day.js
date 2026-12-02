@@ -74,9 +74,45 @@ function todayOutfitSection(){
  const ready=rows=>rows.filter(p=>matchingRender(p.garment_ids,p.rendered));
  const indoor=ready(options.indoor),outdoor=ready(options.outdoor);
  const scene=dayScene||(outdoor.length?'outdoor':'indoor');
- const candidates=options[scene];candidates.slice(0,3).forEach(p=>requestOutfitRender(p));
+ const candidates=options[scene];if(autoRenderAvailable()){for(const group of [candidates,options[scene==='indoor'?'outdoor':'indoor']])group.filter(p=>!matchingRender(p.garment_ids,p.rendered)).slice(0,5).forEach(p=>requestOutfitRender(p))}
  dayVisibleLooks=scene==='outdoor'?outdoor:indoor;
  const tabs='<div class="day-scene-tabs" role="group" aria-label="Образы на сегодня">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" data-action="day-scene:'+key+'">'+label+'</button>').join('')+'</div>';
- const cards=dayVisibleLooks.length?'<div class="ready-look-grid">'+dayVisibleLooks.map((p,i)=>readyOutfitCard(p,'day-scene-open:'+i)).join('')+'</div>':'<div class="day-scene-empty">'+((dayBusy||styleStatus()==='pending')?'Подбираем образ…':styleStatus()==='error'?'Не удалось выполнить подбор':candidates.length&&autoRenderAvailable()?'Готовим образы…':'Пока нет готовых образов')+'</div>';
- return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:builder','quiet')+'</div>'+tabs+cards+'</section>';
+ const controls=dayVisibleLooks.length>1?'<div class="day-carousel-controls"><button type="button" data-day-step="-1" aria-label="Предыдущий образ">'+icon('M15 18l-6-6 6-6')+'</button><span id="day-carousel-count" aria-live="polite">1 / '+dayVisibleLooks.length+'</span><button type="button" data-day-step="1" aria-label="Следующий образ">'+icon('M9 18l6-6-6-6')+'</button></div>':'';
+ const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-scene="'+scene+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>readyOutfitCard(p,'day-scene-open:'+i)).join('')+'</div>':'<div class="day-scene-empty">'+((dayBusy||styleStatus()==='pending')?'Подбираем образ…':styleStatus()==='error'?'Не удалось выполнить подбор':candidates.length&&autoRenderAvailable()?'Готовим образы…':'Пока нет готовых образов')+'</div>';
+ return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:builder','quiet')+'</div>'+ '<div class="day-scene-bar">'+tabs+controls+'</div>'+cards+'</section>';
 }
+
+const daySlidePosition={indoor:0,outdoor:0};
+let dayCarouselFrame=0;
+function dayMobile(){return matchMedia('(max-width:600px)').matches}
+function dayCarouselTrack(){return document.getElementById('day-carousel')}
+function dayCarouselCards(track){return Array.from(track.children).filter(el=>el.classList.contains('ready-look-card'))}
+function updateDayCarousel(track){
+ if(!track||!track.isConnected||!dayMobile())return;
+ const cards=dayCarouselCards(track);if(!cards.length)return;
+ const left=track.scrollLeft;const index=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-left)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-left)?i:best,0);
+ daySlidePosition[track.dataset.scene]=index;
+ const box=track.closest('.home-published'),counter=box.querySelector('#day-carousel-count');
+ if(counter)counter.textContent=(index+1)+' / '+cards.length;
+ const prev=box.querySelector('[data-day-step="-1"]'),next=box.querySelector('[data-day-step="1"]');
+ if(prev)prev.disabled=index===0;if(next)next.disabled=index===cards.length-1;
+}
+function fitDayCarousel(restore=false){
+ const track=dayCarouselTrack();if(!track||!dayMobile())return;
+ const cards=dayCarouselCards(track);if(!cards.length)return;
+ const nav=document.getElementById('nav');
+ const top=track.getBoundingClientRect().top+window.scrollY;
+ const bottom=nav&&nav.getBoundingClientRect().height>0?nav.getBoundingClientRect().top:window.innerHeight;
+ const maxHeight=Math.max(150,Math.floor(bottom-top-12));
+ const naturalHeight=Math.floor(track.clientWidth*1.5);
+ track.style.setProperty('--day-photo-height',Math.min(naturalHeight,maxHeight)+'px');
+ if(restore){
+ const index=Math.min(cards.length-1,daySlidePosition[track.dataset.scene]||0);
+ track.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:'instant'});
+ }
+ updateDayCarousel(track);
+}
+function scheduleDayCarousel(restore=true){cancelAnimationFrame(dayCarouselFrame);dayCarouselFrame=requestAnimationFrame(()=>fitDayCarousel(restore))}
+document.addEventListener('scroll',e=>{if(e.target.id==='day-carousel')updateDayCarousel(e.target)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-day-step]');if(!b)return;const track=dayCarouselTrack();if(!track)return;const cards=dayCarouselCards(track),n=Math.max(0,Math.min(cards.length-1,(daySlidePosition[track.dataset.scene]||0)+Number(b.dataset.dayStep)));if(!cards[n])return;track.scrollTo({left:cards[n].offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+window.addEventListener('resize',()=>scheduleDayCarousel(true),{passive:true});
