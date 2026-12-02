@@ -1614,5 +1614,263 @@
         "reason": "Same recognizable base garments, footwear and bag; coat and gloves added. Pose and framing differ naturally and are non-blocking under owner-approved policy."
       }
     }
+  },
+  {
+    "title": "Городской casual · красное худи",
+    "scene": "indoor",
+    "garment_ids": [
+      "catalog-raw-01-white-tee",
+      "catalog-raw-15-grey-lounge-pants",
+      "catalog-raw-17-red-hoodie",
+      "catalog-raw-21-white-sneakers"
+    ],
+    "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+    "image_uri": "model-looks/verified/8f0f5871bd0769f3c55158257.webp",
+    "complete": true,
+    "note": "Белая футболка · Красное худи · Серые брюки · Белые кеды",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-01-white-tee\",\"catalog-raw-15-grey-lounge-pants\",\"catalog-raw-17-red-hoodie\",\"catalog-raw-21-white-sneakers\"]",
+    "review": {
+      "status": "verified",
+      "method": "manual_visual_comparison",
+      "rule_version": "2.1",
+      "background": "transparent-rgba-v1",
+      "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+      "spec_id": "manual-indoor-601151f2-e353-4f50-98c8-1e7161864cb4",
+      "spec": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-01-white-tee",
+          "catalog-raw-15-grey-lounge-pants",
+          "catalog-raw-17-red-hoodie",
+          "catalog-raw-21-white-sneakers"
+        ],
+        "occasion": "Городской casual",
+        "stylist_note": "Белая футболка · Красное худи · Серые брюки · Белые кеды",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-01-white-tee",
+            "name": "Белая футболка",
+            "asset_revision": "be2b294781e96af22fb4d052436d85c8405f4dab",
+            "asset_path": "catalog/studio/01-white-tee-alpha-v16.webp",
+            "file_sha256": "59d6c2412720237e8aa7dee76fc6ca93c260cde8e73b581667f364a08ddb597d",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-15-grey-lounge-pants",
+            "name": "Серые брюки",
+            "asset_revision": "8244fc3075ebc010f254d6ebc7cdafff3cca08f0",
+            "asset_path": "catalog/studio/15-grey-lounge-pants-draft-v20.webp",
+            "file_sha256": "1554566a19c59d6719cc05ce0de461278df694e54d5aeea7cd19035e8bf261cf",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-17-red-hoodie",
+            "name": "Красное худи",
+            "asset_revision": "aa6d2f95a098f207afea0f2737263d332a5a98ed",
+            "asset_path": "catalog/studio/17-red-hoodie-alpha-v27.webp",
+            "file_sha256": "13ffa9fabb6c6c36a7d1d538d956e5f13d20591d3f31609f306ce439e03ef00c",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-21-white-sneakers",
+            "name": "Белые кеды",
+            "asset_revision": "73d0df0bc79e869f873c1ef134d86dfe890e8f92",
+            "asset_path": "catalog/studio/21-white-sneakers-alpha-v38.webp",
+            "file_sha256": "6aa541dce4b3426d3548a13bf445bc99ab6715a858edfa2c02b6f21f28c71c71",
+            "profile": {
+              "category": "Обувь"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ],
+        "provenance": "Existing saved draft and catalog revisions, checked again after generation. Direct transport of the reference bytes into the generator is not independently confirmed."
+      },
+      "composition_gate": {
+        "method": "separate_manual_raw_image_review",
+        "checks": {
+          "single_person": "pass",
+          "single_view": "pass",
+          "single_outfit": "pass",
+          "single_canvas": "pass",
+          "no_collage": "pass",
+          "no_grid_or_panels": "pass",
+          "full_body": "pass",
+          "no_layout_or_text": "pass",
+          "no_external_shadow": "pass"
+        },
+        "reasons": []
+      },
+      "composition": {
+        "single_person": "pass",
+        "single_view": "pass",
+        "single_outfit": "pass",
+        "single_canvas": "pass",
+        "no_collage": "pass",
+        "no_grid_or_panels": "pass",
+        "full_body": "pass",
+        "no_layout_or_text": "pass",
+        "no_unselected_items": "pass",
+        "no_external_shadow": "pass"
+      },
+      "items": [
+        {
+          "id": "catalog-raw-01-white-tee",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "occluded",
+            "color": "pass",
+            "texture": "occluded",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "The plain white crewneck of the selected inner layer is visible, consistent with the catalog. Review covers the visible neckline only; the torso and sleeves are naturally covered by the hoodie. Full hidden fit and seams cannot be independently established."
+        },
+        {
+          "id": "catalog-raw-15-grey-lounge-pants",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Grey wide straight trousers, gathered waistband and matching grey drawstring bow with hanging ends. Natural folding at the ankles and slight drape/texture variation."
+        },
+        {
+          "id": "catalog-raw-17-red-hoodie",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Red pullover with hood, tonal flat drawstrings and tonal narrow ends, kangaroo pocket and ribbed cuff/hem. Small tonal drawstring openings differ slightly, without change to closure or major construction."
+        },
+        {
+          "id": "catalog-raw-21-white-sneakers",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "White low-top lace-up trainers with rounded toe, toe-cap seam, flat white sole and visible side perforations. Tongue and portions of upper concealed by trouser hem; no visible incompatible branding or construction."
+        }
+      ],
+      "visual": {
+        "passed": true,
+        "reason": "One full-length isolated person, clear garment detail, original RGBA alpha verified with Pillow; grey-background composite reviewed separately."
+      },
+      "quality_gate": {
+        "version": 1,
+        "raw_width": 1024,
+        "raw_height": 1536,
+        "final_width": 1024,
+        "final_height": 1536,
+        "raw_alpha": true,
+        "final_alpha": true,
+        "final_format": "WEBP",
+        "visual_detail": "pass",
+        "no_upscale": true,
+        "method": "Native PNG and normalized WebP inspected in Pillow; visual review on #F3F3F3; exact Git blob checksum checked",
+        "raw_sha256": "bda3bd982b0188fdd2b8db93dd12573b4a0f39c291b6a313efe4a88f93f76b92",
+        "final_sha256": "8f0f5871bd0769f3c55158257e8d46c317bfaca66cbcf38c309cad62472e79bf",
+        "raw_bbox": [
+          285,
+          37,
+          724,
+          1499
+        ],
+        "final_bbox": [
+          313,
+          107,
+          710,
+          1428
+        ]
+      },
+      "model_appearance": "pass_overall_resemblance",
+      "reasons": [],
+      "generation_id": "601151f2-e353-4f50-98c8-1e7161864cb4",
+      "image_sha256": "8f0f5871bd0769f3c55158257e8d46c317bfaca66cbcf38c309cad62472e79bf",
+      "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+      "pair_scene": "indoor",
+      "pair_base_ids": [
+        "catalog-raw-01-white-tee",
+        "catalog-raw-15-grey-lounge-pants",
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-21-white-sneakers"
+      ],
+      "pair_key": "[\"catalog-raw-01-white-tee\",\"catalog-raw-15-grey-lounge-pants\",\"catalog-raw-17-red-hoodie\",\"catalog-raw-21-white-sneakers\"]",
+      "pair": {
+        "passed": null,
+        "status": "awaiting_outdoor",
+        "reason": "No accepted outdoor variant. The indoor image is reviewed on its own."
+      },
+      "review_scope": "Visual resemblance of visible garments, with documented natural occlusion and minor variations; no claim of hidden construction or exact physical fit."
+    }
   }
 ]
