@@ -109,7 +109,7 @@ input,select,textarea,.filters input,.filters select,.stylist-entry input{font-s
 #nav button,.tabs button{font-weight:400;background:transparent}
 #nav button[aria-current="page"],.tabs button.active{font-weight:600;color:var(--ink);background:transparent}
 @media(hover:hover) and (pointer:fine){
- #nav button:hover,.tabs button:hover{color:var(--ink);font-weight:500;background:transparent}
+ #nav button:hover,.tabs button:hover{color:var(--ink);background:transparent}
  #nav button[aria-current="page"]:hover,.tabs button.active:hover{font-weight:600}
 }
 #nav button:active,.tabs button:active{background:transparent}
@@ -162,4 +162,10 @@ html{scrollbar-gutter:stable;overflow-y:auto}
 dialog,.pick{scrollbar-gutter:stable;overflow-y:auto}
 @supports not (scrollbar-gutter:stable){
  html,dialog,.pick{overflow-y:scroll}
+}
+
+/* Hover must never alter any font metrics or layout geometry. */
+@media(hover:hover) and (pointer:fine){
+ #nav button:not([aria-current="page"]):hover,.tabs button:not(.active):hover{font-weight:400}
+ #nav button:not([aria-current="page"]):hover .nav-label>span,.tabs button:not(.active):hover .nav-label>span{text-shadow:0.18px 0 currentColor,-0.18px 0 currentColor}
 }
