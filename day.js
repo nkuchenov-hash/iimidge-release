@@ -9,13 +9,13 @@ function planPrompt(plan){return plan?[plan.title,plan.kind,plan.place,plan.time
 function readyLook(p){return p&&p.garment_ids?.length&&p.garment_ids.every(id=>getBy('garments',id)?.availability==='available'&&catalogUsable(getBy('garments',id)))}
 function daySignature(){return JSON.stringify([selectedPlan(),weatherAt(selectedPlan()),state.garments.map(g=>[g.id,g.availability,g.favorite,g.profile]),state.preferences.preferred_styles])}
 function localDayLooks(){
- const plan=selectedPlan(),sig=daySignature();if(sig===dayKey)return;
+ const plan=selectedPlan(),sig=daySignature();
  dayKey=sig;dayLooks=[];const curated=demoModelOptions(plan,weatherAt(plan));const variants=ruleVariants(planPrompt(plan),weatherAt(plan));dayLooks=[...curated,...variants.filter(p=>!curated.some(x=>outfitKey(x.garment_ids)===outfitKey(p.garment_ids)))].slice(0,3);
 }
 async function refreshDayLooks(){dayKey='';localDayLooks();render()}
 function thumbnailLook(p){const r=matchingRender(p.garment_ids,p.rendered);return r?'<img class="look-photo" src="'+esc(r.image_uri)+'" alt="Визуализация образа">':''}
 function dayHome(){
- const plans=plansToday(),plan=selectedPlan();if(!dayBusy&&(!dayLooks.length||daySignature()!==dayKey))localDayLooks();
+ const plans=plansToday(),plan=selectedPlan();if(!dayBusy)localDayLooks();
  const fc=dayForecast,w=weatherAt(plan),city=fc?.city||state.profile.home_city||'Ваш город',temp=w?Math.round(w.temperature_c)+'°':'—°';
  const forecast=fc?Math.round(fc.min)+'° / '+Math.round(fc.max)+'°':w?'Сейчас':'Укажите город';
  const dateLabel=new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',weekday:'long'}).format(new Date());
@@ -77,6 +77,6 @@ function todayOutfitSection(){
  const candidates=options[scene];candidates.slice(0,3).forEach(p=>requestOutfitRender(p));
  dayVisibleLooks=scene==='outdoor'?outdoor:indoor;
  const tabs='<div class="day-scene-tabs" role="group" aria-label="Образы на сегодня">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" data-action="day-scene:'+key+'">'+label+'</button>').join('')+'</div>';
- const cards=dayVisibleLooks.length?'<div class="ready-look-grid">'+dayVisibleLooks.map((p,i)=>readyOutfitCard(p,'day-scene-open:'+i)).join('')+'</div>':'<div class="day-scene-empty">'+(dayBusy?'Подбираем образ…':candidates.length&&autoRenderAvailable()?'Готовим образы…':'Пока нет готовых образов')+'</div>';
+ const cards=dayVisibleLooks.length?'<div class="ready-look-grid">'+dayVisibleLooks.map((p,i)=>readyOutfitCard(p,'day-scene-open:'+i)).join('')+'</div>':'<div class="day-scene-empty">'+((dayBusy||styleStatus()==='pending')?'Подбираем образ…':styleStatus()==='error'?'Не удалось выполнить подбор':candidates.length&&autoRenderAvailable()?'Готовим образы…':'Пока нет готовых образов')+'</div>';
  return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:builder','quiet')+'</div>'+tabs+cards+'</section>';
 }
