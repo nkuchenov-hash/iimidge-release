@@ -235,3 +235,22 @@ small{font-size:var(--ui-text)}
 .day-scene-tabs button.active{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);text-shadow:.18px 0 currentColor}
 .day-scene-empty{padding:24px 0;color:var(--muted)}
 @media(max-width:600px){.home-published .section-title h2{font-size:19px;line-height:1.25}.home-published .section-title{gap:8px}.home-published .section-title .quiet{white-space:nowrap;flex:none}.day-scene-tabs{margin-bottom:8px}.day-scene-tabs button{min-height:38px}}
+
+/* Editorial Today header: a single heading, compact weather, aligned photo margins. */
+body[data-section="today"] .day-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 12px}
+body[data-section="today"] .day-date{font-size:15px;line-height:1.35;min-width:0;text-transform:none}
+body[data-section="today"] .day-weather{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;min-width:0;max-width:55%;min-height:36px;padding:0;border:0;background:transparent;text-align:right;white-space:nowrap;flex-shrink:0}
+body[data-section="today"] .day-weather:hover{background:transparent;color:var(--ink)}
+body[data-section="today"] .day-weather span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+body[data-section="today"] .day-weather strong{font-size:20px;line-height:1.2;font-weight:500;flex:none}
+body[data-section="today"] .home-published>.section-title{align-items:center;margin:0 0 8px;gap:10px}
+body[data-section="today"] .home-published>.section-title h1{font-size:clamp(23px,3vw,32px);font-weight:500;line-height:1.2;letter-spacing:-.6px;margin:0}
+body[data-section="today"] .home-published>.section-title .quiet{white-space:nowrap;flex:none;background:transparent;border:0}
+@media(max-width:600px){
+ body[data-section="today"] .day-top{padding:8px 0 10px}
+ body[data-section="today"] .home-published>.section-title h1{font-size:23px}
+ body[data-section="today"] .home-published>.section-title{margin-bottom:4px}
+ body[data-section="today"] :is(.home-published,.day-recs) .ready-look-grid{margin:0;gap:12px}
+ body[data-section="today"] :is(.home-published,.day-recs) .ready-look-copy{padding:12px 0 0}
+ body[data-section="today"] :is(.home-published,.day-recs) .ready-look-image{border-radius:0}
+}
