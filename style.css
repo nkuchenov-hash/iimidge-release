@@ -207,3 +207,24 @@ small{font-size:var(--ui-text)}
 .ready-look-copy p{flex:1}
 .ready-look-copy>.quiet{margin-top:auto;align-self:stretch;border:0;padding:10px 0 0;min-height:44px;background:transparent}
 .ready-look-copy>.quiet:hover{background:transparent}
+
+/* Mobile home: full-width portrait outfit first, plans secondary. */
+.home-weather-note{color:var(--muted);font-size:15px;margin:0 0 10px}
+.home-plans .home-plan-empty{border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px;min-width:0;padding:8px 12px}
+.home-plans .home-plan-empty strong{font-weight:400}
+@media(max-width:600px){
+ body[data-section="today"] .day-top{padding:10px 0 12px;gap:12px;align-items:center}
+ body[data-section="today"] .day-top h1{font-size:25px;line-height:1.12;margin-top:3px}
+ body[data-section="today"] .day-weather{padding:8px 10px;min-width:92px;max-width:122px}
+ body[data-section="today"] .home-published{margin-bottom:20px}
+ body[data-section="today"] .home-published>.section-title{margin-bottom:4px}
+ body[data-section="today"] .home-weather-note{margin:0 0 8px}
+ body[data-section="today"] :is(.home-published,.day-recs) .ready-look-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;gap:0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--space));padding:0;align-items:stretch}
+ body[data-section="today"] :is(.home-published,.day-recs) .ready-look-grid::-webkit-scrollbar{display:none}
+ body[data-section="today"] :is(.home-published,.day-recs) .ready-look-card{scroll-snap-align:start;min-width:0}
+ body[data-section="today"] :is(.home-published,.day-recs) .ready-look-image{width:100%;aspect-ratio:auto;min-height:0}
+ body[data-section="today"] :is(.home-published,.day-recs) .ready-look-image img{width:100%;height:auto;max-height:none;object-fit:contain;display:block}
+ body[data-section="today"] :is(.home-published,.day-recs) .ready-look-copy{padding:12px var(--space) 0}
+ .ready-look-image{aspect-ratio:2/3}
+ .home-plans .day-plan{min-height:54px}
+}
