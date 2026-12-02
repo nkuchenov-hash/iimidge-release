@@ -61,9 +61,8 @@ function draftOutfitRow(p,action){return '<div class="line-item draft-look"><div
 
 function publishedLookOptions(){
  const rows=typeof PREBUILT_RENDERS!=='undefined'?PREBUILT_RENDERS:[];
- const known=ruleVariants('',null);
  return rows.flatMap(r=>{let ids;try{ids=JSON.parse(r.outfit_key)}catch{return []}if(!Array.isArray(ids)||!renderEligible(ids)||!readyRender(ids,r))return [];
- const p=known.find(p=>outfitKey(p.garment_ids)===r.outfit_key);
+ const p=null;
  return [{...(p||{}),title:r.title||p?.title||'Образ из гардероба',note:r.note||p?.note||'Сочетание из проверенных вещей. Посадка и погодная пригодность требуют проверки.',garment_ids:ids,rendered:r,complete:true,source:'published-look'}]});
 }
 function allStyleOptions(){const ready=publishedLookOptions(),drafts=ruleVariants('',null).filter(p=>!ready.some(r=>outfitKey(r.garment_ids)===outfitKey(p.garment_ids)));return [...ready,...drafts]}
