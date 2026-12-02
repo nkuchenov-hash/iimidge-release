@@ -1,9 +1,9 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),{test}=require('node:test');
-function buildCheck(tr,st,raw,md){const catalog=JSON.parse(raw.match(/const ACCEPTED_CATALOG_23=(\[.*?\]);\nfunction applyAcceptedCatalog23/s)[1]);const gs=catalog.map(x=>({id:'catalog-raw-'+x.key,name:x.name,availability:'available',asset:{background_removed:true,processed_uri:'catalog/studio/'+x.file,asset_blob_sha:x.asset_sha,review:x.review},profile:{category:x.category}}));return new Function("const gs="+JSON.stringify(gs)+";const local=true,demo=true,state={profile:{model_reference_uri:'profile-assets/demo-blonde.webp',selected_model_photo_id:'demo-blonde-20261202',model_reference_revision:'demo-blonde-20261202'}};const getBy=(k,id)=>gs.find(g=>g.id===id);"+st.slice(st.indexOf("function catalogReconstructed"),st.indexOf("function catalogLabel"))+tr.split("\n").filter(l=>['function outfitKey(','function outfitSourceKey(','function renderEligible('].some(x=>l.startsWith(x))).join("\n")+"\n"+md.split("\n").find(l=>l.startsWith("const OWNER_APPROVED_DEMO="))+"\n"+tr.slice(tr.indexOf("const OUTFIT_RULE_VERSION"),tr.indexOf("function readyOutfitCard"))+"\nreturn {readyRender,renderEligible,outfitQualityPassed};")()}
+function buildCheck(tr,st,raw,md,registered=[]){const catalog=JSON.parse(raw.match(/const ACCEPTED_CATALOG_23=(\[.*?\]);\nfunction applyAcceptedCatalog23/s)[1]);const gs=catalog.map(x=>({id:'catalog-raw-'+x.key,name:x.name,availability:'available',asset:{background_removed:true,processed_uri:'catalog/studio/'+x.file,asset_blob_sha:x.asset_sha,review:x.review},profile:{category:x.category}}));return new Function("const gs="+JSON.stringify(gs)+";const PREBUILT_RENDERS="+JSON.stringify(registered)+";const local=true,demo=true,state={profile:{model_reference_uri:'profile-assets/demo-blonde.webp',selected_model_photo_id:'demo-blonde-20261202',model_reference_revision:'demo-blonde-20261202'}};const getBy=(k,id)=>gs.find(g=>g.id===id);"+st.slice(st.indexOf("function catalogReconstructed"),st.indexOf("function catalogLabel"))+tr.split("\n").filter(l=>['function outfitKey(','function outfitSourceKey(','function renderEligible('].some(x=>l.startsWith(x))).join("\n")+"\n"+md.split("\n").find(l=>l.startsWith("const OWNER_APPROVED_DEMO="))+"\n"+tr.slice(tr.indexOf("const OUTFIT_RULE_VERSION"),tr.indexOf("function readyOutfitCard"))+"\nreturn {readyRender,renderEligible,outfitQualityPassed};")()}
 test('every published registry photo passes actual gallery admission checks against the current catalog',()=>{
 const m=JSON.parse(fs.readFileSync('model-looks/verified/manifest.json','utf8'));
-const get=buildCheck(...['tryon.js','store.js','raw-uploads.js','model-demo.js'].map(x=>fs.readFileSync(x,'utf8')));
+const get=buildCheck(...['tryon.js','store.js','raw-uploads.js','model-demo.js'].map(x=>fs.readFileSync(x,'utf8')),m);
 assert.ok(m.length>=8);assert.equal(new Set(m.map(x=>x.source_key)).size,m.length);
 for(const r of m){assert.ok(fs.existsSync(r.image_uri),r.title+' asset missing');assert.ok(get.renderEligible(r.garment_ids),r.title+' catalog mismatch');assert.ok(get.readyRender(r.garment_ids,r),r.title+' hidden by gallery gate');if(r.review.method!=='owner_approval')assert.ok(get.outfitQualityPassed(r),r.title+' quality gate missing');}
 });
@@ -12,16 +12,18 @@ test('real asynchronous registry loader admits every published asset into galler
  const vm=require('node:vm');
  const m=JSON.parse(fs.readFileSync('model-looks/verified/manifest.json','utf8'));
  const md=fs.readFileSync('model-demo.js','utf8'),tr=fs.readFileSync('tryon.js','utf8'),st=fs.readFileSync('store.js','utf8'),raw=fs.readFileSync('raw-uploads.js','utf8'),lib=fs.readFileSync('outfit-library.js','utf8'),app=fs.readFileSync('app.js','utf8');
- const gate=buildCheck(tr,st,raw,md);
+ let gate=buildCheck(tr,st,raw,md,[]);
  const key=ids=>JSON.stringify([...new Set(ids)].sort());
  let renders=0;
- const ctx=vm.createContext({local:true,demo:true,console,AbortSignal,state:{settings:{onboarding_completed:true},outfit_renders:[],looks:[]},section:'looks',render:()=>{renders++},fetch:async()=>({ok:true,json:async()=>m}),outfitRenders:new Map(),currentPlans:()=>[],outfitKey:key,renderEligible:gate.renderEligible,readyRender:gate.readyRender,matchingRender:(ids,r)=>gate.readyRender(ids,r)?r:null,deriveLookMeta:()=>({})});
+ const ctx=vm.createContext({local:true,demo:true,console,AbortSignal,state:{settings:{onboarding_completed:true},outfit_renders:[],looks:[]},section:'looks',render:()=>{renders++},fetch:async()=>({ok:true,json:async()=>m}),outfitRenders:new Map(),currentPlans:()=>[],outfitKey:key,renderEligible:(ids)=>gate.renderEligible(ids),readyRender:(ids,r)=>gate.readyRender(ids,r),matchingRender:(ids,r)=>gate.readyRender(ids,r)?r:null,deriveLookMeta:()=>({})});
  vm.runInContext(md,ctx);
+ vm.runInContext('PREBUILT_RENDERS=[]',ctx);
  const fn=lib.split('\n').find(l=>l.startsWith('function existingModelRenders('));
  vm.runInContext(fn,ctx);
  vm.runInContext(tr.slice(tr.indexOf('function groupPublishedPairs('),tr.indexOf('function allStyleOptions()')),ctx);
  vm.runInContext(app.slice(app.indexOf('function collectionRows(){'),app.indexOf('function draftLookRows(){')),ctx);
  await vm.runInContext('loadPublishedRenders()',ctx);
+ gate=buildCheck(tr,st,raw,md,vm.runInContext('PREBUILT_RENDERS',ctx));
  const rows=vm.runInContext('collectionRows()',ctx);
  const visible=rows.flatMap(r=>r.paired_renders?Object.values(r.paired_renders):[r.rendered]);
  assert.equal(visible.length,m.length,'every registry photo must be present in a standalone or paired collection entry');

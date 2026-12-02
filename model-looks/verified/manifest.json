@@ -3808,5 +3808,344 @@
       },
       "thermal_note": "Cold-weather layering candidate; exact temperature range and boot insulation/grip not established; verify before severe cold, snow or ice."
     }
+  },
+  {
+    "title": "Зимний северный casual",
+    "scene": "outdoor",
+    "garment_ids": [
+      "catalog-raw-06-cream-knit",
+      "catalog-raw-12-light-jeans",
+      "catalog-raw-20-khaki-parka",
+      "catalog-raw-24-tall-black-boots",
+      "catalog-raw-25-cream-scarf",
+      "catalog-raw-30-taupe-beanie",
+      "catalog-raw-31-cream-mittens"
+    ],
+    "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+    "image_uri": "model-looks/verified/b89cc7853bbe212b48f565da.webp",
+    "complete": true,
+    "note": "Молочный свитер · Светлые джинсы · Парка цвета хаки · Высокие тёмно-коричневые сапоги · Кремовый вязаный шарф · Вязаная шапка · Молочные варежки",
+    "target": "model",
+    "demo": true,
+    "verified": true,
+    "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-20-khaki-parka\",\"catalog-raw-24-tall-black-boots\",\"catalog-raw-25-cream-scarf\",\"catalog-raw-30-taupe-beanie\",\"catalog-raw-31-cream-mittens\"]",
+    "review": {
+      "status": "verified",
+      "method": "manual_visual_comparison",
+      "rule_version": "2.1",
+      "background": "transparent-rgba-v1",
+      "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+      "spec_id": "7ab7f61c2cc400b94096176f8c417c5642d2ad9352a12191fca0b6df5366b88a",
+      "spec": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+        "scene": "outdoor",
+        "base_ids": [
+          "catalog-raw-06-cream-knit",
+          "catalog-raw-12-light-jeans",
+          "catalog-raw-24-tall-black-boots"
+        ],
+        "occasion": "Зимний северный casual",
+        "stylist_note": "Молочный свитер · Светлые джинсы · Парка цвета хаки · Высокие тёмно-коричневые сапоги · Кремовый вязаный шарф · Вязаная шапка · Молочные варежки",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-06-cream-knit",
+            "name": "Молочный свитер",
+            "asset_revision": "093b05078061129047dd650fd028dabf22b10c69",
+            "asset_path": "catalog/studio/06-cream-knit-alpha-v29.webp",
+            "file_sha256": "3e0cfc1832c36a3ed0a408948db862b2dd7da1d047953c6cd3cae16039581191",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-12-light-jeans",
+            "name": "Светлые джинсы",
+            "asset_revision": "10c2a62d31235cc85cd29bdcc39981461416de84",
+            "asset_path": "catalog/studio/12-light-jeans-alpha-v16.webp",
+            "file_sha256": "c8061734f5d907a8442bbd55099f044eeb6e3e5b302c15742eb6b9924ab8b73a",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-20-khaki-parka",
+            "name": "Парка цвета хаки",
+            "asset_revision": "9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa",
+            "asset_path": "catalog/studio/20-khaki-parka-alpha-v50.webp",
+            "file_sha256": "e78b5f57eca124073802aa04403761ca321b7144c835f9db9ba09fd1b23e096f",
+            "profile": {
+              "category": "Верхняя одежда"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-24-tall-black-boots",
+            "name": "Высокие тёмно-коричневые сапоги",
+            "asset_revision": "840d9e8d973cd2753283a6fe47673630a98f24de",
+            "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+            "file_sha256": "296570ec21606ca42c49662bb3fa43c4d5d3db14bed31985bf6d8804edebdd85",
+            "profile": {
+              "category": "Обувь"
+            }
+          },
+          {
+            "reference_index": 6,
+            "garment_id": "catalog-raw-25-cream-scarf",
+            "name": "Кремовый вязаный шарф",
+            "asset_revision": "52441437c882083a134774efddf68b4c8a8b960a",
+            "asset_path": "catalog/studio/25-cream-scarf-alpha-v47.webp",
+            "file_sha256": "85c9f64029039d1bf9ad28bd24c413ad98d311bef53f7ca2504291caceee421d",
+            "profile": {
+              "category": "Аксессуары"
+            }
+          },
+          {
+            "reference_index": 7,
+            "garment_id": "catalog-raw-30-taupe-beanie",
+            "name": "Вязаная шапка",
+            "asset_revision": "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0",
+            "asset_path": "catalog/studio/30-taupe-beanie-alpha-v28.webp",
+            "file_sha256": "8f2bfdc2b8aa964683e62283972813a80ffb29457364e4753531cab54e1983ec",
+            "profile": {
+              "category": "Аксессуары"
+            }
+          },
+          {
+            "reference_index": 8,
+            "garment_id": "catalog-raw-31-cream-mittens",
+            "name": "Молочные варежки",
+            "asset_revision": "58a295162424812a94bf5cfb05a70b501beb7d68",
+            "asset_path": "catalog/studio/31-cream-mittens-alpha-v30.webp",
+            "file_sha256": "5c06bb6746967056972820f3aef5f27645eea71ffd9294e7b95987831bc96476",
+            "profile": {
+              "category": "Аксессуар"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ],
+        "paired_indoor_reference": "model-looks/verified/1b724d8eb9138a04c6b9de5cb.webp"
+      },
+      "composition_gate": {
+        "method": "separate_manual_raw_image_review",
+        "checks": {
+          "single_person": "pass",
+          "single_view": "pass",
+          "single_outfit": "pass",
+          "single_canvas": "pass",
+          "no_collage": "pass",
+          "no_grid_or_panels": "pass",
+          "full_body": "pass",
+          "no_layout_or_text": "pass",
+          "no_external_shadow": "pass"
+        },
+        "reasons": []
+      },
+      "composition": {
+        "single_person": "pass",
+        "single_view": "pass",
+        "single_outfit": "pass",
+        "single_canvas": "pass",
+        "no_collage": "pass",
+        "no_grid_or_panels": "pass",
+        "full_body": "pass",
+        "no_layout_or_text": "pass",
+        "no_unselected_items": "pass",
+        "no_external_shadow": "pass"
+      },
+      "items": [
+        {
+          "id": "catalog-raw-06-cream-knit",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Cream knitted sweater; visible front and ribbed hem retain color and texture, neckline and sleeves covered by scarf and parka."
+        },
+        {
+          "id": "catalog-raw-12-light-jeans",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "occluded",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Light blue denim with visible front fly, same wash and straight fit; waistband and hems occluded by layers."
+        },
+        {
+          "id": "catalog-raw-20-khaki-parka",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "minor",
+            "hardware": "minor",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Dark olive hooded parka without fur; vertical chest zip, two flapped lower pockets with vertical zips, metal snaps, gathered waist and adjustable cuffs preserved. Small pocket flap and cuff geometry variations."
+        },
+        {
+          "id": "catalog-raw-24-tall-black-boots",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "pass",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Dark brown tall plain boots with low heel and rounded toe; minor variation in ankle folds."
+        },
+        {
+          "id": "catalog-raw-25-cream-scarf",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Cream ribbed fringed scarf wrapped naturally at neck, visible two fringed ends."
+        },
+        {
+          "id": "catalog-raw-30-taupe-beanie",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "minor",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Taupe vertical knit cuffed beanie, no logo or pompom, slightly pointed crown on head."
+        },
+        {
+          "id": "catalog-raw-31-cream-mittens",
+          "checks": {
+            "silhouette": "pass",
+            "proportions": "pass",
+            "color": "pass",
+            "texture": "minor",
+            "pattern": "pass",
+            "seams": "pass",
+            "hardware": "pass",
+            "detail_count": "pass",
+            "no_invented_details": "pass",
+            "source_sufficient": "pass"
+          },
+          "notes": "Pair of ivory knitted mittens with ribbed cuffs and separate thumbs; minor knit variation."
+        }
+      ],
+      "visual": {
+        "passed": true,
+        "reason": "One complete model, actual alpha inspected on #F3F3F3; downsampled without upscaling."
+      },
+      "quality_gate": {
+        "version": 1,
+        "raw_width": 1024,
+        "raw_height": 1536,
+        "final_width": 1024,
+        "final_height": 1536,
+        "raw_alpha": true,
+        "final_alpha": true,
+        "final_format": "WEBP",
+        "visual_detail": "pass",
+        "no_upscale": true,
+        "method": "Pillow alpha bounds and dimensions; manual visible-item and color comparison",
+        "raw_sha256": "09d67fb0ed6896ea4e965ddd994a9d65fed6f65b41473fedd8e12a9e1ddeccb4",
+        "final_sha256": "b89cc7853bbe212b48f565da047904c0f09f86e2031dde848c5140a9a44a7dce",
+        "raw_bbox": [
+          263,
+          9,
+          751,
+          1525
+        ],
+        "final_bbox": [
+          299,
+          107,
+          724,
+          1428
+        ]
+      },
+      "model_appearance": "pass_overall_resemblance",
+      "reasons": [],
+      "generation_id": "8650823a-935e-42b2-92f8-84386e54f16e",
+      "image_sha256": "b89cc7853bbe212b48f565da047904c0f09f86e2031dde848c5140a9a44a7dce",
+      "reference_transport": "Source files individually retrieved and compared; direct generator byte receipt not independently established.",
+      "pair_scene": "outdoor",
+      "pair_base_ids": [
+        "catalog-raw-06-cream-knit",
+        "catalog-raw-12-light-jeans",
+        "catalog-raw-24-tall-black-boots"
+      ],
+      "pair_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-24-tall-black-boots\"]",
+      "pair": {
+        "passed": true,
+        "reason": "Same sweater, jeans and tall boots, plus removable parka, hat, scarf and mittens."
+      },
+      "thermal_note": "Cold-weather layering candidate. Exact insulation and temperature rating of parka and boots not established."
+    }
   }
 ]
