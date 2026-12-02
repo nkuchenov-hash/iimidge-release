@@ -657,3 +657,48 @@ img.outfit-contact-ready{background-image:var(--outfit-contact-shadow);backgroun
 .profile-photo-empty>svg{width:34px;height:34px;color:var(--muted)}
 .profile-photo-empty p{font-size:15px;margin:12px 0}
 @media(max-width:600px){.profile-photo-stage{height:auto;aspect-ratio:3/4;max-height:68dvh;min-height:290px}.profile-photo-toolbar{gap:4px}.profile-photo-upload{font-size:14px}}
+
+
+/* Garment detail: full page, separate editor, no file input in existing item. */
+.garment-page{padding-bottom:24px;width:100%;min-width:0}
+.garment-page-header{display:flex;align-items:center;gap:8px;min-height:54px;border-bottom:1px solid var(--line);margin:0 0 20px}
+.garment-page-header h1{font-size:20px;font-weight:400;line-height:1.2;flex:1;margin:0}
+.garment-detail-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.garment-detail-info{min-width:0}
+.garment-detail-photo{width:100%;aspect-ratio:3/4;max-height:650px;background:var(--catalog-surface,#f1f1f1);overflow:hidden}
+.garment-detail-photo img{width:100%;height:100%;display:block;object-fit:contain}
+.garment-detail-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:0 0 16px}
+.garment-detail-title h2{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:400;margin:0 0 6px}
+.garment-detail-title p{font-size:15px;color:var(--muted);margin:0}
+.garment-action-icon.active svg{fill:currentColor}
+.garment-main-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 24px}
+.garment-main-actions button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:48px;white-space:normal;line-height:1.25;font-size:15px;padding:8px}
+.garment-main-actions svg{width:19px;height:19px;flex:none}
+.garment-detail-group{border-top:1px solid var(--line);padding:10px 0 16px;margin:0}
+.garment-group-heading{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.garment-detail-group h3{font-size:18px;font-weight:500;margin:0}
+.garment-detail-group dl{margin:0}
+.garment-detail-group dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.garment-detail-group dt{color:var(--muted)}
+.garment-detail-group dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.garment-related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.garment-related button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;border:0;padding:0;background:transparent;font-size:13px}
+.garment-related img{width:100%;aspect-ratio:2/3;object-fit:contain;background:var(--paper)}
+.garment-edit-page form{max-width:620px}
+.garment-menu{display:grid;gap:0}
+.garment-menu button{text-align:left;min-height:48px;border-bottom:1px solid var(--line);margin:0;padding:10px 0}
+.garment-original-photo{display:block;width:100%;max-height:65dvh;object-fit:contain;background:var(--paper)}
+@media(max-width:600px){
+ body[data-section="wardrobe"][data-subsection="item"] #main{padding-top:0}
+ .garment-page-header{margin-bottom:12px;min-height:50px}
+ .garment-page-header h1{font-size:19px}
+ .garment-detail-layout{grid-template-columns:1fr;gap:16px}
+ .garment-detail-photo{aspect-ratio:3/4;max-height:56dvh}
+ .garment-detail-title h2{font-size:25px}
+ .garment-main-actions{margin-bottom:18px}
+ dialog#modal{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:100%;max-height:88dvh;box-sizing:border-box;border:0;border-top:1px solid var(--line);border-radius:0;padding:0;background:#fff;overscroll-behavior:contain}
+ #modal-content{padding:0 16px calc(18px + env(safe-area-inset-bottom))}
+ #modal-content>.section-title:first-child{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;min-height:58px;background:#fff;margin:0 0 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+ #modal-content>.section-title:first-child h2{font-size:20px;line-height:1.2;font-weight:400;margin:0}
+ #modal-content>.section-title:first-child .close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;background:transparent;border:0;font-size:24px;font-weight:400}
+}
