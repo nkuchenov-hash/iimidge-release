@@ -1,5 +1,5 @@
 {
-  "rule_version": "2.0",
+  "rule_version": "2.1",
   "background": {
     "surface": "#F3F3F3",
     "format": "WebP RGBA",
@@ -11,6 +11,10 @@
   "composition": [
     "single_person",
     "single_view",
+    "single_outfit",
+    "single_canvas",
+    "no_collage",
+    "no_grid_or_panels",
     "full_body",
     "no_layout_or_text",
     "no_unselected_items",
@@ -34,5 +38,45 @@
     "seams"
   ],
   "pair_rule": "Same exact base garment IDs, source revisions, model and framing. Only removable weather layers can be added; never substitute shoes, bottoms or bags.",
-  "publish_rule": "Composition, per-item checks, and alpha/visual review must pass under rule 2.0. Reject uncertain identity, invented details, collages and unverified references. No unapproved candidate can enter ready gallery."
+  "publish_rule": "Policy 2.1 requires durable specification, independent raw composition gate and per-item checks; any collage or uncertain composition is rejected without salvage.",
+  "raw_composition": [
+    "single_person",
+    "single_view",
+    "single_outfit",
+    "single_canvas",
+    "no_collage",
+    "no_grid_or_panels",
+    "full_body",
+    "no_layout_or_text",
+    "no_external_shadow"
+  ],
+  "generation_contract": {
+    "order": [
+      "select verified wardrobe item IDs and characteristics",
+      "persist one structured specification with source hashes",
+      "generate exactly one image for exactly one scene",
+      "independent raw composition gate",
+      "per-item identity gate",
+      "normalize transparent portrait",
+      "visual and pair review",
+      "publish"
+    ],
+    "output_count": 1,
+    "persons": 1,
+    "views": 1,
+    "outfits": 1,
+    "prohibited": [
+      "collage",
+      "grid",
+      "diptych",
+      "contact sheet",
+      "split screen",
+      "multiple models",
+      "comparison",
+      "labels",
+      "interface",
+      "cropping a collage into individual images"
+    ],
+    "reject_uncertainty": true
+  }
 }
