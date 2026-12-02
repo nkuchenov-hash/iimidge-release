@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "policy": "portrait-editorial-v3",
+  "policy": "portrait-editorial-v4",
   "purpose": "New render requests; not published looks",
   "jobs": [
     {
@@ -55,7 +55,7 @@
           "name": "Чёрные кожаные перчатки"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
       "publish_only_after_identity_and_framing_review": true
     },
@@ -118,7 +118,7 @@
           "name": "Чёрные кожаные перчатки"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
       "publish_only_after_identity_and_framing_review": true
     },
@@ -174,7 +174,7 @@
           "name": "Вязаная шапка"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
       "publish_only_after_identity_and_framing_review": true
     },
@@ -230,7 +230,7 @@
           "name": "Чёрные кожаные перчатки"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
       "publish_only_after_identity_and_framing_review": true
     },
@@ -286,7 +286,7 @@
           "name": "Молочные варежки"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Verify against current weather and actual warmth; do not mark as suitable for frost based on appearance alone.",
       "publish_only_after_identity_and_framing_review": true
     },
@@ -328,7 +328,7 @@
           "name": "Коричневая сумка"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Indoor outfit",
       "publish_only_after_identity_and_framing_review": true
     },
@@ -370,7 +370,7 @@
           "name": "Чёрные лоферы с золотистой фурнитурой"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Indoor outfit",
       "publish_only_after_identity_and_framing_review": true
     },
@@ -412,7 +412,7 @@
           "name": "Коричневая сумка"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Indoor outfit",
       "publish_only_after_identity_and_framing_review": true
     },
@@ -454,7 +454,7 @@
           "name": "Чёрный текстильный рюкзак"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Indoor outfit",
       "publish_only_after_identity_and_framing_review": true
     },
@@ -496,7 +496,7 @@
           "name": "Коричневая сумка"
         }
       ],
-      "framing": "mobile-editorial-v3; 1024x1536; silhouette 82–86% height; full head, feet, accessories; safe margins",
+      "framing": "mobile-editorial-v4; actual 1024x1536 photograph; full silhouette 86–90% of height; safe margins; continuous studio background to edges; no inset, artificial frame, matte, blank strips or UI",
       "weather_review": "Indoor outfit",
       "publish_only_after_identity_and_framing_review": true
     }
