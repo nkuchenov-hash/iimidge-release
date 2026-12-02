@@ -73,9 +73,10 @@ function dayRenderCards(){dayLooks.forEach(p=>requestOutfitRender(p));const show
 
 let dayScene=null,dayVisibleLooks=[];
 let dayPairs=[],daySelectedPairKey=null;
+function dayPairVerified(pair){const inside=pair.indoor,outside=pair.outdoor;if(!inside||!outside||!pairedCompatible(inside.garment_ids,outside.garment_ids))return false;const a=matchingRender(inside.garment_ids,inside.rendered),b=matchingRender(outside.garment_ids,outside.rendered);if(!a||!b)return false;if(outfitKey(inside.garment_ids)===outfitKey(outside.garment_ids))return a.source_key===b.source_key;return b.review?.pair?.passed===true&&b.review?.pair_scene==='outdoor'&&Array.isArray(b.review?.pair_base_ids)&&outfitKey(b.review.pair_base_ids)===outfitKey(inside.garment_ids)}
 function dayOutfitPairs(){const plan=selectedPlan(),w=weatherAt(plan);return buildPairedOutfits([...currentPlans(),...dayLooks,...publishedLookOptions()],w,state.garments)}
 function todayOutfitSection(){
- dayPairs=dayOutfitPairs().filter(pair=>pair.indoor&&pair.outdoor&&matchingRender(pair.indoor.garment_ids,pair.indoor.rendered)&&matchingRender(pair.outdoor.garment_ids,pair.outdoor.rendered));const scene=dayScene||'outdoor';
+ dayPairs=dayOutfitPairs().filter(dayPairVerified);const scene=dayScene||'outdoor';
  if(!dayPairs.some(p=>p.key===daySelectedPairKey))daySelectedPairKey=dayPairs[0]?.key||null;
  dayVisibleLooks=dayPairs.map(pair=>({...pair[scene],pairKey:pair.key,pair_base_ids:pair.base,pair_scene:scene,title:pair.indoor?.title||pair.outdoor?.title||'Образ',garment_ids:pair[scene]?.garment_ids||[],unavailable:!pair[scene]||!matchingRender(pair[scene].garment_ids,pair[scene].rendered)}));
  const tabs='<div class="day-scene-tabs" role="group" aria-label="Образы на сегодня">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" data-action="day-scene:'+key+'">'+label+'</button>').join('')+'</div>';
