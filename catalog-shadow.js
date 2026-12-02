@@ -53,8 +53,8 @@ function outfitContactGeometry(rgba,w,h){
  return feet.length?{w,h,feet}:null;
 }
 function outfitContactSvg(g){
- const ellipses=g.feet.map(f=>{const x=(f.l+f.r+1)/2,y=f.b+.8,rx=Math.max(2.2,(f.r-f.l+1)*.7);return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(rx+2)+'" ry="1.7" opacity=".14" filter="url(#soft)"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry=".65" opacity=".20" filter="url(#near)"/>'}).join('');
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+g.w+' '+g.h+'"><defs><filter id="soft" x="-80%" y="-250%" width="260%" height="600%"><feGaussianBlur stdDeviation="1.7 .85"/></filter><filter id="near" x="-80%" y="-250%" width="260%" height="600%"><feGaussianBlur stdDeviation=".55 .35"/></filter></defs><g fill="#343434">'+ellipses+'</g></svg>';
+ const ellipses=g.feet.map(f=>{const x=(f.l+f.r+1)/2,y=f.b+.8,rx=Math.max(2.2,(f.r-f.l+1)*.7);return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(rx+2.6)+'" ry="1.9" opacity=".11" filter="url(#soft)"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry=".6" opacity=".17" filter="url(#near)"/>'}).join('');
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+g.w+' '+g.h+'"><defs><filter id="soft" x="-80%" y="-250%" width="260%" height="600%"><feGaussianBlur stdDeviation="2.25 1.15"/></filter><filter id="near" x="-80%" y="-250%" width="260%" height="600%"><feGaussianBlur stdDeviation=".65 .4"/></filter></defs><g fill="#343434">'+ellipses+'</g></svg>';
 }
 function applyOutfitContact(img){
  if(!img.matches('.ready-look-image img,.collection-image:not(.reference-image) img,.person-preview img,img.outfit-detail-photo')||!img.complete||!img.naturalWidth)return;

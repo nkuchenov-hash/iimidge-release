@@ -80,15 +80,28 @@
     "reject_uncertainty": true
   },
   "presentation": {
-    "version": "1.0",
+    "version": "1.1",
     "surface": "#F3F3F3",
     "contact_shadow": {
       "enabled": true,
-      "method": "derive separate soft contact shadow from lower opaque shoe contours; render behind transparent image; cache per asset",
+      "method": "Soft diffused studio shadow and restrained dense contact shadow immediately below each sole; separate from source pixels, cached per asset.",
       "source_pixels_unchanged": true,
       "skip_opaque_or_clipped_images": true,
       "no_outline": true,
-      "no_detached_shadow": true
+      "no_detached_shadow": true,
+      "parameters": {
+        "soft_opacity": 0.11,
+        "contact_opacity": 0.17,
+        "soft_blur": [
+          2.25,
+          1.15
+        ],
+        "contact_blur": [
+          0.65,
+          0.4
+        ],
+        "reference_sample_height": 144
+      }
     }
   }
 }
