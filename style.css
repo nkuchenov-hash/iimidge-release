@@ -474,3 +474,77 @@ body[data-section="stylist"] #main{max-width:820px;padding:0 24px;min-height:cal
  .chat-source{font-size:12px}
 }
 @media(max-width:350px){.chat-starters button{font-size:14px;gap:5px}.chat-starters svg{width:18px;height:18px}}
+
+
+/* Profile: a compact settings hub, not a long editable questionnaire. */
+.profile-page{padding:0 0 28px;width:100%}
+.profile-title{padding:0 0 24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.profile-title h1{font-size:clamp(25px,3vw,34px);font-weight:400;line-height:1.2;letter-spacing:-.04em;margin:0}
+.profile-layout{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.profile-identity{min-width:0}
+.profile-portrait{width:100%;aspect-ratio:3/4;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.profile-portrait>svg{width:64px;height:64px;color:#999;stroke-width:.7}
+.profile-portrait>img{width:100%;height:100%;object-fit:contain;display:block}
+.profile-identity-copy{padding:16px 0}
+.profile-identity-copy h2{font-size:23px;font-weight:400;margin:0;overflow-wrap:anywhere}
+.profile-identity-copy p{font-size:15px;color:var(--muted);margin:4px 0}
+.profile-identity-copy .quiet{font-size:15px;min-height:44px}
+.profile-swatches{display:flex;gap:6px;margin-top:8px}.profile-swatches:empty{display:none}
+.profile-swatch{display:block;width:17px;height:17px;border:1px solid #0001}
+.profile-mode{border-top:1px solid var(--line);padding:16px 0;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.profile-mode a,.profile-footer a{text-decoration:underline;text-underline-offset:3px}
+.profile-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.profile-group{margin:0;min-width:0}
+.profile-group h2{font-size:17px;font-weight:500;line-height:1.3;padding:0 0 10px;margin:0;border-bottom:1px solid var(--line)}
+.profile-setting{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 0}
+.profile-setting>svg{width:22px;height:22px;flex:none;stroke-width:1.2}
+.profile-setting>svg:last-child{width:16px;height:16px;margin-left:auto;color:var(--muted)}
+.profile-setting:hover{background:#f8f8f8}
+.profile-setting-text{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.profile-setting-text small{font-size:13px;line-height:1.4;color:var(--muted)}
+.profile-footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);padding-top:2px}
+.profile-footer p{margin:0;flex-basis:100%}
+.profile-footer>span{margin-left:auto}
+.profile-edit-form{display:grid;gap:14px}
+.profile-field{display:flex;flex-direction:column;gap:6px;font-size:15px;margin:0}
+.profile-field>span{font-size:14px;color:var(--muted)}
+.profile-field input,.profile-field select,.profile-field textarea{width:100%;margin:0;font-size:16px;min-width:0}
+.profile-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile-color-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.profile-color-field{min-width:0}
+.profile-color-field label:first-child{display:flex;flex-direction:column;gap:7px;font-size:13px}
+.profile-color-field input[type=color]{width:100%;height:48px;min-height:48px;padding:3px;margin:0;cursor:pointer;background:white}
+.profile-color-unset,.profile-weather-check{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0}
+.profile-color-unset input,.profile-weather-check input{width:18px;height:18px;min-height:0;margin:0}
+.profile-edit-photo{width:100%;max-height:200px;object-fit:contain;background:var(--paper)}
+.profile-edit-form .note{margin:0}.profile-edit-form>.primary{width:100%;margin-top:5px}
+@media(min-width:601px) and (max-width:1000px){.profile-settings{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .profile-page{padding-top:16px}
+ .profile-title{display:none}
+ .profile-layout{display:block}
+ .profile-identity{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:24px}
+ .profile-portrait{width:76px;aspect-ratio:1}
+ .profile-portrait>svg{width:35px;height:35px}
+ .profile-identity-copy{padding:0}
+ .profile-identity-copy h2{font-size:23px}
+ .profile-mode{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;padding:11px 0 0;font-size:13px}
+ .profile-settings{grid-template-columns:1fr;gap:22px}
+ .profile-setting{min-height:68px}
+ .profile-footer{padding-top:0}
+}
+/* Restore the shared desktop content grid for the lookbook. */
+@media(min-width:601px){
+ body[data-section="looks"]:is([data-subsection="library"],[data-subsection="references"]) #main{max-width:var(--content-width,1280px);padding-inline:var(--content-pad,32px);--looks-gutter:0px}
+ body[data-section="looks"] .look-header{top:80px}
+ body[data-section="stylist"] #main{max-width:var(--content-width,1280px);padding:0 var(--content-pad,32px);min-height:calc(100dvh - 138px)}
+ .stylist-chat{max-width:820px}
+ .stylist-chat.chat-is-empty .chat-thread{flex:0 0 auto;padding:0}
+ .stylist-chat.chat-is-empty .chat-welcome{margin:clamp(28px,16vh,160px) auto 24px}
+ .stylist-chat.chat-is-empty .chat-dock{position:static;margin:0 auto;width:100%;max-width:560px}
+}
+/* Empty collection: one clear status, existing drafts accessible, no dummy gallery. */
+.look-empty-state{padding:clamp(28px,6vh,64px) 0;max-width:520px}
+.look-empty-state h2{font-size:24px;font-weight:400;margin:0 0 10px}
+.look-empty-state p{color:var(--muted);margin:0 0 14px;font-size:15px}
+.look-empty-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
