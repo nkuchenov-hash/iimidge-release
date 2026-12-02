@@ -58,3 +58,13 @@ function renderStatus(ids){const j=outfitJobs.get(outfitSourceKey(ids));return j
 function readyRender(ids,r){return !!r?.verified&&r.source_key===outfitSourceKey(ids)&&r.outfit_key===outfitKey(ids)&&!!r.image_uri&&ids.every(id=>catalogUsable(getBy('garments',id)))}
 function readyOutfitCard(p,action){const ids=p.garment_ids,r=matchingRender(ids,p.rendered);if(!r)return '';return '<article class="ready-look-card"><button class="ready-look-image" data-action="'+esc(action)+'"><img loading="lazy" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><div class="ready-look-copy"><h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.note||p.notes||'')+'</p>'+button('Открыть образ',action,'quiet')+'</div></article>'}
 function draftOutfitRow(p,action){return '<div class="line-item draft-look"><div><h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.complete===false?'Неполный комплект':renderStatus(p.garment_ids))+' · '+p.garment_ids.length+' вещей</p></div>'+button('Состав',action,'quiet')+'</div>'}
+
+function publishedLookOptions(){
+ const rows=typeof PREBUILT_RENDERS!=='undefined'?PREBUILT_RENDERS:[];
+ const known=ruleVariants('',null);
+ return rows.flatMap(r=>{let ids;try{ids=JSON.parse(r.outfit_key)}catch{return []}if(!Array.isArray(ids)||!renderEligible(ids)||!readyRender(ids,r))return [];
+ const p=known.find(p=>outfitKey(p.garment_ids)===r.outfit_key);
+ return [{...(p||{}),title:r.title||p?.title||'Образ из гардероба',note:r.note||p?.note||'Сочетание из проверенных вещей. Посадка и погодная пригодность требуют проверки.',garment_ids:ids,rendered:r,complete:true,source:'published-look'}]});
+}
+function allStyleOptions(){const ready=publishedLookOptions(),drafts=ruleVariants('',null).filter(p=>!ready.some(r=>outfitKey(r.garment_ids)===outfitKey(p.garment_ids)));return [...ready,...drafts]}
+function publishedHome(){const ready=publishedLookOptions();return ready.length?'<section class="day-section home-published"><div class="section-title"><h2>Готовые образы</h2>'+button('Все луки','look:builder','quiet')+'</div><p class="note">Из гардероба · не обязательно подходят под сегодняшнюю погоду</p><div class="ready-look-grid">'+ready.map((p,i)=>readyOutfitCard(p,'published-open:'+i)).join('')+'</div></section>':''}

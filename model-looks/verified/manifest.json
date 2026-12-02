@@ -10,6 +10,12 @@
       "method": "manual_visual_comparison",
       "scope": "Approximate outfit visualization; all five selected wardrobe items recognizable. No additional clothing or accessory. Cardigan has five dark buttons, matching color and neckline; ankle boots and bag recognizable. Skirt front seam and apparent pocket, and exact hardware geometry are not independently confirmed. Not a product identity certification.",
       "generation_id": "b6c4ae67-56b7-451c-a8b3-cdc6933997a4"
-    }
+    },
+    "title": "Городской минимализм",
+    "note": "Белая футболка и мягкий бежевый трикотаж поддерживают спокойную тональную гамму, а коричневая обувь и сумка связывают комплект.",
+    "occasion_tags": [
+      "Прогулка",
+      "На каждый день"
+    ]
   }
 ]

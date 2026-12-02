@@ -1,12 +1,7 @@
 'use strict';
-// A published image is admitted only by the exact source-revision contract.
-let PREBUILT_RENDERS=[];
+let PREBUILT_RENDERS=[{"image_uri":"https://raw.githubusercontent.com/nkuchenov-hash/iimidge-release/main/model-looks/verified/a2b468ded8010824b2f9c5e3.webp","outfit_key":"[\"catalog-raw-01-white-tee\",\"catalog-raw-05-beige-cardigan\",\"catalog-raw-13-beige-skirt\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]","source_key":"[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]","verified":true,"target":"model","demo":true,"review":{"method":"manual_visual_comparison","scope":"Approximate outfit visualization; all five selected wardrobe items recognizable. No additional clothing or accessory. Cardigan has five dark buttons, matching color and neckline; ankle boots and bag recognizable. Skirt front seam and apparent pocket, and exact hardware geometry are not independently confirmed. Not a product identity certification.","generation_id":"b6c4ae67-56b7-451c-a8b3-cdc6933997a4"},"title":"Городской минимализм","note":"Белая футболка и мягкий бежевый трикотаж поддерживают спокойную тональную гамму, а коричневая обувь и сумка связывают комплект.","occasion_tags":["Прогулка","На каждый день"]}];
 function demoModelLook(){return null}
 function demoModelOptions(){return []}
 if(local&&demo){
- fetch('https://raw.githubusercontent.com/nkuchenov-hash/iimidge-release/main/model-looks/verified/manifest.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(rows=>{
-  if(!Array.isArray(rows))return;
-  PREBUILT_RENDERS=rows.filter(r=>r?.verified===true&&typeof r.source_key==='string'&&typeof r.outfit_key==='string'&&/^model-looks\/verified\/[a-f0-9]{24}\.webp$/.test(r.image_uri)).map(r=>({...r,image_uri:'https://raw.githubusercontent.com/nkuchenov-hash/iimidge-release/main/'+r.image_uri}));
-  if(PREBUILT_RENDERS.length&&typeof render==='function'&&state.settings.onboarding_completed)render();
- }).catch(()=>{});
+ fetch('https://raw.githubusercontent.com/nkuchenov-hash/iimidge-release/main/model-looks/verified/manifest.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(rows=>{if(!Array.isArray(rows))return;PREBUILT_RENDERS=rows.filter(r=>r?.verified===true&&typeof r.source_key==='string'&&typeof r.outfit_key==='string'&&/^model-looks\/verified\/[a-f0-9]{24}\.webp$/.test(r.image_uri)).map(r=>({...r,image_uri:'https://raw.githubusercontent.com/nkuchenov-hash/iimidge-release/main/'+r.image_uri}));if(typeof render==='function'&&state.settings.onboarding_completed)render()}).catch(()=>{});
 }
