@@ -1,6 +1,27 @@
 [
   {
-    "image_uri": "model-looks/verified/078779619183e2f3bae05721.webp",
+    "image_uri": "model-looks/verified/f06f4b1f380aea7a9cca25cf.webp",
+    "outfit_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\"]",
+    "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+    "verified": true,
+    "target": "model",
+    "demo": true,
+    "review": {
+      "method": "manual_visual_comparison",
+      "scope": "Recognizable approximate visualization of all selected garments. Minor jewelry and exact construction details may differ; warmth not independently verified. Background removed; full-length portrait with matching pair framing.",
+      "generation_id": "2bb397b8-032b-4389-9315-5d9429380c0a",
+      "background": "transparent-rgba-v1"
+    },
+    "title": "Городской минимализм",
+    "note": "Чёрная водолазка, свободные брюки и коричневые сапоги.",
+    "occasion_tags": [
+      "На каждый день",
+      "Прогулка"
+    ],
+    "scene": "indoor"
+  },
+  {
+    "image_uri": "model-looks/verified/e1c53fcae85b3dfe9bd06931.webp",
     "outfit_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-10-olive-puffer\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\"]",
     "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
     "verified": true,
@@ -8,15 +29,57 @@
     "demo": true,
     "review": {
       "method": "manual_visual_comparison",
-      "scope": "Approximate outfit visualization compared to approved garment photos. Puffer, turtleneck, wide black trousers and visible dark-brown boot toes and heels are recognizable. Boot shafts covered by trousers; exact hidden details and warmth are not certified. Full-length composition adjusted by uniform scaling and continuous background extension; no cropped model or added clothing.",
-      "generation_id": "6adae3a8-96f0-4acb-ada8-4f6a6935c30e",
-      "framing": "portrait-editorial-v4"
+      "scope": "Recognizable approximate visualization of all selected garments. Minor jewelry and exact construction details may differ; warmth not independently verified. Background removed; full-length portrait with matching pair framing.",
+      "generation_id": "01fdc6f3-abca-4213-b51d-02f0669e33f3",
+      "background": "transparent-rgba-v1"
     },
     "title": "Городской минимализм",
-    "note": "Оливковый пуховик поверх чёрной водолазки, свободные брюки и тёмно-коричневые сапоги. Спокойный городской комплект.",
+    "note": "Оливковый пуховик поверх чёрной водолазки, свободные брюки и коричневые сапоги.",
     "occasion_tags": [
-      "Прогулка",
-      "На каждый день"
+      "На каждый день",
+      "Прогулка"
+    ],
+    "scene": "outdoor"
+  },
+  {
+    "image_uri": "model-looks/verified/6dbfe132dd5a431213f00986.webp",
+    "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-24-tall-black-boots\"]",
+    "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+    "verified": true,
+    "target": "model",
+    "demo": true,
+    "review": {
+      "method": "manual_visual_comparison",
+      "scope": "Recognizable approximate visualization of all selected garments. Minor jewelry and exact construction details may differ; warmth not independently verified. Background removed; full-length portrait with matching pair framing.",
+      "generation_id": "ac9753cd-3125-4b2d-92b4-69663aab4e0a",
+      "background": "transparent-rgba-v1"
+    },
+    "title": "Северный casual",
+    "note": "Молочный свитер, светлый деним и коричневые сапоги.",
+    "occasion_tags": [
+      "На каждый день",
+      "Прогулка"
+    ],
+    "scene": "indoor"
+  },
+  {
+    "image_uri": "model-looks/verified/93b462d1120024a6830003d9.webp",
+    "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-20-khaki-parka\",\"catalog-raw-24-tall-black-boots\",\"catalog-raw-25-cream-scarf\"]",
+    "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"]]",
+    "verified": true,
+    "target": "model",
+    "demo": true,
+    "review": {
+      "method": "manual_visual_comparison",
+      "scope": "Recognizable approximate visualization of all selected garments. Minor jewelry and exact construction details may differ; warmth not independently verified. Background removed; full-length portrait with matching pair framing.",
+      "generation_id": "ac3adade-488d-479a-9d87-41d31006ac45",
+      "background": "transparent-rgba-v1"
+    },
+    "title": "Северный casual",
+    "note": "Парка и кремовый шарф дополняют молочный свитер, светлый деним и коричневые сапоги.",
+    "occasion_tags": [
+      "На каждый день",
+      "Прогулка"
     ],
     "scene": "outdoor"
   },
