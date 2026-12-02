@@ -110,7 +110,17 @@ function savedMeta(l){
  if(l.weather&&Number.isFinite(l.weather.min_c)&&Number.isFinite(l.weather.max_c)&&!['-10,30','-30,45'].includes([l.weather.min_c,l.weather.max_c].join(','))){m.min=l.weather.min_c;m.max=l.weather.max_c;m.overrides.push('min','max')}
  return m;
 }
+async function importPublishedPlanRegistry(){
+ if(!local||!demo)return;
+ let data=null;
+ try{const response=await fetch(location.protocol==='file:'?'https://raw.githubusercontent.com/nkuchenov-hash/iimidge-release/main/style-generation-plan.json':'style-generation-plan.json',{cache:'no-store'});if(response.ok)data=await response.json()}catch{}
+ if(!Array.isArray(data?.plans))return;
+ const plans=state.outfit_plans||[],keys=new Set(plans.map(p=>p.source_key)),accepted=[];
+ for(const p of data.plans){const ids=p.garment_ids;if(!p.complete||!Array.isArray(ids)||!renderEligible(ids)||p.source_key!==outfitSourceKey(ids)||keys.has(p.source_key))continue;keys.add(p.source_key);accepted.push({...p,look_meta:deriveLookMeta(ids)})}
+ if(accepted.length){state.outfit_plans=[...plans,...accepted];await persist()}
+}
 async function initializeLookLibrary(){
+ if(local&&demo)await importPublishedPlanRegistry();
  if(local){let dirty=false;for(const l of state.looks){if(!l.look_meta?.version){l.look_meta=savedMeta(l);dirty=true}}if(!Array.isArray(state.references)){state.references=[];dirty=true}if(dirty)await persist()}
  else state.references=await api('/look-references');
 }
