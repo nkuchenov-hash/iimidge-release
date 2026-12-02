@@ -984,3 +984,16 @@ body[data-section="looks"] #look-results .reference-gallery .reference-caption{d
 body[data-section="looks"] #look-results .reference-hashtags{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}
 body[data-section="looks"] #look-results .reference-hashtags button.reference-hashtag{font-size:var(--ui-text,15px);line-height:1.4;color:var(--muted);padding:4px 0;min-height:32px;border:0;background:transparent;overflow-wrap:anywhere}
 body[data-section="looks"] #look-results .reference-hashtags button.reference-hashtag.active{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* Today's outfit: warm, actionable wardrobe hints, never a fake garment. */
+.home-coverage-visual{position:relative;isolation:isolate;width:100%;margin:12px 0}
+.home-coverage-photo{display:block;width:100%;max-height:62vh;object-fit:contain;background:#f7f5f4}
+.home-coverage-pieces{padding-bottom:54px}
+.home-gap-overlay{position:absolute;bottom:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;z-index:2}
+button.home-gap-pill{display:inline-flex;align-items:center;justify-content:center;background:#f7c4d6;color:#502239;border:1px solid #e8a9c1;border-radius:999px;min-height:44px;padding:8px 15px;font-size:14px;font-weight:600;line-height:1.2;box-shadow:0 2px 8px #50223912;white-space:normal;text-align:center}
+button.home-gap-pill:focus-visible{outline:2px solid #502239;outline-offset:3px}
+.home-gap-advice{margin:18px 0 8px}
+.home-gap-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,#e6e3e3)}
+.home-gap-row p{margin:0;flex:1}
+.home-gap-row button{flex-shrink:0;max-width:48%}
+@media(max-width:420px){.home-gap-row{align-items:flex-start;flex-direction:column;gap:8px}.home-gap-row button{max-width:100%}}
