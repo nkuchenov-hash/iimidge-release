@@ -6,6 +6,9 @@ function demoModelOptions(){return []}
 let publishedRenderFetch=null;
 function loadPublishedRenders(){if(!local||!demo||publishedRenderFetch)return publishedRenderFetch;
  publishedRenderFetch=
- fetch('model-looks/verified/manifest.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)}).then(r=>r.ok?r.json():null).then(rows=>{if(!Array.isArray(rows))return;const next=rows.filter(r=>r?.verified===true&&typeof r.source_key==='string'&&typeof r.outfit_key==='string'&&/^model-looks\/verified\/[a-f0-9]{24}\.webp$/.test(r.image_uri)).map(r=>({...r}));if(JSON.stringify(next)===JSON.stringify(PREBUILT_RENDERS))return;PREBUILT_RENDERS=next;if(typeof render==='function'&&state.settings.onboarding_completed&&['today','looks'].includes(section))render()}).catch(()=>{});return publishedRenderFetch;
+ fetch('model-looks/verified/manifest.json?v=0932',{cache:'no-cache',signal:AbortSignal.timeout(10000)}).then(r=>r.ok?r.json():null).then(rows=>{if(!Array.isArray(rows))return;const remote=rows.filter(r=>r?.verified===true&&typeof r.source_key==='string'&&typeof r.outfit_key==='string'&&/^model-looks\/verified\/[a-f0-9]{24}\.webp$/.test(r.image_uri)).map(r=>({...r}));const next=mergePublishedRenders(remote);if(JSON.stringify(next)===JSON.stringify(PREBUILT_RENDERS))return;PREBUILT_RENDERS=next;if(typeof render==='function'&&state.settings.onboarding_completed&&['today','looks'].includes(section))render()}).catch(()=>{});return publishedRenderFetch;
 }
 
+
+// A stale Pages response must never wipe the owner-approved release snapshot.
+function mergePublishedRenders(remote){const known=typeof OWNER_APPROVED_DEMO!=='undefined'?OWNER_APPROVED_DEMO:[];const bySource=new Map(known.map(r=>[r.source_key,r]));for(const r of remote){const prior=bySource.get(r.source_key);if(!prior||r.review?.method!=='owner_approval')bySource.set(r.source_key,r)}return [...bySource.values()]}
