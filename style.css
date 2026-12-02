@@ -617,3 +617,5 @@ button.profile-tone-clear[hidden]{display:none!important}
 
 /* Studio contact shadow follows actual soles; never a silhouette-wide drop shadow. */
 img.outfit-contact-ready{background-image:var(--outfit-contact-shadow);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:transparent}
+
+#profile-analysis-status:empty,#profile-analysis-description:empty{display:none}
