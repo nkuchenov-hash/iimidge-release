@@ -2813,7 +2813,7 @@
       "attempts": [
         {
           "generation_id": "ae793d4d-f5cb-466c-9799-fda8e8d2e8b4",
-          "status": "color_review_pending",
+          "status": "color_review_requires_resampling",
           "image_uri": "model-looks/review/6ac2a9e801597fed5ae80d62d.webp",
           "review": {
             "composition": "single_full_body",
@@ -2824,7 +2824,9 @@
             "color_request": "model-looks/color-review/requests/6ac2a9e801597fed5ae80d62d.json",
             "jewelry_warnings": [
               "Small incidental earrings"
-            ]
+            ],
+            "color_report": "model-looks/color-review/reports/6ac2a9e801597fed5ae80d62d.json",
+            "resample_request": "model-looks/color-review/requests/6ac2a9e801597fed5ae80d62d-resample1.json"
           }
         }
       ]
@@ -4505,7 +4507,19 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "needs_review",
+      "attempts": [
+        {
+          "generation_id": "d25b192d-751c-4d11-b36b-d043dc96926e",
+          "status": "rejected",
+          "reason": "Different outfit and nontransparent scene"
+        },
+        {
+          "generation_id": "6ad18111-cc37-42b1-81aa-045af32e90f1",
+          "status": "rejected",
+          "reason": "Split-screen collage, wrong garments and scene background"
+        }
+      ]
     },
     {
       "id": "Цветовой акцент-outdoor",
