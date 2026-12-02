@@ -377,3 +377,6 @@ html:has(body[data-section="looks"]){scrollbar-gutter:auto;scrollbar-width:thin}
  body[data-section="looks"] #look-results .collection-caption{padding:6px 0 0;font-size:13px}
 }
 @media(max-width:350px){body[data-section="looks"]:is([data-subsection="library"],[data-subsection="references"]){--looks-gutter:10px}body[data-section="looks"] .look-header .look-tabs{gap:10px}body[data-section="looks"] .look-header .look-icon{width:28px;min-width:28px}}
+
+/* Fast garment galleries: no per-image filter pipeline or off-screen painting. */
+.tile .catalog-photo img{filter:none!important;transform:none!important}.tile .catalog-photo::before,.tile .catalog-photo::after{background-image:none!important}.tile .catalog-photo{contain:layout paint}.tile{content-visibility:auto;contain-intrinsic-size:auto 270px}

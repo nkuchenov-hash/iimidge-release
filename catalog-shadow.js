@@ -39,7 +39,5 @@ function catalogApplyShadow(img){
  tile.style.setProperty('--studio-y',(100*geo.dy/geo.h).toFixed(3)+'%');
  tile.style.setProperty('--studio-shadow','url("data:image/svg+xml,'+encodeURIComponent(catalogShadowSvg(geo))+'")');
 }
-if(typeof document!=='undefined'){
- document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.closest('button.catalog-photo'))catalogApplyShadow(e.target)},true);
-}
+// Automatic canvas processing is disabled; helpers retained for explicit use.
 if(typeof module!=='undefined')module.exports={catalogShadowGeometry,catalogShadowKind,catalogShadowSvg};
