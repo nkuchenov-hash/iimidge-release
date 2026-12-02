@@ -83,7 +83,7 @@ function todayOutfitSection(){
 }
 
 function dayOutfitCard(p,i){const r=matchingRender(p.garment_ids,p.rendered);if(!r)return '';return '<article class="ready-look-card"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><h3 class="day-card-title">'+esc(p.title||p.name)+'</h3></article>'}
-function dayOutfitDescription(p,i){return p?'<h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.note||p.notes||'')+'</p>'+button('Открыть образ','day-scene-open:'+i,'quiet'):''}
+function dayOutfitDescription(p,i){const note=p?.note||p?.notes||'';return note?'<p>'+esc(note)+'</p>':''}
 const daySlidePosition={indoor:0,outdoor:0};
 let dayCarouselFrame=0;
 function dayMobile(){return matchMedia('(max-width:600px)').matches}
