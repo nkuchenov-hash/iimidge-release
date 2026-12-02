@@ -813,3 +813,23 @@ img.outfit-contact-ready{background-image:var(--outfit-contact-shadow);backgroun
 .storage-form-preview{display:block;width:100%;max-height:220px;object-fit:contain;background:var(--catalog-surface,#f3f3f3)}
 .storage-remove-photo{display:flex;gap:8px;align-items:center}.storage-remove-photo input{width:18px;height:18px;min-height:0;margin:0}
 @media(max-width:600px){.storage-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.storage-toolbar{padding:8px 0 14px;gap:6px}.storage-toolbar h2{font-size:21px}.storage-place-photo{max-height:210px}.storage-folder-caption span{font-size:14px}}
+
+
+/* Saved demonstration: real preview, compact stylist review, never a verified gallery entry. */
+.builder-expert{margin-top:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.builder-expert-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.builder-expert-head h2{font-size:17px}
+.builder-expert-head strong{font-size:25px;font-weight:400;line-height:1.2}
+.builder-expert-head small{font-size:13px;color:var(--muted)}
+.builder-expert-style{font-size:13px;color:var(--muted);margin:7px 0}
+.builder-expert p{margin:8px 0}
+.builder-expert-details summary{cursor:pointer;padding:8px 0;font-size:14px}
+.builder-expert-details dl{margin:8px 0}
+.builder-expert-details dl>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}
+.builder-expert-details dd{margin:0;white-space:nowrap}
+.builder-expert-details ul{padding-left:18px;margin:12px 0}
+.builder-expert-details li{margin:7px 0}
+.builder-demo-note{font-size:12px;color:var(--muted)}
+.builder-preview-column{min-width:0}
+.builder-preview-column .builder-render{margin:0;width:100%;background:#f3f3f3}
+@media(min-width:601px){.builder-compact-layout:has(.builder-preview-column){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}

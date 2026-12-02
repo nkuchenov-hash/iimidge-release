@@ -1,0 +1,50 @@
+{
+  "id": "camel-red-casual-20261202",
+  "title": "Городской casual",
+  "garment_ids": [
+    "catalog-raw-01-white-tee",
+    "catalog-raw-15-grey-lounge-pants",
+    "catalog-raw-08-camel-coat",
+    "catalog-raw-17-red-hoodie",
+    "catalog-raw-21-white-sneakers"
+  ],
+  "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-08-camel-coat\",\"d64a36447c1c25d449b5eec3324915d8b9f24b7b\"],[\"catalog-raw-15-grey-lounge-pants\",\"8244fc3075ebc010f254d6ebc7cdafff3cca08f0\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-21-white-sneakers\",\"73d0df0bc79e869f873c1ef134d86dfe890e8f92\"]]",
+  "model_reference_id": "demo-blonde-20261202",
+  "image_uri": "model-looks/review/camel-red-casual-demo.webp",
+  "status": "review_candidate",
+  "score": 7.5,
+  "style": "Sport casual · городской",
+  "summary": "Выразительный повседневный образ. Кэмел и глубокий красный образуют тёплую пару, серый и белый уравновешивают акцент. Свободные брюки, худи и длинное пальто вместе создают заметный объём.",
+  "criteria": [
+    [
+      "Цвет",
+      "8,5 / 10"
+    ],
+    [
+      "Силуэт",
+      "7 / 10"
+    ],
+    [
+      "Стилистическое единство",
+      "8 / 10"
+    ],
+    [
+      "Практичность",
+      "6,5 / 10"
+    ]
+  ],
+  "recommendations": [
+    "Носить пальто расстёгнутым, капюшон оставить снаружи; белая футболка может быть видна у горловины.",
+    "Проверить длину брюк: низ не должен волочиться по земле и полностью закрывать кеды.",
+    "Не добавлять ещё один яркий цвет. Для более собранного силуэта заменить серые брюки на чёрные прямые; для более классического образа — худи на молочный свитер.",
+    "Белые кеды подходят для сухой погоды. Утепление, реальную посадку и температурный диапазон нужно проверить на человеке."
+  ],
+  "review": {
+    "status": "pending",
+    "reasons": [
+      "Футболка частично скрыта; её крой нельзя полностью подтвердить.",
+      "Металлические элементы шнурков и мелкие детали обуви требуют сверки; независимая проверка по политике 2.1 не завершена."
+    ]
+  },
+  "evaluation_source": "manual_editorial_review_of_generated_candidate"
+}
