@@ -78,7 +78,7 @@ function todayOutfitSection(){
  dayVisibleLooks=scene==='outdoor'?outdoor:indoor;
  const tabs='<div class="day-scene-tabs" role="group" aria-label="Образы на сегодня">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" data-action="day-scene:'+key+'">'+label+'</button>').join('')+'</div>';
  const controls=dayVisibleLooks.length>1?'<div class="day-carousel-controls"><button type="button" data-day-step="-1" aria-label="Предыдущий образ">'+icon('M15 18l-6-6 6-6')+'</button><span id="day-carousel-count" aria-live="polite">1 / '+dayVisibleLooks.length+'</span><button type="button" data-day-step="1" aria-label="Следующий образ">'+icon('M9 18l6-6-6-6')+'</button></div>':'';
- const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-scene="'+scene+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>readyOutfitCard(p,'day-scene-open:'+i)).join('')+'</div>':'<div class="day-scene-empty">'+((dayBusy||styleStatus()==='pending')?'Подбираем образ…':styleStatus()==='error'?'Не удалось выполнить подбор':candidates.length&&autoRenderAvailable()?'Готовим образы…':'Пока нет готовых образов')+'</div>';
+ const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-scene="'+scene+'" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>readyOutfitCard(p,'day-scene-open:'+i)).join('')+'</div>':'<div class="day-scene-empty">'+((dayBusy||styleStatus()==='pending')?'Подбираем образ…':styleStatus()==='error'?'Не удалось выполнить подбор':candidates.length&&autoRenderAvailable()?'Готовим образы…':'Пока нет готовых образов')+'</div>';
  return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:builder','quiet')+'</div>'+ '<div class="day-scene-bar">'+tabs+controls+'</div>'+cards+'</section>';
 }
 
@@ -104,8 +104,12 @@ function fitDayCarousel(restore=false){
  const top=track.getBoundingClientRect().top+window.scrollY;
  const bottom=nav&&nav.getBoundingClientRect().height>0?nav.getBoundingClientRect().top:window.innerHeight;
  const maxHeight=Math.max(150,Math.floor(bottom-top-12));
- const naturalHeight=Math.floor(track.clientWidth*1.5);
- track.style.setProperty('--day-photo-height',Math.min(naturalHeight,maxHeight)+'px');
+ const trackWidth=track.clientWidth,gap=10,peek=cards.length>1?Math.max(32,Math.min(54,Math.round(trackWidth*.13))):0;
+ const maxWidth=trackWidth-(peek?peek+gap:0);
+ const width=Math.max(1,Math.floor(Math.min(maxWidth,Math.max(trackWidth*.62,maxHeight*2/3))));
+ track.style.setProperty('--day-card-width',width+'px');
+ track.style.setProperty('--day-track-width',trackWidth+'px');
+ track.classList.toggle('has-next-preview',cards.length>1);
  if(restore){
  const index=Math.min(cards.length-1,daySlidePosition[track.dataset.scene]||0);
  track.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:'instant'});
