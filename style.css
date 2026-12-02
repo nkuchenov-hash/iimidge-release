@@ -996,12 +996,43 @@ button.home-gap-pill:focus-visible{outline:2px solid #502239;outline-offset:3px}
 .home-gap-unavailable{font-size:var(--ui-text,15px);color:var(--muted)}
 
 
-/* One card, two verified scenes. The selector never participates in layout sizing. */
+
+
+/* Canonical Today card geometry; identical for outdoor and indoor. */
+body[data-section="today"] .home-published>.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+body[data-section="today"] .home-published>.section-title h1{font-size:clamp(23px,3vw,32px);font-weight:500;line-height:1.2;letter-spacing:-.6px;margin:0}
+body[data-section="today"] .home-published>.section-title .quiet{white-space:nowrap;flex:none;min-height:0;padding:0;border:0;background:transparent;font-size:15px}
 .home-heading-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.home-heading-actions .day-carousel-controls{margin:0;gap:3px}
+.home-heading-actions .day-carousel-controls{margin:0;gap:2px}
 .home-scene-switch{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;padding:3px;gap:2px;background:#ffffffed;border:1px solid #fff9;border-radius:999px;max-width:calc(100% - 12px);white-space:nowrap;box-shadow:0 1px 5px #0000000c}
 .home-scene-switch button{border:0;border-radius:999px;background:transparent;color:var(--ink,#222);font:inherit;font-size:var(--ui-text,15px);line-height:1.2;font-weight:400;padding:8px 11px;min-height:36px;white-space:nowrap}
 .home-scene-switch button.active{background:#242424;color:#fff}
 .home-scene-switch button:disabled{opacity:.42;cursor:default}
 .home-ready-visual .home-gap-overlay{top:auto;bottom:10px}
-@media(max-width:600px){body[data-section="today"] .home-published>.section-title{flex-wrap:wrap;gap:6px;margin-bottom:12px}body[data-section="today"] .home-heading-actions{margin-left:auto}body[data-section="today"] #day-carousel .home-ready-visual{width:100%;min-width:0}}
+.home-ready-visual{position:relative;isolation:isolate;width:100%;min-width:0}
+#day-carousel .ready-look-card{border:0;padding:0;align-self:start;display:flex;flex-direction:column;gap:0;min-width:0}
+#day-carousel .day-card-title{font-size:17px;font-weight:500;line-height:1.3;min-height:0;margin:0;padding:8px 0 0;overflow-wrap:anywhere;display:block}
+#day-carousel .ready-look-image{display:block;width:100%;aspect-ratio:2/3;height:auto;min-height:0;max-height:none;overflow:hidden;padding:0;border:0;border-radius:0;background:var(--catalog-surface,#f3f3f3)}
+#day-carousel .ready-look-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;scale:1;transition:none}
+#day-carousel .ready-look-image:hover img{scale:1}
+.day-carousel-controls{display:none}
+@media(max-width:600px){
+ body[data-section="today"] .home-published>.section-title{flex-wrap:wrap;gap:6px;margin-bottom:12px}
+ body[data-section="today"] .home-published>.section-title h1{font-size:23px}
+ body[data-section="today"] .home-heading-actions{margin-left:auto}
+ body[data-section="today"] .day-carousel-controls{display:flex;align-items:center;gap:2px;flex:none;font-size:14px}
+ body[data-section="today"] .day-carousel-controls button{display:grid;place-items:center;min-height:34px;width:22px;padding:0;border:0;background:transparent}
+ body[data-section="today"] .day-carousel-controls button:disabled{opacity:.25}
+ body[data-section="today"] .day-carousel-controls svg{width:18px;height:18px}
+ body[data-section="today"] #day-carousel{--day-nav-clearance:4px;--day-gap:12px;display:flex;position:relative;gap:12px;align-items:flex-start;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y;box-sizing:border-box;margin:0;padding:0 0 var(--day-nav-clearance);scroll-padding-inline:0}
+ body[data-section="today"] #day-carousel .ready-look-card{flex:0 0 var(--day-card-width,100%);width:var(--day-card-width,100%);min-width:0;scroll-snap-align:center}
+ body[data-section="today"] #day-carousel .ready-look-card:first-child{scroll-snap-align:start}
+ body[data-section="today"] #day-carousel .ready-look-card:last-child:not(:first-child){scroll-snap-align:end}
+ body[data-section="today"] #day-carousel .ready-look-image{aspect-ratio:2/3;height:auto;width:100%;padding:0;border:0;overflow:hidden}
+ body[data-section="today"] #day-carousel .ready-look-image img{width:100%;height:100%;object-fit:contain;max-height:none}
+ body[data-section="today"] #day-carousel .day-card-title{font-size:17px;min-height:0;margin:0;padding:8px 0 0;line-height:1.3}
+ body[data-section="today"] #day-carousel .home-ready-visual{width:100%;min-width:0}
+ body[data-section="today"] #day-carousel.has-next-preview::after{content:none;display:none}
+ body[data-section="today"] .day-outfit-details{margin:8px 0 18px}
+ body[data-section="today"] .day-outfit-details:empty{display:none}
+}
