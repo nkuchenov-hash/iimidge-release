@@ -16,10 +16,9 @@ async function refreshDayLooks(){dayKey='';localDayLooks();render()}
 function thumbnailLook(p){const r=matchingRender(p.garment_ids,p.rendered);return r?'<img class="look-photo" src="'+esc(r.image_uri)+'" alt="Визуализация образа">':''}
 function dayHome(){
  const plans=plansToday(),plan=selectedPlan();if(!dayBusy)localDayLooks();
- const fc=dayForecast,w=weatherAt(plan),city=fc?.city||state.profile.home_city||'Ваш город',temp=w?Math.round(w.temperature_c)+'°':'—°';
- const forecast=fc?Math.round(fc.min)+'° / '+Math.round(fc.max)+'°':w?'Сейчас':'Укажите город';
+ const fc=dayForecast,w=weatherAt(plan),current=fc?.current||weather||w,city=fc?.city||state.profile.home_city||'Ваш город';
  const dateLabel=new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',weekday:'long'}).format(new Date());
- return '<div class="day-top"><div class="day-date">'+esc(dateLabel)+'</div><button class="day-weather" data-action="day-weather" aria-label="'+esc('Погода: '+city+', '+temp+', '+forecast)+'" title="'+esc(city+' · '+forecast)+'"><span>'+esc(city)+'</span><strong>'+esc(temp)+'</strong></button></div>'+
+ return '<div class="day-top"><div class="day-date">'+esc(dateLabel)+'</div>'+weatherCompact(current,city,fc)+'</div>'+
  todayOutfitSection()+
  '<section class="day-section home-plans"><div class="section-title"><h2>Планы на день</h2>'+button('+ Добавить','day-plan:new','quiet')+'</div><div class="day-plans">'+(plans.length?plans.map(p=>'<button class="day-plan '+(p.id===plan?.id?'active':'')+'" data-action="day-select:'+esc(p.id)+'"><span>'+esc(p.time||'В течение дня')+'</span><strong>'+esc(p.title)+'</strong><small>'+esc(p.place||p.kind)+'</small></button>').join(''):'<button class="day-plan home-plan-empty" data-action="day-plan:new"><strong>Добавить событие</strong></button>')+'</div>'+(plan?'<div class="plan-detail"><span>'+esc(w?'На '+(plan.time||'сегодня')+': '+Math.round(w.feels_like_c??w.temperature_c)+'° ощущается':'Прогноз не загружен')+'</span>'+button('Изменить','day-plan:'+plan.id,'quiet')+'</div>':'')+'</section>'+
  '<section class="day-section stylist-entry"><div><h2>Персональный стилист</h2><p>Спросите, что надеть, или уточните образ под свои планы.</p></div><form id="day-ask"><input name="message" aria-label="Вопрос стилисту" placeholder="Например, что надеть на семинар?" required><button type="submit" aria-label="Отправить">↑</button></form></section>'+
@@ -31,19 +30,41 @@ function planDialog(id){
 }
 async function storePlan(p){if(local){state.day_plans=state.day_plans||[];const i=state.day_plans.findIndex(x=>x.id===p.id);if(i<0)state.day_plans.push(p);else state.day_plans[i]=p;await persist()}else{await api('/day-plans','POST',p);state.day_plans=await api('/day-plans')}}
 async function removePlan(id){if(local){state.day_plans=state.day_plans.filter(p=>p.id!==id);await persist()}else{await api('/day-plans/'+id,'DELETE');state.day_plans=await api('/day-plans')}}
-function weatherDialog(){modal('Погода','<form id="day-weather-form"><label>Город</label><input name="city" required value="'+esc(state.profile.home_city||'')+'" placeholder="Санкт-Петербург"><button type="submit" class="primary">Получить прогноз</button><p class="note">Прогноз на выбранный город. Геолокация не обязательна.</p></form>'+button('Моё местоположение','weather','quiet'))}
+function weatherCondition(w){
+ const c=w?.weather_code;
+ if(!w)return ['Нет данных','M12 8v4m0 4h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0'];
+ if(c>=95)return ['Гроза','M13 2 4 14h7l-1 8 10-12h-7z'];
+ if(w.snowing||[71,73,75,77,85,86].includes(c))return ['Снег','M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3'];
+ if(w.raining||[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(c))return ['Дождь','M5 15a4 4 0 1 1 1-7.9A6 6 0 0 1 17.5 9 3 3 0 0 1 19 15M8 17l-2 4m7-4-2 4m7-4-2 4'];
+ if([45,48].includes(c))return ['Туман','M3 8h18M5 12h14M3 16h18'];
+ if(c===0)return ['Ясно','M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0'];
+ if(c===1||c===2)return ['Переменная облачность','M8 3v2M2 9h2m1-5 1 1M13 6l1-1M8 6a4 4 0 0 1 4 4M6 19a4 4 0 0 1 1-7.9A6 6 0 0 1 18 13a3 3 0 0 1 0 6Z'];
+ if(c===3)return ['Пасмурно','M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13 3 4 4 0 0 1 0 8H6z'];
+ return ['Погода','M12 8v4m0 4h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0'];
+}
+function weatherDegrees(v){return Number.isFinite(v)?Math.round(v)+'°':'—'}
+function weatherRain(fc,w){const values=(fc?.hours||[]).filter(h=>!fc?.current_time||h.time>=fc.current_time.slice(0,13)+':00').map(h=>h.weather?.precipitation_probability).filter(Number.isFinite);if(Number.isFinite(w?.precipitation_probability))values.push(w.precipitation_probability);return values.length?Math.max(...values):null}
+function weatherCompact(w,city,fc){const [label,path]=weatherCondition(w),rain=weatherRain(fc,w);return '<button class="day-weather" data-action="day-weather" aria-label="'+esc(city+', '+label+', '+weatherDegrees(w?.temperature_c)+(rain!==null?', осадки до '+rain+'%':''))+'">'+icon(path)+'<span class="weather-city">'+esc(city)+'</span><strong>'+esc(weatherDegrees(w?.temperature_c))+'</strong>'+(rain!==null?'<span class="weather-rain" title="Максимальная вероятность осадков до конца дня">'+icon('M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12Z')+rain+'%</span>':'')+'</button>'}
+function weatherDialog(){
+ const fc=dayForecast,w=fc?.current||weather,city=fc?.city||state.profile.home_city||'Ваш город',rain=weatherRain(fc,w),[label,path]=weatherCondition(w);
+ const form='<details class="weather-settings" '+(!w?'open':'')+'><summary>Изменить город</summary><form id="day-weather-form"><label>Город</label><input name="city" required value="'+esc(state.profile.home_city||'')+'" placeholder="Санкт-Петербург"><button type="submit" class="primary">Получить прогноз</button></form>'+button('Моё местоположение','weather','quiet')+'</details>';
+ const metric=(name,value)=>'<div><span>'+esc(name)+'</span><strong>'+esc(value)+'</strong></div>';
+ const hours=(fc?.hours||[]).filter(h=>!fc?.current_time||h.time>=fc.current_time.slice(0,13)+':00');
+ const hourly=hours.length?'<h3>По часам</h3><div class="weather-hourly">'+hours.map(h=>{const x=h.weather,[desc,p]=weatherCondition(x);return '<div><span>'+esc(h.time.slice(11,16))+'</span>'+icon(p)+'<strong>'+esc(weatherDegrees(x.temperature_c))+'</strong><span>'+esc(Number.isFinite(x.precipitation_probability)?x.precipitation_probability+'%':'—')+'</span><span class="sr-only">'+esc(desc)+'</span></div>'}).join('')+'</div>':'';
+ modal('Погода', (w?'<div class="weather-detail-head"><div><span>'+esc(city)+'</span><strong>'+esc(weatherDegrees(w.temperature_c))+'</strong><p>'+esc(label)+'</p></div>'+icon(path)+'</div><div class="weather-metrics">'+metric('Ощущается',weatherDegrees(w.feels_like_c))+metric('Осадки до конца дня',rain===null?'—':rain+'%')+metric('Ветер',Number.isFinite(w.wind_kph)?Math.round(w.wind_kph)+' км/ч':'—')+metric('Влажность',Number.isFinite(w.humidity)?w.humidity+'%':'—')+metric('Мин. / макс.',fc?weatherDegrees(fc.min)+' / '+weatherDegrees(fc.max):'—')+'</div>'+hourly:'<p>Прогноз пока недоступен.</p>')+form);
+}
 async function fetchDayWeather(city,automatic=false){
  let f;
  if(!local){f=await api('/weather/day','POST',{city,date:date()})}
  else {const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=ru',{signal:AbortSignal.timeout(12000)});if(!g.ok)throw Error('Не удалось найти город');const loc=(await g.json()).results?.[0];if(!loc)throw Error('Город не найден');
- const q=new URLSearchParams({latitude:loc.latitude,longitude:loc.longitude,timezone:'auto',forecast_days:'2',current:'temperature_2m,apparent_temperature,rain,snowfall,wind_speed_10m',hourly:'temperature_2m,apparent_temperature,rain,snowfall,wind_speed_10m',daily:'temperature_2m_min,temperature_2m_max'});
- const r=await fetch('https://api.open-meteo.com/v1/forecast?'+q,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Прогноз недоступен');const v=await r.json(),h=v.hourly,c=v.current;const toWeather=(temp,feel,rain,snow,wind)=>({temperature_c:temp,feels_like_c:feel,raining:rain>0,snowing:snow>0,wind_kph:wind});f={city:loc.name,date:v.daily.time[0],source:'Open-Meteo',min:v.daily.temperature_2m_min[0],max:v.daily.temperature_2m_max[0],current:toWeather(c.temperature_2m,c.apparent_temperature,c.rain,c.snowfall,c.wind_speed_10m),hours:h.time.map((t,i)=>({time:t,weather:toWeather(h.temperature_2m[i],h.apparent_temperature[i],h.rain[i],h.snowfall[i],h.wind_speed_10m[i])})).filter(x=>x.time.startsWith(v.daily.time[0]))}}
- dayForecast=f;weather=f.current;state.weather_cache={city,forecast:f,savedAt:Date.now()};if(automatic){if(local)await persist();dayKey='';render();return}await putState('profile',{...state.profile,home_city:city});await putState('preferences',{...state.preferences,use_weather:true});dayKey='';close();render();
+ const q=new URLSearchParams({latitude:loc.latitude,longitude:loc.longitude,timezone:'auto',forecast_days:'2',current:'temperature_2m,apparent_temperature,rain,snowfall,wind_speed_10m,weather_code,relative_humidity_2m',hourly:'temperature_2m,apparent_temperature,rain,snowfall,wind_speed_10m,weather_code,relative_humidity_2m,precipitation_probability',daily:'temperature_2m_min,temperature_2m_max'});
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?'+q,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Прогноз недоступен');const v=await r.json(),h=v.hourly,c=v.current;const toWeather=(temp,feel,rain,snow,wind,code,humidity,probability)=>({temperature_c:temp,feels_like_c:feel,raining:rain>0,snowing:snow>0,wind_kph:wind,weather_code:code,humidity,precipitation_probability:probability});f={city:loc.name,date:v.daily.time[0],source:'Open-Meteo',current_time:c.time,min:v.daily.temperature_2m_min[0],max:v.daily.temperature_2m_max[0],current:toWeather(c.temperature_2m,c.apparent_temperature,c.rain,c.snowfall,c.wind_speed_10m,c.weather_code,c.relative_humidity_2m),hours:h.time.map((t,i)=>({time:t,weather:toWeather(h.temperature_2m[i],h.apparent_temperature[i],h.rain[i],h.snowfall[i],h.wind_speed_10m[i],h.weather_code[i],h.relative_humidity_2m[i],h.precipitation_probability[i])})).filter(x=>x.time.startsWith(v.daily.time[0]))}}
+ dayForecast=f;weather=f.current;state.weather_cache={city,forecast:f,savedAt:Date.now()};if(automatic){if(local)await persist();dayKey='';render();return}await putState('profile',{...state.profile,home_city:city});await putState('preferences',{...state.preferences,use_weather:true});dayKey='';close();render();weatherDialog();
 }
 function integrationsView(){const caps=state.integration_status||{};const services=[['Стилист и рекомендации','GigaChat / YandexGPT / совместимый API','text'],['Анализ фото','Мультимодальный провайдер','vision'],['Каталожные фото','Графический провайдер','catalog'],['Виртуальная примерка','Графический провайдер','tryon'],['Погода','Open-Meteo / Яндекс Погода','weather']];modal('Интеграции','<div class="integration-list">'+services.map(([title,desc,key])=>'<div><strong>'+title+'</strong><small>'+desc+'</small><span>'+esc(caps[key]?.configured?'Настроено · '+caps[key].provider:key==='weather'&&local?'Open-Meteo · тестовый режим':'Не подключено')+'</span></div>').join('')+'</div><p class="note">Ключи хранятся на сервере. Настройка провайдера не означает подтверждённое качество. Платные запросы не выполняются автоматически.</p>')}
 async function initDay(){if(local){state.day_plans=state.day_plans||[]}else{state.day_plans=await api('/day-plans');state.integration_status=await api('/integrations/status')}}
 
-async function restoreDayWeather(){const city=state.profile.home_city;if(!city||(!demo&&!state.preferences.use_weather))return;const cached=state.weather_cache;if(cached?.city===city&&Date.now()-cached.savedAt<30*60*1000&&cached.forecast?.date===date()){dayForecast=cached.forecast;weather=dayForecast.current;dayKey='';render();return}try{await fetchDayWeather(city,true)}catch{/* No fabricated weather, no blocking startup. */}}
+async function restoreDayWeather(){const city=state.profile.home_city;if(!city||(!demo&&!state.preferences.use_weather))return;const cached=state.weather_cache;if(cached?.city===city&&Date.now()-cached.savedAt<30*60*1000&&cached.forecast?.date===date()&&Number.isFinite(cached.forecast?.current?.weather_code)&&cached.forecast?.hours?.some(h=>Number.isFinite(h.weather?.precipitation_probability))){dayForecast=cached.forecast;weather=dayForecast.current;dayKey='';render();return}try{await fetchDayWeather(city,true)}catch{/* No fabricated weather, no blocking startup. */}}
 
 function dayRenderCards(){dayLooks.forEach(p=>requestOutfitRender(p));const shown=new Set(publishedLookOptions().map(p=>outfitKey(p.garment_ids)));const ready=dayLooks.map((p,i)=>shown.has(outfitKey(p.garment_ids))?'':readyOutfitCard(p,'day-open:'+i)).filter(Boolean),drafts=dayLooks.map((p,i)=>matchingRender(p.garment_ids,p.rendered)?'':draftOutfitRow(p,'day-open:'+i)).filter(Boolean);return (ready.length?'<div class="ready-look-grid">'+ready.join('')+'</div>':'<p class="note">'+(shown.size?'Готовые образы выше. Отдельная визуализация под планы и погоду пока недоступна.':'Нет проверенных визуализаций для сегодняшних планов.')+'</p>')+(drafts.length?'<details class="style-drafts"><summary>Черновики · '+drafts.length+'</summary>'+drafts.join('')+'</details>':'')}
 
@@ -103,7 +124,11 @@ function fitDayCarousel(restore=false){
  const track=dayCarouselTrack();if(!track||!dayMobile())return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
  const trackWidth=track.clientWidth,gap=8,peek=cards.length>1?Math.max(20,Math.min(32,Math.round(trackWidth*.07))):0;
- const width=Math.max(1,trackWidth-(peek?peek+gap:0));
+ const maxWidth=trackWidth-(peek?peek+gap:0);
+ const nav=document.getElementById('nav'),fold=nav?.getBoundingClientRect().top||window.innerHeight;
+ const top=track.getBoundingClientRect().top+window.scrollY;
+ const available=Math.max(0,fold-top-54);
+ const width=Math.max(1,Math.floor(Math.min(maxWidth,Math.max(trackWidth*.84,available*2/3))));
  track.style.setProperty('--day-card-width',width+'px');
  track.style.setProperty('--day-track-width',trackWidth+'px');
  track.classList.toggle('has-next-preview',cards.length>1);
@@ -111,6 +136,8 @@ function fitDayCarousel(restore=false){
  const index=Math.min(cards.length-1,daySlidePosition[track.dataset.scene]||0);
  track.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:'instant'});
  }
+ const details=track.closest('.home-published')?.querySelector('#day-outfit-details');
+ if(details){const end=track.getBoundingClientRect().bottom+window.scrollY;details.style.setProperty('--day-detail-gap',Math.max(14,Math.ceil(fold-end+10))+'px')}
  updateDayCarousel(track);
 }
 function scheduleDayCarousel(restore=true){cancelAnimationFrame(dayCarouselFrame);dayCarouselFrame=requestAnimationFrame(()=>fitDayCarousel(restore))}
