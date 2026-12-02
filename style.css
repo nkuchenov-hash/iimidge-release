@@ -871,3 +871,13 @@ dialog#modal.workspace-dialog #modal-content>.section-title:first-child h2{margi
 }
 
 .builder-pair-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 0 8px}.builder-pair-tabs button{min-height:44px;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);font-size:15px;padding:8px}.builder-pair-tabs button.active{border-bottom-color:var(--ink);color:var(--ink);font-weight:500}.builder-pair-caption{font-size:13px;color:var(--muted);margin:8px 0}
+
+/* Supplemental context photos never replace the transparent outfit portrait. */
+.look-atmosphere{margin:24px 0 16px;min-width:0}
+.look-atmosphere h3{font-size:1rem;font-weight:500;margin:0 0 12px}
+.look-atmosphere-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.look-atmosphere-gallery figure{margin:0;min-width:0;max-width:380px}
+.look-atmosphere-gallery a{display:block;color:inherit;text-decoration:none}
+.look-atmosphere-gallery img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#f3f3f3}
+.look-atmosphere-gallery figcaption,.look-atmosphere-note{font-size:.8rem;color:var(--muted,#666);margin:7px 0 0}
+.builder-preview-column .look-atmosphere{width:100%;max-width:380px;margin-inline:auto}

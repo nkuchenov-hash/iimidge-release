@@ -28,3 +28,13 @@ test('real asynchronous registry loader admits every published asset into galler
  assert.ok(renders>0,'gallery refreshed after fetch');
  const bad=vm.runInContext('filterPublishedRenderRows([{verified:true,source_key:"x",outfit_key:"x",image_uri:"model-looks/verified/../../secret.webp"}])',ctx);assert.equal(bad.length,0);
 });
+
+test('atmosphere photos are supplementary and bound to the exact approved look revision',()=>{
+ const app=fs.readFileSync('app.js','utf8'),m=JSON.parse(fs.readFileSync('model-looks/verified/manifest.json','utf8'));
+ const source=app.slice(app.indexOf('function lookAtmosphereSection('),app.indexOf('function compactSavedForm('));
+ const render=new Function('const matchingRender=(ids,r)=>r;const existingModelRenders=()=>'+JSON.stringify(m)+';const esc=x=>String(x);'+source+'return lookAtmosphereSection;')();
+ let count=0;for(const r of m){const html=render(r.garment_ids,r);for(const p of r.atmosphere||[]){assert.equal(p.source_key,r.source_key);assert.equal(p.outfit_key,r.outfit_key);assert.ok(fs.existsSync(p.image_uri));assert.ok(html.includes(p.image_uri));assert.notEqual(p.image_uri,r.image_uri);count++}if(!r.atmosphere?.length)assert.equal(html,'');}
+ assert.ok(count>=3);
+ const r=m.find(r=>r.atmosphere?.length);assert.equal(render(r.garment_ids,{...r,source_key:'changed'}),'');
+ assert.ok(app.includes('lookAtmosphereSection(l.garment_ids,r)'));assert.ok(app.includes('lookAtmosphereSection(l.garment_ids,l.rendered)'));
+});

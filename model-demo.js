@@ -6,7 +6,7 @@ function demoModelOptions(){return []}
 let publishedRenderFetch=null;
 function loadPublishedRenders(){if(!local||!demo||publishedRenderFetch)return publishedRenderFetch;
  publishedRenderFetch=
- fetch('model-looks/verified/manifest.json?v=0947',{cache:'no-cache',signal:AbortSignal.timeout(10000)}).then(r=>r.ok?r.json():null).then(rows=>{if(!Array.isArray(rows))return;const remote=filterPublishedRenderRows(rows);const next=mergePublishedRenders(remote);if(JSON.stringify(next)===JSON.stringify(PREBUILT_RENDERS))return;PREBUILT_RENDERS=next;if(typeof render==='function'&&state.settings.onboarding_completed&&['today','looks'].includes(section))render()}).catch(e=>{console.warn('Published outfit registry unavailable',e)}).finally(()=>{publishedRenderFetch=null});return publishedRenderFetch;
+ fetch('model-looks/verified/manifest.json?v=0948',{cache:'no-cache',signal:AbortSignal.timeout(10000)}).then(r=>r.ok?r.json():null).then(rows=>{if(!Array.isArray(rows))return;const remote=filterPublishedRenderRows(rows);const next=mergePublishedRenders(remote);if(JSON.stringify(next)===JSON.stringify(PREBUILT_RENDERS))return;PREBUILT_RENDERS=next;if(typeof render==='function'&&state.settings.onboarding_completed&&['today','looks'].includes(section))render()}).catch(e=>{console.warn('Published outfit registry unavailable',e)}).finally(()=>{publishedRenderFetch=null});return publishedRenderFetch;
 }
 
 

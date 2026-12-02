@@ -784,7 +784,22 @@
           1428
         ]
       }
-    }
+    },
+    "atmosphere": [
+      {
+        "image_uri": "model-looks/atmosphere/8c63a29f0c137429953fd1d4.webp",
+        "scene": "indoor",
+        "caption": "В помещении",
+        "source_key": "[[\"catalog-raw-14-black-slipdress\",\"9ea2a067240ae790f80497171d58d7435e1e913e\"],[\"catalog-raw-19-navy-blazer\",\"64d7fd3895ec4f81eb87d3fba1b31295f87a01fa\"],[\"catalog-raw-22-black-loafers\",\"e4246a3b41d9628fe4541c883e23487bce2ab26b\"]]",
+        "outfit_key": "[\"catalog-raw-14-black-slipdress\",\"catalog-raw-19-navy-blazer\",\"catalog-raw-22-black-loafers\"]",
+        "generation_id": "6265fb7f-e098-40c1-84c0-8e7188908b15",
+        "image_sha256": "8c63a29f0c137429953fd1d40f9c6eac182263827c740edd46cf55d5113a42a2",
+        "role": "context_visualization",
+        "review": "manual_visual_comparison",
+        "width": 1024,
+        "height": 1536
+      }
+    ]
   },
   {
     "title": "Северный casual",
@@ -1004,7 +1019,22 @@
           1428
         ]
       }
-    }
+    },
+    "atmosphere": [
+      {
+        "image_uri": "model-looks/atmosphere/02f3ee400c3a8c4cccb50769.webp",
+        "scene": "outdoor",
+        "caption": "На улице",
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+        "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-12-light-jeans\",\"catalog-raw-24-tall-black-boots\"]",
+        "generation_id": "9507d591-3ef0-4a41-a8ac-4233931efd8f",
+        "image_sha256": "02f3ee400c3a8c4cccb50769ac49c66f761a8f0094c0d30aa4de8baf92dca37b",
+        "role": "context_visualization",
+        "review": "manual_visual_comparison",
+        "width": 1024,
+        "height": 1536
+      }
+    ]
   },
   {
     "title": "Городская классика",
@@ -1254,6 +1284,21 @@
         "catalog-raw-23-brown-ankle-boots",
         "catalog-raw-28-brown-bag"
       ]
-    }
+    },
+    "atmosphere": [
+      {
+        "image_uri": "model-looks/atmosphere/36aafa796ca20282f58ae822.webp",
+        "scene": "outdoor",
+        "caption": "На улице",
+        "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
+        "outfit_key": "[\"catalog-raw-06-cream-knit\",\"catalog-raw-11-black-trousers\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
+        "generation_id": "851c6b0f-5311-44ec-ae81-3b6ce44a11ed",
+        "image_sha256": "36aafa796ca20282f58ae822bed53dd196d6e5a49f66c572c8ebe305d40b9b5b",
+        "role": "context_visualization",
+        "review": "manual_visual_comparison",
+        "width": 1024,
+        "height": 1536
+      }
+    ]
   }
 ]

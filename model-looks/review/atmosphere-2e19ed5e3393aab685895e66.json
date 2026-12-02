@@ -1,0 +1,13 @@
+{
+  "image_uri": "model-looks/review/atmosphere-2e19ed5e3393aab685895e66.webp",
+  "generation_id": "0d3635bd-5a01-4bfa-bede-1b29ab257f3f",
+  "status": "unmatched",
+  "role": "context_visualization",
+  "reason": "No verified look with this exact composition; trousers have tapered gathered hems not matching the straight tailored wardrobe trousers. Do not attach to an unrelated look.",
+  "candidate_garment_ids": [
+    "catalog-raw-02-black-turtleneck",
+    "catalog-raw-11-black-trousers",
+    "catalog-raw-23-brown-ankle-boots",
+    "catalog-raw-28-brown-bag"
+  ]
+}
