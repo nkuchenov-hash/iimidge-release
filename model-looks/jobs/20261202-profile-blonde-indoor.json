@@ -66,7 +66,267 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified"
+      "status": "verified",
+      "specification": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+        "scene": "indoor",
+        "base_ids": [
+          "catalog-raw-02-black-turtleneck",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-24-tall-black-boots"
+        ],
+        "occasion": "Городской минимализм",
+        "stylist_note": "Чёрная водолазка · Чёрные брюки · Высокие тёмно-коричневые сапоги",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-02-black-turtleneck",
+            "name": "Чёрная водолазка",
+            "asset_revision": "5d696cb645b0043db0ecb1372828f0be049e1340",
+            "asset_path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+            "file_sha256": "218090e8fd25a8e4113d5d815577e5f9691cf7e81bf2cacfa436df3ac01649d8",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-11-black-trousers",
+            "name": "Чёрные брюки",
+            "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+            "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+            "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-24-tall-black-boots",
+            "name": "Высокие тёмно-коричневые сапоги",
+            "asset_revision": "840d9e8d973cd2753283a6fe47673630a98f24de",
+            "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+            "file_sha256": "296570ec21606ca42c49662bb3fa43c4d5d3db14bed31985bf6d8804edebdd85",
+            "profile": {
+              "category": "Обувь"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "spec_id": "manual-ecc2a1891f60fee12df749c59649be82702c0fd3-urban-minimalism",
+      "attempts": [
+        {
+          "generation_id": "6c5bce4b-929a-4ae6-a48b-863599b1d065",
+          "status": "verified_manual",
+          "review": {
+            "status": "verified",
+            "method": "manual_visual_comparison",
+            "rule_version": "2.1",
+            "background": "transparent-rgba-v1",
+            "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+            "spec_id": "manual-ecc2a1891f60fee12df749c59649be82702c0fd3-urban-minimalism",
+            "spec": {
+              "rule_version": "2.1",
+              "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+              "scene": "indoor",
+              "base_ids": [
+                "catalog-raw-02-black-turtleneck",
+                "catalog-raw-11-black-trousers",
+                "catalog-raw-24-tall-black-boots"
+              ],
+              "occasion": "Городской минимализм",
+              "stylist_note": "Чёрная водолазка · Чёрные брюки · Высокие тёмно-коричневые сапоги",
+              "output": {
+                "images": 1,
+                "persons": 1,
+                "outfits": 1,
+                "views": 1,
+                "width": 1024,
+                "height": 1536,
+                "format": "RGBA",
+                "surface": "#F3F3F3",
+                "foreground_height": 0.86
+              },
+              "reference_role": "model",
+              "model_reference": {
+                "path": "profile-assets/demo-blonde.webp",
+                "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+                "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+              },
+              "items": [
+                {
+                  "reference_index": 2,
+                  "garment_id": "catalog-raw-02-black-turtleneck",
+                  "name": "Чёрная водолазка",
+                  "asset_revision": "5d696cb645b0043db0ecb1372828f0be049e1340",
+                  "asset_path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+                  "file_sha256": "218090e8fd25a8e4113d5d815577e5f9691cf7e81bf2cacfa436df3ac01649d8",
+                  "profile": {
+                    "category": "Верх"
+                  }
+                },
+                {
+                  "reference_index": 3,
+                  "garment_id": "catalog-raw-11-black-trousers",
+                  "name": "Чёрные брюки",
+                  "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+                  "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+                  "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+                  "profile": {
+                    "category": "Низ"
+                  }
+                },
+                {
+                  "reference_index": 4,
+                  "garment_id": "catalog-raw-24-tall-black-boots",
+                  "name": "Высокие тёмно-коричневые сапоги",
+                  "asset_revision": "840d9e8d973cd2753283a6fe47673630a98f24de",
+                  "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+                  "file_sha256": "296570ec21606ca42c49662bb3fa43c4d5d3db14bed31985bf6d8804edebdd85",
+                  "profile": {
+                    "category": "Обувь"
+                  }
+                }
+              ],
+              "prohibitions": [
+                "collage",
+                "grid",
+                "diptych",
+                "contact sheet",
+                "split screen",
+                "multiple models",
+                "comparison",
+                "labels",
+                "interface",
+                "cropping a collage into individual images"
+              ]
+            },
+            "composition_gate": {
+              "method": "separate_manual_raw_image_review",
+              "checks": {
+                "single_person": "pass",
+                "single_view": "pass",
+                "single_outfit": "pass",
+                "single_canvas": "pass",
+                "no_collage": "pass",
+                "no_grid_or_panels": "pass",
+                "full_body": "pass",
+                "no_layout_or_text": "pass",
+                "no_external_shadow": "pass"
+              },
+              "reasons": []
+            },
+            "composition": {
+              "single_person": "pass",
+              "single_view": "pass",
+              "single_outfit": "pass",
+              "single_canvas": "pass",
+              "no_collage": "pass",
+              "no_grid_or_panels": "pass",
+              "full_body": "pass",
+              "no_layout_or_text": "pass",
+              "no_unselected_items": "pass",
+              "no_external_shadow": "pass"
+            },
+            "items": [
+              {
+                "id": "catalog-raw-02-black-turtleneck",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "pass",
+                  "color": "pass",
+                  "texture": "minor",
+                  "pattern": "pass",
+                  "seams": "minor",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Black fine-knit high-neck top; same plain color and long-sleeve construction, ribbed cuff and hem rendering more pronounced than the catalog (minor texture and seam variation)."
+              },
+              {
+                "id": "catalog-raw-11-black-trousers",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "minor",
+                  "color": "pass",
+                  "texture": "pass",
+                  "pattern": "pass",
+                  "seams": "occluded",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Black tailored trousers with front pleats. Waistband and lower legs are partly hidden by sweater and boots; tucking changes drape, not the underlying cut. Visible upper construction matches."
+              },
+              {
+                "id": "catalog-raw-24-tall-black-boots",
+                "checks": {
+                  "silhouette": "pass",
+                  "proportions": "minor",
+                  "color": "pass",
+                  "texture": "pass",
+                  "pattern": "pass",
+                  "seams": "pass",
+                  "hardware": "pass",
+                  "detail_count": "pass",
+                  "no_invented_details": "pass",
+                  "source_sufficient": "pass"
+                },
+                "notes": "Dark brown tall plain boots with low heel, rounded toe and slight shaft creasing. Front view limits heel detail; no extra hardware."
+              }
+            ],
+            "visual": {
+              "passed": true,
+              "reason": "1024×1536 WebP RGBA, alpha extrema 0/255, complete silhouette bbox y107–1428, inspected on gray background."
+            },
+            "model_appearance": "pass_overall_resemblance",
+            "reasons": [],
+            "generation_id": "6c5bce4b-929a-4ae6-a48b-863599b1d065",
+            "image_sha256": "106a1f4403d79930526a465a1d23b3627cafeea44b4de970d57946fd3ed775e5",
+            "reference_transport": "Manual comparison to retrieved reference files; direct byte receipt by generator not independently verified.",
+            "pair_scene": "indoor",
+            "pair_base_ids": [
+              "catalog-raw-02-black-turtleneck",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-24-tall-black-boots"
+            ]
+          },
+          "published_path": "model-looks/verified/106a1f4403d79930526a465a1.webp"
+        }
+      ]
     },
     {
       "id": "Северный casual-indoor",
@@ -317,6 +577,14 @@
           },
           "model_appearance": "pass_overall_resemblance",
           "manual_review": "Single full-length portrait; dress and two-button blazer recognizable; loafers have an altered pair of end rings rather than the original asymmetric bar-and-single-ring fittings. Reference files visually inspected; generator receipt of original bytes not independently confirmed. Do not publish."
+        },
+        {
+          "generation_id": "b17ff887-a7fe-4fb0-819d-f6ade40c4ed9",
+          "status": "rejected",
+          "reason_codes": [
+            "shoe_hardware_mismatch"
+          ],
+          "note": "Enlarged crop confirms two loop-like end fittings; original has one round ring and small opposite bar attachment."
         }
       ]
     },
