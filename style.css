@@ -276,3 +276,15 @@ body[data-section="today"] .home-published>.section-title .quiet{white-space:now
  body[data-section="today"] #day-carousel .ready-look-image:hover img{scale:1}
 }
 @media(max-width:360px){body[data-section="today"] .day-scene-tabs{gap:9px}body[data-section="today"] .day-scene-tabs button{font-size:14px}body[data-section="today"] .day-carousel-controls button{width:24px}}
+
+/* Photo and frame have the same portrait proportions; adjacent card is visible. */
+@media(max-width:600px){
+ body[data-section="today"] #day-carousel{--day-gap:10px;display:flex;gap:var(--day-gap);align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory}
+ body[data-section="today"] #day-carousel .ready-look-card{flex:0 0 var(--day-card-width,calc(87% - 10px));width:var(--day-card-width,calc(87% - 10px));min-width:0;scroll-snap-align:start}
+ body[data-section="today"] #day-carousel[data-count="1"] .ready-look-card{flex-basis:var(--day-card-width,100%);width:var(--day-card-width,100%)}
+ body[data-section="today"] #day-carousel.has-next-preview::after{content:"";flex:0 0 max(0px,calc(var(--day-track-width,100%) - var(--day-card-width,87%) - var(--day-gap)));pointer-events:none}
+ body[data-section="today"] #day-carousel .ready-look-image{height:auto;min-height:0;aspect-ratio:2/3;background:transparent;border:0;border-radius:0;padding:0;display:block;overflow:visible}
+ body[data-section="today"] #day-carousel .ready-look-image img{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:initial;border:0;border-radius:0;scale:1}
+ body[data-section="today"] #day-carousel .ready-look-image:hover{background:transparent}
+ body[data-section="today"] #day-carousel .ready-look-image img:hover{scale:1}
+}
