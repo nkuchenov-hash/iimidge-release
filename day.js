@@ -70,18 +70,18 @@ function dayRenderCards(){dayLooks.forEach(p=>requestOutfitRender(p));const show
 
 let dayScene=null,dayVisibleLooks=[];
 let dayPairs=[],daySelectedPairKey=null;
-function dayOutfitPairs(){const plan=selectedPlan(),w=weatherAt(plan);return buildPairedOutfits([...currentPlans(),...dayLooks,...publishedLookOptions()],w)}
+function dayOutfitPairs(){const plan=selectedPlan(),w=weatherAt(plan);return buildPairedOutfits([...currentPlans(),...dayLooks,...publishedLookOptions()],w,state.garments)}
 function todayOutfitSection(){
  dayPairs=dayOutfitPairs();const scene=dayScene||'outdoor';
  if(!dayPairs.some(p=>p.key===daySelectedPairKey))daySelectedPairKey=dayPairs[0]?.key||null;
- dayVisibleLooks=dayPairs.map(pair=>({...pair[scene],pairKey:pair.key,title:pair[scene]?.title||pair.indoor?.title||pair.outdoor?.title||'Образ',garment_ids:pair[scene]?.garment_ids||[],unavailable:!pair[scene]||!matchingRender(pair[scene].garment_ids,pair[scene].rendered)}));
+ dayVisibleLooks=dayPairs.map(pair=>({...pair[scene],pairKey:pair.key,pair_base_ids:pair.base,pair_scene:scene,title:pair.indoor?.title||pair.outdoor?.title||'Образ',garment_ids:pair[scene]?.garment_ids||[],unavailable:!pair[scene]||!matchingRender(pair[scene].garment_ids,pair[scene].rendered)}));
  const tabs='<div class="day-scene-tabs" role="group" aria-label="Образы на сегодня">'+[['outdoor','На улице'],['indoor','В помещении']].map(([key,label])=>'<button type="button" class="'+(scene===key?'active':'')+'" aria-pressed="'+(scene===key)+'" data-action="day-scene:'+key+'">'+label+'</button>').join('')+'</div>';
  const controls=dayVisibleLooks.length>1?'<div class="day-carousel-controls"><button type="button" data-day-step="-1" aria-label="Предыдущий образ">'+icon('M15 18l-6-6 6-6')+'</button><span id="day-carousel-count" aria-live="polite">1 / '+dayVisibleLooks.length+'</span><button type="button" data-day-step="1" aria-label="Следующий образ">'+icon('M9 18l6-6-6-6')+'</button></div>':'';
  const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-scene="'+scene+'" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':'<div class="day-scene-empty">'+((dayBusy||styleStatus()==='pending')?'Подбираем образ…':'Пока нет готовых образов')+'</div>';
  return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:builder','quiet')+'</div>'+ '<div class="day-scene-bar">'+tabs+controls+'</div>'+cards+(dayVisibleLooks.length?'<div class="day-outfit-details" id="day-outfit-details" data-index="0">'+dayOutfitDescription(dayVisibleLooks[0],0)+'</div>':'')+'</section>';
 }
 
-function dayOutfitCard(p,i){const r=matchingRender(p.garment_ids,p.rendered);if(!r)return '<article class="ready-look-card"><div class="ready-look-image day-pair-pending"><span>'+esc(p.garment_ids.length?'Фото этой версии ещё не готово':'Нет подходящего наружного слоя')+'</span></div><h3 class="day-card-title">'+esc(p.title)+'</h3></article>';return '<article class="ready-look-card"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><h3 class="day-card-title">'+esc(p.title||p.name)+'</h3></article>'}
+function dayOutfitCard(p,i){const r=p.garment_ids.length?matchingRender(p.garment_ids,p.rendered):null;if(!r)return '<article class="ready-look-card">'+(p.garment_ids.length?'<button class="ready-look-image day-pair-pending" data-action="day-scene-open:'+i+'"><span>Фото этой версии ещё не готово</span></button>':'<div class="ready-look-image day-pair-pending"><span>Нет подходящего наружного слоя</span></div>')+'<h3 class="day-card-title">'+esc(p.title)+'</h3></article>';return '<article class="ready-look-card"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title||p.name)+'"></button><h3 class="day-card-title">'+esc(p.title||p.name)+'</h3></article>'}
 function dayOutfitDescription(p,i){const note=p?.unavailable?'':p?.note||p?.notes||'';return note?'<p>'+esc(note)+'</p>':''}
 
 let dayCarouselFrame=0;
