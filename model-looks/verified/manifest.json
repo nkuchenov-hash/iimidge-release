@@ -1,5 +1,26 @@
 [
   {
+    "image_uri": "model-looks/verified/078779619183e2f3bae05721.webp",
+    "outfit_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-10-olive-puffer\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\"]",
+    "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]",
+    "verified": true,
+    "target": "model",
+    "demo": true,
+    "review": {
+      "method": "manual_visual_comparison",
+      "scope": "Approximate outfit visualization compared to approved garment photos. Puffer, turtleneck, wide black trousers and visible dark-brown boot toes and heels are recognizable. Boot shafts covered by trousers; exact hidden details and warmth are not certified. Full-length composition adjusted by uniform scaling and continuous background extension; no cropped model or added clothing.",
+      "generation_id": "6adae3a8-96f0-4acb-ada8-4f6a6935c30e",
+      "framing": "portrait-editorial-v4"
+    },
+    "title": "Городской минимализм",
+    "note": "Оливковый пуховик поверх чёрной водолазки, свободные брюки и тёмно-коричневые сапоги. Спокойный городской комплект.",
+    "occasion_tags": [
+      "Прогулка",
+      "На каждый день"
+    ],
+    "scene": "outdoor"
+  },
+  {
     "image_uri": "model-looks/verified/a2b468ded8010824b2f9c5e3.webp",
     "outfit_key": "[\"catalog-raw-01-white-tee\",\"catalog-raw-05-beige-cardigan\",\"catalog-raw-13-beige-skirt\",\"catalog-raw-23-brown-ankle-boots\",\"catalog-raw-28-brown-bag\"]",
     "source_key": "[[\"catalog-raw-01-white-tee\",\"be2b294781e96af22fb4d052436d85c8405f4dab\"],[\"catalog-raw-05-beige-cardigan\",\"e5b1b6cf1b6a6c9acd58cce8f441c0a4b4695c1c\"],[\"catalog-raw-13-beige-skirt\",\"f9673d42714763a240805fdbecaa4a2c331fec73\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-28-brown-bag\",\"02d3b831fc9019aa30a6529a31f67adac50956ac\"]]",
