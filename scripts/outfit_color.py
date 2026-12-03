@@ -5,7 +5,7 @@ import math
 from statistics import median
 from PIL import Image, ImageCms
 
-COLOR_GATE_VERSION = 1
+COLOR_GATE_VERSION = 2
 # Provisional engineering thresholds, not a calibrated physical color standard.
 PASS_DE = 12.0
 REVIEW_DE = 18.0
@@ -93,6 +93,29 @@ def _separate(boxes):
                 return False
     return True
 
+def _classify_patches(patches):
+    """Robust consensus; preserve hue and reject large or systematic material changes."""
+    de = [p["delta_e76"] for p in patches]
+    dl = [p["delta_l"] for p in patches]
+    dc = [p["delta_chroma"] for p in patches]
+    dab = [math.dist(p["source_lab"][1:], p["render_lab"][1:]) for p in patches]
+    ordinary = [e <= PASS_DE and l <= PASS_DL and c <= PASS_DC and ab <= PASS_DC
+                for e,l,c,ab in zip(de,dl,dc,dab)]
+    if median(de) > REVIEW_DE:
+        return "fail", "substantial_median_color_difference"
+    if all(ordinary):
+        return "pass", "all_patches"
+    # A single local fold or shadow must not veto an otherwise consistent material.
+    if (sum(ordinary) >= 2 and max(de) <= 15 and max(dl) <= 15
+            and max(dc) <= PASS_DC and max(dab) <= PASS_DC):
+        return "pass", "bounded_local_lightness_variation"
+    # Near-neutral or same-hue material can have a small consistent exposure shift.
+    # This is deliberately bounded, not an unrestricted lighting correction.
+    if (max(de) <= PASS_DE and max(dl) <= 12 and max(dab) <= 4
+            and max(dc) <= 4):
+        return "pass", "bounded_same_chromaticity_lightness_variation"
+    return "review", "color_difference_requires_review"
+
 def evaluate_colors(locator, ids, reference_paths, render_path):
     rows=locator.get("items") or []
     if len(rows)!=len(ids) or set(r.get("id") for r in rows)!=set(ids) or len(reference_paths)!=len(ids):
@@ -122,18 +145,19 @@ def evaluate_colors(locator, ids, reference_paths, render_path):
                     "source_lab":[round(x,2) for x in a],"render_lab":[round(x,2) for x in b],
                     "delta_e76":round(de,2),"delta_l":round(dl,2),"delta_chroma":round(dc,2)})
             if not _separate([p["source"] for p in pairs]) or not _separate([p["render"] for p in pairs]):
-                raise ValueError("Material patches overlap")
+                raise ValueError("Invalid measurement: material patches overlap; resample before color judgment")
             m=result["patches"]
             result["median_delta_e76"]=round(median(p["delta_e76"] for p in m),2)
-            result["status"]="pass" if all(p["delta_e76"]<=PASS_DE and p["delta_l"]<=PASS_DL and p["delta_chroma"]<=PASS_DC for p in m) else "review"
-            if median(p["delta_e76"] for p in m)>REVIEW_DE:
-                result["status"]="fail"
+            result["median_delta_l"]=round(median(p["delta_l"] for p in m),2)
+            result["median_delta_ab"]=round(median(math.dist(p["source_lab"][1:],p["render_lab"][1:]) for p in m),2)
+            result["status"],result["decision"]=_classify_patches(m)
         except (ValueError,KeyError,TypeError,OSError) as exc:
             result["status"]="review"
             result["reason"]=str(exc)
+            result["decision"]="invalid_or_uncertain_evidence"
         if result["status"]!="pass":
             reasons.append(garment_id+": "+result.get("reason",result["status"]+" color difference"))
         output.append(result)
     return {"version":COLOR_GATE_VERSION,"passed":not reasons,"items":output,"reasons":reasons,
-            "thresholds":{"pass_delta_e76":PASS_DE,"review_delta_e76":REVIEW_DE,"pass_delta_l":PASS_DL,"pass_delta_chroma":PASS_DC},
-            "method":"sRGB D65 CIELAB, three separate opaque diffuse patches, no unproven lighting correction"}
+            "thresholds":{"pass_delta_e76":PASS_DE,"review_delta_e76":REVIEW_DE,"pass_delta_l":PASS_DL,"pass_delta_chroma":PASS_DC,"local_outlier_max_delta_e76":15,"local_outlier_max_delta_l":15,"same_chromaticity_max_delta_l":12,"same_chromaticity_max_delta_ab":4},
+            "method":"sRGB D65 CIELAB, three separate opaque diffuse patches, robust consensus with bounded lightness variation; no unbounded lighting correction"}
