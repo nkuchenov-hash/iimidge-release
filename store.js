@@ -100,7 +100,7 @@ function queueStyle(input,key){
  stylePending.set(key,{id,key,promise,resolve});
  try{
  if(!styleWorker){
- styleWorker=new Worker(new URL('style-worker.js?v=comfort-v2-6',document.baseURI));
+ styleWorker=new Worker(new URL('style-worker.js?v=comfort-v2-7',document.baseURI));
  styleWorker.onmessage=({data})=>{
  const job=[...stylePending.values()].find(j=>j.id===data.id);if(!job)return;
  stylePending.delete(job.key);if(styleCache.size>=8)styleCache.delete(styleCache.keys().next().value);

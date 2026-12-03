@@ -60,7 +60,7 @@ test('fallback style worker ignores stale weather and garment results',async()=>
 
 test('main and background style engine load identical versioned weather scripts',()=>{
  const html=read('index.html'),worker=read('style-worker.js'),store=read('store.js');
- const revision='comfort-v2-6';
+ const revision='comfort-v2-7';
  for(const file of ['weather-policy.js','comfort.js','style-expert.js']){
    assert.ok(html.includes(file+'?v='+revision),file);
    assert.ok(worker.includes(file+'?v='+revision),file);
@@ -97,4 +97,14 @@ test('conditional rain recommendations require an available umbrella and preserv
  assert.equal(homeWeatherAssessment(ids.filter(x=>x!=='h'),gs,w).status,'blocked');
  assert.equal(homeWeatherAssessment(ids,gs,weatherEnvelope([w,{...w,weather_code:65}])).status,'blocked');
  gs[3]=make('s','Сапоги','Обувь',{weather_confirmed:true,rain_suitable:false});assert.equal(homeWeatherAssessment(ids,gs,w).status,'blocked');
+});
+
+test('current and hourly providers preserve precipitation intensity and invalidate stale weather scripts',()=>{
+ const app=read('app.js'),day=read('day.js'),html=read('index.html');
+ assert.ok(app.includes('wind_speed_10m,weather_code'));
+ assert.ok(app.includes('weather_code:c.weather_code,rain_adaptation_safe:Number.isFinite(c.weather_code)'));
+ assert.ok(day.includes('weather_code:code,rain_adaptation_safe:Number.isFinite(code)'));
+ assert.ok(day.includes('h.weather_code[i]'));
+ assert.ok(html.includes('app.js?v=comfort-v2-7'));
+ assert.ok(html.includes('outfit-library.js?v=comfort-v2-7'));
 });
