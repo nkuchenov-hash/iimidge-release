@@ -1,6 +1,6 @@
 'use strict';
 // Provisional, adjustable clothing comfort rules, not medical or measured insulation standards.
-const COMFORT_VERSION='comfort-v1';
+const COMFORT_VERSION=WEATHER_POLICY.version;
 const comfortTypes=[
  ['head','Шапка, закрывающая уши',/шапк|бини|ушанк|балаклав/i],
  ['neck','Шарф / снуд',/шарф|снуд|балаклав|манишк/i],
@@ -28,9 +28,48 @@ function assessComfort(ids,wardrobe,w,prefs={}){
  return {status:missing.length?'missing':additions.some(x=>!x.hidden)?'adaptation_required':'complete',requirements,additions,missing,version:COMFORT_VERSION,apparent:t};
 }
 function comfortForLook(ids,w){return assessComfort(ids,state.garments.filter(g=>catalogUsable(g)),w,state.preferences)}
-function outfitWeatherReady(ids,w){return pairedWeatherOK(ids,w)&&comfortForLook(ids,w).status==='complete'}
+function outfitWeatherReady(ids,w){return weatherPreflight(ids,state.garments.filter(g=>catalogUsable(g)),w,state.preferences).length===0}
 function comfortAdviceMarkup(ids,r,w){
  const q=comfortForLook(ids,w),saved=r?.review?.style_assessment?.post;
  const rows=q.requirements.filter(x=>x.status!=='included').map(x=>{const g=x.garment_id&&getBy('garments',x.garment_id);return '<div class="day-advice-item">'+(g?'<span class="day-piece-photo">'+photo(g)+'</span>':'')+'<span><strong>'+esc(g?.name||x.title)+'</strong><small>'+esc(x.status==='missing'?'Нет в доступном гардеробе · необходимо по условиям':x.hidden?'Под одежду · не меняет состав лука':'Видимое дополнение · из гардероба')+'</small></span></div>'}).join('');
  return '<section class="builder-meta"><h3>Совет стилиста</h3>'+(rows?'<h4>Дополнения по погоде</h4>'+rows:q.status==='unknown'?'<p class="note">Нет данных для погодной оценки.</p>':'<p class="note">По текущим условиям дополнительных защитных слоёв не требуется.</p>')+(saved?.status==='assessed'&&saved.recommendations?.length?'<h4>Как улучшить образ</h4><p>'+esc(saved.recommendations.join(' · '))+'</p><small>Сохранённое заключение ИИ-стилиста</small>':'<p class="note">Экспертная оценка этого образа пока не сохранена.</p>')+'</section>';
+}
+
+function weatherPassport(g){
+ const p=g.profile||{},k=comfortKind(g).toLowerCase(),a=p.style_attributes||{},isOuter=p.category==='Верхняя одежда'&&!/блейзер|жакет|пиджак/i.test(k);
+ const slot=isOuter?'outer':({'Верхняя одежда':'middle','Обувь':'shoe','Низ':'bottom','Платье / комбинезон':'dress','Верх':'top','Сумка':'neutral'}[p.category]||(String(p.category||'').startsWith('Аксессуар')?'access':'unknown'));
+ const allowed=slot==='top'?['base','middle']:[slot],r=WEATHER_POLICY.types.find(x=>allowed.includes(x[0])&&new RegExp(x[1],'i').test(k));
+ let [role,min,max,points,seasons,application]=r?[r[0],...r.slice(2)]:[slot,null,null,0,[],'Назначение не определено'];
+ if(['user_confirmed','label_confirmed','visual_estimate'].includes(a.evidence?.warmth)&&['light','moderate','warm','insulated'].includes(a.warmth))points={light:1,moderate:2,warm:3,insulated:4}[a.warmth];
+ const confirmed=p.temperature_confirmed===true&&Number.isFinite(p.temperature_range?.min_c)&&Number.isFinite(p.temperature_range?.max_c);
+ if(confirmed){min=p.temperature_range.min_c;max=p.temperature_range.max_c}
+ return {role,min,max,points,seasons:p.season_tags?.length?p.season_tags:seasons,application:p.occasion_tags?.length?p.occasion_tags:[application],source:confirmed?'confirmed':r?'type_estimate':'unknown',rain:p.weather_confirmed?(p.rain_suitable?'yes':'no'):'unknown',wind:p.weather_confirmed?(p.wind_suitable?'yes':'no'):'unknown'};
+}
+function weatherPreflight(ids,wardrobe,w,prefs={},includeAccessories=true){
+ const t=w?.feels_like_c??w?.temperature_c;if(!Number.isFinite(t))return ['unknown_weather'];
+ const shift=Math.max(-2,Math.min(2,Number(prefs.cold_sensitivity)||0))*2,wet=!!(w.raining||w.snowing),wind=Number(w.wind_kph)||0;
+ const items=ids.map(id=>wardrobe.find(g=>g.id===id)).filter(Boolean);
+ if(items.length!==ids.length)return ['missing_garment'];
+ const rows=items.map(g=>[g,weatherPassport(g)]),coats=rows.filter(([,p])=>p.role==='outer'),shoes=rows.filter(([,p])=>p.role==='shoe'),torso=rows.filter(([,p])=>['outer','base','middle','dress','top'].includes(p.role));
+ const errors=[];
+ if(includeAccessories){const q=assessComfort(ids,wardrobe,w,prefs);for(const x of q.requirements)if(x.status==='missing'||x.status==='available'&&!x.hidden)errors.push('missing_'+x.kind)}
+ if(coats.length>1||t<15+shift&&!coats.length||t>=22&&coats.length)errors.push('outerwear');
+ const points=torso.reduce((sum,[,p])=>sum+p.points,0),required=t<=-10+shift?6:t<=0+shift?5:t<=5+shift?4:t<15+shift?3:1;
+ if(points<required)errors.push('warm_layer');if(t>=25&&points>=3)errors.push('heat');if(!shoes.length)errors.push('footwear');
+ for(const [g,p] of [...coats,...shoes]){
+  if(p.min===null||p.max===null)errors.push('unknown_temperature:'+g.id);
+  else if(t<p.min||t>p.max)errors.push((p.source==='confirmed'?'confirmed_temperature:':'estimated_temperature:')+g.id);
+  if(wet&&(p.rain!=='yes'||/лофер|босонож|сандал/i.test(comfortKind(g))))errors.push((p.rain==='unknown'?'unknown_precipitation:':'precipitation:')+g.id);
+  if(wind>=35&&p.role==='outer'&&p.wind!=='yes')errors.push((p.wind==='unknown'?'unknown_wind:':'wind:')+g.id);
+  if(t<=-15&&p.source!=='confirmed')errors.push('unverified_extreme_cold:'+g.id);
+ }
+ for(const [g,p] of torso)if(p.role!=='outer'&&!coats.length&&!torso.some(([,x])=>x!==p&&x.role==='middle')&&p.source==='confirmed'&&(t<p.min||t>p.max))errors.push('confirmed_temperature:'+g.id);
+ return [...new Set(errors)];
+}
+
+function weatherFailureText(code,wardrobe){
+ const [kind,id]=code.split(':'),g=wardrobe.find(g=>g.id===id),name=g?.name||'Вещь';
+ const labels={unknown_temperature:'Не знаем, для какой температуры подходит «'+name+'». Уточним?',confirmed_temperature:'«'+name+'» не подходит для такой температуры.',estimated_temperature:'По предварительной оценке «'+name+'» не рассчитана на такую температуру.',unknown_precipitation:'Не знаем, защищает ли «'+name+'» от осадков. Уточним?',precipitation:'«'+name+'» не защищает от осадков.',unknown_wind:'Не знаем, защищает ли «'+name+'» от сильного ветра.',wind:'«'+name+'» не защищает от сильного ветра.',unverified_extreme_cold:'Для сильного мороза нужно подтвердить температурный диапазон вещи «'+name+'».',outerwear:'Нужен наружный слой по погоде.',warm_layer:'Слои одежды пока не дают достаточной защиты от холода.',heat:'В этом комплекте может быть слишком жарко.',footwear:'Нужна подходящая обувь.',unknown_weather:'Сначала уточним погоду.',missing_garment:'Некоторые вещи недоступны.'};
+ if(kind.startsWith('missing_'))return (comfortTypes.find(x=>x[0]===kind.slice(8))?.[1]||'Защитный слой')+' — требуется по погоде.';
+ return labels[kind]||'Нужно уточнить совместимость с погодой.';
 }

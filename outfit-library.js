@@ -40,22 +40,7 @@ function pairedAccessory(g){return /^аксессуар/i.test(g?.profile?.categ
 function pairedBase(ids){return ids.filter(id=>{const g=getBy('garments',id);return g&&!pairedOuter(g)&&!pairedAccessory(g)})}
 function pairedKey(ids){return outfitKey(pairedBase(ids))}
 function pairedCompatible(inside,outside){return !!inside?.length&&inside.every(id=>outside.includes(id))&&pairedKey(inside)===pairedKey(outside)&&outside.every(id=>inside.includes(id)||pairedOuter(getBy('garments',id))||pairedAccessory(getBy('garments',id)))}
-function pairedWeatherOK(ids,w){
- const items=ids.map(id=>getBy('garments',id)).filter(Boolean),outer=items.filter(pairedOuter),t=w?.feels_like_c??w?.temperature_c;
- if(!Number.isFinite(t))return false;
- if(outer.length>1)return false;
- if(items.some(g=>{const p=g.profile||{},r=p.temperature_range||p.style_attributes?.temperature_range;return p.temperature_confirmed&&r&&(Number.isFinite(r.min_c)&&t<r.min_c||Number.isFinite(r.max_c)&&t>r.max_c)}))return false;
- if(t<=-10&&!outer.some(g=>/пуховик|зимн|утепл/i.test(pairedKind(g))))return false;
- if(t<=-15)return false; // no verified extreme-cold range in the demo wardrobe
- if(t>=25&&items.some(g=>/свитер|водолаз|свитшот|худи|сапог/i.test(pairedKind(g))))return false;
- if((w?.raining||w?.snowing)&&items.some(g=>{const p=g.profile||{};return (p.category==='Обувь'||pairedOuter(g))&&p.weather_confirmed&&p.rain_suitable===false||p.category==='Обувь'&&/лофер|босонож|сандал/i.test(pairedKind(g))}))return false;
- if(t<15&&!outer.length)return false;
- if(t<10&&!outer.some(g=>(t<=0?/пуховик|парка|дубл[её]н|зимн|утепл/i:/пуховик|парка|пальто|дубл[её]н|зимн|утепл/i).test(pairedKind(g))))return false;
- if(t<=5&&!items.some(g=>/свитер|водолаз|свитшот|худи|кардиган|джемпер/i.test(pairedKind(g))))return false;
- if(t<=0&&!items.some(g=>g.profile?.category==='Обувь'&&/ботин|ботильон|сапог/i.test(pairedKind(g))))return false;
- if(t>=22&&outer.length)return false;
- return true;
-}
+function pairedWeatherOK(ids,w){return weatherPreflight(ids,state.garments.filter(g=>catalogUsable(g)),w,state.preferences,false).length===0;}
 function pairedLayerOptions(base,w,wardrobe){
  const garments=base.map(id=>getBy('garments',id)).filter(Boolean);
  const color=g=>String(g?.profile?.primary_color||'').toLowerCase();

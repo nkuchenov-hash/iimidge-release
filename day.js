@@ -189,7 +189,8 @@ function homeGapAdvice(plan,w,scene,partial){
   const t=w.feels_like_c??w.temperature_c,wet=w.raining||w.snowing,wind=Number(w.wind_kph)||0;
   if(t<15)add('outer',t<=0?'Утеплённая верхняя одежда':'Верхняя одежда по сезону','Для прогулок в такую погоду.',g=>pairedOuter(g)&&(t>=10||type(g,t<=0?/пуховик|парка|дубл[её]н|зимн|утепл/i:/пуховик|парка|пальто|дубл[её]н|зимн|утепл/i)));
   if(t<=5)add('middle','Тёплый свитер или водолазка','Для дополнительного тепла.',g=>type(g,/свитер|водолаз|свитшот|худи|кардиган|джемпер/i));
-  if(t<=0)add('wintershoe','Закрытые зимние ботинки или сапоги','Для холодной погоды.',g=>category('Обувь')(g)&&type(g,/ботин|ботильон|сапог/i));
+  if(t<=0)add('wintershoe','Закрытые зимние ботинки или сапоги','Для холодной погоды.',g=>{const p=weatherPassport(g);return p.role==='shoe'&&p.min!==null&&p.min<=t&&t<=p.max});
+  if(partial?.garment_ids?.length)for(const code of weatherPreflight(partial.garment_ids,available,w,state.preferences)){const [kind,id]=code.split(':');if(id){const g=available.find(x=>x.id===id);if(g)gaps.set(code,{key:code,title:g.name,reason:weatherFailureText(code,available),garment_id:id,owned:true,detail:true})}else if(!kind.startsWith('missing_')&&!gaps.has(kind)){gaps.set(kind,{key:kind,title:'Погодная совместимость',reason:weatherFailureText(code,available),detail:true,owned:true})}}
   const q=assessComfort(partial?.garment_ids||[],available,w,state.preferences);
   for(const x of q.missing)add(x.kind,x.title,'Поможет дополнить образ в текущую погоду.',g=>comfortMatches(g,x.kind));
   if(w.raining&&wind<35)add('umbrella','Зонт','Пригодится в дождливые дни.',g=>type(g,/зонт/i));
@@ -229,7 +230,7 @@ const HOME_GAP_COPY={
  bottom:['Низ','Добавить низ','Низ','']
 };
 function homeGapCopy(g){return HOME_GAP_COPY[g.key]||[g.reason,'Добавить вещь','','']}
-function homeGapButton(g){if(g.owned)return '';return '<button type="button" class="home-gap-add quiet" data-action="home-add:'+esc(g.key)+'">'+esc(homeGapCopy(g)[1])+'</button>'}
+function homeGapButton(g){if(g.garment_id)return '<button type="button" class="home-gap-add quiet" data-action="garment:'+esc(g.garment_id)+'">Уточнить характеристики</button>';if(g.owned||g.detail)return '';return '<button type="button" class="home-gap-add quiet" data-action="home-add:'+esc(g.key)+'">'+esc(homeGapCopy(g)[1])+'</button>'}
 
 const HOME_GAP_TIPS={
  umbrella:'Сегодня дождь, а в гардеробе пока нет зонта. Не помешало бы добавить, правда?',
@@ -250,7 +251,7 @@ const HOME_GAP_TIPS={
  bottom:'Есть ещё любимые брюки или юбки?'
 };
 let homeFallbackGaps=[];
-function homeGapTip(g){if(g.owned)return homeGapCopy(g)[0]+' уже есть в гардеробе, но сейчас недоступно.';return HOME_GAP_TIPS[g.key]||('В гардеробе пока не хватает: '+g.title.toLowerCase()+'. '+g.reason)}
+function homeGapTip(g){if(g.detail)return g.reason;if(g.owned)return homeGapCopy(g)[0]+' уже есть в гардеробе, но сейчас недоступно.';return HOME_GAP_TIPS[g.key]||('В гардеробе пока не хватает: '+g.title.toLowerCase()+'. '+g.reason)}
 function homeGapHelp(gaps,index){
  if(!gaps.length)return '';
  return '<button type="button" class="home-gap-help" data-action="home-gaps:'+esc(String(index))+'" aria-label="Советы по гардеробу" title="Советы по гардеробу"><span aria-hidden="true">?</span></button>';
@@ -282,7 +283,7 @@ function homePreviewPhoto(plan,w,scene,target){
  const rows=rankRegistry(expandedReadyRegistry(publishedLookOptions()),recommendationContext(plan));
  const ids=target?.garment_ids||[],wanted=new Set(ids),t=w?.feels_like_c??w?.temperature_c;
  const score=p=>{const overlap=p.garment_ids.filter(id=>wanted.has(id)).length;const sameBase=ids.length&&pairedKey(ids)===pairedKey(p.garment_ids);return (sameBase?100:0)+(ids.length?30*overlap/Math.max(ids.length,p.garment_ids.length):0)+(scene==='outdoor'&&homeWeatherKnown(w)&&pairedWeatherOK(p.garment_ids,w)?5:0)+(p.recommendation?.score||0)*.05};
- const options=rows.filter(p=>{const r=matchingRender(p.garment_ids,p.rendered);if(!r||!renderEligible(p.garment_ids))return false;const tag=r.review?.pair_scene||r.scene;return scene==='outdoor'?tag==='outdoor':tag==='indoor'||(!tag&&outfitKey(p.garment_ids)===pairedKey(p.garment_ids))});
+ const options=rows.filter(p=>{const r=matchingRender(p.garment_ids,p.rendered);if(!r||!renderEligible(p.garment_ids))return false;const tag=r.review?.pair_scene||r.scene;return scene==='outdoor'?tag==='outdoor'&&homeWeatherKnown(w)&&outfitWeatherReady(p.garment_ids,w):tag==='indoor'||(!tag&&outfitKey(p.garment_ids)===pairedKey(p.garment_ids))});
  return options.filter(p=>!ids.length||pairedKey(ids)===pairedKey(p.garment_ids)||p.garment_ids.filter(id=>wanted.has(id)).length>=Math.ceil(Math.min(ids.length,p.garment_ids.length)*.6)).sort((a,b)=>score(b)-score(a))[0]||null;
 }
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
@@ -296,7 +297,7 @@ function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  const card=image?'<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="'+(draft?'day-draft-open':'day-weather-gap')+'"><img src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Образ')+'"></button>'+help+'</div><h3 class="day-card-title">'+esc(preview.title||'Образ')+'</h3></article>':'';
  const placeholder=showGap&&!card?'<article class="ready-look-card"><div class="home-ready-visual"><div class="ready-look-image home-photo-placeholder" role="img" aria-label="Фото образа недоступно">'+icon('M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8h.01')+'</div>'+help+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(draft?.title||partial?.title||'Образ на сегодня')+'</h3></div></article>':'';
  const visual=(card||placeholder)?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+scene+'" aria-label="Образ">'+ (card||placeholder)+'</div>':'';
- const pending=draft&&showGap?'<div class="home-outfit-status"><span>Нужны дополнения</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нужны дополнения</span></div>':'';
+ const pending=draft&&showGap?'<div class="home-outfit-status"><span>Состав подходит · фото ещё не готово</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нет готового образа по погоде</span></div>':'';
  return visual+pending+(!image&&showGap&&scene==='outdoor'&&!homeWeatherKnown(w)?button('Уточнить погоду','day-weather','quiet'):'');
 }
 function dayOutfitCard(p,i){
