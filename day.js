@@ -359,8 +359,8 @@ function homeArchivePreview(plan,w,scene,target){
  .sort((a,b)=>a.score-b.score)[0]?.p||null;
 }
 
-let homeFallbackPair=null,homeFallbackSelection=null,homeFallbackCandidate=null;
-function homeDisplayedLook(){const ready=dayVisibleLooks[dayCurrentIndex()];if(ready)return ready;const pair=homeFallbackPair,scene=pair&&(homeFallbackSelection?.key===pair.key&&pair[homeFallbackSelection.scene]?homeFallbackSelection.scene:pair.outdoor?'outdoor':'indoor');const p=pair?.[scene]||homeFallbackCandidate;return p?.garment_ids?.length?{...p,pairKey:pair?.key,pair_scene:scene||(homeIndoorPlan(selectedPlan())?'indoor':'outdoor'),homePreview:true}:null;}
+let homeFallbackPair=null,homeFallbackSelection=null,homeFallbackCandidate=null,homeFallbackActiveScene=null;
+function homeDisplayedLook(){const ready=dayVisibleLooks[dayCurrentIndex()];if(ready)return ready;const pair=homeFallbackPair,scene=pair&&homeFallbackActiveScene;const p=pair?.[scene]||homeFallbackCandidate;return p?.garment_ids?.length?{...p,pairKey:pair?.key,pair_scene:scene||(homeIndoorPlan(selectedPlan())?'indoor':'outdoor'),homePreview:true}:null;}
 function homeFallbackPairFor(preview,scene,plan){
  const key=pairedKey(preview.garment_ids),base=pairedBase(preview.garment_ids);
  const pair={key:'fallback:'+key,base,indoor:null,outdoor:null};pair[scene]=preview;
@@ -382,7 +382,7 @@ function homeSetFallbackScene(key,scene){
  const pair=homeFallbackPair;if(!pair||pair.key!==key||!['indoor','outdoor'].includes(scene)||!pair[scene])return;
  const track=document.getElementById('day-carousel');if(!track||track.dataset.preview!=='true')return;
  const html=homeFallbackCard(pair,scene);if(!html)return;
- homeFallbackSelection={key,scene};track.dataset.scene=scene;track.innerHTML=html;const detail=document.getElementById('day-outfit-details');if(detail)detail.innerHTML=dayOutfitDescription(homeDisplayedLook(),0);
+ homeFallbackSelection={key,scene};homeFallbackActiveScene=scene;track.dataset.scene=scene;track.innerHTML=html;const detail=document.getElementById('day-outfit-details');if(detail)detail.innerHTML=dayOutfitDescription(homeDisplayedLook(),0);
 }
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  if(!showGap)return '';
@@ -396,7 +396,7 @@ function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  const help=homeGapHelp(homeFallbackGaps,'fallback');
  homeFallbackPair=image?homeFallbackPairFor(preview,scene,plan):null;
  const active=homeFallbackPair&&homeFallbackSelection?.key===homeFallbackPair.key&&homeFallbackPair[homeFallbackSelection.scene]?homeFallbackSelection.scene:scene;
- const card=homeFallbackPair?homeFallbackCard(homeFallbackPair,active):'';
+ homeFallbackActiveScene=active;const card=homeFallbackPair?homeFallbackCard(homeFallbackPair,active):'';
  const placeholder=showGap&&!card?'<article class="ready-look-card"><div class="home-ready-visual"><div class="ready-look-image home-photo-placeholder" role="img" aria-label="Фото образа недоступно">'+icon('M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8h.01')+'</div>'+help+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(draft?.title||partial?.title||'Образ на сегодня')+'</h3></div></article>':'';
  const visual=(card||placeholder)?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+active+'" aria-label="Образ">'+ (card||placeholder)+'</div>':'';
  const pending=archive?'':draft&&showGap?'<div class="home-outfit-status"><span>Состав подходит · фото ещё не готово</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нет готового образа по погоде</span></div>':'';
@@ -414,7 +414,7 @@ function dayWornIds(){return new Set((state.wear||[]).filter(x=>x.date===date())
 function dayStoragePath(g){for(const c of state.closets||[]){const zones=c.zones||[],z=zones.find(x=>x.id===g.storage_zone_id);if(!z)continue;const chain=[z.name],seen=new Set([z.id]);let parent=z.parent_id;while(parent&&!seen.has(parent)){seen.add(parent);const p=zones.find(x=>x.id===parent);if(!p)break;chain.unshift(p.name);parent=p.parent_id}return [c.name,...chain].filter(Boolean).join(' · ')}return 'Место не указано'}
 function dayPickStatus(p){const ids=[...new Set([...(p?.garment_ids||[]),...(p?.weather_additions||[]).map(x=>x.garment_id)])],selected=dayChoice()?.pairKey===p?.pairKey&&dayChoice()?.scene===p?.pair_scene,worn=ids.length>0&&ids.every(id=>dayWornIds().has(id));return {selected,worn}}
 function dayOutfitDescription(p,index){
- if(!p||!p.garment_ids?.length)return '';
+ if(!p||!p.garment_ids?.length)return dayContextAdvice(null);
  const garments=p.garment_ids.map(id=>getBy('garments',id)).filter(Boolean);if(garments.length!==p.garment_ids.length)return '';
  const status=dayPickStatus(p),names=garments.map(g=>g.name),note=String(p.note||p.notes||'').trim();
  const noteIsList=note===names.join(' · ')||note===names.join(', ')||note.split(' · ').every(x=>names.includes(x.trim()));
@@ -432,7 +432,7 @@ function dayPlansSection(){
 function dayContextAdvice(p){
  const plan=selectedPlan(),w=todayComfortWeather(plan);if(homeIndoorPlan(plan)||!homeWeatherKnown(w))return '';
  const pair=p?.homePreview?homeFallbackPair:dayPairs.find(x=>x.key===p?.pairKey);
- const ids=pair?.outdoor?.garment_ids||(p?.pair_scene==='outdoor'?p.garment_ids:[]);
+ const ids=pair?.outdoor?.garment_ids||(p?.pair_scene==='outdoor'?p.garment_ids:[]);if(!ids.length&&!p)return '';
  const q=comfortForLook(ids||[],w),rows=q.requirements.filter(x=>x.status!=='included'&&x.hidden);
  const advice={legs:'Под брюки сегодня лучше добавить тёплый слой.',socks:'Сегодня пригодятся тёплые носки.'};
  let items=rows.map(x=>{const g=x.garment_id&&getBy('garments',x.garment_id);return '<div class="day-advice-item">'+(g?'<button class="day-piece" data-action="garment:'+esc(g.id)+'" aria-label="'+esc(g.name)+'"><span class="day-piece-photo">'+photo(g)+'</span></button>':'')+'<span><strong>'+esc(g?.name||x.title)+'</strong><small>'+esc(advice[x.kind]||'Дополнительная защита по погоде.')+(g?' '+esc(dayStoragePath(g)):' В гардеробе подходящая вещь не найдена.')+'</small></span></div>'}).join('');
