@@ -13,3 +13,8 @@
 
 ## Universal entity navigation
 - Every displayed garment photo and name must open its canonical garment card by ID. Keep replace/remove/select as separate explicit actions. Read-only card navigation must not be blocked by unrelated async actions. Preserve origin view and read-only dialog on back. Context/atmosphere outfit photographs are supplemental, collapsed by default; never delete or mix them into canonical outfit images.
+
+## Public release and verification
+- Use `nkuchenov-hash/iimidge-release` as the independent web verification and deployment channel. Do not stop a web release merely because private-repository Actions fail to start or their logs are unavailable. Keep shared browser changes synchronized in the main repository and the public release; run public regression checks and confirm successful Pages deployment for the exact published commit before reporting completion.
+- Keep test scope explicit: passing public web checks does not prove Python backend or native Android/Windows/iOS builds. Run public-safe checks separately when needed; never publish credentials, tokens, private user data, or unrelated private source just to work around CI. Preserve outfit acceptance, design-system and weather gates.
+- Report the live URL, exact commit and actual verification result. Continue actionable work despite unrelated CI blockers; do not treat them as a reason to suspend web delivery.
