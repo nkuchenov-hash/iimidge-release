@@ -325,6 +325,9 @@ function homeOpenGaps(index){
  const gaps=index==='fallback'?homeFallbackGaps:p?homeCardGaps(p,pair):[];
  if(!gaps.length)return;
  modal('По погоде',homeAdviceDialog(gaps,todayComfortWeather(selectedPlan()),state.garments));
+ const root=typeof document!=='undefined'?document.getElementById('modal'):null,closeButton=root?.querySelector('.close'),heading=root?.querySelector('.section-title h2');
+ if(closeButton)closeButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+ if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
 
 function homeAddGarment(key){
