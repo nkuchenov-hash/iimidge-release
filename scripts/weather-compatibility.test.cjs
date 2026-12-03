@@ -12,13 +12,13 @@ test('layered outfit, missing evidence, and exact weather checks',()=>{
  assert.deepEqual(weatherPreflight(ids,gs,{temperature_c:3},{}),[]);
  assert.ok(weatherPreflight(ids,gs,{temperature_c:3,raining:true},{}).includes('unknown_precipitation:coat'));
  assert.ok(weatherPreflight(ids,gs,{temperature_c:3,wind_kph:40},{}).includes('unknown_wind:coat'));
- gs[3]=make('shoe','Сапоги','Обувь');assert.ok(weatherPreflight(ids,gs,{temperature_c:0},{}).includes('estimated_temperature:shoe'));
+ gs[3]=make('shoe','Сапоги','Обувь');assert.ok(!weatherPreflight(ids,gs,{temperature_c:0},{}).includes('estimated_temperature:shoe'));
 });
 test('every release registry photo assessed for 56 conditions without mutating registry',()=>{
  const rows=JSON.parse(read('model-looks/verified/manifest.json')),before=JSON.stringify(rows);let checks=0,passed=0;
  for(const row of rows){const ids=JSON.parse(row.outfit_key);for(let t=-30;t<=35;t+=5)for(const condition of [{},{raining:true},{snowing:true},{wind_kph:40}]){const result=weatherPreflight(ids,catalog,{temperature_c:t,...condition},{});if(t<=-15||condition.raining||condition.snowing)assert.ok(result.length);if(!result.length)passed++;checks++;}}
  assert.equal(checks,rows.length*56);assert.equal(JSON.stringify(rows),before);assert.ok(passed>0);console.log('Registry:',rows.length,'photographs,',checks,'weather checks,',passed,'compatible');
- const winter=rows.filter(x=>x.scene==='outdoor'&&x.title.startsWith('Зимний'));assert.ok(winter.length>=2);for(const row of winter){const ids=JSON.parse(row.outfit_key);assert.deepEqual(weatherPreflight(ids,catalog,{temperature_c:3},{}),[]);assert.ok(weatherPreflight(ids,catalog,{temperature_c:0},{}).some(x=>x.startsWith('estimated_temperature:')));}
+ const winter=rows.filter(x=>x.scene==='outdoor'&&x.title.startsWith('Зимний'));assert.ok(winter.length>=2);for(const row of winter){const ids=JSON.parse(row.outfit_key);assert.deepEqual(weatherPreflight(ids,catalog,{temperature_c:3},{}),[]);assert.deepEqual(weatherPreflight(ids,catalog,{temperature_c:0},{}),[]);}
 });
 
 test('warm rain and maximum apparent temperature cannot bypass the full outfit check',()=>{
@@ -60,7 +60,7 @@ test('fallback style worker ignores stale weather and garment results',async()=>
 
 test('main and background style engine load identical versioned weather scripts',()=>{
  const html=read('index.html'),worker=read('style-worker.js'),store=read('store.js');
- const revision='comfort-v2-4';
+ const revision='comfort-v2-5';
  for(const file of ['weather-policy.js','comfort.js','style-expert.js']){
    assert.ok(html.includes(file+'?v='+revision),file);
    assert.ok(worker.includes(file+'?v='+revision),file);
@@ -73,4 +73,17 @@ test('outdoor style engine cannot mark an outfit complete if weather engine is a
  const gs=[make('t','Футболка','Верх'),make('j','Джинсы','Низ'),make('s','Кеды','Обувь')];
  const rows=engine(gs,{},'На улице',{temperature_c:25},()=>true,{exact_ids:['t','j','s']});
  assert.equal(rows.length,1);assert.equal(rows[0].complete,false);assert.equal(rows[0].quality_passed,false);
+});
+
+test('closed estimated boots can use conditional socks at a small cold-side gap, never at severe cold or confirmed limits',()=>{
+ const gs=[make('t','Водолазка','Верх'),make('j','Джинсы','Низ'),make('o','Пуховик','Верхняя одежда'),make('s','Сапоги','Обувь'),make('h','Шапка','Аксессуар'),make('n','Шарф','Аксессуар'),make('g','Варежки','Аксессуар')],ids=gs.map(g=>g.id);
+ const source=read('weather-policy.js')+'\n'+read('comfort.js');
+ const {assessComfort,weatherPreflight}=new Function(source+'\nreturn {assessComfort,weatherPreflight}')();
+ const w={temperature_c:-2};assert.deepEqual(weatherPreflight(ids,gs,w,{}),[]);
+ const advice=assessComfort(ids,gs,w,{});assert.equal(advice.status,'adaptation_required');assert.ok(advice.requirements.some(x=>x.kind==='socks'&&x.conditional&&x.hidden&&x.status==='missing'));assert.equal(advice.missing.length,0);
+ const owned=[...gs,make('warm','Термоноски','Аксессуар')];assert.ok(assessComfort(ids,owned,w,{}).additions.some(x=>x.garment_id==='warm'&&x.hidden));
+ assert.ok(weatherPreflight(ids,gs,{temperature_c:-5},{}).includes('estimated_temperature:s'));
+ assert.ok(weatherPreflight(ids,gs,{...w,raining:true},{}).includes('unknown_precipitation:s'));
+ gs[3]=make('s','Сапоги','Обувь',{temperature_confirmed:true,temperature_range:{min_c:1,max_c:22}});assert.ok(weatherPreflight(ids,gs,w,{}).includes('confirmed_temperature:s'));
+ gs[3]=make('s','Кеды','Обувь');assert.ok(weatherPreflight(ids,gs,w,{}).includes('estimated_temperature:s'));
 });

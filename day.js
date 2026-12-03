@@ -223,10 +223,11 @@ function homeGapAdvice(plan,w,scene,partial){
   const t=w.feels_like_c??w.temperature_c,wet=w.raining||w.snowing,wind=Number(w.wind_kph)||0;
   if(t<15)add('outer',t<=0?'Утеплённая верхняя одежда':'Верхняя одежда по сезону','Для прогулок в такую погоду.',g=>pairedOuter(g)&&(t>=10||type(g,t<=0?/пуховик|парка|дубл[её]н|зимн|утепл/i:/пуховик|парка|пальто|дубл[её]н|зимн|утепл/i)));
   if(t<=5)add('middle','Тёплый свитер или водолазка','Для дополнительного тепла.',g=>type(g,/свитер|водолаз|свитшот|худи|кардиган|джемпер/i));
-  if(t<=0)add('wintershoe','Закрытые зимние ботинки или сапоги','Для холодной погоды.',g=>{const p=weatherPassport(g);return p.role==='shoe'&&p.min!==null&&p.min<=t&&t<=p.max});
+  if(t<=0)add('wintershoe','Закрытые зимние ботинки или сапоги','Для холодной погоды.',g=>{const p=weatherPassport(g);return p.role==='shoe'&&p.min!==null&&(p.min<=t||sockCompensates(g,p,t))&&t<=p.max});
   if(partial?.garment_ids?.length)for(const code of weatherPreflight(partial.garment_ids,available,w,state.preferences)){const [kind,id]=code.split(':');if(id){const g=available.find(x=>x.id===id);if(g)gaps.set(code,{key:code,title:g.name,reason:weatherFailureText(code,available),garment_id:id,owned:true,detail:true})}else if(!kind.startsWith('missing_')&&!gaps.has(kind)){gaps.set(kind,{key:kind,title:'Погодная совместимость',reason:weatherFailureText(code,available),detail:true,owned:true})}}
   const q=assessComfort(partial?.garment_ids||[],available,w,state.preferences);
-  for(const x of q.missing)add(x.kind,x.title,'Поможет дополнить образ в текущую погоду.',g=>comfortMatches(g,x.kind));
+  for(const x of q.requirements.filter(x=>x.status==='missing'))add(x.kind,x.title,'Поможет дополнить образ в текущую погоду.',g=>comfortMatches(g,x.kind));
+  for(const x of q.requirements.filter(x=>x.conditional&&x.status==='available'))gaps.set('socks-adaptation',{key:'socks-adaptation',title:x.title,reason:'Наденьте тёплые носки с этими сапогами.',detail:true,owned:true});
   if(w.raining&&wind<35)add('umbrella','Зонт','Пригодится в дождливые дни.',g=>type(g,/зонт/i));
   if(w.raining&&wind>=35)add('raincoat','Водостойкая куртка или плащ','В сильный ветер удобнее зонта.',g=>pairedOuter(g)&&(g.profile?.rain_suitable===true&&g.profile?.weather_confirmed===true||type(g,/дождевик|непромокаем/i)));
   if(t<=-15){const verified=g=>g.profile?.temperature_confirmed===true&&Number.isFinite((g.profile.temperature_range||g.profile.style_attributes?.temperature_range)?.min_c)&&(g.profile.temperature_range||g.profile.style_attributes?.temperature_range).min_c<=t;

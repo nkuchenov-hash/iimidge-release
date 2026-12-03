@@ -1,6 +1,7 @@
 /* Canonical shared policy: conservative type estimates, not measured insulation. */
 const WEATHER_POLICY = {
   "version": "comfort-v2",
+  "sock_compensation_c": 3,
   "types": [
     [
       "outer",
