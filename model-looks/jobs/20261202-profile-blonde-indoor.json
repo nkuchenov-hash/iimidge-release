@@ -4910,7 +4910,7 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "needs_review",
+      "status": "verified",
       "attempts": [
         {
           "generation_id": "d36bbe44-93b4-4d39-b6e0-64c868e7fd2a",
@@ -4962,7 +4962,7 @@
         },
         {
           "generation_id": "d886fd19-4abe-4db6-8408-a1c9532b7b4a",
-          "status": "color_review_required",
+          "status": "verified_manual",
           "image_uri": "model-looks/review/ede2d1a277300f8d4b7da8be.webp",
           "review": {
             "composition": "single_full_body",
@@ -4997,7 +4997,16 @@
               "Parka and mittens exceed color gate; scarf sample overlap."
             ],
             "color_request_v2": "model-looks/color-review/requests/ede2d1a277300f8d4b7da8be-v2.json",
-            "color_report_v1": "model-looks/color-review/reports/ede2d1a277300f8d4b7da8be.json"
+            "color_report_v1": "model-looks/color-review/reports/ede2d1a277300f8d4b7da8be.json",
+            "final_color_report": "model-looks/color-review/reports/ede2d1a277300f8d4b7da8be-v2-tail.json",
+            "final_color_passed": true,
+            "publication": "model-looks/verified/ede2d1a277300f8d4b7da8be.webp",
+            "manual_exception": {
+              "scope": "this_image_only",
+              "item_id": "catalog-raw-20-khaki-parka",
+              "observation": "Chest zipper mirrored relative to source",
+              "basis": "Owner requests acceptance of this existing image and reports no substantial deviations; color subsequently passed. No global rule relaxation."
+            }
           }
         },
         {
@@ -5005,7 +5014,1141 @@
           "status": "rejected",
           "reason": "Wrong coat, sweater, trousers, footwear, gloves and bag; opaque snowy background."
         }
-      ]
+      ],
+      "specification": {
+        "rule_version": "2.1",
+        "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+        "scene": "outdoor",
+        "base_ids": [
+          "catalog-raw-02-black-turtleneck",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-24-tall-black-boots"
+        ],
+        "occasion": "Зимний минимализм",
+        "stylist_note": "Чёрная водолазка · Чёрные брюки · Парка цвета хаки · Высокие тёмно-коричневые сапоги · Кремовый вязаный шарф · Вязаная шапка · Молочные варежки",
+        "output": {
+          "images": 1,
+          "persons": 1,
+          "outfits": 1,
+          "views": 1,
+          "width": 1024,
+          "height": 1536,
+          "format": "RGBA",
+          "surface": "#F3F3F3",
+          "foreground_height": 0.86
+        },
+        "reference_role": "model",
+        "model_reference": {
+          "path": "profile-assets/demo-blonde.webp",
+          "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+          "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+        },
+        "items": [
+          {
+            "reference_index": 2,
+            "garment_id": "catalog-raw-02-black-turtleneck",
+            "name": "Чёрная водолазка",
+            "asset_revision": "5d696cb645b0043db0ecb1372828f0be049e1340",
+            "asset_path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+            "file_sha256": "218090e8fd25a8e4113d5d815577e5f9691cf7e81bf2cacfa436df3ac01649d8",
+            "profile": {
+              "category": "Верх"
+            }
+          },
+          {
+            "reference_index": 3,
+            "garment_id": "catalog-raw-11-black-trousers",
+            "name": "Чёрные брюки",
+            "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+            "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+            "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+            "profile": {
+              "category": "Низ"
+            }
+          },
+          {
+            "reference_index": 4,
+            "garment_id": "catalog-raw-20-khaki-parka",
+            "name": "Парка цвета хаки",
+            "asset_revision": "9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa",
+            "asset_path": "catalog/studio/20-khaki-parka-alpha-v50.webp",
+            "file_sha256": "e78b5f57eca124073802aa04403761ca321b7144c835f9db9ba09fd1b23e096f",
+            "profile": {
+              "category": "Верхняя одежда"
+            }
+          },
+          {
+            "reference_index": 5,
+            "garment_id": "catalog-raw-24-tall-black-boots",
+            "name": "Высокие тёмно-коричневые сапоги",
+            "asset_revision": "840d9e8d973cd2753283a6fe47673630a98f24de",
+            "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+            "file_sha256": "296570ec21606ca42c49662bb3fa43c4d5d3db14bed31985bf6d8804edebdd85",
+            "profile": {
+              "category": "Обувь"
+            }
+          },
+          {
+            "reference_index": 6,
+            "garment_id": "catalog-raw-25-cream-scarf",
+            "name": "Кремовый вязаный шарф",
+            "asset_revision": "52441437c882083a134774efddf68b4c8a8b960a",
+            "asset_path": "catalog/studio/25-cream-scarf-alpha-v47.webp",
+            "file_sha256": "85c9f64029039d1bf9ad28bd24c413ad98d311bef53f7ca2504291caceee421d",
+            "profile": {
+              "category": "Аксессуары"
+            }
+          },
+          {
+            "reference_index": 7,
+            "garment_id": "catalog-raw-30-taupe-beanie",
+            "name": "Вязаная шапка",
+            "asset_revision": "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0",
+            "asset_path": "catalog/studio/30-taupe-beanie-alpha-v28.webp",
+            "file_sha256": "8f2bfdc2b8aa964683e62283972813a80ffb29457364e4753531cab54e1983ec",
+            "profile": {
+              "category": "Аксессуары"
+            }
+          },
+          {
+            "reference_index": 8,
+            "garment_id": "catalog-raw-31-cream-mittens",
+            "name": "Молочные варежки",
+            "asset_revision": "58a295162424812a94bf5cfb05a70b501beb7d68",
+            "asset_path": "catalog/studio/31-cream-mittens-alpha-v30.webp",
+            "file_sha256": "5c06bb6746967056972820f3aef5f27645eea71ffd9294e7b95987831bc96476",
+            "profile": {
+              "category": "Аксессуар"
+            }
+          }
+        ],
+        "prohibitions": [
+          "collage",
+          "grid",
+          "diptych",
+          "contact sheet",
+          "split screen",
+          "multiple models",
+          "comparison",
+          "labels",
+          "interface",
+          "cropping a collage into individual images"
+        ]
+      },
+      "spec_id": "895a639a1fdbcb440a7a47121db93ebc7f76d4ec2b6533cd58fdbb2e0909f2e8",
+      "result": {
+        "title": "Зимний минимализм",
+        "scene": "outdoor",
+        "garment_ids": [
+          "catalog-raw-02-black-turtleneck",
+          "catalog-raw-11-black-trousers",
+          "catalog-raw-20-khaki-parka",
+          "catalog-raw-24-tall-black-boots",
+          "catalog-raw-25-cream-scarf",
+          "catalog-raw-30-taupe-beanie",
+          "catalog-raw-31-cream-mittens"
+        ],
+        "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+        "image_uri": "model-looks/verified/ede2d1a277300f8d4b7da8be.webp",
+        "complete": true,
+        "note": "Чёрная водолазка · Чёрные брюки · Парка цвета хаки · Высокие тёмно-коричневые сапоги · Кремовый вязаный шарф · Вязаная шапка · Молочные варежки",
+        "target": "model",
+        "demo": true,
+        "verified": true,
+        "outfit_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-11-black-trousers\",\"catalog-raw-20-khaki-parka\",\"catalog-raw-24-tall-black-boots\",\"catalog-raw-25-cream-scarf\",\"catalog-raw-30-taupe-beanie\",\"catalog-raw-31-cream-mittens\"]",
+        "review": {
+          "status": "verified",
+          "method": "manual_visual_comparison",
+          "rule_version": "2.1",
+          "background": "transparent-rgba-v1",
+          "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+          "spec_id": "895a639a1fdbcb440a7a47121db93ebc7f76d4ec2b6533cd58fdbb2e0909f2e8",
+          "spec": {
+            "rule_version": "2.1",
+            "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+            "scene": "outdoor",
+            "base_ids": [
+              "catalog-raw-02-black-turtleneck",
+              "catalog-raw-11-black-trousers",
+              "catalog-raw-24-tall-black-boots"
+            ],
+            "occasion": "Зимний минимализм",
+            "stylist_note": "Чёрная водолазка · Чёрные брюки · Парка цвета хаки · Высокие тёмно-коричневые сапоги · Кремовый вязаный шарф · Вязаная шапка · Молочные варежки",
+            "output": {
+              "images": 1,
+              "persons": 1,
+              "outfits": 1,
+              "views": 1,
+              "width": 1024,
+              "height": 1536,
+              "format": "RGBA",
+              "surface": "#F3F3F3",
+              "foreground_height": 0.86
+            },
+            "reference_role": "model",
+            "model_reference": {
+              "path": "profile-assets/demo-blonde.webp",
+              "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368",
+              "file_sha256": "779894740e028a3c3e079353e9f06fb076130f79b686046663bdc1e522ad1b03"
+            },
+            "items": [
+              {
+                "reference_index": 2,
+                "garment_id": "catalog-raw-02-black-turtleneck",
+                "name": "Чёрная водолазка",
+                "asset_revision": "5d696cb645b0043db0ecb1372828f0be049e1340",
+                "asset_path": "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+                "file_sha256": "218090e8fd25a8e4113d5d815577e5f9691cf7e81bf2cacfa436df3ac01649d8",
+                "profile": {
+                  "category": "Верх"
+                }
+              },
+              {
+                "reference_index": 3,
+                "garment_id": "catalog-raw-11-black-trousers",
+                "name": "Чёрные брюки",
+                "asset_revision": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+                "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+                "file_sha256": "3e1dcbdb8f12c36391cf75091d95183a112b038bd33eb50752c7821c789cdba3",
+                "profile": {
+                  "category": "Низ"
+                }
+              },
+              {
+                "reference_index": 4,
+                "garment_id": "catalog-raw-20-khaki-parka",
+                "name": "Парка цвета хаки",
+                "asset_revision": "9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa",
+                "asset_path": "catalog/studio/20-khaki-parka-alpha-v50.webp",
+                "file_sha256": "e78b5f57eca124073802aa04403761ca321b7144c835f9db9ba09fd1b23e096f",
+                "profile": {
+                  "category": "Верхняя одежда"
+                }
+              },
+              {
+                "reference_index": 5,
+                "garment_id": "catalog-raw-24-tall-black-boots",
+                "name": "Высокие тёмно-коричневые сапоги",
+                "asset_revision": "840d9e8d973cd2753283a6fe47673630a98f24de",
+                "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+                "file_sha256": "296570ec21606ca42c49662bb3fa43c4d5d3db14bed31985bf6d8804edebdd85",
+                "profile": {
+                  "category": "Обувь"
+                }
+              },
+              {
+                "reference_index": 6,
+                "garment_id": "catalog-raw-25-cream-scarf",
+                "name": "Кремовый вязаный шарф",
+                "asset_revision": "52441437c882083a134774efddf68b4c8a8b960a",
+                "asset_path": "catalog/studio/25-cream-scarf-alpha-v47.webp",
+                "file_sha256": "85c9f64029039d1bf9ad28bd24c413ad98d311bef53f7ca2504291caceee421d",
+                "profile": {
+                  "category": "Аксессуары"
+                }
+              },
+              {
+                "reference_index": 7,
+                "garment_id": "catalog-raw-30-taupe-beanie",
+                "name": "Вязаная шапка",
+                "asset_revision": "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0",
+                "asset_path": "catalog/studio/30-taupe-beanie-alpha-v28.webp",
+                "file_sha256": "8f2bfdc2b8aa964683e62283972813a80ffb29457364e4753531cab54e1983ec",
+                "profile": {
+                  "category": "Аксессуары"
+                }
+              },
+              {
+                "reference_index": 8,
+                "garment_id": "catalog-raw-31-cream-mittens",
+                "name": "Молочные варежки",
+                "asset_revision": "58a295162424812a94bf5cfb05a70b501beb7d68",
+                "asset_path": "catalog/studio/31-cream-mittens-alpha-v30.webp",
+                "file_sha256": "5c06bb6746967056972820f3aef5f27645eea71ffd9294e7b95987831bc96476",
+                "profile": {
+                  "category": "Аксессуар"
+                }
+              }
+            ],
+            "prohibitions": [
+              "collage",
+              "grid",
+              "diptych",
+              "contact sheet",
+              "split screen",
+              "multiple models",
+              "comparison",
+              "labels",
+              "interface",
+              "cropping a collage into individual images"
+            ]
+          },
+          "composition_gate": {
+            "method": "separate_manual_raw_image_review",
+            "checks": {
+              "single_person": "pass",
+              "single_view": "pass",
+              "single_outfit": "pass",
+              "single_canvas": "pass",
+              "no_collage": "pass",
+              "no_grid_or_panels": "pass",
+              "full_body": "pass",
+              "no_layout_or_text": "pass",
+              "no_external_shadow": "pass"
+            },
+            "reasons": []
+          },
+          "composition": {
+            "single_person": "pass",
+            "single_view": "pass",
+            "single_outfit": "pass",
+            "single_canvas": "pass",
+            "no_collage": "pass",
+            "no_grid_or_panels": "pass",
+            "full_body": "pass",
+            "no_layout_or_text": "pass",
+            "no_unselected_items": "pass",
+            "no_external_shadow": "pass"
+          },
+          "items": [
+            {
+              "id": "catalog-raw-02-black-turtleneck",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "pass",
+                "color": "pass",
+                "texture": "pass",
+                "pattern": "pass",
+                "seams": "occluded",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Black fine-knit high-neck sweater, visible collar and front; sleeves hidden by parka."
+            },
+            {
+              "id": "catalog-raw-11-black-trousers",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "minor",
+                "color": "pass",
+                "texture": "pass",
+                "pattern": "pass",
+                "seams": "occluded",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Black pleated trousers with natural folds, waistband and hem partly covered by parka and boots."
+            },
+            {
+              "id": "catalog-raw-20-khaki-parka",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "minor",
+                "color": "pass",
+                "texture": "pass",
+                "pattern": "pass",
+                "seams": "minor",
+                "hardware": "minor",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Olive hooded parka with two flap pockets without extra buttons, two vertical lower pocket zippers, metal front snaps, adjustable cuff tabs and chest zipper. Chest zipper is on the mirrored side relative to the source; explicitly retained as an individual minor visual exception following the owner's instruction to accept this existing portrait after checking color. The general construction and hardware-placement rule is unchanged."
+            },
+            {
+              "id": "catalog-raw-24-tall-black-boots",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "minor",
+                "color": "pass",
+                "texture": "pass",
+                "pattern": "pass",
+                "seams": "pass",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Dark brown tall leather boots, low heel, rounded toe, slight natural variation of ankle folds."
+            },
+            {
+              "id": "catalog-raw-25-cream-scarf",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "pass",
+                "color": "pass",
+                "texture": "minor",
+                "pattern": "pass",
+                "seams": "pass",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Cream knitted fringed scarf with naturally wrapped neck and two hanging ends; equivalent material regions measured with color gate v2."
+            },
+            {
+              "id": "catalog-raw-30-taupe-beanie",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "minor",
+                "color": "pass",
+                "texture": "minor",
+                "pattern": "pass",
+                "seams": "pass",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Taupe ribbed knit beanie with turned cuff, no added logo or pompom."
+            },
+            {
+              "id": "catalog-raw-31-cream-mittens",
+              "checks": {
+                "silhouette": "pass",
+                "proportions": "pass",
+                "color": "pass",
+                "texture": "minor",
+                "pattern": "pass",
+                "seams": "minor",
+                "hardware": "pass",
+                "detail_count": "pass",
+                "no_invented_details": "pass",
+                "source_sufficient": "pass"
+              },
+              "notes": "Both cream knitted mittens with visible thumbs, knit texture and cuffs. Bounded same-chromaticity lightness variation measured and accepted by v2."
+            }
+          ],
+          "visual": {
+            "passed": true,
+            "reason": "One complete isolated full-body model, verified on gray application surface; existing candidate unchanged."
+          },
+          "quality_gate": {
+            "raw_width": 1024,
+            "raw_height": 1536,
+            "final_width": 1024,
+            "final_height": 1536,
+            "raw_alpha": true,
+            "final_alpha": true,
+            "raw_sha256": "56094073b8627b799217da3428c75bd290b8f4a57ca335d216c2061fe11e1a90",
+            "final_sha256": "ede2d1a277300f8d4b7da8be877370eece63edd564d898dcaec46c940dcef7b0",
+            "raw_bbox_at_alpha128": [
+              257,
+              4,
+              749,
+              1528
+            ],
+            "final_bbox": [
+              299,
+              107,
+              725,
+              1428
+            ],
+            "version": 1,
+            "final_format": "WEBP",
+            "visual_detail": "pass",
+            "no_upscale": true,
+            "method": "Recorded native image dimensions, alpha bounds, downscale-only normalization and manual visual inspection."
+          },
+          "model_appearance": "pass_overall_resemblance",
+          "jewelry_warnings": [
+            "Small incidental earrings, non-blocking."
+          ],
+          "reasons": [],
+          "generation_id": "d886fd19-4abe-4db6-8408-a1c9532b7b4a",
+          "image_sha256": "ede2d1a277300f8d4b7da8be877370eece63edd564d898dcaec46c940dcef7b0",
+          "reference_transport": "Source versions retrieved, independently hashed and visually compared; direct generator receipt not independently established.",
+          "pair_scene": "outdoor",
+          "pair_base_ids": [
+            "catalog-raw-02-black-turtleneck",
+            "catalog-raw-11-black-trousers",
+            "catalog-raw-24-tall-black-boots"
+          ],
+          "pair_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\"]",
+          "color_gate": {
+            "version": 2,
+            "passed": true,
+            "items": [
+              {
+                "id": "catalog-raw-02-black-turtleneck",
+                "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+                "patches": [
+                  {
+                    "source": [
+                      440,
+                      240,
+                      480,
+                      280
+                    ],
+                    "render": [
+                      485,
+                      190,
+                      503,
+                      200
+                    ],
+                    "source_lab": [
+                      8.08,
+                      0.52,
+                      -1.38
+                    ],
+                    "render_lab": [
+                      2.83,
+                      0.27,
+                      0.94
+                    ],
+                    "delta_e76": 5.75,
+                    "delta_l": 5.25,
+                    "delta_chroma": 0.5
+                  },
+                  {
+                    "source": [
+                      400,
+                      390,
+                      440,
+                      430
+                    ],
+                    "render": [
+                      487,
+                      263,
+                      505,
+                      277
+                    ],
+                    "source_lab": [
+                      7.74,
+                      0.51,
+                      -1.38
+                    ],
+                    "render_lab": [
+                      6.04,
+                      1.22,
+                      1.13
+                    ],
+                    "delta_e76": 3.12,
+                    "delta_l": 1.7,
+                    "delta_chroma": 0.19
+                  },
+                  {
+                    "source": [
+                      550,
+                      500,
+                      590,
+                      540
+                    ],
+                    "render": [
+                      487,
+                      280,
+                      505,
+                      294
+                    ],
+                    "source_lab": [
+                      5.88,
+                      0.49,
+                      -1.4
+                    ],
+                    "render_lab": [
+                      8.65,
+                      1.71,
+                      1.82
+                    ],
+                    "delta_e76": 4.42,
+                    "delta_l": 2.77,
+                    "delta_chroma": 1.01
+                  }
+                ],
+                "median_delta_e76": 4.42,
+                "median_delta_l": 2.77,
+                "median_delta_ab": 2.61,
+                "status": "pass",
+                "decision": "all_patches"
+              },
+              {
+                "id": "catalog-raw-11-black-trousers",
+                "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+                "patches": [
+                  {
+                    "source": [
+                      360,
+                      390,
+                      400,
+                      430
+                    ],
+                    "render": [
+                      395,
+                      598,
+                      425,
+                      617
+                    ],
+                    "source_lab": [
+                      6.32,
+                      0,
+                      0
+                    ],
+                    "render_lab": [
+                      10.63,
+                      1.68,
+                      -0.17
+                    ],
+                    "delta_e76": 4.63,
+                    "delta_l": 4.32,
+                    "delta_chroma": 1.69
+                  },
+                  {
+                    "source": [
+                      620,
+                      500,
+                      660,
+                      540
+                    ],
+                    "render": [
+                      557,
+                      607,
+                      588,
+                      625
+                    ],
+                    "source_lab": [
+                      6.32,
+                      0,
+                      0
+                    ],
+                    "render_lab": [
+                      9.52,
+                      1.22,
+                      -0.35
+                    ],
+                    "delta_e76": 3.44,
+                    "delta_l": 3.2,
+                    "delta_chroma": 1.27
+                  },
+                  {
+                    "source": [
+                      620,
+                      730,
+                      660,
+                      770
+                    ],
+                    "render": [
+                      535,
+                      681,
+                      563,
+                      699
+                    ],
+                    "source_lab": [
+                      5.88,
+                      0,
+                      0
+                    ],
+                    "render_lab": [
+                      8.47,
+                      1.23,
+                      -0.16
+                    ],
+                    "delta_e76": 2.87,
+                    "delta_l": 2.59,
+                    "delta_chroma": 1.24
+                  }
+                ],
+                "median_delta_e76": 3.44,
+                "median_delta_l": 3.2,
+                "median_delta_ab": 1.27,
+                "status": "pass",
+                "decision": "all_patches"
+              },
+              {
+                "id": "catalog-raw-20-khaki-parka",
+                "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+                "patches": [
+                  {
+                    "source": [
+                      350,
+                      400,
+                      390,
+                      440
+                    ],
+                    "render": [
+                      350,
+                      340,
+                      380,
+                      360
+                    ],
+                    "source_lab": [
+                      26.43,
+                      -2.11,
+                      9.73
+                    ],
+                    "render_lab": [
+                      16.1,
+                      -0.32,
+                      5.99
+                    ],
+                    "delta_e76": 11.12,
+                    "delta_l": 10.32,
+                    "delta_chroma": 3.96
+                  },
+                  {
+                    "source": [
+                      630,
+                      410,
+                      670,
+                      450
+                    ],
+                    "render": [
+                      629,
+                      357,
+                      654,
+                      377
+                    ],
+                    "source_lab": [
+                      24.65,
+                      -2.11,
+                      9.72
+                    ],
+                    "render_lab": [
+                      17.55,
+                      -0.71,
+                      7.05
+                    ],
+                    "delta_e76": 7.71,
+                    "delta_l": 7.1,
+                    "delta_chroma": 2.86
+                  },
+                  {
+                    "source": [
+                      620,
+                      800,
+                      660,
+                      840
+                    ],
+                    "render": [
+                      555,
+                      510,
+                      578,
+                      530
+                    ],
+                    "source_lab": [
+                      24.2,
+                      -2.11,
+                      9.77
+                    ],
+                    "render_lab": [
+                      28.03,
+                      -0.21,
+                      8
+                    ],
+                    "delta_e76": 4.63,
+                    "delta_l": 3.84,
+                    "delta_chroma": 1.98
+                  }
+                ],
+                "median_delta_e76": 7.71,
+                "median_delta_l": 7.1,
+                "median_delta_ab": 3.01,
+                "status": "pass",
+                "decision": "bounded_local_lightness_variation"
+              },
+              {
+                "id": "catalog-raw-24-tall-black-boots",
+                "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+                "patches": [
+                  {
+                    "source": [
+                      245,
+                      200,
+                      275,
+                      240
+                    ],
+                    "render": [
+                      401,
+                      746,
+                      425,
+                      764
+                    ],
+                    "source_lab": [
+                      12.9,
+                      5.38,
+                      5.77
+                    ],
+                    "render_lab": [
+                      19.03,
+                      6,
+                      5.36
+                    ],
+                    "delta_e76": 6.18,
+                    "delta_l": 6.13,
+                    "delta_chroma": 0.15
+                  },
+                  {
+                    "source": [
+                      300,
+                      300,
+                      330,
+                      340
+                    ],
+                    "render": [
+                      408,
+                      781,
+                      431,
+                      799
+                    ],
+                    "source_lab": [
+                      10.74,
+                      5.59,
+                      5.96
+                    ],
+                    "render_lab": [
+                      20.03,
+                      6.3,
+                      5.37
+                    ],
+                    "delta_e76": 9.34,
+                    "delta_l": 9.3,
+                    "delta_chroma": 0.11
+                  },
+                  {
+                    "source": [
+                      535,
+                      330,
+                      565,
+                      370
+                    ],
+                    "render": [
+                      529,
+                      760,
+                      553,
+                      778
+                    ],
+                    "source_lab": [
+                      10.79,
+                      5.59,
+                      5.96
+                    ],
+                    "render_lab": [
+                      19.58,
+                      6.11,
+                      5.26
+                    ],
+                    "delta_e76": 8.83,
+                    "delta_l": 8.79,
+                    "delta_chroma": 0.11
+                  }
+                ],
+                "median_delta_e76": 8.83,
+                "median_delta_l": 8.79,
+                "median_delta_ab": 0.87,
+                "status": "pass",
+                "decision": "all_patches"
+              },
+              {
+                "id": "catalog-raw-25-cream-scarf",
+                "observation": "Independent correction of third source patch: sample the flat right hanging scarf tail below the wrapped/overlapping region, matching the already fixed right-tail render patch. First two pairs unchanged. No threshold change. Previous reports retained.",
+                "patches": [
+                  {
+                    "source": [
+                      260,
+                      480,
+                      295,
+                      515
+                    ],
+                    "render": [
+                      410,
+                      295,
+                      433,
+                      312
+                    ],
+                    "source_lab": [
+                      81.04,
+                      3.97,
+                      15.48
+                    ],
+                    "render_lab": [
+                      83.75,
+                      3.49,
+                      10.51
+                    ],
+                    "delta_e76": 5.69,
+                    "delta_l": 2.71,
+                    "delta_chroma": 4.91
+                  },
+                  {
+                    "source": [
+                      310,
+                      535,
+                      345,
+                      570
+                    ],
+                    "render": [
+                      405,
+                      330,
+                      428,
+                      347
+                    ],
+                    "source_lab": [
+                      87.92,
+                      2.89,
+                      12.39
+                    ],
+                    "render_lab": [
+                      83.19,
+                      3.53,
+                      9.66
+                    ],
+                    "delta_e76": 5.5,
+                    "delta_l": 4.72,
+                    "delta_chroma": 2.44
+                  },
+                  {
+                    "source": [
+                      680,
+                      610,
+                      715,
+                      645
+                    ],
+                    "render": [
+                      500,
+                      320,
+                      510,
+                      340
+                    ],
+                    "source_lab": [
+                      78.42,
+                      4.6,
+                      17.31
+                    ],
+                    "render_lab": [
+                      85.04,
+                      3.15,
+                      9.36
+                    ],
+                    "delta_e76": 10.45,
+                    "delta_l": 6.62,
+                    "delta_chroma": 8.03
+                  }
+                ],
+                "median_delta_e76": 5.69,
+                "median_delta_l": 4.72,
+                "median_delta_ab": 4.99,
+                "status": "pass",
+                "decision": "all_patches"
+              },
+              {
+                "id": "catalog-raw-30-taupe-beanie",
+                "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+                "patches": [
+                  {
+                    "source": [
+                      370,
+                      380,
+                      410,
+                      420
+                    ],
+                    "render": [
+                      479,
+                      91,
+                      493,
+                      100
+                    ],
+                    "source_lab": [
+                      48.73,
+                      4.67,
+                      7.74
+                    ],
+                    "render_lab": [
+                      49.47,
+                      6.76,
+                      8
+                    ],
+                    "delta_e76": 2.24,
+                    "delta_l": 0.75,
+                    "delta_chroma": 1.44
+                  },
+                  {
+                    "source": [
+                      540,
+                      400,
+                      580,
+                      440
+                    ],
+                    "render": [
+                      513,
+                      91,
+                      528,
+                      101
+                    ],
+                    "source_lab": [
+                      45.02,
+                      4.68,
+                      7.48
+                    ],
+                    "render_lab": [
+                      51.82,
+                      6.88,
+                      7.93
+                    ],
+                    "delta_e76": 7.16,
+                    "delta_l": 6.8,
+                    "delta_chroma": 1.68
+                  },
+                  {
+                    "source": [
+                      550,
+                      650,
+                      590,
+                      690
+                    ],
+                    "render": [
+                      542,
+                      113,
+                      558,
+                      123
+                    ],
+                    "source_lab": [
+                      44.16,
+                      4.48,
+                      7.31
+                    ],
+                    "render_lab": [
+                      44.54,
+                      6.97,
+                      8.19
+                    ],
+                    "delta_e76": 2.67,
+                    "delta_l": 0.38,
+                    "delta_chroma": 2.18
+                  }
+                ],
+                "median_delta_e76": 2.67,
+                "median_delta_l": 0.75,
+                "median_delta_ab": 2.25,
+                "status": "pass",
+                "decision": "all_patches"
+              },
+              {
+                "id": "catalog-raw-31-cream-mittens",
+                "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+                "patches": [
+                  {
+                    "source": [
+                      300,
+                      400,
+                      340,
+                      440
+                    ],
+                    "render": [
+                      321,
+                      552,
+                      335,
+                      565
+                    ],
+                    "source_lab": [
+                      87.24,
+                      1.31,
+                      10.37
+                    ],
+                    "render_lab": [
+                      78.47,
+                      3.6,
+                      10.66
+                    ],
+                    "delta_e76": 9.07,
+                    "delta_l": 8.77,
+                    "delta_chroma": 0.8
+                  },
+                  {
+                    "source": [
+                      580,
+                      440,
+                      620,
+                      480
+                    ],
+                    "render": [
+                      641,
+                      553,
+                      655,
+                      566
+                    ],
+                    "source_lab": [
+                      88.44,
+                      1.09,
+                      8.65
+                    ],
+                    "render_lab": [
+                      77.49,
+                      3.95,
+                      10.78
+                    ],
+                    "delta_e76": 11.52,
+                    "delta_l": 10.95,
+                    "delta_chroma": 2.76
+                  },
+                  {
+                    "source": [
+                      550,
+                      550,
+                      590,
+                      590
+                    ],
+                    "render": [
+                      640,
+                      567,
+                      654,
+                      580
+                    ],
+                    "source_lab": [
+                      87.33,
+                      1.25,
+                      9.33
+                    ],
+                    "render_lab": [
+                      77.21,
+                      3.57,
+                      10.86
+                    ],
+                    "delta_e76": 10.5,
+                    "delta_l": 10.12,
+                    "delta_chroma": 2.01
+                  }
+                ],
+                "median_delta_e76": 10.5,
+                "median_delta_l": 10.12,
+                "median_delta_ab": 2.78,
+                "status": "pass",
+                "decision": "bounded_same_chromaticity_lightness_variation"
+              }
+            ],
+            "reasons": [],
+            "thresholds": {
+              "pass_delta_e76": 12,
+              "review_delta_e76": 18,
+              "pass_delta_l": 10,
+              "pass_delta_chroma": 9,
+              "local_outlier_max_delta_e76": 15,
+              "local_outlier_max_delta_l": 15,
+              "same_chromaticity_max_delta_l": 12,
+              "same_chromaticity_max_delta_ab": 4
+            },
+            "method": "sRGB D65 CIELAB, three separate opaque diffuse patches, robust consensus with bounded lightness variation; no unbounded lighting correction",
+            "job_id": "Зимний минимализм-outdoor",
+            "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+            "image_sha256": "ede2d1a277300f8d4b7da8be877370eece63edd564d898dcaec46c940dcef7b0",
+            "report_path": "model-looks/color-review/reports/ede2d1a277300f8d4b7da8be-v2-tail.json",
+            "prior_reports": [
+              "model-looks/color-review/reports/ede2d1a277300f8d4b7da8be.json",
+              "model-looks/color-review/reports/ede2d1a277300f8d4b7da8be-v2.json"
+            ]
+          },
+          "manual_exception": {
+            "scope": "this_image_only",
+            "item_id": "catalog-raw-20-khaki-parka",
+            "observation": "Chest zipper mirrored relative to source",
+            "basis": "Owner requests acceptance of this existing image and reports no substantial deviations; color subsequently passed. No global rule relaxation."
+          },
+          "thermal_note": "Winter layering candidate; exact insulation and footwear temperature rating not verified."
+        }
+      }
     },
     {
       "id": "Цветовой акцент-зимний-outdoor",
