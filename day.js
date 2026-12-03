@@ -131,6 +131,8 @@ function homeSetPairScene(value){
 function todayOutfitSection(){
  const plan=selectedPlan(),w=todayComfortWeather(plan),rows=publishedLookOptions();dayPairs=selectHomePairs(rows,w,state.garments,plan);
  const scene=homeIndoorPlan(plan)?'indoor':'outdoor',ready=dayPairs.some(p=>p[scene]);
+ const shortage=Math.max(0,HOME_READY_TARGET-dayPairs.filter(p=>p[scene]).length);
+ if(shortage&&!local&&state.preferences?.outfit_generation_mode==='auto'&&autoRenderAvailable()&&budgetRoom()>0)queueHomeCandidates(homeGenerationCandidates(plan,w,scene,shortage));
  const fallback=!ready?recommendationDraft(plan,w,scene):null,missing=!ready&&!fallback&&scene==='outdoor'?incompleteWeatherLook(plan,w):null;
  if(fallback){homeCoverageQueue(fallback);const i=dayPairs.findIndex(p=>p.key===pairedKey(fallback.garment_ids));if(i>0)dayPairs.unshift(...dayPairs.splice(i,1));}
  if(!dayPairs.some(p=>p.key===daySelectedPairKey))daySelectedPairKey=dayPairs[0]?.key||null;
@@ -147,25 +149,45 @@ function homeCandidateRows(plan,w,scene){
  const unique=ranked.filter(p=>{const k=outfitKey(p.garment_ids);if(seen.has(k)||!renderEligible(p.garment_ids))return false;seen.add(k);return true});
  return unique;
 }
-function homeDraftFromRows(rows,plan,w,scene){
+// Fill multiple distinct weather-ready bases; footwear belongs to both scenes.
+const HOME_READY_TARGET=6;
+function homeDraftsFromRows(rows,plan,w,scene,limit=HOME_READY_TARGET){
+ const found=[],seen=new Set(),baseSeen=new Set(),ctx=recommendationContext(plan),wardrobe=state.garments.filter(g=>g.availability==='available'&&catalogUsable(g));
+ if(scene==='outdoor'&&!homeWeatherKnown(w))return found;
  for(const p of rows){
-  const base=pairedBase(p.garment_ids);
-  const variants=scene==='indoor'?[base]:[p.garment_ids,...pairedLayerOptions(base,w,state.garments).map(x=>x.ids)];
-  for(const initial of variants){
-   if(scene==='outdoor'&&!homeWeatherKnown(w))continue;
-   const q=scene==='outdoor'?comfortForLook(initial,w):{missing:[],additions:[]};
-   if(q.missing.length)continue;
-   const ids=[...new Set([...initial,...q.additions.filter(x=>!x.hidden).map(x=>x.garment_id)])];
-   if(!renderEligible(ids)||matchingRender(ids,null)||scene==='outdoor'&&!outfitWeatherReady(ids,w))continue;
-   const checked=rankRegistry([{...p,garment_ids:ids,rendered:null}],recommendationContext(plan))[0];
-   const assessment=checked?.recommendation?.exact;if(!assessment?.quality_passed)continue;
-   return {...p,...assessment,garment_ids:ids,rendered:null,complete:true,quality_passed:true,pair_base_ids:pairedBase(ids),pair_scene:scene,weather_context:scene==='outdoor'?w:null,weather_additions:q.additions.filter(x=>x.hidden),source_key:outfitSourceKey(ids),note:'Подходящий состав из вашего гардероба. Фото пока не готово.'};
+  const base=pairedBase(p.garment_ids),shoe=base.find(id=>getBy('garments',id)?.profile?.category==='Обувь');
+  const bases=[base];
+  if(scene==='outdoor'&&shoe){
+   const t=w.feels_like_c??w.temperature_c;
+   for(const g of wardrobe.filter(g=>g.profile?.category==='Обувь'&&g.id!==shoe)){
+    const pass=weatherPassport(g);
+    if(pass.min!==null&&pass.max!==null&&t>=pass.min&&(w.max_feels_like_c??t)<=pass.max)bases.push(base.map(id=>id===shoe?g.id:id));
+   }
+  }
+  for(const candidateBase of bases){
+   const baseKey=outfitKey(candidateBase);if(baseSeen.has(baseKey))continue;
+   const variants=scene==='indoor'?[candidateBase]:[...(baseKey===outfitKey(base)?[p.garment_ids]:[]),...pairedLayerOptions(candidateBase,w,wardrobe).map(x=>x.ids)];
+   for(const initial of variants){
+    const q=scene==='outdoor'?comfortForLook(initial,w):{missing:[],additions:[]};
+    if(q.missing.length)continue;
+    const ids=[...new Set([...initial,...q.additions.filter(x=>!x.hidden).map(x=>x.garment_id)])],key=outfitSourceKey(ids);
+    if(seen.has(key)||!renderEligible(ids)||matchingRender(ids,null)||scene==='outdoor'&&!outfitWeatherReady(ids,w))continue;
+    seen.add(key);
+    const checked=rankRegistry([{...p,garment_ids:ids,rendered:null}],ctx)[0],assessment=checked?.recommendation?.exact;
+    if(!assessment?.quality_passed)continue;
+    const actualBase=pairedBase(ids);
+    if(scene==='outdoor'&&(!renderEligible(actualBase)||!pairedCompatible(actualBase,ids)))continue;
+    if(scene==='outdoor'&&!rankRegistry([{garment_ids:actualBase,rendered:null}],ctx)[0]?.recommendation?.exact?.quality_passed)continue;
+    found.push({...p,...assessment,garment_ids:ids,rendered:null,complete:true,quality_passed:true,pair_base_ids:actualBase,pair_scene:scene,weather_context:scene==='outdoor'?w:null,weather_additions:q.additions.filter(x=>x.hidden),source_key:key,note:'Подходящий состав из вашего гардероба. Фото пока не готово.'});
+    baseSeen.add(baseKey);break;
+   }
+   if(found.length>=limit)return found;
   }
  }
- return null;
+ return found;
 }
-// Keep fallback composition search off the rendering thread. Reuse the same result
-// while wardrobe, weather, preferences and prompt are unchanged.
+function homeDraftFromRows(rows,plan,w,scene){return homeDraftsFromRows(rows,plan,w,scene,1)[0]||null;}
+// Keep fallback composition search off the rendering thread.
 let homeFreshJob=null;
 function homeFreshCandidates(plan,w,scene){
  const prompt=planPrompt(plan)+' · '+(scene==='indoor'?'В помещении':'На улице');
@@ -180,18 +202,14 @@ function homeFreshCandidates(plan,w,scene){
  }).catch(()=>{if(homeFreshJob===job)job.rows=[]});
  return [];
 }
-function recommendationDraft(plan,w,scene){
- if(scene==='outdoor'&&!homeWeatherKnown(w))return null;
- const rows=homeCandidateRows(plan,w,scene);
- // First complete a verified outdoor look with weather accessories, rather than invent a new base.
- if(scene==='outdoor'){
-  const ready=rankRegistry(expandedReadyRegistry(publishedLookOptions()),recommendationContext(plan)).filter(p=>{const r=matchingRender(p.garment_ids,p.rendered);return r&&(r.review?.pair_scene||r.scene)==='outdoor'&&pairedWeatherOK(p.garment_ids,w)});
-  const adapted=homeDraftFromRows(ready,plan,w,scene);if(adapted)return adapted;
- }
- const draft=homeDraftFromRows(rows,plan,w,scene);if(draft)return draft;
- const fresh=homeFreshCandidates(plan,w,scene);
- return homeDraftFromRows(rankRegistry(fresh.filter(p=>p.complete&&p.quality_passed),recommendationContext(plan)),plan,w,scene);
+function homeGenerationCandidates(plan,w,scene,limit=HOME_READY_TARGET){
+ if(scene==='outdoor'&&!homeWeatherKnown(w))return [];
+ const rows=homeCandidateRows(plan,w,scene),fresh=homeFreshCandidates(plan,w,scene);
+ const combined=[...rows,...rankRegistry(fresh.filter(p=>p.complete&&p.quality_passed),recommendationContext(plan))];
+ return homeDraftsFromRows(combined,plan,w,scene,limit);
 }
+function recommendationDraft(plan,w,scene){return homeGenerationCandidates(plan,w,scene,1)[0]||null;}
+
 function homeGapAdvice(plan,w,scene,partial){
  const wardrobe=state.garments.filter(g=>catalogUsable(g)&&g.availability!=='archived'),available=wardrobe.filter(g=>g.availability==='available'),gaps=new Map();
  const add=(key,title,reason,predicate)=>{const owned=wardrobe.filter(predicate);if(available.some(predicate))return;gaps.set(key,{key,title,reason,owned:owned.length>0})};
@@ -219,12 +237,27 @@ function incompleteWeatherLook(plan,w){
  if(!homeWeatherKnown(w))return null;
  const rows=homeCandidateRows(plan,w,'outdoor');return rows.find(p=>pairedWeatherOK(p.garment_ids,w))||rows[0]||homePartialPieces(plan,w);
 }
-function homeCoverageQueue(p){
- if(!p||!p.quality_passed||local||state.preferences?.outfit_generation_mode!=='auto'||!autoRenderAvailable()||budgetRoom()<=0)return;
- const key=outfitSourceKey(p.garment_ids);if(outfitJobs.has(key)||matchingRender(p.garment_ids,p.rendered))return;
- // One priority candidate, deduplicated against normal/manual/worker requests.
- requestOutfitRender({...p,home_priority:true},true);
+function homeCoverageQueue(p){return queueHomeCandidates(p?[p]:[]);}
+function queueHomeCandidates(candidates){
+ if(local||state.preferences?.outfit_generation_mode!=='auto'||!autoRenderAvailable())return 0;
+ const budget=state.outfit_budget,failed=new Set(budget?.failed_source_keys||[]),pending=[...outfitJobs.values()].filter(j=>j.status==='queued').length;
+ let room=Math.min(HOME_READY_TARGET,Math.max(0,budgetRoom()-pending)),count=0;
+ for(const p of candidates){
+  if(room<=0||!p?.quality_passed||!renderEligible(p.garment_ids))continue;
+  const base=p.pair_base_ids||pairedBase(p.garment_ids);
+  let job=p;
+  if(p.pair_scene==='outdoor'&&!matchingRender(base,null)){
+   const a=rankRegistry([{garment_ids:base,rendered:null}],recommendationContext(selectedPlan()))[0]?.recommendation?.exact;
+   if(!a?.quality_passed)continue;
+   job={...a,title:p.title,garment_ids:base,rendered:null,pair_base_ids:base,pair_scene:'indoor',weather_context:null,complete:true,quality_passed:true};
+  }
+  const key=outfitSourceKey(job.garment_ids);
+  if(failed.has(key)||outfitJobs.has(key)||matchingRender(job.garment_ids,null))continue;
+  if(requestOutfitRender({...job,home_priority:true},true)){count++;room--;}
+ }
+ return count;
 }
+
 const HOME_GAP_COPY={
  head:['Шапка','Добавить шапку','Аксессуар','Шапка'],
  neck:['Шарф','Добавить шарф','Аксессуар','Шарф'],
