@@ -1083,3 +1083,5 @@ button.home-advice-row:last-child{border-bottom:0}
 
 /* An archive preview is not a weather recommendation; keep the same photo frame. */
 body[data-section="today"] #day-carousel .ready-look-image.home-photo-placeholder{display:grid;place-items:center}
+
+body[data-section="today"] .day-composition>.day-context{margin:20px 0 0;padding-top:16px}body[data-section="today"] .day-context h2{font-size:21px;font-weight:500;line-height:1.25;margin:0 0 10px}body[data-section="today"] .day-advice-item>.day-piece{flex:0 0 74px}body[data-section="today"] .day-advice-item>span:last-child{flex:1;min-width:0}
