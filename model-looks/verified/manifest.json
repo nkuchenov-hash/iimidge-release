@@ -563,7 +563,19 @@
           695,
           1427
         ]
-      }
+      },
+      "pair": {
+        "passed": true,
+        "method": "manual_visual_comparison_of_existing_approved_images",
+        "reason": "Compared both existing images directly: same black high-neck knit top, pleated black trousers tucked into dark-brown tall boots. Outdoor frame adds only the selected khaki parka, taupe beanie, cream scarf and mittens. Natural coverage of the waistband, sleeves and lower trouser legs is consistent. Visible base items already have passing direct outdoor color measurements; no inherited or new color measurements claimed. Minor pose/framing variation and the existing documented individual parka hardware exception retained.",
+        "indoor_image_uri": "model-looks/verified/106a1f4403d79930526a465a1.webp",
+        "outdoor_image_uri": "model-looks/verified/ede2d1a277300f8d4b7da8be.webp",
+        "indoor_image_sha256": "106a1f4403d79930526a465a1d23b3627cafeea44b4de970d57946fd3ed775e5",
+        "outdoor_image_sha256": "ede2d1a277300f8d4b7da8be877370eece63edd564d898dcaec46c940dcef7b0",
+        "base_source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]"
+      },
+      "pair_key": "[\"catalog-raw-02-black-turtleneck\",\"catalog-raw-11-black-trousers\",\"catalog-raw-24-tall-black-boots\"]",
+      "pair_id": "winter-minimalism-106a1f-ede2d1"
     }
   },
   {
@@ -5158,7 +5170,18 @@
         "observation": "Chest zipper mirrored relative to source",
         "basis": "Owner requests acceptance of this existing image and reports no substantial deviations; color subsequently passed. No global rule relaxation."
       },
-      "thermal_note": "Winter layering candidate; exact insulation and footwear temperature rating not verified."
+      "thermal_note": "Winter layering candidate; exact insulation and footwear temperature rating not verified.",
+      "pair": {
+        "passed": true,
+        "method": "manual_visual_comparison_of_existing_approved_images",
+        "reason": "Compared both existing images directly: same black high-neck knit top, pleated black trousers tucked into dark-brown tall boots. Outdoor frame adds only the selected khaki parka, taupe beanie, cream scarf and mittens. Natural coverage of the waistband, sleeves and lower trouser legs is consistent. Visible base items already have passing direct outdoor color measurements; no inherited or new color measurements claimed. Minor pose/framing variation and the existing documented individual parka hardware exception retained.",
+        "indoor_image_uri": "model-looks/verified/106a1f4403d79930526a465a1.webp",
+        "outdoor_image_uri": "model-looks/verified/ede2d1a277300f8d4b7da8be.webp",
+        "indoor_image_sha256": "106a1f4403d79930526a465a1d23b3627cafeea44b4de970d57946fd3ed775e5",
+        "outdoor_image_sha256": "ede2d1a277300f8d4b7da8be877370eece63edd564d898dcaec46c940dcef7b0",
+        "base_source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"]]"
+      },
+      "pair_id": "winter-minimalism-106a1f-ede2d1"
     }
   }
 ]
