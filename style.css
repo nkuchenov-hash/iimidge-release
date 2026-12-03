@@ -1053,3 +1053,5 @@ body[data-section="today"] #day-carousel .day-card-caption .day-card-title{paddi
 }
 
 #day-carousel .home-photo-placeholder{display:grid;place-items:center;background:var(--catalog-surface,#f3f3f3);color:#b4b4b4}#day-carousel .home-photo-placeholder svg{width:36px;height:36px;stroke-width:1.2}
+
+@media(max-width:600px){body[data-section="today"] #day-carousel .day-card-caption{min-height:32px;padding:4px 0 0}body[data-section="today"] #day-carousel .day-card-caption .day-card-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}body[data-section="today"] #day-carousel .ready-look-image{aspect-ratio:auto;height:var(--day-photo-height,calc(150vw - 42px))}}
