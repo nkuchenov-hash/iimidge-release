@@ -1058,12 +1058,18 @@ body[data-section="today"] #day-carousel .day-card-caption .day-card-title{paddi
 .home-ready-visual .home-gap-help{position:absolute;top:8px;right:8px;z-index:3;display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:1px solid rgba(255,255,255,.62);border-radius:50%;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);color:rgba(24,24,24,.82);font:inherit;font-size:17px;font-weight:400;line-height:1;box-shadow:inset 0 1px 1px rgba(255,255,255,.56),0 2px 8px rgba(0,0,0,.065)}
 .home-ready-visual .home-gap-help:hover{background:rgba(255,255,255,.44);color:var(--ink,#181818)}
 .home-ready-visual .home-gap-help:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.home-gap-dialog{display:grid;gap:0}
-.home-gap-suggestion{padding:16px 0;border-bottom:1px solid var(--line,#e6e3e3)}
-.home-gap-suggestion:last-child{border-bottom:0}
-.home-gap-suggestion p{font-size:var(--ui-text,15px);line-height:1.5;margin:0 0 10px}
+.home-gap-dialog{display:grid;gap:20px;padding:4px 0 8px}
+.home-advice-section{display:grid;gap:0}
+.home-advice-section h3{margin:0 0 4px;font-size:var(--ui-text,15px);font-weight:500;line-height:1.35;color:var(--muted,#777)}
+.home-gap-suggestion{padding:12px 0;border-bottom:1px solid var(--line,#e6e3e3)}
+.home-gap-suggestion:last-child{border-bottom:0;padding-bottom:0}
+.home-advice-copy strong{display:block;font-size:var(--ui-text,15px);font-weight:600;line-height:1.35;margin-bottom:4px}
+.home-gap-suggestion p{font-size:var(--ui-text,15px);line-height:1.45;margin:0 0 8px;overflow-wrap:anywhere}
 .home-gap-suggestion p:last-child{margin-bottom:0}
-button.home-gap-add{background:transparent;color:var(--ink,#181818);border:1px solid var(--line,#ddd);border-radius:0;font:inherit;min-height:40px;padding:8px 14px}
+button.home-gap-add{background:transparent;color:var(--ink,#181818);border:0;border-bottom:1px solid var(--line,#ddd);border-radius:0;font:inherit;min-height:36px;padding:6px 0;text-align:left;align-self:start}
+#modal:has(.home-gap-dialog) .close{background:transparent;border:0;box-shadow:none;width:36px;min-width:36px;height:36px;min-height:36px;padding:0}
+#modal:has(.home-gap-dialog) .close:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+
 
 /* An archive preview is not a weather recommendation; keep the same photo frame. */
 body[data-section="today"] #day-carousel .ready-look-image.home-photo-placeholder{display:grid;place-items:center}
