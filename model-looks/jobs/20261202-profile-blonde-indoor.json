@@ -4959,6 +4959,40 @@
               "Minor incidental earrings, non-blocking"
             ]
           }
+        },
+        {
+          "generation_id": "d886fd19-4abe-4db6-8408-a1c9532b7b4a",
+          "status": "needs_review",
+          "image_uri": "model-looks/review/ede2d1a277300f8d4b7da8be.webp",
+          "review": {
+            "composition": "single_full_body",
+            "identity_observations": [
+              "Lower pocket zippers and cuff tabs restored; chest zipper is mirrored relative to master, requires correction or explicit approved exception."
+            ],
+            "quality_gate": {
+              "raw_width": 1024,
+              "raw_height": 1536,
+              "final_width": 1024,
+              "final_height": 1536,
+              "raw_alpha": true,
+              "final_alpha": true,
+              "raw_sha256": "56094073b8627b799217da3428c75bd290b8f4a57ca335d216c2061fe11e1a90",
+              "final_sha256": "ede2d1a277300f8d4b7da8be877370eece63edd564d898dcaec46c940dcef7b0",
+              "raw_bbox_at_alpha128": [
+                257,
+                4,
+                749,
+                1528
+              ],
+              "final_bbox": [
+                299,
+                107,
+                725,
+                1428
+              ]
+            },
+            "color_request": "model-looks/color-review/requests/ede2d1a277300f8d4b7da8be.json"
+          }
         }
       ]
     },

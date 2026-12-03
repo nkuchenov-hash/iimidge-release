@@ -1,0 +1,380 @@
+{
+  "job_id": "Зимний минимализм-outdoor",
+  "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+  "reference_ids": [
+    "catalog-raw-02-black-turtleneck",
+    "catalog-raw-11-black-trousers",
+    "catalog-raw-20-khaki-parka",
+    "catalog-raw-24-tall-black-boots",
+    "catalog-raw-25-cream-scarf",
+    "catalog-raw-30-taupe-beanie",
+    "catalog-raw-31-cream-mittens"
+  ],
+  "reference_paths": [
+    "catalog/studio/02-black-turtleneck-alpha-v24.webp",
+    "catalog/studio/11-black-trousers-alpha-v29.webp",
+    "catalog/studio/20-khaki-parka-alpha-v50.webp",
+    "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+    "catalog/studio/25-cream-scarf-alpha-v47.webp",
+    "catalog/studio/30-taupe-beanie-alpha-v28.webp",
+    "catalog/studio/31-cream-mittens-alpha-v30.webp"
+  ],
+  "reference_blob_shas": [
+    "5d696cb645b0043db0ecb1372828f0be049e1340",
+    "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+    "9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa",
+    "840d9e8d973cd2753283a6fe47673630a98f24de",
+    "52441437c882083a134774efddf68b4c8a8b960a",
+    "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0",
+    "58a295162424812a94bf5cfb05a70b501beb7d68"
+  ],
+  "image_path": "model-looks/review/ede2d1a277300f8d4b7da8be.webp",
+  "image_sha256": "ede2d1a277300f8d4b7da8be877370eece63edd564d898dcaec46c940dcef7b0",
+  "locator": {
+    "items": [
+      {
+        "id": "catalog-raw-02-black-turtleneck",
+        "status": "pass",
+        "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+        "patches": [
+          {
+            "source": [
+              440,
+              240,
+              480,
+              280
+            ],
+            "render": [
+              485,
+              190,
+              503,
+              200
+            ]
+          },
+          {
+            "source": [
+              400,
+              390,
+              440,
+              430
+            ],
+            "render": [
+              487,
+              263,
+              505,
+              277
+            ]
+          },
+          {
+            "source": [
+              550,
+              500,
+              590,
+              540
+            ],
+            "render": [
+              487,
+              280,
+              505,
+              294
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-11-black-trousers",
+        "status": "pass",
+        "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+        "patches": [
+          {
+            "source": [
+              360,
+              390,
+              400,
+              430
+            ],
+            "render": [
+              395,
+              598,
+              425,
+              617
+            ]
+          },
+          {
+            "source": [
+              620,
+              500,
+              660,
+              540
+            ],
+            "render": [
+              557,
+              607,
+              588,
+              625
+            ]
+          },
+          {
+            "source": [
+              620,
+              730,
+              660,
+              770
+            ],
+            "render": [
+              535,
+              681,
+              563,
+              699
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-20-khaki-parka",
+        "status": "pass",
+        "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+        "patches": [
+          {
+            "source": [
+              350,
+              400,
+              390,
+              440
+            ],
+            "render": [
+              350,
+              340,
+              380,
+              360
+            ]
+          },
+          {
+            "source": [
+              630,
+              410,
+              670,
+              450
+            ],
+            "render": [
+              629,
+              357,
+              654,
+              377
+            ]
+          },
+          {
+            "source": [
+              620,
+              800,
+              660,
+              840
+            ],
+            "render": [
+              555,
+              510,
+              578,
+              530
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-24-tall-black-boots",
+        "status": "pass",
+        "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+        "patches": [
+          {
+            "source": [
+              245,
+              200,
+              275,
+              240
+            ],
+            "render": [
+              401,
+              746,
+              425,
+              764
+            ]
+          },
+          {
+            "source": [
+              300,
+              300,
+              330,
+              340
+            ],
+            "render": [
+              408,
+              781,
+              431,
+              799
+            ]
+          },
+          {
+            "source": [
+              535,
+              330,
+              565,
+              370
+            ],
+            "render": [
+              529,
+              760,
+              553,
+              778
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-25-cream-scarf",
+        "status": "pass",
+        "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+        "patches": [
+          {
+            "source": [
+              260,
+              480,
+              295,
+              515
+            ],
+            "render": [
+              410,
+              295,
+              433,
+              312
+            ]
+          },
+          {
+            "source": [
+              310,
+              535,
+              345,
+              570
+            ],
+            "render": [
+              405,
+              330,
+              428,
+              347
+            ]
+          },
+          {
+            "source": [
+              640,
+              490,
+              675,
+              525
+            ],
+            "render": [
+              415,
+              346,
+              438,
+              363
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-30-taupe-beanie",
+        "status": "pass",
+        "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+        "patches": [
+          {
+            "source": [
+              370,
+              380,
+              410,
+              420
+            ],
+            "render": [
+              479,
+              91,
+              493,
+              100
+            ]
+          },
+          {
+            "source": [
+              540,
+              400,
+              580,
+              440
+            ],
+            "render": [
+              513,
+              91,
+              528,
+              101
+            ]
+          },
+          {
+            "source": [
+              550,
+              650,
+              590,
+              690
+            ],
+            "render": [
+              542,
+              113,
+              558,
+              123
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-31-cream-mittens",
+        "status": "pass",
+        "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+        "patches": [
+          {
+            "source": [
+              300,
+              400,
+              340,
+              440
+            ],
+            "render": [
+              321,
+              552,
+              335,
+              565
+            ]
+          },
+          {
+            "source": [
+              580,
+              440,
+              620,
+              480
+            ],
+            "render": [
+              641,
+              553,
+              655,
+              566
+            ]
+          },
+          {
+            "source": [
+              550,
+              550,
+              590,
+              590
+            ],
+            "render": [
+              640,
+              567,
+              654,
+              580
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
