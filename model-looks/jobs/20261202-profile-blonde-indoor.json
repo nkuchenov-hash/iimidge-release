@@ -4921,6 +4921,203 @@
           "generation_id": "cb980e21-49d2-4123-b08b-aaa0e0ce5c80",
           "status": "rejected",
           "reason": "Collage with multiple figures, substituted wardrobe items and scene backgrounds instead of a single transparent portrait."
+        },
+        {
+          "generation_id": "903c60c2-9699-497a-a15a-d15eceaca299",
+          "status": "rejected",
+          "image_uri": "model-looks/review/bd1a0c76f97bbca4a1f88c83.webp",
+          "review": {
+            "status": "rejected",
+            "method": "manual_visual_comparison",
+            "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+            "reasons": [
+              "Parka lower pocket zippers missing; invented flap snaps; gathered elastic cuffs replace original adjustable cuff tabs. Chest zipper not visible (partly occluded by scarf, not counted as definite failure)."
+            ],
+            "composition": "single_full_body",
+            "quality_gate": {
+              "raw_width": 1024,
+              "raw_height": 1536,
+              "final_width": 1024,
+              "final_height": 1536,
+              "raw_alpha": true,
+              "final_alpha": true,
+              "raw_sha256": "c3c5081ada76ef3e17e0b1fe94c8b03f2a230f565e85ca0d98b1d7798c6ca49b",
+              "final_sha256": "bd1a0c76f97bbca4a1f88c83c82406a75f294842f3b64c8a61355b93b4485bd0",
+              "raw_bbox_at_alpha128": [
+                257,
+                7,
+                745,
+                1526
+              ],
+              "normalization": "Crop at alpha128 bounds, downscale foreground to 1321 px and center on 1024x1536 transparent canvas; no upscale."
+            },
+            "color_gate": {
+              "status": "not_run",
+              "reason": "Structural identity failed; no color admission or fabricated measurement."
+            },
+            "jewelry_warnings": [
+              "Minor incidental earrings, non-blocking"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "Цветовой акцент-зимний-outdoor",
+      "title": "Цветовой акцент · зима",
+      "rule_version": "2.1",
+      "scene": "outdoor",
+      "base_ids": [
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-20-khaki-parka",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-25-cream-scarf",
+        "catalog-raw-29-black-backpack",
+        "catalog-raw-30-taupe-beanie",
+        "catalog-raw-31-cream-mittens"
+      ],
+      "pair_base_ids": [
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-23-brown-ankle-boots",
+        "catalog-raw-29-black-backpack"
+      ],
+      "pair_indoor_job_id": "Цветовой акцент-indoor",
+      "source_key": "[[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "asset_blob_sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "original_blob_sha": "0cd940613d51073363d8b175e058e22d46e154d3",
+          "name": "Чёрные брюки",
+          "category": "Низ"
+        },
+        {
+          "id": "catalog-raw-17-red-hoodie",
+          "asset_path": "catalog/studio/17-red-hoodie-alpha-v27.webp",
+          "asset_blob_sha": "aa6d2f95a098f207afea0f2737263d332a5a98ed",
+          "original_blob_sha": "2b8991d4899720a1a15ba265bdbe2e98155b7c5e",
+          "name": "Красное худи",
+          "category": "Верх"
+        },
+        {
+          "id": "catalog-raw-20-khaki-parka",
+          "asset_path": "catalog/studio/20-khaki-parka-alpha-v50.webp",
+          "asset_blob_sha": "9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa",
+          "original_blob_sha": "20a0538fdc4e6ffeeff6fea422bf300f1a9c17e9",
+          "name": "Парка цвета хаки",
+          "category": "Верхняя одежда"
+        },
+        {
+          "id": "catalog-raw-23-brown-ankle-boots",
+          "asset_path": "catalog/studio/23-brown-ankle-boots-alpha-v48.webp",
+          "asset_blob_sha": "d158de14074c17f9596ab94e7df1e3fd014ce0ba",
+          "original_blob_sha": "ccaf45bce4c7ff4a0ad1e41ac32be867ce8bea05",
+          "name": "Тёмно-коричневые ботильоны",
+          "category": "Обувь"
+        },
+        {
+          "id": "catalog-raw-25-cream-scarf",
+          "name": "Кремовый вязаный шарф",
+          "category": "Аксессуары",
+          "asset_path": "catalog/studio/25-cream-scarf-alpha-v47.webp",
+          "asset_blob_sha": "52441437c882083a134774efddf68b4c8a8b960a",
+          "original_blob_sha": "4d9f06d79e3d82182c6e673237123fd9c6b23e6c"
+        },
+        {
+          "id": "catalog-raw-29-black-backpack",
+          "asset_path": "catalog/studio/29-black-backpack-alpha-v43.webp",
+          "asset_blob_sha": "8ba9fbc585320443dadcb881f325a41af9532e25",
+          "original_blob_sha": "32854e47ea92c521f67c66c61e1e0af446e14077",
+          "name": "Чёрный текстильный рюкзак",
+          "category": "Сумка"
+        },
+        {
+          "id": "catalog-raw-30-taupe-beanie",
+          "asset_path": "catalog/studio/30-taupe-beanie-alpha-v28.webp",
+          "asset_blob_sha": "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0",
+          "original_blob_sha": "e71a40a830afad2fb7d2b46796c71a55ccace536",
+          "name": "Вязаная шапка",
+          "category": "Аксессуары"
+        },
+        {
+          "id": "catalog-raw-31-cream-mittens",
+          "name": "Молочные варежки",
+          "category": "Аксессуар",
+          "asset_path": "catalog/studio/31-cream-mittens-alpha-v30.webp",
+          "asset_blob_sha": "58a295162424812a94bf5cfb05a70b501beb7d68",
+          "original_blob_sha": "52651ff5da5951341d3ab7054a0711465c6d0222"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "needs_review",
+      "attempts": [
+        {
+          "generation_id": "6f61e4cf-abfb-4709-8553-42d446eabbb0",
+          "status": "rejected",
+          "image_uri": "model-looks/review/41764bcd83d52123b4e79a02.webp",
+          "review": {
+            "status": "rejected",
+            "method": "manual_visual_comparison",
+            "source_key": "[[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-23-brown-ankle-boots\",\"d158de14074c17f9596ab94e7df1e3fd014ce0ba\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-29-black-backpack\",\"8ba9fbc585320443dadcb881f325a41af9532e25\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+            "reasons": [
+              "Parka lower pocket zippers missing; invented flap snaps; gathered cuffs instead of adjustable tabs.",
+              "Backpack main and front compartments show only one zipper pull each, whereas the source has two on each. Hoodie metal cord tips differ from original red tips."
+            ],
+            "composition": "single_full_body",
+            "quality_gate": {
+              "raw_width": 1024,
+              "raw_height": 1536,
+              "final_width": 1024,
+              "final_height": 1536,
+              "raw_alpha": true,
+              "final_alpha": true,
+              "raw_sha256": "0343443b6887850938c8e7acfe9aa3ff7e2b1af271bcfee86dd8de9a6e7d8a9e",
+              "final_sha256": "41764bcd83d52123b4e79a021494544d5efb74e12b9004c603862592918a7693",
+              "raw_bbox_at_alpha128": [
+                177,
+                7,
+                761,
+                1526
+              ],
+              "normalization": "Crop at alpha128 bounds, downscale foreground to 1321 px and center on 1024x1536 transparent canvas; no upscale."
+            },
+            "color_gate": {
+              "status": "not_run",
+              "reason": "Structural identity failed; no color admission or fabricated measurement."
+            },
+            "jewelry_warnings": [
+              "Minor incidental earrings, non-blocking"
+            ]
+          }
         }
       ]
     }
