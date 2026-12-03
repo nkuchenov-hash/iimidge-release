@@ -229,10 +229,43 @@ const HOME_GAP_COPY={
  bottom:['Низ','Добавить низ','Низ','']
 };
 function homeGapCopy(g){return HOME_GAP_COPY[g.key]||[g.reason,'Добавить вещь','','']}
-function homeGapButton(g){if(g.owned)return '';return '<button type="button" class="home-gap-pill" data-action="home-add:'+esc(g.key)+'">+ '+esc(homeGapCopy(g)[1])+'</button>'}
+function homeGapButton(g){if(g.owned)return '';return '<button type="button" class="home-gap-add quiet" data-action="home-add:'+esc(g.key)+'">'+esc(homeGapCopy(g)[1])+'</button>'}
+
+const HOME_GAP_TIPS={
+ umbrella:'Сегодня дождь, а в гардеробе пока нет зонта. Не помешало бы добавить, правда?',
+ raincoat:'Сегодня дождливо и ветрено. Может, добавим дождевик или непромокаемую куртку?',
+ head:'На улице холодно, а шапки в гардеробе пока нет. Есть любимая?',
+ neck:'В такую погоду шарф очень пригодится. Добавим?',
+ hands:'Сегодня прохладно. А перчатки у вас есть?',
+ legs:'На улице мороз. Термобельё под брюками сегодня не помешает.',
+ tights:'В такую погоду под юбку пригодятся тёплые колготки. Есть такие?',
+ socks:'В такую погоду пригодятся тёплые носки. Добавим?',
+ outer:'На улице прохладно. Есть ещё куртка или пальто по сезону?',
+ middle:'Сегодня хочется чего-нибудь потеплее. Может, у вас есть ещё свитер?',
+ wintershoe:'В такую погоду лучше в тёплых ботинках или сапогах. Есть такие?',
+ deepouter:'Сегодня сильный мороз. Есть верхняя одежда, рассчитанная на такую температуру?',
+ deepshoe:'Сегодня сильный мороз. Есть обувь, в которой не замёрзнут ноги?',
+ shoe:'Обуви в гардеробе пока не хватает. Покажите, в чём любите ходить.',
+ top:'Может, добавим ещё что-нибудь из любимых вещей для верха?',
+ bottom:'Есть ещё любимые брюки или юбки?'
+};
+let homeFallbackGaps=[];
+function homeGapTip(g){if(g.owned)return homeGapCopy(g)[0]+' уже есть в гардеробе, но сейчас недоступно.';return HOME_GAP_TIPS[g.key]||('В гардеробе пока не хватает: '+g.title.toLowerCase()+'. '+g.reason)}
+function homeGapHelp(gaps,index){
+ if(!gaps.length)return '';
+ return '<button type="button" class="home-gap-help" data-action="home-gaps:'+esc(String(index))+'" aria-label="Советы по гардеробу" title="Советы по гардеробу"><span aria-hidden="true">?</span></button>';
+}
+function homeCardGaps(p,pair){const outside=pair?.outdoor;return homeGapAdvice(selectedPlan(),todayComfortWeather(selectedPlan()),outside?'outdoor':p?.pair_scene||'indoor',outside||p)}
+function homeOpenGaps(index){
+ const p=dayVisibleLooks[Number(index)],pair=dayPairs[Number(index)];
+ const gaps=index==='fallback'?homeFallbackGaps:p?homeCardGaps(p,pair):[];
+ if(!gaps.length)return;
+ modal('Дополнить гардероб','<div class="home-gap-dialog">'+gaps.map(g=>'<div class="home-gap-suggestion"><p>'+esc(homeGapTip(g))+'</p>'+homeGapButton(g)+'</div>').join('')+'</div>');
+}
+
 function homeAddGarment(key){
  const item=HOME_GAP_COPY[key];if(!item)return;
- if(local){uploadDialog()}else{garmentForm(null)}
+ close();if(local){uploadDialog()}else{garmentForm(null)}
  const root=document.querySelector('#modal');if(!root)return;
  const title=root.querySelector('h2');if(title)title.textContent=item[1];
  const form=root.querySelector('form');if(!form)return;
@@ -252,27 +285,24 @@ function homePreviewPhoto(plan,w,scene,target){
  const options=rows.filter(p=>{const r=matchingRender(p.garment_ids,p.rendered);if(!r||!renderEligible(p.garment_ids))return false;const tag=r.review?.pair_scene||r.scene;return scene==='outdoor'?tag==='outdoor':tag==='indoor'||(!tag&&outfitKey(p.garment_ids)===pairedKey(p.garment_ids))});
  return options.filter(p=>!ids.length||pairedKey(ids)===pairedKey(p.garment_ids)||p.garment_ids.filter(id=>wanted.has(id)).length>=Math.ceil(Math.min(ids.length,p.garment_ids.length)*.6)).sort((a,b)=>score(b)-score(a))[0]||null;
 }
-function homePreviewActions(preview,draft,gaps){
- return gaps.filter(g=>!g.owned).slice(0,2).map(homeGapButton).join('');
-}
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
+ if(!showGap)return '';
  const p=draft||partial,gaps=homeGapAdvice(plan,w,scene,p);
  if(draft)homeCoverageQueue(draft);
  const preview=showGap&&p?homePreviewPhoto(plan,w,scene,p):null;
  const image=preview?matchingRender(preview.garment_ids,preview.rendered):null;
- const overlay=homePreviewActions(preview,draft,gaps);
- const card=image?'<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="'+(draft?'day-draft-open':'day-weather-gap')+'"><img src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Образ')+'"></button>'+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div><h3 class="day-card-title">'+esc(preview.title||'Образ')+'</h3></article>':'';
- const placeholder=showGap&&!card?'<article class="ready-look-card"><div class="home-ready-visual"><div class="ready-look-image home-photo-placeholder" role="img" aria-label="Фото образа недоступно">'+icon('M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8h.01')+'</div>'+(overlay?'<div class="home-gap-overlay">'+overlay+'</div>':'')+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(draft?.title||partial?.title||'Образ на сегодня')+'</h3></div></article>':'';
+ if(showGap)homeFallbackGaps=gaps;
+ const help=homeGapHelp(gaps,'fallback');
+ const card=image?'<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="'+(draft?'day-draft-open':'day-weather-gap')+'"><img src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Образ')+'"></button>'+help+'</div><h3 class="day-card-title">'+esc(preview.title||'Образ')+'</h3></article>':'';
+ const placeholder=showGap&&!card?'<article class="ready-look-card"><div class="home-ready-visual"><div class="ready-look-image home-photo-placeholder" role="img" aria-label="Фото образа недоступно">'+icon('M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8h.01')+'</div>'+help+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(draft?.title||partial?.title||'Образ на сегодня')+'</h3></div></article>':'';
  const visual=(card||placeholder)?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+scene+'" aria-label="Образ">'+ (card||placeholder)+'</div>':'';
  const pending=draft&&showGap?'<div class="home-outfit-status"><span>Нужны дополнения</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нужны дополнения</span></div>':'';
- const advice=gaps.length?'<section class="day-lower-section home-gap-advice"><h3>Дополнить гардероб</h3><div class="home-gap-actions">'+gaps.map(g=>g.owned?'<span class="home-gap-unavailable">'+esc(homeGapCopy(g)[0])+' · недоступно</span>':homeGapButton(g)).join('')+'</div></section>':'';
- return visual+pending+advice+(!image&&showGap&&!gaps.length?(scene==='outdoor'&&!homeWeatherKnown(w)?button('Уточнить погоду','day-weather','quiet'):''):'');
+ return visual+pending+(!image&&showGap&&scene==='outdoor'&&!homeWeatherKnown(w)?button('Уточнить погоду','day-weather','quiet'):'');
 }
 function dayOutfitCard(p,i){
  const pair=dayPairs[i],r=matchingRender(p.garment_ids,p.rendered);if(!r||!pair)return '';
- const gaps=p.pair_scene==='outdoor'?homeGapAdvice(selectedPlan(),todayComfortWeather(selectedPlan()),'outdoor',p).filter(g=>!g.owned).slice(0,2):[];
- const pills=gaps.map(homeGapButton).join('');
- return '<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title)+'"></button>'+homeSceneSwitch(pair,p.pair_scene)+(pills?'<div class="home-gap-overlay">'+pills+'</div>':'')+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(p.title)+'</h3>'+homeCardCounter(i)+'</div></article>';
+ const help=homeGapHelp(homeCardGaps(p,pair),i);
+ return '<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="day-scene-open:'+i+'"><img loading="'+(i<2?'eager':'lazy')+'" decoding="async" src="'+esc(r.image_uri)+'" alt="'+esc(p.title)+'"></button>'+homeSceneSwitch(pair,p.pair_scene)+help+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(p.title)+'</h3>'+homeCardCounter(i)+'</div></article>';
 }
 
 function dayCurrentIndex(){return Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey))}
