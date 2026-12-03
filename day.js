@@ -122,6 +122,7 @@ function homeCardCounter(i){
 }
 function homeSetPairScene(value){
  const split=value.lastIndexOf(':'),key=decodeURIComponent(value.slice(0,split)),scene=value.slice(split+1),index=dayPairs.findIndex(p=>p.key===key);
+ if(key.startsWith('fallback:')){homeSetFallbackScene(key,scene);return;}
  if(index<0||!['indoor','outdoor'].includes(scene)||!dayPairs[index][scene])return;
  daySceneChoices.set(key,scene);daySelectedPairKey=key;dayVisibleLooks[index]=homeVisiblePair(dayPairs[index]);
  const track=document.getElementById('day-carousel'),card=track?.children[index];
@@ -267,7 +268,7 @@ let homeFallbackGaps=[];
 function homeGapTip(g){if(g.detail)return g.reason;if(g.owned)return homeGapCopy(g)[0]+' уже есть в гардеробе, но сейчас недоступно.';return HOME_GAP_TIPS[g.key]||('В гардеробе пока не хватает: '+g.title.toLowerCase()+'. '+g.reason)}
 function homeGapHelp(gaps,index){
  if(!gaps.length)return '';
- return '<button type="button" class="home-gap-help" data-action="home-gaps:'+esc(String(index))+'" aria-label="Советы по гардеробу" title="Советы по гардеробу"><span aria-hidden="true">?</span></button>';
+ return '<button type="button" class="home-gap-help" data-action="home-gaps:'+esc(String(index))+'" aria-label="Советы по гардеробу" title="Советы по гардеробу"><span aria-hidden="true">!</span></button>';
 }
 function homeCardGaps(p,pair){const outside=pair?.outdoor;return homeGapAdvice(selectedPlan(),todayComfortWeather(selectedPlan()),outside?'outdoor':p?.pair_scene||'indoor',outside||p)}
 function homeOpenGaps(index){
@@ -308,6 +309,31 @@ function homeArchivePreview(plan,w,scene,target){
  .map(p=>{const errors=weatherPreflight(p.garment_ids,wardrobe,w,state.preferences);const overlap=p.garment_ids.filter(id=>wanted.has(id)).length;const severe=errors.filter(e=>/^(precipitation:|confirmed_temperature:|unverified_extreme_cold:|outerwear$|warm_layer$|footwear$|missing_)/.test(e)).length;return {p,score:severe*100+errors.length*10-overlap*.1}})
  .sort((a,b)=>a.score-b.score)[0]?.p||null;
 }
+
+let homeFallbackPair=null,homeFallbackSelection=null;
+function homeFallbackPairFor(preview,scene,plan){
+ const key=pairedKey(preview.garment_ids),base=pairedBase(preview.garment_ids);
+ const pair={key:'fallback:'+key,base,indoor:null,outdoor:null};pair[scene]=preview;
+ const other=scene==='outdoor'?'indoor':'outdoor';
+ const rows=rankRegistry(expandedReadyRegistry(publishedLookOptions()),recommendationContext(plan));
+ for(const candidate of rows){
+  if(pairedKey(candidate.garment_ids)!==key||!renderEligible(candidate.garment_ids))continue;
+  const r=matchingRender(candidate.garment_ids,candidate.rendered);if(!r||(r.review?.pair_scene||r.scene)!==other)continue;
+  const attempt={...pair,[other]:candidate};
+  if(dayPairVerified(attempt)){pair[other]=candidate;break}
+ }
+ return pair;
+}
+function homeFallbackCard(pair,scene){
+ const p=pair[scene],r=p&&matchingRender(p.garment_ids,p.rendered);if(!r)return '';
+ return '<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="home-gaps:fallback"><img src="'+esc(r.image_uri)+'" alt="'+esc(p.title||'Образ')+'"></button>'+homeSceneSwitch(pair,scene)+homeGapHelp(homeFallbackGaps,'fallback')+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(pair.outdoor?.title||pair.indoor?.title||'Образ')+'</h3></div></article>';
+}
+function homeSetFallbackScene(key,scene){
+ const pair=homeFallbackPair;if(!pair||pair.key!==key||!['indoor','outdoor'].includes(scene)||!pair[scene])return;
+ const track=document.getElementById('day-carousel');if(!track||track.dataset.preview!=='true')return;
+ const html=homeFallbackCard(pair,scene);if(!html)return;
+ homeFallbackSelection={key,scene};track.dataset.scene=scene;track.innerHTML=html;
+}
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  if(!showGap)return '';
  const p=draft||partial;
@@ -315,11 +341,14 @@ function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  const qualified=homePreviewPhoto(plan,w,scene,p),preview=qualified||homeArchivePreview(plan,w,scene,p);
  const image=preview?matchingRender(preview.garment_ids,preview.rendered):null;
  const archive=!!image&&!qualified, gaps=homeGapAdvice(plan,w,scene,archive?preview:p);
- if(showGap)homeFallbackGaps=gaps;
- const help=homeGapHelp(gaps,'fallback');
- const card=image?'<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="home-gaps:fallback"><img src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Образ')+'"></button>'+help+(archive?'<span class="home-archive-label">Не по погоде</span>':'')+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(preview.title||'Образ')+'</h3></div></article>':'';
+ homeFallbackGaps=gaps;
+ if(archive&&!gaps.length)homeFallbackGaps=[{key:'weather',title:'Погода',detail:true,owned:true,reason:'Этот образ пока не подтверждён для текущей погоды.'}];
+ const help=homeGapHelp(homeFallbackGaps,'fallback');
+ homeFallbackPair=image?homeFallbackPairFor(preview,scene,plan):null;
+ const active=homeFallbackPair&&homeFallbackSelection?.key===homeFallbackPair.key&&homeFallbackPair[homeFallbackSelection.scene]?homeFallbackSelection.scene:scene;
+ const card=homeFallbackPair?homeFallbackCard(homeFallbackPair,active):'';
  const placeholder=showGap&&!card?'<article class="ready-look-card"><div class="home-ready-visual"><div class="ready-look-image home-photo-placeholder" role="img" aria-label="Фото образа недоступно">'+icon('M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8h.01')+'</div>'+help+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(draft?.title||partial?.title||'Образ на сегодня')+'</h3></div></article>':'';
- const visual=(card||placeholder)?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+scene+'" aria-label="Образ">'+ (card||placeholder)+'</div>':'';
+ const visual=(card||placeholder)?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+active+'" aria-label="Образ">'+ (card||placeholder)+'</div>':'';
  const pending=archive?'':draft&&showGap?'<div class="home-outfit-status"><span>Состав подходит · фото ещё не готово</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нет готового образа по погоде</span></div>':'';
  return visual+pending+(!image&&showGap&&scene==='outdoor'&&!homeWeatherKnown(w)?button('Уточнить погоду','day-weather','quiet'):'');
 }
