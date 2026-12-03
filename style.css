@@ -1049,8 +1049,8 @@ body[data-section="today"] #day-carousel .day-card-caption .day-card-title{paddi
 
 @media(max-width:600px){body[data-section="today"] #day-carousel .day-card-caption{min-height:32px;padding:4px 0 0}body[data-section="today"] #day-carousel .day-card-caption .day-card-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}body[data-section="today"] #day-carousel .ready-look-image{aspect-ratio:auto;height:var(--day-photo-height,calc(150vw - 42px))}}
 
-/* Quiet photo controls: scene switch left, optional wardrobe advice right. */
-.home-ready-visual .home-scene-switch{top:8px;left:8px;right:auto;transform:none;padding:2px;gap:0;border:1px solid #00000012;background:#ffffffd9;border-radius:4px;box-shadow:none}
+/* Quiet photo controls: scene switch bottom right, optional wardrobe advice top right. */
+.home-ready-visual .home-scene-switch{top:auto;bottom:8px;left:auto;right:8px;transform:none;padding:2px;gap:0;border:1px solid #00000012;background:#ffffffd9;border-radius:4px;box-shadow:none}
 .home-ready-visual .home-scene-switch button{width:30px;height:30px;min-height:30px;border-radius:2px;background:transparent;color:var(--ink,#181818)}
 .home-ready-visual .home-scene-switch button svg{width:16px;height:16px;stroke-width:1.45}
 .home-ready-visual .home-scene-switch button.active{background:#242424;color:#fff}
