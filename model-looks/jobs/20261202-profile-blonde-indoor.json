@@ -4962,7 +4962,7 @@
         },
         {
           "generation_id": "d886fd19-4abe-4db6-8408-a1c9532b7b4a",
-          "status": "needs_review",
+          "status": "color_review_required",
           "image_uri": "model-looks/review/ede2d1a277300f8d4b7da8be.webp",
           "review": {
             "composition": "single_full_body",
@@ -4991,8 +4991,17 @@
                 1428
               ]
             },
-            "color_request": "model-looks/color-review/requests/ede2d1a277300f8d4b7da8be.json"
+            "color_request": "model-looks/color-review/requests/ede2d1a277300f8d4b7da8be.json",
+            "color_report": "model-looks/color-review/reports/ede2d1a277300f8d4b7da8be.json",
+            "color_reasons": [
+              "Parka and mittens exceed color gate; scarf sample overlap."
+            ]
           }
+        },
+        {
+          "generation_id": "cba0e24c-b92b-48ef-8a78-1e94556fed66",
+          "status": "rejected",
+          "reason": "Wrong coat, sweater, trousers, footwear, gloves and bag; opaque snowy background."
         }
       ]
     },
@@ -5154,6 +5163,105 @@
           }
         }
       ]
+    },
+    {
+      "id": "Зимний контраст-outdoor",
+      "title": "Зимний контраст",
+      "rule_version": "2.1",
+      "scene": "outdoor",
+      "base_ids": [
+        "catalog-raw-10-olive-puffer",
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-24-tall-black-boots",
+        "catalog-raw-30-taupe-beanie",
+        "catalog-raw-31-cream-mittens"
+      ],
+      "pair_base_ids": [
+        "catalog-raw-11-black-trousers",
+        "catalog-raw-17-red-hoodie",
+        "catalog-raw-24-tall-black-boots"
+      ],
+      "source_key": "[[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-17-red-hoodie\",\"aa6d2f95a098f207afea0f2737263d332a5a98ed\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+      "output": {
+        "images": 1,
+        "persons": 1,
+        "outfits": 1,
+        "views": 1,
+        "width": 1024,
+        "height": 1536,
+        "format": "RGBA",
+        "surface": "#F3F3F3"
+      },
+      "references": [
+        {
+          "id": "catalog-raw-10-olive-puffer",
+          "name": "Оливковый пуховик",
+          "category": "Верхняя одежда",
+          "asset_path": "catalog/studio/10-olive-puffer-alpha-v36.webp",
+          "asset_blob_sha": "080b0d44cffbcdc778c8ce20fcbf7a78046febf9",
+          "original_blob_sha": "a207dc285603129c8dbef0cb78a9a5a40e0d7e3a"
+        },
+        {
+          "id": "catalog-raw-11-black-trousers",
+          "name": "Чёрные брюки",
+          "category": "Низ",
+          "asset_path": "catalog/studio/11-black-trousers-alpha-v29.webp",
+          "asset_blob_sha": "17f59fdd9b2e5be80e76aa3543646fc684835f0f",
+          "original_blob_sha": "0cd940613d51073363d8b175e058e22d46e154d3"
+        },
+        {
+          "id": "catalog-raw-17-red-hoodie",
+          "name": "Красное худи",
+          "category": "Верх",
+          "asset_path": "catalog/studio/17-red-hoodie-alpha-v27.webp",
+          "asset_blob_sha": "aa6d2f95a098f207afea0f2737263d332a5a98ed",
+          "original_blob_sha": "2b8991d4899720a1a15ba265bdbe2e98155b7c5e"
+        },
+        {
+          "id": "catalog-raw-24-tall-black-boots",
+          "name": "Высокие тёмно-коричневые сапоги",
+          "category": "Обувь",
+          "asset_path": "catalog/studio/24-tall-dark-brown-boots-alpha-v44.webp",
+          "asset_blob_sha": "840d9e8d973cd2753283a6fe47673630a98f24de",
+          "original_blob_sha": "7f8e1c65878c26869f3f75049143ee4ce834f283"
+        },
+        {
+          "id": "catalog-raw-30-taupe-beanie",
+          "name": "Вязаная шапка",
+          "category": "Аксессуары",
+          "asset_path": "catalog/studio/30-taupe-beanie-alpha-v28.webp",
+          "asset_blob_sha": "d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0",
+          "original_blob_sha": "e71a40a830afad2fb7d2b46796c71a55ccace536"
+        },
+        {
+          "id": "catalog-raw-31-cream-mittens",
+          "name": "Молочные варежки",
+          "category": "Аксессуар",
+          "asset_path": "catalog/studio/31-cream-mittens-alpha-v30.webp",
+          "asset_blob_sha": "58a295162424812a94bf5cfb05a70b501beb7d68",
+          "original_blob_sha": "52651ff5da5951341d3ab7054a0711465c6d0222"
+        }
+      ],
+      "prohibitions": [
+        "collage",
+        "grid",
+        "diptych",
+        "contact sheet",
+        "split screen",
+        "multiple models",
+        "comparison",
+        "labels",
+        "interface",
+        "cropping a collage into individual images"
+      ],
+      "reference_role": "model",
+      "model_reference": {
+        "path": "profile-assets/demo-blonde.webp",
+        "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
+      },
+      "status": "specified",
+      "attempts": []
     }
   ],
   "review_policy": {
