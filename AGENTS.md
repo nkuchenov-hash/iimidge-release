@@ -21,3 +21,6 @@
 
 ## Detail information hierarchy
 - Garment and look details use short semantic groups, prominent weather facts with explicit estimate/confirmation, left-aligned label-over-value layout, and progressive disclosure for secondary facts. Avoid repeated title attributes, dense right-aligned tables and repeated unknown-value rows. Do not remove editable data or imply unconfirmed weather protection. Use shared typography and accessible controls.
+
+## Constructor information completeness
+- Never remove existing constructor characteristics, rule contributions, or AI assessment criteria solely to simplify visual design. Present full metadata and provenance in semantic groups, palette/tags and compact scales; keep numerical rule contributions and AI explanations accessible in a separate analysis disclosure. Unknown is not failure, and a heuristic contribution is not a quality percentage. Preserve data and editability.

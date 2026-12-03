@@ -26,12 +26,12 @@ function calculateComposition(ids,wardrobe,prefs={},appearance={},prompt='',w=nu
  ],summary:row.quality_passed?'Сочетание проходит предварительный фильтр правил.':'Сочетание требует дополнительной стилистической оценки.'};
 }
 function styleReviewMarkup(ids,r){
- const v=r?.review?.style_assessment?.post;
- if(v?.status!=='assessed')return '';
- const tips=(v.recommendations||[]).filter(x=>typeof x==='string'&&x.trim());
- const summary=typeof v.summary==='string'?v.summary.trim():'';
- if(!summary&&!tips.length)return '';
- return '<details class="builder-meta look-disclosure"><summary>Советы стилиста</summary><div class="look-style-advice">'+(summary?'<p>'+esc(summary)+'</p>':'')+(tips.length?'<ul>'+tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div></details>';
+ const v=r?.review?.style_assessment?.post,q=evaluateComposition(ids,state.garments,state.preferences,state.profile?.appearance);
+ const tips=(v?.recommendations||[]).filter(x=>typeof x==='string'&&x.trim()),summary=typeof v?.summary==='string'?v.summary.trim():'';
+ const criteria=q?.criteria||[];
+ const bars=criteria.map(x=>{const value=Number(x.value),max=Number(x.max);if(!Number.isFinite(value))return '';const amount=max>0?Math.min(100,Math.abs(value)/max*100):0;return '<div class="analysis-score"><div><span>'+esc(x.name)+'</span><strong>'+esc((value>0?'+':'')+value.toFixed(2))+'</strong></div><div class="analysis-score-track" aria-hidden="true"><i class="'+(value<0?'negative':'')+'" style="--amount:'+amount+'%"></i></div></div>'}).join('');
+ const ai=v?.status==='assessed'?'<section class="look-analysis-block"><h3>Визуальная оценка ИИ</h3>'+(summary?'<p>'+esc(summary)+'</p>':'')+'<div class="analysis-ai-criteria">'+Object.entries(v.criteria||{}).map(([k,x])=>'<div><h4>'+esc(STYLE_CRITERIA_LABELS[k]||k)+'</h4><strong>'+esc(String(x.rating??'—'))+'</strong><p>'+esc(x.reason||'')+'</p></div>').join('')+'</div>'+(tips.length?'<div class="look-style-advice"><h4>Советы стилиста</h4><ul>'+tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'</section>':'<p class="analysis-unknown">Визуальная оценка ИИ ещё не выполнена.</p>';
+ return '<details class="builder-meta look-disclosure look-analysis-details"><summary>Анализ сочетания</summary><section class="look-analysis-block"><h3>Оценка по правилам</h3>'+(q?'<p>'+esc(q.summary)+'</p><div class="analysis-score-grid">'+bars+'</div><p class="detail-subnote">Баллы показывают вклад критериев в алгоритм, не процент качества. Ноль — нет вклада или недостаточно данных; отрицательное значение — штраф.</p>':'<p class="analysis-unknown">Недостаточно данных для расчёта.</p>')+'</section>'+ai+'</details>';
 }
 const STYLE_CRITERIA_LABELS={color:'Цвет',silhouette:'Силуэт',texture:'Фактуры',composition:'Композиция',personal:'Индивидуальность',relevance:'Актуальность',coherence:'Целостность'};
 function recommendationScore(p,ctx){
