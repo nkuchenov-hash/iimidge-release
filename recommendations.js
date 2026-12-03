@@ -2,7 +2,17 @@
 // A single exact composition assessment, plus contextual ranking. No image generation.
 const recommendationNorm=v=>String(v||'').toLowerCase().replace(/ё/g,'е').trim();
 const recommendationKey=ids=>JSON.stringify([...new Set(ids)].sort());
+const compositionCache=new Map();
 function evaluateComposition(ids,wardrobe,prefs={},appearance={},prompt='',w=null){
+ // Exact scoring only uses the garments in this composition. Keep full wardrobe for weather checks.
+ const today=new Date().toISOString().slice(0,10),garments=w?wardrobe:wardrobe.filter(g=>ids.includes(g.id));
+ const cacheKey=JSON.stringify([today,ids,garments.map(g=>[g.id,g.name,g.profile,g.availability,g.favorite,g.days_idle]),prefs,appearance,prompt,w]);
+ if(compositionCache.has(cacheKey))return compositionCache.get(cacheKey);
+ const result=calculateComposition(ids,wardrobe,prefs,appearance,prompt,w);
+ if(compositionCache.size>=256)compositionCache.delete(compositionCache.keys().next().value);
+ compositionCache.set(cacheKey,result);return result;
+}
+function calculateComposition(ids,wardrobe,prefs={},appearance={},prompt='',w=null){
  const row=expertPlans(wardrobe,prefs,prompt,w,()=>true,{exact_ids:ids,appearance})[0];
  if(!row)return null;
  const b=row.score_breakdown,intrinsic=b.color+b.formality+b.shape+b.texture+b.pattern+b.layer;
