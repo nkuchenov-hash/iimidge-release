@@ -46,8 +46,9 @@ function startupAdmissionStamp(s){return JSON.stringify([s.accepted_catalog_revi
 async function loadLocal(){
   const old=oldSnapshot();let dbRecord=null;try{storageDb=await openStorage();dbRecord=asSnapshot(await snapshotIO());storageMode='indexeddb'}catch{storageDb?.close();storageDb=null}
   const latest=[old,dbRecord].filter(Boolean).sort((a,b)=>b.savedAt-a.savedAt)[0];if(latest)state={...defaults(),...latest.data};else if(demo)state=rawDemoState();
-  const before=startupAdmissionStamp(state);enforceCatalogAdmission(state);if(demo)applyAcceptedCatalog23(state);
+  const before=startupAdmissionStamp(state);enforceCatalogAdmission(state);
   const winterSeeded=demo&&seedWinterUploads(state);
+  if(demo)applyAcceptedCatalog23(state);
   const storageSeeded=demo&&seedDemoStorage(state);
   // Do not rewrite an unchanged snapshot on startup.
   if(winterSeeded||storageSeeded||!latest||latest===old||before!==startupAdmissionStamp(state))await persist();else storageIndicator();
@@ -99,7 +100,7 @@ function queueStyle(input,key){
  stylePending.set(key,{id,key,promise,resolve});
  try{
  if(!styleWorker){
- styleWorker=new Worker(new URL('style-worker.js?v=comfort-v2-3',document.baseURI));
+ styleWorker=new Worker(new URL('style-worker.js?v=comfort-v2-4',document.baseURI));
  styleWorker.onmessage=({data})=>{
  const job=[...stylePending.values()].find(j=>j.id===data.id);if(!job)return;
  stylePending.delete(job.key);if(styleCache.size>=8)styleCache.delete(styleCache.keys().next().value);

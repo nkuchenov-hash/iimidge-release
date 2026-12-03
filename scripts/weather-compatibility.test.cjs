@@ -5,7 +5,7 @@ const {weatherPassport,weatherPreflight}=new Function(read('weather-policy.js')+
 const make=(id,name,category,extra={})=>({id,name,availability:'available',profile:{subtype:name,category,...extra}});
 const raw=read('raw-uploads.js'),catalog=JSON.parse(raw.match(/const ACCEPTED_CATALOG_23=(\[[^\n]*\]);/)[1]).map(g=>make('catalog-raw-'+g.key,g.name,g.category,{subtype:g.subtype}));
 test('all catalog garments have explicit weather evidence and application',()=>{
- assert.equal(catalog.length,31);for(const g of catalog){const p=weatherPassport(g);assert.notEqual(p.source,'unknown',g.name);assert.ok(p.application.length);assert.ok(p.seasons.length);assert.notEqual(p.rain,'yes');}
+ assert.equal(catalog.length,37);for(const g of catalog){const p=weatherPassport(g);assert.notEqual(p.source,'unknown',g.name);assert.ok(p.application.length);assert.ok(p.seasons.length);assert.notEqual(p.rain,'yes');}
 });
 test('layered outfit, missing evidence, and exact weather checks',()=>{
  const gs=[make('tee','Футболка','Верх',{temperature_confirmed:true,temperature_range:{min_c:18,max_c:35}}),make('sw','Свитер','Верх'),make('coat','Пуховик','Верхняя одежда'),make('shoe','Зимние сапоги','Обувь'),make('j','Джинсы','Низ'),make('h','Шапка','Аксессуары')],ids=gs.map(g=>g.id);
@@ -60,7 +60,7 @@ test('fallback style worker ignores stale weather and garment results',async()=>
 
 test('main and background style engine load identical versioned weather scripts',()=>{
  const html=read('index.html'),worker=read('style-worker.js'),store=read('store.js');
- const revision='comfort-v2-3';
+ const revision='comfort-v2-4';
  for(const file of ['weather-policy.js','comfort.js','style-expert.js']){
    assert.ok(html.includes(file+'?v='+revision),file);
    assert.ok(worker.includes(file+'?v='+revision),file);

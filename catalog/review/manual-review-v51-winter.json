@@ -1,0 +1,343 @@
+{
+  "version": 51,
+  "method": "Source-based individual segmentation and manual review; opaque source RGB verified byte-for-byte; no inferred weather guarantees.",
+  "entries": [
+    {
+      "key": "32-black-umbrella",
+      "file": "32-black-umbrella-alpha-v51.webp",
+      "name": "Чёрный зонт",
+      "category": "Аксессуары",
+      "subtype": "Зонт",
+      "color": "Чёрный",
+      "hex": "#252525",
+      "original_sha": "5679f6995f65b5a10de9e9893eb805f571dc62a2",
+      "asset_sha": "e027b6dd3fade355e22b30263830aab48beeb661",
+      "native": [
+        839,
+        263
+      ],
+      "minor": {},
+      "evidence": "Сложенный чёрный зонт; изогнутая ручка, металлическое кольцо, кнопка ремешка, складки купола и наконечник сохранены.",
+      "asset_source": "source-pixel-cutout-manual-review-v51",
+      "seasons": [
+        "Весна",
+        "Лето",
+        "Осень",
+        "Зима"
+      ],
+      "storage_zone_id": "demo-storage-hall-weather",
+      "review": {
+        "status": "verified",
+        "rule_version": "1.6",
+        "method": "manual",
+        "identity": {
+          "silhouette": "pass",
+          "proportions": "pass",
+          "color": "pass",
+          "texture": "pass",
+          "pattern": "pass",
+          "seams": "pass",
+          "hardware": "pass",
+          "detail_count": "pass",
+          "no_invented_details": "pass",
+          "source_sufficient": "pass"
+        },
+        "visual": {
+          "clean_alpha": "pass",
+          "no_clipping": "pass",
+          "no_halos": "pass",
+          "no_external_shadow": "pass",
+          "sharpness": "pass",
+          "studio_quality": "pass"
+        },
+        "reasons": [],
+        "minor_notes": [],
+        "reviewed_at": "2026-12-03T12:30:00Z",
+        "attempts": 1,
+        "history": [],
+        "scope": "Manual visual comparison of visible synthetic source and individual transparent card. Original RGB of fully opaque pixels is identical to source; alpha, margins and pair count checked. Source-based segmentation, not generated redesign. No measured insulation, weatherproofing or live provider claim."
+      }
+    },
+    {
+      "key": "33-burgundy-beanie",
+      "file": "33-burgundy-beanie-alpha-v51.webp",
+      "name": "Бордовая вязаная шапка",
+      "category": "Аксессуары",
+      "subtype": "Шапка бини",
+      "color": "Бордовый",
+      "hex": "#641d36",
+      "original_sha": "ca3a1b5dcbb5cd7d13d0ab4b04dfe1b6b41268e8",
+      "asset_sha": "26f8b44d5b44c493825c0e3854199e7019269077",
+      "native": [
+        498,
+        431
+      ],
+      "minor": {},
+      "evidence": "Бордовая ребристая вязка, отворот и округлая макушка сохранены.",
+      "asset_source": "source-pixel-cutout-manual-review-v51",
+      "seasons": [
+        "Осень",
+        "Зима",
+        "Весна"
+      ],
+      "storage_zone_id": "demo-storage-hall-winter",
+      "review": {
+        "status": "verified",
+        "rule_version": "1.6",
+        "method": "manual",
+        "identity": {
+          "silhouette": "pass",
+          "proportions": "pass",
+          "color": "pass",
+          "texture": "pass",
+          "pattern": "pass",
+          "seams": "pass",
+          "hardware": "pass",
+          "detail_count": "pass",
+          "no_invented_details": "pass",
+          "source_sufficient": "pass"
+        },
+        "visual": {
+          "clean_alpha": "pass",
+          "no_clipping": "pass",
+          "no_halos": "pass",
+          "no_external_shadow": "pass",
+          "sharpness": "pass",
+          "studio_quality": "pass"
+        },
+        "reasons": [],
+        "minor_notes": [],
+        "reviewed_at": "2026-12-03T12:30:00Z",
+        "attempts": 1,
+        "history": [],
+        "scope": "Manual visual comparison of visible synthetic source and individual transparent card. Original RGB of fully opaque pixels is identical to source; alpha, margins and pair count checked. Source-based segmentation, not generated redesign. No measured insulation, weatherproofing or live provider claim."
+      }
+    },
+    {
+      "key": "34-cream-snow-boots",
+      "file": "34-cream-snow-boots-alpha-v51.webp",
+      "name": "Молочные зимние дутики",
+      "category": "Обувь",
+      "subtype": "Зимние дутики",
+      "color": "Молочный",
+      "hex": "#cfc0a7",
+      "original_sha": "bc3ab506984a5d710b6d7d7b4be853469c14a3a3",
+      "asset_sha": "698d7e5e100c07e1404e81b6bf0c6225e56d2354",
+      "native": [
+        474,
+        579
+      ],
+      "minor": {
+        "studio_quality": "Небольшая неровность отдельных краёв маски при увеличении; не влияет на конструкцию или цвет."
+      },
+      "evidence": "Обе зимние пары-единицы: светлая стёганая ткань, ворсистые манжеты, шнурки, фиксаторы, панель носка и подошвы; сохранён исходный ракурс. Точный состав и водостойкость не установлены.",
+      "asset_source": "source-pixel-cutout-manual-review-v51",
+      "seasons": [
+        "Зима"
+      ],
+      "storage_zone_id": "demo-storage-shoes-boots",
+      "review": {
+        "status": "verified",
+        "rule_version": "1.6",
+        "method": "manual",
+        "identity": {
+          "silhouette": "pass",
+          "proportions": "pass",
+          "color": "pass",
+          "texture": "pass",
+          "pattern": "pass",
+          "seams": "pass",
+          "hardware": "pass",
+          "detail_count": "pass",
+          "no_invented_details": "pass",
+          "source_sufficient": "pass"
+        },
+        "visual": {
+          "clean_alpha": "pass",
+          "no_clipping": "pass",
+          "no_halos": "pass",
+          "no_external_shadow": "pass",
+          "sharpness": "pass",
+          "studio_quality": "minor"
+        },
+        "reasons": [],
+        "minor_notes": [
+          "Небольшая неровность отдельных краёв маски при увеличении; не влияет на конструкцию или цвет."
+        ],
+        "reviewed_at": "2026-12-03T12:30:00Z",
+        "attempts": 3,
+        "history": [],
+        "scope": "Manual visual comparison of visible synthetic source and individual transparent card. Original RGB of fully opaque pixels is identical to source; alpha, margins and pair count checked. Source-based segmentation, not generated redesign. No measured insulation, weatherproofing or live provider claim."
+      }
+    },
+    {
+      "key": "35-winter-chelsea-boots",
+      "file": "35-winter-chelsea-boots-alpha-v51.webp",
+      "name": "Утеплённые челси",
+      "category": "Обувь",
+      "subtype": "Утеплённые ботинки челси",
+      "color": "Тёмно-коричневый",
+      "hex": "#332e2b",
+      "original_sha": "032dd6221f3a849e7d9e0a83c13203fe33a91263",
+      "asset_sha": "db1cd2e2bb1a03f1d0b85e51327d9fc2c5f32a0e",
+      "native": [
+        630,
+        560
+      ],
+      "minor": {
+        "studio_quality": "Небольшая неровность отдельных краёв маски при увеличении; не влияет на конструкцию или цвет."
+      },
+      "evidence": "Пара тёмных челси с эластичными вставками, петлями, видимой ворсистой подкладкой, швами, каплями воды и тракторной подошвой. Водостойкость не подтверждена.",
+      "asset_source": "source-pixel-cutout-manual-review-v51",
+      "seasons": [
+        "Зима"
+      ],
+      "storage_zone_id": "demo-storage-shoes-boots",
+      "review": {
+        "status": "verified",
+        "rule_version": "1.6",
+        "method": "manual",
+        "identity": {
+          "silhouette": "pass",
+          "proportions": "pass",
+          "color": "pass",
+          "texture": "pass",
+          "pattern": "pass",
+          "seams": "pass",
+          "hardware": "pass",
+          "detail_count": "pass",
+          "no_invented_details": "pass",
+          "source_sufficient": "pass"
+        },
+        "visual": {
+          "clean_alpha": "pass",
+          "no_clipping": "pass",
+          "no_halos": "pass",
+          "no_external_shadow": "pass",
+          "sharpness": "pass",
+          "studio_quality": "minor"
+        },
+        "reasons": [],
+        "minor_notes": [
+          "Небольшая неровность отдельных краёв маски при увеличении; не влияет на конструкцию или цвет."
+        ],
+        "reviewed_at": "2026-12-03T12:30:00Z",
+        "attempts": 3,
+        "history": [],
+        "scope": "Manual visual comparison of visible synthetic source and individual transparent card. Original RGB of fully opaque pixels is identical to source; alpha, margins and pair count checked. Source-based segmentation, not generated redesign. No measured insulation, weatherproofing or live provider claim."
+      }
+    },
+    {
+      "key": "36-black-insulated-lace-up-boots",
+      "file": "36-black-insulated-lace-up-boots-alpha-v51.webp",
+      "name": "Чёрные зимние ботинки",
+      "category": "Обувь",
+      "subtype": "Зимние ботинки на шнуровке",
+      "color": "Чёрный",
+      "hex": "#242424",
+      "original_sha": "f8c52d887f8267c2325132e97fde2000d02b6215",
+      "asset_sha": "df83e986a0154c343b695317b48418ec4875d9b8",
+      "native": [
+        653,
+        647
+      ],
+      "minor": {
+        "studio_quality": "Небольшая неровность отдельных краёв маски при увеличении; не влияет на конструкцию или цвет."
+      },
+      "evidence": "Пара чёрных утеплённых ботинок: ворсистые манжеты, петли, шнуровка, металлическая фурнитура, панели и рельеф подошв сохранены. Точный диапазон температур не подтверждён.",
+      "asset_source": "source-pixel-cutout-manual-review-v51",
+      "seasons": [
+        "Зима"
+      ],
+      "storage_zone_id": "demo-storage-shoes-boots",
+      "review": {
+        "status": "verified",
+        "rule_version": "1.6",
+        "method": "manual",
+        "identity": {
+          "silhouette": "pass",
+          "proportions": "pass",
+          "color": "pass",
+          "texture": "pass",
+          "pattern": "pass",
+          "seams": "pass",
+          "hardware": "pass",
+          "detail_count": "pass",
+          "no_invented_details": "pass",
+          "source_sufficient": "pass"
+        },
+        "visual": {
+          "clean_alpha": "pass",
+          "no_clipping": "pass",
+          "no_halos": "pass",
+          "no_external_shadow": "pass",
+          "sharpness": "pass",
+          "studio_quality": "minor"
+        },
+        "reasons": [],
+        "minor_notes": [
+          "Небольшая неровность отдельных краёв маски при увеличении; не влияет на конструкцию или цвет."
+        ],
+        "reviewed_at": "2026-12-03T12:30:00Z",
+        "attempts": 3,
+        "history": [],
+        "scope": "Manual visual comparison of visible synthetic source and individual transparent card. Original RGB of fully opaque pixels is identical to source; alpha, margins and pair count checked. Source-based segmentation, not generated redesign. No measured insulation, weatherproofing or live provider claim."
+      }
+    },
+    {
+      "key": "37-black-beanie",
+      "file": "37-black-beanie-alpha-v51.webp",
+      "name": "Чёрная вязаная шапка",
+      "category": "Аксессуары",
+      "subtype": "Шапка бини",
+      "color": "Чёрный",
+      "hex": "#171719",
+      "original_sha": "b57ec4cf80f54a28526b6bbe5ddf78c3597a9410",
+      "asset_sha": "b3b896594ce0477e7c117d5a4909d4ea8407bb79",
+      "native": [
+        569,
+        443
+      ],
+      "minor": {},
+      "evidence": "Чёрная рельефная вязка, форма и ширина отворота сохранены из исходной фотографии.",
+      "asset_source": "source-pixel-cutout-manual-review-v51",
+      "seasons": [
+        "Осень",
+        "Зима",
+        "Весна"
+      ],
+      "storage_zone_id": "demo-storage-hall-winter",
+      "review": {
+        "status": "verified",
+        "rule_version": "1.6",
+        "method": "manual",
+        "identity": {
+          "silhouette": "pass",
+          "proportions": "pass",
+          "color": "pass",
+          "texture": "pass",
+          "pattern": "pass",
+          "seams": "pass",
+          "hardware": "pass",
+          "detail_count": "pass",
+          "no_invented_details": "pass",
+          "source_sufficient": "pass"
+        },
+        "visual": {
+          "clean_alpha": "pass",
+          "no_clipping": "pass",
+          "no_halos": "pass",
+          "no_external_shadow": "pass",
+          "sharpness": "pass",
+          "studio_quality": "pass"
+        },
+        "reasons": [],
+        "minor_notes": [],
+        "reviewed_at": "2026-12-03T12:30:00Z",
+        "attempts": 1,
+        "history": [],
+        "scope": "Manual visual comparison of visible synthetic source and individual transparent card. Original RGB of fully opaque pixels is identical to source; alpha, margins and pair count checked. Source-based segmentation, not generated redesign. No measured insulation, weatherproofing or live provider claim."
+      }
+    }
+  ]
+}
