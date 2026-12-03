@@ -157,5 +157,25 @@
     "no_upscale": true,
     "visual_detail": "pass",
     "rule": "Reject low-resolution, opaque, blurry or insufficiently detailed source images before publication. No upscaling or background replacement to salvage invalid source. All normal UI routes including demos use the same verified gate. Prior explicitly approved owner records are preserved only under their existing exact whitelist."
+  },
+  "natural_occlusion": {
+    "policy_revision": "2026-12-03",
+    "blocking": false,
+    "scope": "Selected base garment naturally covered by selected removable outdoor layers",
+    "required_evidence": [
+      "identical base garment ID and asset revision in approved indoor image",
+      "passed indoor per-item identity and measured color",
+      "passed outdoor pair review",
+      "visible portions consistent; no evidence of substitution"
+    ],
+    "record": "Inherited occluded checks reference indoor image hash and asset revision; no fabricated outdoor pixel measurements.",
+    "prohibited": [
+      "opening coat or removing scarf solely for inspection",
+      "regenerating solely because of natural coverage",
+      "waiving a visible discrepancy",
+      "treating invalid sampling as occlusion",
+      "exempting visible footwear or accessories"
+    ],
+    "missing_evidence": "Obtain and verify the matching indoor image first; do not reject the outdoor image solely for natural coverage."
   }
 }
