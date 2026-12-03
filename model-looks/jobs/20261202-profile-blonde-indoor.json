@@ -4995,7 +4995,9 @@
             "color_report": "model-looks/color-review/reports/ede2d1a277300f8d4b7da8be.json",
             "color_reasons": [
               "Parka and mittens exceed color gate; scarf sample overlap."
-            ]
+            ],
+            "color_request_v2": "model-looks/color-review/requests/ede2d1a277300f8d4b7da8be-v2.json",
+            "color_report_v1": "model-looks/color-review/reports/ede2d1a277300f8d4b7da8be.json"
           }
         },
         {
@@ -5291,7 +5293,7 @@
       "required": "same base garment identities and overall model appearance"
     },
     "color_gate": {
-      "version": 1,
+      "version": 2,
       "method": "AI selects three corresponding separate diffuse material patches per garment; deterministic sRGB D65 CIELAB pixel measurements; independent visual color judgment; compare final normalized asset",
       "thresholds": {
         "pass_delta_e76": 12,
@@ -5299,8 +5301,9 @@
         "pass_delta_l": 10,
         "pass_delta_chroma": 9
       },
-      "threshold_status": "provisional, requires calibration against actual wardrobe images",
-      "admission": "New manual candidates must include actual measured patch evidence; missing or uncertain evidence requires review; never infer measurements from descriptions. Historical approvals are not automatically revoked."
+      "threshold_status": "Provisional engineering tolerances, tested against synthetic and stored report cases; production calibration still required.",
+      "admission": "New manual candidates must include actual measured patch evidence; missing or uncertain evidence requires review; never infer measurements from descriptions. Historical approvals are not automatically revoked.",
+      "robust_consensus": "Two of three ordinary passes; bounded local lightness variation up to 15 only if chromatic differences remain within limits. Same-chromaticity lightness shifts up to 12 with all delta E <=12 and chromatic plane difference <=4. Substantial differences and invalid measurements remain blocking."
     }
   }
 }
