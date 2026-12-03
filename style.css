@@ -1092,3 +1092,5 @@ body[data-section="today"] .day-composition>.day-context{margin:20px 0 0;padding
  body[data-section="today"] #day-carousel[data-count="1"] .ready-look-card{flex-basis:100%;width:100%}
  body[data-section="today"] #day-carousel .ready-look-card:last-child:not(:first-child){scroll-snap-align:end}
 }
+
+.garment-text-link{display:block;width:100%;text-align:left;background:transparent;border:0;padding:0;min-height:var(--ui-control-size,44px);color:inherit;font:inherit}.garment-text-link:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}.chat-context-item>.garment-text-link{width:auto;padding:0 6px}.outfit-piece-wrap{min-width:0;flex:0 0 auto}.outfit-piece-wrap>.outfit-piece{width:100%}.look-atmosphere>summary{cursor:pointer;min-height:var(--ui-control-size,44px);font-size:var(--ui-text,15px);padding:10px 0}.look-atmosphere:not([open]){padding-bottom:0}

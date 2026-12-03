@@ -10,7 +10,7 @@ function personPreview(ids,rendered=null,compact=false){
 }
 function outfitStrip(ids,editable=false){
  const items=ids.map(id=>getBy('garments',id)).filter(Boolean);
- return '<div class="outfit-strip">'+items.map(g=>'<button class="outfit-piece" data-action="'+esc((editable?'replace-piece:':'garment:')+g.id)+'">'+photo(g)+'<span>'+esc(g.name)+'</span>'+(editable?'<small>Заменить ↔</small>':'')+'</button>').join('')+'</div>';
+ return '<div class="outfit-strip">'+items.map(g=>'<div class="outfit-piece-wrap"><button type="button" class="outfit-piece" data-action="garment:'+esc(g.id)+'">'+photo(g)+'<span>'+esc(g.name)+'</span></button>'+(editable?button('Заменить ↔','replace-piece:'+g.id,'quiet'):'')+'</div>').join('')+'</div>';
 }
 function recommendationView(){
  if(!proposal?.garment_ids?.length)return empty('Подберите образ','Выберите повод, остальное подберёт стилист.',button('Подобрать','suggest','primary'));

@@ -10,3 +10,6 @@
 - Visible mismatch, substitution or invented details remain blocking. Never label visible mismatch or invalid sampling as occlusion.
 - For a naturally covered base item, require the matching approved indoor image with identical garment ID and asset revision, passed identity and measured color review for that item, and passed outdoor pair review. Record inherited evidence with the indoor image hash and source revision; do not fabricate measurements or claim independent outdoor measurement.
 - If evidence is absent, obtain/verify the matching indoor image first. Missing evidence is a dependency, not an outdoor image defect. Shoes and visible items are not exempt. Apply to all generation routes and manual reviews. Keep existing single-image, resolution, alpha, identity and weather gates.
+
+## Universal entity navigation
+- Every displayed garment photo and name must open its canonical garment card by ID. Keep replace/remove/select as separate explicit actions. Read-only card navigation must not be blocked by unrelated async actions. Preserve origin view and read-only dialog on back. Context/atmosphere outfit photographs are supplemental, collapsed by default; never delete or mix them into canonical outfit images.
