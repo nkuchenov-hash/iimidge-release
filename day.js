@@ -30,7 +30,7 @@ function dayHome(){
  const w=weatherAt(plan),fc=dayTestWeather?null:currentForecast(),current=dayTestWeather||freshDayWeather(),city=dayTestWeather?'Тест':fc?.city||dayWeatherCity()||'Указать город';
  const dateLabel=new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',weekday:'long'}).format(new Date());
  const upper=todayOutfitSection();
- return '<div class="day-top"><div class="day-date">'+esc(dateLabel)+'</div>'+weatherCompact(current,city,fc)+'</div>'+upper+dayPlansSection()+seasonalIntro()+'<div id="day-context-advice">'+dayContextAdvice(dayVisibleLooks[dayCurrentIndex()])+'</div>';
+ return '<div class="day-top"><div class="day-date">'+esc(dateLabel)+'</div>'+weatherCompact(current,city,fc)+'</div>'+upper+dayPlansSection();
 }
 
 function planDialog(id){
@@ -136,8 +136,8 @@ function todayOutfitSection(){
  if(!dayPairs.some(p=>p.key===daySelectedPairKey))daySelectedPairKey=dayPairs[0]?.key||null;
  dayVisibleLooks=dayPairs.map(homeVisiblePair);
  const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':homeCoverageMarkup(plan,w,scene,fallback,missing);
- const current=dayVisibleLooks[dayCurrentIndex()];
- return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:library','quiet')+'</div>'+cards+(current?'<div class="day-outfit-details" id="day-outfit-details" data-index="'+dayCurrentIndex()+'">'+dayOutfitDescription(current,dayCurrentIndex())+'</div>':'')+'<div id="day-wardrobe-gaps">'+(current?homeCoverageMarkup(plan,w,'outdoor',null,current,false):'')+'</div></section>';
+ const current=homeDisplayedLook();
+ return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:library','quiet')+'</div>'+cards+'<div class="day-outfit-details" id="day-outfit-details" data-index="'+dayCurrentIndex()+'">'+dayOutfitDescription(current,dayCurrentIndex())+'</div>'+'<div id="day-wardrobe-gaps">'+(current?homeCoverageMarkup(plan,w,'outdoor',null,current,false):'')+'</div></section>';
 }
 /* Home coverage: verified photo -> wearable composition -> explicit wardrobe gaps. */
 function homeWeatherKnown(w){return Number.isFinite(w?.feels_like_c??w?.temperature_c)}
@@ -359,7 +359,8 @@ function homeArchivePreview(plan,w,scene,target){
  .sort((a,b)=>a.score-b.score)[0]?.p||null;
 }
 
-let homeFallbackPair=null,homeFallbackSelection=null;
+let homeFallbackPair=null,homeFallbackSelection=null,homeFallbackCandidate=null;
+function homeDisplayedLook(){const ready=dayVisibleLooks[dayCurrentIndex()];if(ready)return ready;const pair=homeFallbackPair,scene=pair&&(homeFallbackSelection?.key===pair.key&&pair[homeFallbackSelection.scene]?homeFallbackSelection.scene:pair.outdoor?'outdoor':'indoor');const p=pair?.[scene]||homeFallbackCandidate;return p?.garment_ids?.length?{...p,pairKey:pair?.key,pair_scene:scene||(homeIndoorPlan(selectedPlan())?'indoor':'outdoor'),homePreview:true}:null;}
 function homeFallbackPairFor(preview,scene,plan){
  const key=pairedKey(preview.garment_ids),base=pairedBase(preview.garment_ids);
  const pair={key:'fallback:'+key,base,indoor:null,outdoor:null};pair[scene]=preview;
@@ -381,11 +382,11 @@ function homeSetFallbackScene(key,scene){
  const pair=homeFallbackPair;if(!pair||pair.key!==key||!['indoor','outdoor'].includes(scene)||!pair[scene])return;
  const track=document.getElementById('day-carousel');if(!track||track.dataset.preview!=='true')return;
  const html=homeFallbackCard(pair,scene);if(!html)return;
- homeFallbackSelection={key,scene};track.dataset.scene=scene;track.innerHTML=html;
+ homeFallbackSelection={key,scene};track.dataset.scene=scene;track.innerHTML=html;const detail=document.getElementById('day-outfit-details');if(detail)detail.innerHTML=dayOutfitDescription(homeDisplayedLook(),0);
 }
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  if(!showGap)return '';
- const p=draft||partial;
+ const p=draft||partial;homeFallbackCandidate=p;
  if(draft)homeCoverageQueue(draft);
  const qualified=homePreviewPhoto(plan,w,scene,p),preview=qualified||homeArchivePreview(plan,w,scene,p);
  const image=preview?matchingRender(preview.garment_ids,preview.rendered):null;
@@ -413,15 +414,15 @@ function dayWornIds(){return new Set((state.wear||[]).filter(x=>x.date===date())
 function dayStoragePath(g){for(const c of state.closets||[]){const zones=c.zones||[],z=zones.find(x=>x.id===g.storage_zone_id);if(!z)continue;const chain=[z.name],seen=new Set([z.id]);let parent=z.parent_id;while(parent&&!seen.has(parent)){seen.add(parent);const p=zones.find(x=>x.id===parent);if(!p)break;chain.unshift(p.name);parent=p.parent_id}return [c.name,...chain].filter(Boolean).join(' · ')}return 'Место не указано'}
 function dayPickStatus(p){const ids=[...new Set([...(p?.garment_ids||[]),...(p?.weather_additions||[]).map(x=>x.garment_id)])],selected=dayChoice()?.pairKey===p?.pairKey&&dayChoice()?.scene===p?.pair_scene,worn=ids.length>0&&ids.every(id=>dayWornIds().has(id));return {selected,worn}}
 function dayOutfitDescription(p,index){
- if(!p||p.unavailable||!p.garment_ids?.length)return '';
+ if(!p||!p.garment_ids?.length)return '';
  const garments=p.garment_ids.map(id=>getBy('garments',id)).filter(Boolean);if(garments.length!==p.garment_ids.length)return '';
  const status=dayPickStatus(p),names=garments.map(g=>g.name),note=String(p.note||p.notes||'').trim();
  const noteIsList=note===names.join(' · ')||note===names.join(', ')||note.split(' · ').every(x=>names.includes(x.trim()));
- const action=status.worn?'<span class="day-confirmed">'+icon('M5 12l4 4L19 6')+'<span>Носка отмечена</span></span>':status.selected?button('Отметить носку','day-wear:'+index,'primary'):button('Надеть сегодня','day-choose:'+index,'primary');
+ const action=p.homePreview?'<p class="note">Предварительный образ · не подтверждён для сегодняшней погоды.</p>':status.worn?'<span class="day-confirmed">'+icon('M5 12l4 4L19 6')+'<span>Носка отмечена</span></span>':status.selected?button('Отметить носку','day-wear:'+index,'primary'):button('Надеть сегодня','day-choose:'+index,'primary');
  return '<div class="day-choice-row">'+action+(status.selected&&!status.worn?'<span class="day-chosen-mark">'+icon('M5 12l4 4L19 6')+' Выбран</span>':'')+'</div>'+
 
- '<section class="day-composition"><div class="day-subheading"><h2>В этом образе</h2><span>'+garments.length+'</span></div><div class="day-piece-grid">'+garments.map(g=>'<button class="day-piece" data-action="garment:'+esc(g.id)+'" aria-label="'+esc(g.name)+'"><span class="day-piece-photo">'+photo(g)+'</span><span class="day-piece-name">'+esc(g.name)+'</span></button>').join('')+'</div>'+
- '<details class="day-storage-details" '+(status.selected&&!status.worn?'open':'')+'><summary>'+icon('M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12zM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6')+'<span>Где найти вещи</span><span class="day-disclosure" aria-hidden="true">'+icon('M6 9l6 6 6-6')+'</span></summary><div class="day-storage-list">'+garments.map(g=>'<button data-action="garment:'+esc(g.id)+'"><span>'+esc(g.name)+'</span><small>'+esc(dayStoragePath(g))+'</small></button>').join('')+'</div></details></section>';
+ '<section class="day-composition"><div class="day-subheading"><h2>В этом образе</h2><span>'+garments.length+'</span></div><div class="day-piece-grid">'+garments.map(g=>'<button class="day-piece" data-action="garment:'+esc(g.id)+'" aria-label="'+esc(g.name)+'"><span class="day-piece-photo">'+photo(g)+'</span><span class="day-piece-name">'+esc(g.name)+'</span></button>').join('')+'</div>'+dayContextAdvice(p)+
+ '<details class="day-storage-details" '+(status.selected&&!status.worn?'open':'')+'><summary>'+icon('M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12zM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6')+'<span>Где найти вещи</span><span class="day-disclosure" aria-hidden="true">'+icon('M6 9l6 6 6-6')+'</span></summary><div class="day-storage-list">'+garments.map(g=>'<button data-action="garment:'+esc(g.id)+'"><span>'+esc(g.name)+'</span><small>'+esc(dayStoragePath(g))+'</small></button>').join('')+'</div></details></section>'+daySavedStyleAdvice(p);
 }
 function dayPlansSection(){
  const plans=plansToday(),active=selectedPlan();
@@ -429,14 +430,17 @@ function dayPlansSection(){
  (plans.length?'<div class="day-agenda-list">'+plans.map(p=>'<div class="day-agenda-row '+(active?.id===p.id?'active':'')+'"><button class="day-agenda-event" data-action="day-select:'+esc(p.id)+'" aria-pressed="'+(active?.id===p.id)+'"><span class="day-agenda-time">'+esc(p.time||'—')+'</span><span><strong>'+esc(p.title)+'</strong><small>'+esc(p.place||p.kind||'')+'</small></span></button><button class="day-agenda-edit" data-action="day-plan:'+esc(p.id)+'" aria-label="Изменить событие">'+icon('M4 20l5-1 11-11-4-4L5 15z')+'</button></div>').join('')+'</div>':'<button class="day-agenda-empty" data-action="day-plan:new">'+icon('M4 5h16v16H4zM4 10h16M8 3v4M16 3v4')+'<span><strong>Свободный день</strong><small>Добавить планы</small></span><span class="day-disclosure day-disclosure-next" aria-hidden="true">'+icon('M9 6l6 6-6 6')+'</span></button>')+'</section>';
 }
 function dayContextAdvice(p){
- if(!p||p.unavailable||!p.garment_ids?.length)return '';
- const pair=dayPairs.find(x=>x.key===p.pairKey),outside=pair?.outdoor?.garment_ids||[],w=todayComfortWeather(selectedPlan());
- if(!outside.length)return '';
- const q=comfortForLook(outside,w),rows=q.additions.filter(x=>x.hidden);
- if(!rows.length)return '';
- return '<section class="day-lower-section day-context"><h2>Дополнения на сегодня</h2>'+rows.map(x=>{const g=getBy('garments',x.garment_id);return g?'<button class="day-advice-item" data-action="garment:'+esc(g.id)+'"><span class="day-piece-photo">'+photo(g)+'</span><span><strong>'+esc(g.name)+'</strong><small>'+esc(dayStoragePath(g))+' · под одежду</small></span></button>':''}).join('')+'</section>';
+ const plan=selectedPlan(),w=todayComfortWeather(plan);if(homeIndoorPlan(plan)||!homeWeatherKnown(w))return '';
+ const pair=p?.homePreview?homeFallbackPair:dayPairs.find(x=>x.key===p?.pairKey);
+ const ids=pair?.outdoor?.garment_ids||(p?.pair_scene==='outdoor'?p.garment_ids:[]);
+ const q=comfortForLook(ids||[],w),rows=q.requirements.filter(x=>x.status!=='included'&&x.hidden);
+ const advice={legs:'Под брюки сегодня лучше добавить тёплый слой.',socks:'Сегодня пригодятся тёплые носки.'};
+ let items=rows.map(x=>{const g=x.garment_id&&getBy('garments',x.garment_id);return '<div class="day-advice-item">'+(g?'<button class="day-piece" data-action="garment:'+esc(g.id)+'" aria-label="'+esc(g.name)+'"><span class="day-piece-photo">'+photo(g)+'</span></button>':'')+'<span><strong>'+esc(g?.name||x.title)+'</strong><small>'+esc(advice[x.kind]||'Дополнительная защита по погоде.')+(g?' '+esc(dayStoragePath(g)):' В гардеробе подходящая вещь не найдена.')+'</small></span></div>'}).join('');
+ if(w.raining&&!w.snowing&&Number(w.wind_kph||0)<35&&!ids?.some(id=>/зонт/i.test(comfortKind(getBy('garments',id))))){const g=state.garments.find(g=>catalogUsable(g)&&g.availability==='available'&&/зонт/i.test(comfortKind(g)));items+='<div class="day-advice-item"><span><strong>Зонт</strong><small>'+esc(g?'Сегодня дождь. Захватите зонт: '+dayStoragePath(g)+'.':'Сегодня дождь, а подходящего зонта в гардеробе нет. Не помешало бы добавить.')+'</small></span></div>'}
+ return items?'<section class="day-lower-section day-context"><h2>Забота о вас</h2>'+items+'</section>':'';
 }
-function dayUpdateAdvice(index=dayCurrentIndex()){const p=dayVisibleLooks[index],el=document.getElementById('day-context-advice');if(el)el.innerHTML=dayContextAdvice(p);const gaps=document.getElementById('day-wardrobe-gaps');if(gaps)gaps.innerHTML=p?homeCoverageMarkup(selectedPlan(),todayComfortWeather(selectedPlan()),'outdoor',null,p,false):''}
+function daySavedStyleAdvice(p){const a=p?.rendered?.review?.style_assessment?.post;const rows=a?.status==='assessed'&&Array.isArray(a.recommendations)?a.recommendations.filter(x=>typeof x==='string'&&x.trim()):[];return rows.length?'<section class="day-lower-section day-context"><h2>Совет стилиста</h2><p>'+esc(rows.join(' · '))+'</p></section>':''}
+function dayUpdateAdvice(index=dayCurrentIndex()){const p=dayVisibleLooks[index],gaps=document.getElementById('day-wardrobe-gaps');if(gaps)gaps.innerHTML=p?homeCoverageMarkup(selectedPlan(),todayComfortWeather(selectedPlan()),'outdoor',null,p,false):''}
 async function dayChooseOrWear(index,mark){
  const p=dayVisibleLooks[index];if(!p||p.unavailable||!readyLook(p)||!matchingRender(p.garment_ids,p.rendered)||p.pair_scene==='outdoor'&&!outfitWeatherReady(p.garment_ids,todayComfortWeather(selectedPlan())))return;
  if(mark){if(dayChoice()?.pairKey!==p.pairKey||dayChoice()?.scene!==p.pair_scene)return;const worn=dayWornIds(),ids=[...new Set([...p.garment_ids,...(p.weather_additions||[]).map(x=>x.garment_id)])].filter(id=>!worn.has(id));if(ids.length)await wearGarments(ids,(state.looks||[]).find(l=>outfitKey(l.garment_ids)===outfitKey(p.garment_ids))?.id||null);notify('Носка отмечена')}
