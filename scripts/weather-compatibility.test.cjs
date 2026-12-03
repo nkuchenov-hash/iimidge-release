@@ -60,7 +60,7 @@ test('fallback style worker ignores stale weather and garment results',async()=>
 
 test('main and background style engine load identical versioned weather scripts',()=>{
  const html=read('index.html'),worker=read('style-worker.js'),store=read('store.js');
- const revision='comfort-v2-5';
+ const revision='comfort-v2-6';
  for(const file of ['weather-policy.js','comfort.js','style-expert.js']){
    assert.ok(html.includes(file+'?v='+revision),file);
    assert.ok(worker.includes(file+'?v='+revision),file);
@@ -86,4 +86,15 @@ test('closed estimated boots can use conditional socks at a small cold-side gap,
  assert.ok(weatherPreflight(ids,gs,{...w,raining:true},{}).includes('unknown_precipitation:s'));
  gs[3]=make('s','Сапоги','Обувь',{temperature_confirmed:true,temperature_range:{min_c:1,max_c:22}});assert.ok(weatherPreflight(ids,gs,w,{}).includes('confirmed_temperature:s'));
  gs[3]=make('s','Кеды','Обувь');assert.ok(weatherPreflight(ids,gs,w,{}).includes('estimated_temperature:s'));
+});
+
+test('conditional rain recommendations require an available umbrella and preserve strict generation gates',()=>{
+ const {homeWeatherAssessment,weatherPreflight,weatherEnvelope}=new Function(read('weather-policy.js')+'\n'+read('comfort.js')+'\nreturn {homeWeatherAssessment,weatherPreflight,weatherEnvelope}')();
+ const items=[make('t','Водолазка','Верх'),make('j','Джинсы','Низ'),make('o','Пуховик','Верхняя одежда'),make('s','Сапоги','Обувь'),make('h','Шапка','Аксессуар'),make('n','Шарф','Аксессуар'),make('g','Варежки','Аксессуар')],ids=items.map(g=>g.id),umbrella=make('u','Зонт','Аксессуар'),gs=[...items,umbrella],w={temperature_c:2,feels_like_c:-2,raining:true,wind_kph:10};
+ assert.equal(homeWeatherAssessment(ids,gs,w).status,'conditional');assert.equal(homeWeatherAssessment(ids,gs,w).umbrella_id,'u');assert.ok(weatherPreflight(ids,gs,w).includes('unknown_precipitation:s'));
+ assert.equal(homeWeatherAssessment(ids,items,w).status,'blocked');
+ for(const extra of [{snowing:true},{temperature_c:0},{feels_like_c:-5},{wind_kph:30},{weather_code:65},{rain_adaptation_safe:false}])assert.equal(homeWeatherAssessment(ids,gs,{...w,...extra}).status,'blocked');
+ assert.equal(homeWeatherAssessment(ids.filter(x=>x!=='h'),gs,w).status,'blocked');
+ assert.equal(homeWeatherAssessment(ids,gs,weatherEnvelope([w,{...w,weather_code:65}])).status,'blocked');
+ gs[3]=make('s','Сапоги','Обувь',{weather_confirmed:true,rain_suitable:false});assert.equal(homeWeatherAssessment(ids,gs,w).status,'blocked');
 });
