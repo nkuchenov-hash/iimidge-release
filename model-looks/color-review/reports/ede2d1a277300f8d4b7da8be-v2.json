@@ -1,0 +1,667 @@
+{
+  "version": 2,
+  "passed": false,
+  "items": [
+    {
+      "id": "catalog-raw-02-black-turtleneck",
+      "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+      "patches": [
+        {
+          "source": [
+            440,
+            240,
+            480,
+            280
+          ],
+          "render": [
+            485,
+            190,
+            503,
+            200
+          ],
+          "source_lab": [
+            8.08,
+            0.52,
+            -1.38
+          ],
+          "render_lab": [
+            2.83,
+            0.27,
+            0.94
+          ],
+          "delta_e76": 5.75,
+          "delta_l": 5.25,
+          "delta_chroma": 0.5
+        },
+        {
+          "source": [
+            400,
+            390,
+            440,
+            430
+          ],
+          "render": [
+            487,
+            263,
+            505,
+            277
+          ],
+          "source_lab": [
+            7.74,
+            0.51,
+            -1.38
+          ],
+          "render_lab": [
+            6.04,
+            1.22,
+            1.13
+          ],
+          "delta_e76": 3.12,
+          "delta_l": 1.7,
+          "delta_chroma": 0.19
+        },
+        {
+          "source": [
+            550,
+            500,
+            590,
+            540
+          ],
+          "render": [
+            487,
+            280,
+            505,
+            294
+          ],
+          "source_lab": [
+            5.88,
+            0.49,
+            -1.4
+          ],
+          "render_lab": [
+            8.65,
+            1.71,
+            1.82
+          ],
+          "delta_e76": 4.42,
+          "delta_l": 2.77,
+          "delta_chroma": 1.01
+        }
+      ],
+      "median_delta_e76": 4.42,
+      "median_delta_l": 2.77,
+      "median_delta_ab": 2.61,
+      "status": "pass",
+      "decision": "all_patches"
+    },
+    {
+      "id": "catalog-raw-11-black-trousers",
+      "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+      "patches": [
+        {
+          "source": [
+            360,
+            390,
+            400,
+            430
+          ],
+          "render": [
+            395,
+            598,
+            425,
+            617
+          ],
+          "source_lab": [
+            6.32,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            10.63,
+            1.68,
+            -0.17
+          ],
+          "delta_e76": 4.63,
+          "delta_l": 4.32,
+          "delta_chroma": 1.69
+        },
+        {
+          "source": [
+            620,
+            500,
+            660,
+            540
+          ],
+          "render": [
+            557,
+            607,
+            588,
+            625
+          ],
+          "source_lab": [
+            6.32,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            9.52,
+            1.22,
+            -0.35
+          ],
+          "delta_e76": 3.44,
+          "delta_l": 3.2,
+          "delta_chroma": 1.27
+        },
+        {
+          "source": [
+            620,
+            730,
+            660,
+            770
+          ],
+          "render": [
+            535,
+            681,
+            563,
+            699
+          ],
+          "source_lab": [
+            5.88,
+            -0.0,
+            0.0
+          ],
+          "render_lab": [
+            8.47,
+            1.23,
+            -0.16
+          ],
+          "delta_e76": 2.87,
+          "delta_l": 2.59,
+          "delta_chroma": 1.24
+        }
+      ],
+      "median_delta_e76": 3.44,
+      "median_delta_l": 3.2,
+      "median_delta_ab": 1.27,
+      "status": "pass",
+      "decision": "all_patches"
+    },
+    {
+      "id": "catalog-raw-20-khaki-parka",
+      "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+      "patches": [
+        {
+          "source": [
+            350,
+            400,
+            390,
+            440
+          ],
+          "render": [
+            350,
+            340,
+            380,
+            360
+          ],
+          "source_lab": [
+            26.43,
+            -2.11,
+            9.73
+          ],
+          "render_lab": [
+            16.1,
+            -0.32,
+            5.99
+          ],
+          "delta_e76": 11.12,
+          "delta_l": 10.32,
+          "delta_chroma": 3.96
+        },
+        {
+          "source": [
+            630,
+            410,
+            670,
+            450
+          ],
+          "render": [
+            629,
+            357,
+            654,
+            377
+          ],
+          "source_lab": [
+            24.65,
+            -2.11,
+            9.72
+          ],
+          "render_lab": [
+            17.55,
+            -0.71,
+            7.05
+          ],
+          "delta_e76": 7.71,
+          "delta_l": 7.1,
+          "delta_chroma": 2.86
+        },
+        {
+          "source": [
+            620,
+            800,
+            660,
+            840
+          ],
+          "render": [
+            555,
+            510,
+            578,
+            530
+          ],
+          "source_lab": [
+            24.2,
+            -2.11,
+            9.77
+          ],
+          "render_lab": [
+            28.03,
+            -0.21,
+            8.0
+          ],
+          "delta_e76": 4.63,
+          "delta_l": 3.84,
+          "delta_chroma": 1.98
+        }
+      ],
+      "median_delta_e76": 7.71,
+      "median_delta_l": 7.1,
+      "median_delta_ab": 3.01,
+      "status": "pass",
+      "decision": "bounded_local_lightness_variation"
+    },
+    {
+      "id": "catalog-raw-24-tall-black-boots",
+      "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+      "patches": [
+        {
+          "source": [
+            245,
+            200,
+            275,
+            240
+          ],
+          "render": [
+            401,
+            746,
+            425,
+            764
+          ],
+          "source_lab": [
+            12.9,
+            5.38,
+            5.77
+          ],
+          "render_lab": [
+            19.03,
+            6.0,
+            5.36
+          ],
+          "delta_e76": 6.18,
+          "delta_l": 6.13,
+          "delta_chroma": 0.15
+        },
+        {
+          "source": [
+            300,
+            300,
+            330,
+            340
+          ],
+          "render": [
+            408,
+            781,
+            431,
+            799
+          ],
+          "source_lab": [
+            10.74,
+            5.59,
+            5.96
+          ],
+          "render_lab": [
+            20.03,
+            6.3,
+            5.37
+          ],
+          "delta_e76": 9.34,
+          "delta_l": 9.3,
+          "delta_chroma": 0.11
+        },
+        {
+          "source": [
+            535,
+            330,
+            565,
+            370
+          ],
+          "render": [
+            529,
+            760,
+            553,
+            778
+          ],
+          "source_lab": [
+            10.79,
+            5.59,
+            5.96
+          ],
+          "render_lab": [
+            19.58,
+            6.11,
+            5.26
+          ],
+          "delta_e76": 8.83,
+          "delta_l": 8.79,
+          "delta_chroma": 0.11
+        }
+      ],
+      "median_delta_e76": 8.83,
+      "median_delta_l": 8.79,
+      "median_delta_ab": 0.87,
+      "status": "pass",
+      "decision": "all_patches"
+    },
+    {
+      "id": "catalog-raw-25-cream-scarf",
+      "observation": "Resample third patch on the separate visible right scarf tail, avoiding overlap and fringe; keep original source patches and other garment coordinates. No color-based selection.",
+      "patches": [
+        {
+          "source": [
+            260,
+            480,
+            295,
+            515
+          ],
+          "render": [
+            410,
+            295,
+            433,
+            312
+          ],
+          "source_lab": [
+            81.04,
+            3.97,
+            15.48
+          ],
+          "render_lab": [
+            83.75,
+            3.49,
+            10.51
+          ],
+          "delta_e76": 5.69,
+          "delta_l": 2.71,
+          "delta_chroma": 4.91
+        },
+        {
+          "source": [
+            310,
+            535,
+            345,
+            570
+          ],
+          "render": [
+            405,
+            330,
+            428,
+            347
+          ],
+          "source_lab": [
+            87.92,
+            2.89,
+            12.39
+          ],
+          "render_lab": [
+            83.19,
+            3.53,
+            9.66
+          ],
+          "delta_e76": 5.5,
+          "delta_l": 4.72,
+          "delta_chroma": 2.44
+        },
+        {
+          "source": [
+            640,
+            490,
+            675,
+            525
+          ],
+          "render": [
+            500,
+            320,
+            510,
+            340
+          ],
+          "source_lab": [
+            73.97,
+            4.68,
+            19.03
+          ],
+          "render_lab": [
+            85.04,
+            3.15,
+            9.36
+          ],
+          "delta_e76": 14.77,
+          "delta_l": 11.07,
+          "delta_chroma": 9.72
+        }
+      ],
+      "median_delta_e76": 5.69,
+      "median_delta_l": 4.72,
+      "median_delta_ab": 4.99,
+      "status": "review",
+      "decision": "color_difference_requires_review"
+    },
+    {
+      "id": "catalog-raw-30-taupe-beanie",
+      "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+      "patches": [
+        {
+          "source": [
+            370,
+            380,
+            410,
+            420
+          ],
+          "render": [
+            479,
+            91,
+            493,
+            100
+          ],
+          "source_lab": [
+            48.73,
+            4.67,
+            7.74
+          ],
+          "render_lab": [
+            49.47,
+            6.76,
+            8.0
+          ],
+          "delta_e76": 2.24,
+          "delta_l": 0.75,
+          "delta_chroma": 1.44
+        },
+        {
+          "source": [
+            540,
+            400,
+            580,
+            440
+          ],
+          "render": [
+            513,
+            91,
+            528,
+            101
+          ],
+          "source_lab": [
+            45.02,
+            4.68,
+            7.48
+          ],
+          "render_lab": [
+            51.82,
+            6.88,
+            7.93
+          ],
+          "delta_e76": 7.16,
+          "delta_l": 6.8,
+          "delta_chroma": 1.68
+        },
+        {
+          "source": [
+            550,
+            650,
+            590,
+            690
+          ],
+          "render": [
+            542,
+            113,
+            558,
+            123
+          ],
+          "source_lab": [
+            44.16,
+            4.48,
+            7.31
+          ],
+          "render_lab": [
+            44.54,
+            6.97,
+            8.19
+          ],
+          "delta_e76": 2.67,
+          "delta_l": 0.38,
+          "delta_chroma": 2.18
+        }
+      ],
+      "median_delta_e76": 2.67,
+      "median_delta_l": 0.75,
+      "median_delta_ab": 2.25,
+      "status": "pass",
+      "decision": "all_patches"
+    },
+    {
+      "id": "catalog-raw-31-cream-mittens",
+      "observation": "Selected visually comparable material patches; independent numerical evidence required.",
+      "patches": [
+        {
+          "source": [
+            300,
+            400,
+            340,
+            440
+          ],
+          "render": [
+            321,
+            552,
+            335,
+            565
+          ],
+          "source_lab": [
+            87.24,
+            1.31,
+            10.37
+          ],
+          "render_lab": [
+            78.47,
+            3.6,
+            10.66
+          ],
+          "delta_e76": 9.07,
+          "delta_l": 8.77,
+          "delta_chroma": 0.8
+        },
+        {
+          "source": [
+            580,
+            440,
+            620,
+            480
+          ],
+          "render": [
+            641,
+            553,
+            655,
+            566
+          ],
+          "source_lab": [
+            88.44,
+            1.09,
+            8.65
+          ],
+          "render_lab": [
+            77.49,
+            3.95,
+            10.78
+          ],
+          "delta_e76": 11.52,
+          "delta_l": 10.95,
+          "delta_chroma": 2.76
+        },
+        {
+          "source": [
+            550,
+            550,
+            590,
+            590
+          ],
+          "render": [
+            640,
+            567,
+            654,
+            580
+          ],
+          "source_lab": [
+            87.33,
+            1.25,
+            9.33
+          ],
+          "render_lab": [
+            77.21,
+            3.57,
+            10.86
+          ],
+          "delta_e76": 10.5,
+          "delta_l": 10.12,
+          "delta_chroma": 2.01
+        }
+      ],
+      "median_delta_e76": 10.5,
+      "median_delta_l": 10.12,
+      "median_delta_ab": 2.78,
+      "status": "pass",
+      "decision": "bounded_same_chromaticity_lightness_variation"
+    }
+  ],
+  "reasons": [
+    "catalog-raw-25-cream-scarf: review color difference"
+  ],
+  "thresholds": {
+    "pass_delta_e76": 12.0,
+    "review_delta_e76": 18.0,
+    "pass_delta_l": 10.0,
+    "pass_delta_chroma": 9.0,
+    "local_outlier_max_delta_e76": 15,
+    "local_outlier_max_delta_l": 15,
+    "same_chromaticity_max_delta_l": 12,
+    "same_chromaticity_max_delta_ab": 4
+  },
+  "method": "sRGB D65 CIELAB, three separate opaque diffuse patches, robust consensus with bounded lightness variation; no unbounded lighting correction",
+  "job_id": "Зимний минимализм-outdoor",
+  "source_key": "[[\"catalog-raw-02-black-turtleneck\",\"5d696cb645b0043db0ecb1372828f0be049e1340\"],[\"catalog-raw-11-black-trousers\",\"17f59fdd9b2e5be80e76aa3543646fc684835f0f\"],[\"catalog-raw-20-khaki-parka\",\"9c4c5f1cfd5b7af4a87fc1457933fa4e9c0175fa\"],[\"catalog-raw-24-tall-black-boots\",\"840d9e8d973cd2753283a6fe47673630a98f24de\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-30-taupe-beanie\",\"d24f65d389dddb968c2cf9bf3975ff2d4d15fbb0\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"]]",
+  "image_sha256": "ede2d1a277300f8d4b7da8be877370eece63edd564d898dcaec46c940dcef7b0"
+}
