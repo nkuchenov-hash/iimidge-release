@@ -27,9 +27,11 @@ function calculateComposition(ids,wardrobe,prefs={},appearance={},prompt='',w=nu
 }
 function styleReviewMarkup(ids,r){
  const v=r?.review?.style_assessment?.post;
- if(v?.status==='assessed')return '<details class="builder-meta"><summary>Экспертная оценка ИИ</summary><p>'+esc(v.summary)+'</p><dl>'+Object.entries(v.criteria||{}).map(([k,x])=>'<dt>'+esc(STYLE_CRITERIA_LABELS[k]||k)+'</dt><dd>'+esc(x.rating+' · '+x.reason)+'</dd>').join('')+'</dl><p>'+esc((v.recommendations||[]).join(' · '))+'</p></details>';
- const q=evaluateComposition(ids,state.garments,state.preferences,state.profile?.appearance);if(!q)return '';
- return '<details class="builder-meta"><summary>Предварительная оценка стиля</summary><p>'+esc(q.summary)+'</p><dl>'+q.criteria.map(x=>'<dt>'+esc(x.name)+'</dt><dd>'+esc(x.value.toFixed(2)+' балла')+'</dd>').join('')+'</dl><p class="note">Оценка по правилам, не визуальный анализ ИИ. Нулевой балл может означать недостаток сведений о вещи.</p></details>';
+ if(v?.status!=='assessed')return '';
+ const tips=(v.recommendations||[]).filter(x=>typeof x==='string'&&x.trim());
+ const summary=typeof v.summary==='string'?v.summary.trim():'';
+ if(!summary&&!tips.length)return '';
+ return '<details class="builder-meta look-disclosure"><summary>Советы стилиста</summary><div class="look-style-advice">'+(summary?'<p>'+esc(summary)+'</p>':'')+(tips.length?'<ul>'+tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div></details>';
 }
 const STYLE_CRITERIA_LABELS={color:'Цвет',silhouette:'Силуэт',texture:'Фактуры',composition:'Композиция',personal:'Индивидуальность',relevance:'Актуальность',coherence:'Целостность'};
 function recommendationScore(p,ctx){
