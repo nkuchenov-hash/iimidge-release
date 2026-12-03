@@ -1050,13 +1050,13 @@ body[data-section="today"] #day-carousel .day-card-caption .day-card-title{paddi
 @media(max-width:600px){body[data-section="today"] #day-carousel .day-card-caption{min-height:32px;padding:4px 0 0}body[data-section="today"] #day-carousel .day-card-caption .day-card-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}body[data-section="today"] #day-carousel .ready-look-image{aspect-ratio:auto;height:var(--day-photo-height,calc(150vw - 42px))}}
 
 /* Quiet photo controls: scene switch bottom right, optional wardrobe advice top right. */
-.home-ready-visual .home-scene-switch{top:auto;bottom:8px;left:auto;right:8px;transform:none;padding:2px;gap:0;border:1px solid #00000012;background:rgba(255,255,255,.48);border-radius:4px;box-shadow:none}
-.home-ready-visual .home-scene-switch button{width:30px;height:30px;min-height:30px;border-radius:2px;background:transparent;color:var(--ink,#181818)}
+.home-ready-visual .home-scene-switch{top:auto;bottom:8px;left:auto;right:8px;transform:none;padding:3px;gap:2px;border:1px solid rgba(255,255,255,.62);background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);border-radius:11px;box-shadow:inset 0 1px 1px rgba(255,255,255,.56),0 2px 8px rgba(0,0,0,.065)}
+.home-ready-visual .home-scene-switch button{width:30px;height:30px;min-height:30px;border:1px solid transparent;border-radius:7px;background:transparent;color:rgba(24,24,24,.75);transition:background .16s ease,color .16s ease}
 .home-ready-visual .home-scene-switch button svg{width:16px;height:16px;stroke-width:1.45}
-.home-ready-visual .home-scene-switch button.active{background:rgba(24,24,24,.56);color:#fff}
+.home-ready-visual .home-scene-switch button.active{background:rgba(255,255,255,.56);color:#181818;border-color:rgba(255,255,255,.70);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 1px 3px rgba(0,0,0,.12)}
 .home-ready-visual .home-scene-switch button:disabled{opacity:.28}
-.home-ready-visual .home-gap-help{position:absolute;top:8px;right:8px;z-index:3;display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:1px solid #00000016;border-radius:50%;background:rgba(255,255,255,.48);color:var(--ink,#181818);font:inherit;font-size:17px;font-weight:400;line-height:1;box-shadow:none}
-.home-ready-visual .home-gap-help:hover{background:rgba(255,255,255,.68);color:var(--ink,#181818)}
+.home-ready-visual .home-gap-help{position:absolute;top:8px;right:8px;z-index:3;display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:1px solid rgba(255,255,255,.62);border-radius:50%;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);color:rgba(24,24,24,.82);font:inherit;font-size:17px;font-weight:400;line-height:1;box-shadow:inset 0 1px 1px rgba(255,255,255,.56),0 2px 8px rgba(0,0,0,.065)}
+.home-ready-visual .home-gap-help:hover{background:rgba(255,255,255,.44);color:var(--ink,#181818)}
 .home-ready-visual .home-gap-help:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .home-gap-dialog{display:grid;gap:0}
 .home-gap-suggestion{padding:16px 0;border-bottom:1px solid var(--line,#e6e3e3)}
