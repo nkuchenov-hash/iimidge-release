@@ -5260,8 +5260,14 @@
         "path": "profile-assets/demo-blonde.webp",
         "asset_blob_sha": "2088279584b61a40f65572b67b7c11cd2c0d6368"
       },
-      "status": "specified",
-      "attempts": []
+      "status": "needs_review",
+      "attempts": [
+        {
+          "generation_id": "78b01e2e-0e91-4351-9232-80fbb67d42f1",
+          "status": "rejected",
+          "reason": "Eight-panel collage, multiple outfits and opaque backgrounds; no specified single outfit."
+        }
+      ]
     }
   ],
   "review_policy": {
