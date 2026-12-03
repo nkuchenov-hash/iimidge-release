@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'style-expert.js'
+      - 'style-worker.js'
       - 'recommendations.js'
       - 'seasonal.js'
       - 'scripts/seasonal.test.cjs'

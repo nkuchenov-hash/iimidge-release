@@ -57,3 +57,20 @@ test('fallback style worker ignores stale weather and garment results',async()=>
  x.state.garments[0].profile.weather_confirmed=true;x.call(cold);assert.equal(x.jobs.length,3);assert.notEqual(x.jobs[1].key,x.jobs[2].key);
  x.state.garments[0].availability='laundry';x.call(cold);assert.equal(x.jobs.length,4);assert.deepEqual(x.jobs[3].input.garments,[]);
 });
+
+test('main and background style engine load identical versioned weather scripts',()=>{
+ const html=read('index.html'),worker=read('style-worker.js'),store=read('store.js');
+ const revision='comfort-v2-3';
+ for(const file of ['weather-policy.js','comfort.js','style-expert.js']){
+   assert.ok(html.includes(file+'?v='+revision),file);
+   assert.ok(worker.includes(file+'?v='+revision),file);
+ }
+ assert.ok(html.includes('store.js?v='+revision));
+ assert.ok(store.includes('style-worker.js?v='+revision));
+});
+test('outdoor style engine cannot mark an outfit complete if weather engine is absent',()=>{
+ const engine=new Function(read('style-expert.js')+';return expertPlans')();
+ const gs=[make('t','Футболка','Верх'),make('j','Джинсы','Низ'),make('s','Кеды','Обувь')];
+ const rows=engine(gs,{},'На улице',{temperature_c:25},()=>true,{exact_ids:['t','j','s']});
+ assert.equal(rows.length,1);assert.equal(rows[0].complete,false);assert.equal(rows[0].quality_passed,false);
+});

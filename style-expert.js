@@ -504,7 +504,7 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const outdoor=t!==null&&!indoor, climate=outdoor?(t<=0?"cold":t<10?"cool":t>=22?"hot":"mild"):"unknown";
  const activeTrends=(prefs?.trend_enabled===false?[]:STYLE_POLICY.trend_seeds).filter(x=>x.status==="editorial-reviewed"&&Date.parse(x.reviewed_at)<=Date.now()&&Date.parse(x.expires_at)>Date.now()&&new Set(x.sources.map(u=>u.split("/")[2])).size>=2);
  const knownPrefs=(prefs?.preferred_styles||[]).map(norm);
- const gaps=items=>{const m=[];if(outdoor&&typeof weatherPreflight==='function')return weatherPreflight(items.map(x=>x.g.id),gs,w,prefs).map(code=>({type:'Погодная совместимость',reason:weatherFailureText(code,gs),color:'#777264'}));if(outdoor&&t<10&&!items.some(x=>x.slot==="outer"&&!x.blazer))m.push({type:"Сезонная верхняя одежда",reason:"Нужен наружный слой для улицы.",color:"#777264"});if(outdoor&&t<=0&&!items.some(x=>x.winter))m.push({type:"Утеплённая верхняя одежда",reason:"Теплоизоляция при морозе не подтверждена.",color:"#55564a"});if(outdoor&&t<=0&&!items.some(x=>x.slot==="shoe"&&x.warm))m.push({type:"Утеплённая обувь",reason:"Пригодность обуви для мороза не подтверждена.",color:"#4c433b"});if(outdoor&&t<=5&&items.some(x=>x.slot==="dress"||/юбк/.test(x.k)))m.push({type:"Тёплый слой для ног",reason:"Защита ног от холода не подтверждена.",color:"#333333"});return m};
+ const gaps=items=>{if(!outdoor)return [];if(typeof weatherPreflight!=='function')return [{type:'Погодная совместимость',reason:'Погодный эксперт не загружен.',color:'#777264'}];return weatherPreflight(items.map(x=>x.g.id),gs,w,prefs).map(code=>({type:'Погодная совместимость',reason:weatherFailureText(code,gs),color:'#777264'}))};
  function assess(items,title,target){
  const core=items.filter(x=>["top","bottom","dress","shoe","outer"].includes(x.slot)),families=new Set(core.map(x=>x.family).filter(x=>x!=="unknown")),accents=[...families].filter(x=>!neutral.has(x)),textures=new Set(core.map(x=>x.surface).filter(x=>x!=="unknown")),pat=items.filter(x=>!["unknown","solid","none"].includes(x.pattern));
  let sum=0,pairs=0;for(let i=0;i<items.length;i++)for(let j=0;j<i;j++){sum+=pair(items[i],items[j]);pairs++}
@@ -514,7 +514,7 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const color=weights.color*((pairs?sum/pairs:0)-Math.max(0,families.size-3)*.35);
  const formality=weights.formality*(1-core.reduce((n,x)=>n+Math.abs(x.f-target),0)/Math.max(1,core.length)/3);
  const shape=balanced?weights.shape*.5:0,texture=textures.size>=2?weights.texture:0,pattern=pat.length>1?-weights.pattern:pat.length===1?.2:0,layer=core.length>=4&&core.some(x=>x.slot==="outer"||x.cardigan)?weights.layer*.5:0;
- let weather=0;if(outdoor&&typeof weatherPreflight==='function'){const failures=weatherPreflight(items.map(x=>x.g.id),gs,w,prefs);weather=-failures.length*weights.weather;}else if(outdoor){weather=-missing.length*weights.weather;}
+ const weather=outdoor?-missing.length*weights.weather:0;
  const preference=items.reduce((n,x)=>n+(x.g.favorite?.12:0)+((x.a.style_tags||[]).some(z=>knownPrefs.includes(norm(z)))?.12:0)+Math.min(.08,(x.g.days_idle||0)*.004),0)*weights.preference;
  const trend=Math.min(weights.trend,trend_ids.length*.22),special=title==="Цветовой акцент"?(accents.length===1?1.3:-1):title==="Тональная палитра"?(families.size<=2?1:-.7):title==="Фактурный casual"?textures.size*.15:title==="Многослойный город"?(core.length>=4?1:-.8):0;
  const appearance=appearancePaletteScore(items,options.appearance||{});
@@ -537,7 +537,7 @@ function expertPlans(gs,prefs,prompt,w,eligible,options={}){
  const requiredBase=[...locked].filter(id=>list.some(g=>g.g.id===id&&['top','bottom','dress','shoe'].includes(g.slot)&&!g.cardigan));const ordered=base.filter(items=>requiredBase.every(id=>items.some(g=>g.g.id===id))).map(items=>({items,s:assess(items,title,target).score})).sort((a,b)=>b.s-a.s);
  const beam=options.registry?ordered:ordered.slice(0,Math.max(300,Math.min(1500,(options.limit||24)*25)));
  for(const {items} of beam){
- const over=climate==="hot"?[]:outers.filter(x=>climate==="cold"?x.winter:climate==="cool"?!x.blazer:climate==="unknown"?!x.winter:true);
+ const over=outdoor?outers.filter(x=>!x.blazer):outers.filter(x=>!x.winter);
  const cardigans=tops.filter(x=>x.cardigan&&items.some(y=>y.slot==="top"&&/футболк|топ|блуз|рубаш/.test(y.k)));
  const variants=[items,...over.map(o=>[...items,o]),...cardigans.map(c=>[...items,c])];
  if(climate==="cold"||climate==="cool")for(const c of cardigans)for(const o of over)variants.push([...items,c,o]);
