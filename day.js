@@ -14,8 +14,8 @@ function freshDayWeather(){syncDayWeather();return dayWeatherObservedAt>0&&Date.
 function currentForecast(){return freshDayWeather()?dayForecast:null}
 function weatherAt(plan){if(dayTestWeather)return dayTestWeather;if(!state.preferences.use_weather&&!demo)return null;const current=freshDayWeather(),fc=dayForecast;if(!current||!fc||!plan?.time||!fc.current_time)return current;const hour=fc.current_time.slice(0,13)+':00',target=fc.current_time.slice(0,10)+'T'+plan.time.slice(0,2)+':00';if(target<=hour)return current;return (fc.hours||[]).find(x=>x.time===target)?.weather||current}
 function todayComfortWeather(plan){if(dayTestWeather)return dayTestWeather;const current=weatherAt(null);if(!current)return null;return weatherEnvelope([current,weatherAt(plan)].filter(Boolean))}
-async function refreshWeatherIfNeeded(){if(section!=='today'||dayWeatherRefreshing||(!demo&&!state.preferences.use_weather))return;syncDayWeather();if(dayWeatherObservedAt&&Date.now()-dayWeatherObservedAt<DAY_WEATHER_REFRESH)return;dayWeatherRefreshing=true;try{if(dayWeatherMode==='geo')await getWeather();else if(dayWeatherCity())await fetchDayWeather(dayWeatherCity(),true)}catch{/* Do not recommend outdoor looks from expired data. */}finally{dayWeatherRefreshing=false;if(!freshDayWeather()&&section==='today'){dayKey='';render()}}}
-function startDayWeatherRefresh(){if(dayWeatherTimer!==null)return;dayWeatherTimer=setInterval(()=>void refreshWeatherIfNeeded(),30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshWeatherIfNeeded()});window.addEventListener('focus',()=>void refreshWeatherIfNeeded())}
+async function refreshWeatherIfNeeded(){if(document.hidden||section!=='today'||dayWeatherRefreshing||(!demo&&!state.preferences.use_weather))return;syncDayWeather();if(dayWeatherObservedAt&&Date.now()-dayWeatherObservedAt<DAY_WEATHER_REFRESH)return;dayWeatherRefreshing=true;try{if(dayWeatherMode==='geo')await getWeather();else if(dayWeatherCity())await fetchDayWeather(dayWeatherCity(),true)}catch{/* Do not recommend outdoor looks from expired data. */}finally{dayWeatherRefreshing=false;if(!freshDayWeather()&&section==='today'){dayKey='';render()}}}
+function startDayWeatherRefresh(){if(dayWeatherTimer!==null)return;dayWeatherTimer=setInterval(()=>void refreshWeatherIfNeeded(),30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshWeatherIfNeeded();if(section==='today'&&homeFreshJob?.rows!==null&&homeFreshJob)render()}});window.addEventListener('focus',()=>void refreshWeatherIfNeeded())}
 function planPrompt(plan){return plan?[plan.title,plan.kind,plan.place,plan.time].filter(Boolean).join(' · '):'На каждый день'}
 function readyLook(p){return p&&p.garment_ids?.length&&p.garment_ids.every(id=>getBy('garments',id)?.availability==='available'&&catalogUsable(getBy('garments',id)))}
 function daySignature(){return JSON.stringify([selectedPlan(),weatherAt(selectedPlan()),state.garments.map(g=>[g.id,g.availability,g.favorite,g.profile]),state.preferences.preferred_styles])}
@@ -108,10 +108,7 @@ function selectTodayPairs(rows,w,wardrobe,plan=selectedPlan(),scene=dayScene||'o
 const daySceneChoices=new Map();
 function homeIndoorPlan(plan){return !!plan&&String(plan.place||'').trim()==='В помещении'}
 function selectHomePairs(rows,w,wardrobe,plan){
- const outside=selectTodayPairs(rows,w,wardrobe,plan,'outdoor').pairs;
- if(!homeIndoorPlan(plan))return outside;
- const inside=selectTodayPairs(rows,w,wardrobe,plan,'indoor').pairs;
- return inside;
+ return selectTodayPairs(rows,w,wardrobe,plan,homeIndoorPlan(plan)?'indoor':'outdoor').pairs;
 }
 function homeSceneForPair(pair){const preferred=daySceneChoices.get(pair.key);return preferred&&pair[preferred]?preferred:homeIndoorPlan(selectedPlan())&&pair.indoor?'indoor':pair.outdoor?'outdoor':'indoor'}
 function homeVisiblePair(pair){const scene=homeSceneForPair(pair),p=pair[scene];return {...p,pairKey:pair.key,pair_base_ids:pair.base,pair_scene:scene,contextMatched:true,title:pair.indoor?.title||pair.outdoor?.title||'Образ',garment_ids:p.garment_ids,unavailable:false}}
@@ -166,6 +163,22 @@ function homeDraftFromRows(rows,plan,w,scene){
  }
  return null;
 }
+// Keep fallback composition search off the rendering thread. Reuse the same result
+// while wardrobe, weather, preferences and prompt are unchanged.
+let homeFreshJob=null;
+function homeFreshCandidates(plan,w,scene){
+ const prompt=planPrompt(plan)+' · '+(scene==='indoor'?'В помещении':'На улице');
+ const {input,key}=styleInput(prompt,scene==='outdoor'?w:null,{limit:24,appearance:{},liked_keys:[],rejected_keys:[]});
+ if(homeFreshJob?.key===key)return homeFreshJob.rows||[];
+ if(document.hidden)return [];
+ const job={key,rows:null};homeFreshJob=job;
+ queueStyle(input,key).then(rows=>{
+  if(homeFreshJob!==job)return;
+  job.rows=Array.isArray(rows)?rows:[];
+  if(section==='today'&&!document.hidden)render();
+ }).catch(()=>{if(homeFreshJob===job)job.rows=[]});
+ return [];
+}
 function recommendationDraft(plan,w,scene){
  if(scene==='outdoor'&&!homeWeatherKnown(w))return null;
  const rows=homeCandidateRows(plan,w,scene);
@@ -175,7 +188,7 @@ function recommendationDraft(plan,w,scene){
   const adapted=homeDraftFromRows(ready,plan,w,scene);if(adapted)return adapted;
  }
  const draft=homeDraftFromRows(rows,plan,w,scene);if(draft)return draft;
- const fresh=expertPlans(state.garments,state.preferences,planPrompt(plan)+' · '+(scene==='indoor'?'В помещении':'На улице'),scene==='outdoor'?w:null,catalogUsable,{limit:24});
+ const fresh=homeFreshCandidates(plan,w,scene);
  return homeDraftFromRows(rankRegistry(fresh.filter(p=>p.complete&&p.quality_passed),recommendationContext(plan)),plan,w,scene);
 }
 function homeGapAdvice(plan,w,scene,partial){
@@ -367,10 +380,10 @@ function daySnapOffset(track,cards,index){
 function updateDayCarousel(track){
  if(!track||!track.isConnected||!dayMobile()||track.dataset.preview==='true')return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
- const left=track.scrollLeft;const index=cards.reduce((best,c,i)=>Math.abs(daySnapOffset(track,cards,i)-left)<Math.abs(daySnapOffset(track,cards,best)-left)?i:best,0);
+ const left=track.scrollLeft,first=cards[0].offsetLeft,width=track.clientWidth,max=Math.max(0,track.scrollWidth-width);let index=0,best=Infinity;for(let i=0;i<cards.length;i++){const offset=i===0?0:i===cards.length-1?max:Math.max(0,Math.min(max,cards[i].offsetLeft-first-(width-cards[i].offsetWidth)/2));const distance=Math.abs(offset-left);if(distance<best){best=distance;index=i}}
  daySelectedPairKey=dayPairs[index]?.key||null;
  const box=track.closest('.home-published'),counter=box.querySelector('#day-carousel-count');
- if(counter)counter.textContent=(index+1)+' / '+cards.length;const detail=box.querySelector('#day-outfit-details');if(detail&&detail.dataset.index!==String(index)){detail.dataset.index=String(index);detail.innerHTML=dayOutfitDescription(dayVisibleLooks[index],index);dayUpdateAdvice(index)}
+ if(counter){const label=(index+1)+' / '+cards.length;if(counter.textContent!==label)counter.textContent=label;}const detail=box.querySelector('#day-outfit-details');if(detail&&detail.dataset.index!==String(index)){detail.dataset.index=String(index);detail.innerHTML=dayOutfitDescription(dayVisibleLooks[index],index);dayUpdateAdvice(index)}
 }
 function fitDayCarousel(restore=false){
  const track=dayCarouselTrack();if(!track||!dayMobile())return;
@@ -388,7 +401,7 @@ function fitDayCarousel(restore=false){
  updateDayCarousel(track);
 }
 function scheduleDayCarousel(restore=true){cancelAnimationFrame(dayCarouselFrame);dayCarouselFrame=requestAnimationFrame(()=>fitDayCarousel(restore))}
-document.addEventListener('scroll',e=>{if(e.target.id==='day-carousel')updateDayCarousel(e.target)},true);
+let dayScrollFrame=0;document.addEventListener('scroll',e=>{if(e.target.id!=='day-carousel'||dayScrollFrame||document.hidden)return;const track=e.target;dayScrollFrame=requestAnimationFrame(()=>{dayScrollFrame=0;updateDayCarousel(track)})},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-day-step]');if(!b)return;const track=dayCarouselTrack();if(!track)return;const cards=dayCarouselCards(track),n=Math.max(0,Math.min(cards.length-1,Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey))+Number(b.dataset.dayStep)));if(!cards[n])return;track.scrollTo({left:daySnapOffset(track,cards,n),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
 window.addEventListener('resize',()=>scheduleDayCarousel(true),{passive:true});
 window.visualViewport?.addEventListener('resize',()=>scheduleDayCarousel(true),{passive:true});
