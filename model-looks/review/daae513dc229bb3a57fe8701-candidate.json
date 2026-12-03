@@ -1,0 +1,16 @@
+{
+  "title": "Зимний север",
+  "scene": "outdoor",
+  "status": "candidate",
+  "verified": false,
+  "generation_id": "fceeb06f-969b-4df0-87b2-eebf2e338e5e",
+  "base_ids": [
+    "catalog-raw-06-cream-knit",
+    "catalog-raw-12-light-jeans",
+    "catalog-raw-34-cream-snow-boots"
+  ],
+  "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"],[\"catalog-raw-33-burgundy-beanie\",\"26f8b44d5b44c493825c0e3854199e7019269077\"],[\"catalog-raw-34-cream-snow-boots\",\"698d7e5e100c07e1404e81b6bf0c6225e56d2354\"]]",
+  "image_sha256": "daae513dc229bb3a57fe870123d2bd4f6748c53af8cca531374827ad1edcb5e3",
+  "image_path": "model-looks/review/daae513dc229bb3a57fe8701.webp",
+  "notes": "Independent visual and measured color review required before paired publication; never loaded as verified."
+}

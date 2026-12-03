@@ -1,0 +1,16 @@
+{
+  "title": "Зимний север",
+  "scene": "indoor",
+  "status": "candidate",
+  "verified": false,
+  "generation_id": "82fbbbc8-da91-4262-9e59-7af09da9256f",
+  "base_ids": [
+    "catalog-raw-06-cream-knit",
+    "catalog-raw-12-light-jeans",
+    "catalog-raw-34-cream-snow-boots"
+  ],
+  "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-34-cream-snow-boots\",\"698d7e5e100c07e1404e81b6bf0c6225e56d2354\"]]",
+  "image_sha256": "1815f38641d1f5d684bc5837e860b98ca05f53a3b4a43ae32681c69286bbbe30",
+  "image_path": "model-looks/review/1815f38641d1f5d684bc5837.webp",
+  "notes": "Independent visual and measured color review required before paired publication; never loaded as verified."
+}
