@@ -392,6 +392,7 @@ function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  const image=preview?matchingRender(preview.garment_ids,preview.rendered):null;
  const archive=!!image&&!qualified, gaps=homeGapAdvice(plan,w,scene,archive?preview:p);
  homeFallbackGaps=gaps;
+ if(!image&&draft&&!gaps.length)homeFallbackGaps=[{key:'photo',title:'Фото',detail:true,owned:true,reason:'Состав подходит по погоде. Фото ещё не создано.'}];
  if(archive&&!gaps.length)homeFallbackGaps=[{key:'weather',title:'Погода',detail:true,owned:true,reason:'Этот образ пока не подтверждён для текущей погоды.'}];
  const help=homeGapHelp(homeFallbackGaps,'fallback');
  homeFallbackPair=image?homeFallbackPairFor(preview,scene,plan):null;
@@ -399,8 +400,7 @@ function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  homeFallbackActiveScene=active;const card=homeFallbackPair?homeFallbackCard(homeFallbackPair,active):'';
  const placeholder=showGap&&!card?'<article class="ready-look-card"><div class="home-ready-visual"><div class="ready-look-image home-photo-placeholder" role="img" aria-label="Фото образа недоступно">'+icon('M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8h.01')+'</div>'+help+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(draft?.title||partial?.title||'Образ на сегодня')+'</h3></div></article>':'';
  const visual=(card||placeholder)?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+active+'" aria-label="Образ">'+ (card||placeholder)+'</div>':'';
- const pending=archive?'':draft&&showGap?'<div class="home-outfit-status"><span>Состав подходит · фото ещё не готово</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нет готового образа по погоде</span></div>':'';
- return visual+pending+(!image&&showGap&&scene==='outdoor'&&!homeWeatherKnown(w)?button('Уточнить погоду','day-weather','quiet'):'');
+ return visual+(!image&&showGap&&scene==='outdoor'&&!homeWeatherKnown(w)?button('Уточнить погоду','day-weather','quiet'):'');
 }
 function dayOutfitCard(p,i){
  const pair=dayPairs[i],r=matchingRender(p.garment_ids,p.rendered);if(!r||!pair)return '';
@@ -418,8 +418,8 @@ function dayOutfitDescription(p,index){
  const garments=p.garment_ids.map(id=>getBy('garments',id)).filter(Boolean);if(garments.length!==p.garment_ids.length)return '';
  const status=dayPickStatus(p),names=garments.map(g=>g.name),note=String(p.note||p.notes||'').trim();
  const noteIsList=note===names.join(' · ')||note===names.join(', ')||note.split(' · ').every(x=>names.includes(x.trim()));
- const action=p.homePreview?'<p class="note">Предварительный образ · не подтверждён для сегодняшней погоды.</p>':status.worn?'<span class="day-confirmed">'+icon('M5 12l4 4L19 6')+'<span>Носка отмечена</span></span>':status.selected?button('Отметить носку','day-wear:'+index,'primary'):button('Надеть сегодня','day-choose:'+index,'primary');
- return '<div class="day-choice-row">'+action+(status.selected&&!status.worn?'<span class="day-chosen-mark">'+icon('M5 12l4 4L19 6')+' Выбран</span>':'')+'</div>'+
+ const action=p.homePreview?'':status.worn?'<span class="day-confirmed">'+icon('M5 12l4 4L19 6')+'<span>Носка отмечена</span></span>':status.selected?button('Отметить носку','day-wear:'+index,'primary'):button('Надеть сегодня','day-choose:'+index,'primary');
+ return (action?'<div class="day-choice-row">'+action+(status.selected&&!status.worn?'<span class="day-chosen-mark">'+icon('M5 12l4 4L19 6')+' Выбран</span>':'')+'</div>':'')+
 
  '<section class="day-composition"><div class="day-subheading"><h2>В этом образе</h2><span>'+garments.length+'</span></div><div class="day-piece-grid">'+garments.map(g=>'<button class="day-piece" data-action="garment:'+esc(g.id)+'" aria-label="'+esc(g.name)+'"><span class="day-piece-photo">'+photo(g)+'</span><span class="day-piece-name">'+esc(g.name)+'</span></button>').join('')+'</div>'+dayContextAdvice(p)+
  '<details class="day-storage-details" '+(status.selected&&!status.worn?'open':'')+'><summary>'+icon('M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12zM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6')+'<span>Где найти вещи</span><span class="day-disclosure" aria-hidden="true">'+icon('M6 9l6 6 6-6')+'</span></summary><div class="day-storage-list">'+garments.map(g=>'<button data-action="garment:'+esc(g.id)+'"><span>'+esc(g.name)+'</span><small>'+esc(dayStoragePath(g))+'</small></button>').join('')+'</div></details></section>'+daySavedStyleAdvice(p);
