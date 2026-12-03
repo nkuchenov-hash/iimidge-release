@@ -452,17 +452,16 @@ let dayCarouselFrame=0;
 function dayMobile(){return matchMedia('(max-width:600px)').matches}
 function dayCarouselTrack(){return document.getElementById('day-carousel')}
 function dayCarouselCards(track){return Array.from(track.children).filter(el=>el.classList.contains('ready-look-card'))}
-// First and last cards align to the edges; interior cards center with previews on both sides.
+// Full width for one look; otherwise show a narrow edge of the next look (previous on last).
 function daySnapOffset(track,cards,index){
- const c=cards[index],left=c.offsetLeft-cards[0].offsetLeft,max=Math.max(0,track.scrollWidth-track.clientWidth);
- if(index===0)return 0;
- if(index===cards.length-1)return max;
- return Math.max(0,Math.min(max,left-(track.clientWidth-c.offsetWidth)/2));
+ const c=cards[index];if(!c)return 0;
+ const left=c.offsetLeft-cards[0].offsetLeft,max=Math.max(0,track.scrollWidth-track.clientWidth);
+ return index===cards.length-1?max:Math.max(0,Math.min(max,left));
 }
 function updateDayCarousel(track){
  if(!track||!track.isConnected||!dayMobile()||track.dataset.preview==='true')return;
  const cards=dayCarouselCards(track);if(!cards.length)return;
- const left=track.scrollLeft,first=cards[0].offsetLeft,width=track.clientWidth,max=Math.max(0,track.scrollWidth-width);let index=0,best=Infinity;for(let i=0;i<cards.length;i++){const offset=i===0?0:i===cards.length-1?max:Math.max(0,Math.min(max,cards[i].offsetLeft-first-(width-cards[i].offsetWidth)/2));const distance=Math.abs(offset-left);if(distance<best){best=distance;index=i}}
+ const left=track.scrollLeft,first=cards[0].offsetLeft,width=track.clientWidth,max=Math.max(0,track.scrollWidth-width);let index=0,best=Infinity;for(let i=0;i<cards.length;i++){const offset=daySnapOffset(track,cards,i);const distance=Math.abs(offset-left);if(distance<best){best=distance;index=i}}
  daySelectedPairKey=dayPairs[index]?.key||null;
  const box=track.closest('.home-published'),counter=box.querySelector('#day-carousel-count');
  if(counter){const label=(index+1)+' / '+cards.length;if(counter.textContent!==label)counter.textContent=label;}const detail=box.querySelector('#day-outfit-details');if(detail&&detail.dataset.index!==String(index)){detail.dataset.index=String(index);detail.innerHTML=dayOutfitDescription(dayVisibleLooks[index],index);dayUpdateAdvice(index)}
@@ -474,7 +473,8 @@ function fitDayCarousel(restore=false){
  const top=track.getBoundingClientRect().top+window.scrollY,room=fold-top;
  const clearance=parseFloat(getComputedStyle(track).getPropertyValue('--day-nav-clearance')),bottomGap=Number.isFinite(clearance)?Math.max(0,clearance):4;
  track.style.setProperty('--day-track-width',width+'px');
- track.style.setProperty('--day-card-width',width+'px');
+ const peek=cards.length>1?20:0,gap=cards.length>1?12:0;
+ track.style.setProperty('--day-card-width',Math.max(1,width-peek-gap)+'px');
  const captionHeight=Math.max(0,...cards.map(c=>(c.querySelector('.day-card-caption')||c.querySelector('.day-card-title'))?.getBoundingClientRect().height||0));
  const photoHeight=room>=260?Math.max(1,Math.floor(room-captionHeight-bottomGap)):Math.floor(width*1.5);
  track.style.setProperty('--day-photo-height',photoHeight+'px');
