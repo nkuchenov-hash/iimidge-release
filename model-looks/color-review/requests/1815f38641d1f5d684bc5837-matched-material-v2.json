@@ -1,0 +1,173 @@
+{
+  "job_id": "Зимний север-indoor",
+  "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-34-cream-snow-boots\",\"698d7e5e100c07e1404e81b6bf0c6225e56d2354\"]]",
+  "reference_ids": [
+    "catalog-raw-06-cream-knit",
+    "catalog-raw-12-light-jeans",
+    "catalog-raw-34-cream-snow-boots"
+  ],
+  "reference_paths": [
+    "catalog/studio/06-cream-knit-alpha-v29.webp",
+    "catalog/studio/12-light-jeans-alpha-v16.webp",
+    "catalog/studio/34-cream-snow-boots-alpha-v51.webp"
+  ],
+  "reference_blob_shas": [
+    "093b05078061129047dd650fd028dabf22b10c69",
+    "10c2a62d31235cc85cd29bdcc39981461416de84",
+    "698d7e5e100c07e1404e81b6bf0c6225e56d2354"
+  ],
+  "image_path": "model-looks/review/1815f38641d1f5d684bc5837.webp",
+  "image_sha256": "1815f38641d1f5d684bc5837e860b98ca05f53a3b4a43ae32681c69286bbbe30",
+  "locator": {
+    "items": [
+      {
+        "id": "catalog-raw-06-cream-knit",
+        "status": "pass",
+        "observation": "Selected corresponding visible diffuse material regions, including shoe toe material. Numerical measurement pending; not an approval.",
+        "patches": [
+          {
+            "source": [
+              370,
+              310,
+              420,
+              360
+            ],
+            "render": [
+              420,
+              260,
+              445,
+              280
+            ]
+          },
+          {
+            "source": [
+              460,
+              420,
+              510,
+              470
+            ],
+            "render": [
+              485,
+              310,
+              510,
+              330
+            ]
+          },
+          {
+            "source": [
+              570,
+              510,
+              620,
+              560
+            ],
+            "render": [
+              560,
+              350,
+              585,
+              370
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-12-light-jeans",
+        "status": "pass",
+        "observation": "Independent correction of second patch: compare diffuse front thigh to diffuse front thigh, excluding the fold near inner seam. First and third patches unchanged.",
+        "patches": [
+          {
+            "source": [
+              360,
+              440,
+              410,
+              480
+            ],
+            "render": [
+              420,
+              520,
+              445,
+              540
+            ]
+          },
+          {
+            "source": [
+              605,
+              475,
+              655,
+              515
+            ],
+            "render": [
+              568,
+              500,
+              594,
+              520
+            ]
+          },
+          {
+            "source": [
+              610,
+              690,
+              660,
+              730
+            ],
+            "render": [
+              540,
+              705,
+              565,
+              725
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-34-cream-snow-boots",
+        "status": "pass",
+        "observation": "Independent correction: compare smooth upper toe panels on both boots, excluding darker sidewall, toe bumper, seams, sole and fleece. Prior reports retained; thresholds unchanged.",
+        "patches": [
+          {
+            "source": [
+              190,
+              626,
+              224,
+              650
+            ],
+            "render": [
+              398,
+              885,
+              419,
+              897
+            ]
+          },
+          {
+            "source": [
+              465,
+              743,
+              498,
+              766
+            ],
+            "render": [
+              542,
+              885,
+              563,
+              897
+            ]
+          },
+          {
+            "source": [
+              430,
+              774,
+              463,
+              797
+            ],
+            "render": [
+              557,
+              897,
+              577,
+              909
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "prior_report": "model-looks/color-review/reports/1815f38641d1f5d684bc5837.json"
+}

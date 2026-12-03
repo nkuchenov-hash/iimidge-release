@@ -1,0 +1,381 @@
+{
+  "job_id": "Зимний север-outdoor",
+  "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"],[\"catalog-raw-33-burgundy-beanie\",\"26f8b44d5b44c493825c0e3854199e7019269077\"],[\"catalog-raw-34-cream-snow-boots\",\"698d7e5e100c07e1404e81b6bf0c6225e56d2354\"]]",
+  "reference_ids": [
+    "catalog-raw-06-cream-knit",
+    "catalog-raw-10-olive-puffer",
+    "catalog-raw-12-light-jeans",
+    "catalog-raw-25-cream-scarf",
+    "catalog-raw-31-cream-mittens",
+    "catalog-raw-33-burgundy-beanie",
+    "catalog-raw-34-cream-snow-boots"
+  ],
+  "reference_paths": [
+    "catalog/studio/06-cream-knit-alpha-v29.webp",
+    "catalog/studio/10-olive-puffer-alpha-v36.webp",
+    "catalog/studio/12-light-jeans-alpha-v16.webp",
+    "catalog/studio/25-cream-scarf-alpha-v47.webp",
+    "catalog/studio/31-cream-mittens-alpha-v30.webp",
+    "catalog/studio/33-burgundy-beanie-alpha-v51.webp",
+    "catalog/studio/34-cream-snow-boots-alpha-v51.webp"
+  ],
+  "reference_blob_shas": [
+    "093b05078061129047dd650fd028dabf22b10c69",
+    "080b0d44cffbcdc778c8ce20fcbf7a78046febf9",
+    "10c2a62d31235cc85cd29bdcc39981461416de84",
+    "52441437c882083a134774efddf68b4c8a8b960a",
+    "58a295162424812a94bf5cfb05a70b501beb7d68",
+    "26f8b44d5b44c493825c0e3854199e7019269077",
+    "698d7e5e100c07e1404e81b6bf0c6225e56d2354"
+  ],
+  "image_path": "model-looks/review/daae513dc229bb3a57fe8701.webp",
+  "image_sha256": "daae513dc229bb3a57fe870123d2bd4f6748c53af8cca531374827ad1edcb5e3",
+  "locator": {
+    "items": [
+      {
+        "id": "catalog-raw-06-cream-knit",
+        "status": "pass",
+        "observation": "Only narrow visible sweater panel under scarf; compare three separate visible knit patches avoiding scarf edge and zipper. Source is the same upper front knit; if uncertainty remains, regenerate rather than waive.",
+        "patches": [
+          {
+            "source": [
+              445,
+              290,
+              475,
+              320
+            ],
+            "render": [
+              494,
+              253,
+              501,
+              259
+            ]
+          },
+          {
+            "source": [
+              505,
+              300,
+              535,
+              330
+            ],
+            "render": [
+              502,
+              254,
+              509,
+              260
+            ]
+          },
+          {
+            "source": [
+              545,
+              310,
+              575,
+              340
+            ],
+            "render": [
+              502,
+              262,
+              509,
+              268
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-10-olive-puffer",
+        "status": "pass",
+        "observation": "Selected corresponding visible diffuse material regions, including shoe toe material. Numerical measurement pending; not an approval.",
+        "patches": [
+          {
+            "source": [
+              340,
+              405,
+              380,
+              445
+            ],
+            "render": [
+              455,
+              300,
+              480,
+              315
+            ]
+          },
+          {
+            "source": [
+              620,
+              520,
+              660,
+              560
+            ],
+            "render": [
+              530,
+              380,
+              555,
+              395
+            ]
+          },
+          {
+            "source": [
+              390,
+              765,
+              430,
+              800
+            ],
+            "render": [
+              395,
+              440,
+              420,
+              455
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-12-light-jeans",
+        "status": "pass",
+        "observation": "Independent correction of second patch: compare diffuse front thigh to diffuse front thigh, excluding the fold near inner seam. First and third patches unchanged.",
+        "patches": [
+          {
+            "source": [
+              360,
+              440,
+              410,
+              480
+            ],
+            "render": [
+              420,
+              520,
+              445,
+              540
+            ]
+          },
+          {
+            "source": [
+              605,
+              475,
+              655,
+              515
+            ],
+            "render": [
+              568,
+              500,
+              594,
+              520
+            ]
+          },
+          {
+            "source": [
+              610,
+              690,
+              660,
+              730
+            ],
+            "render": [
+              540,
+              705,
+              565,
+              725
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-25-cream-scarf",
+        "status": "pass",
+        "observation": "Selected corresponding visible diffuse material regions, including shoe toe material. Numerical measurement pending; not an approval.",
+        "patches": [
+          {
+            "source": [
+              260,
+              480,
+              295,
+              515
+            ],
+            "render": [
+              390,
+              250,
+              410,
+              265
+            ]
+          },
+          {
+            "source": [
+              310,
+              535,
+              345,
+              570
+            ],
+            "render": [
+              392,
+              291,
+              412,
+              307
+            ]
+          },
+          {
+            "source": [
+              680,
+              610,
+              715,
+              645
+            ],
+            "render": [
+              583,
+              281,
+              603,
+              297
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-31-cream-mittens",
+        "status": "pass",
+        "observation": "Selected corresponding visible diffuse material regions, including shoe toe material. Numerical measurement pending; not an approval.",
+        "patches": [
+          {
+            "source": [
+              300,
+              400,
+              340,
+              440
+            ],
+            "render": [
+              334,
+              512,
+              350,
+              526
+            ]
+          },
+          {
+            "source": [
+              580,
+              440,
+              620,
+              480
+            ],
+            "render": [
+              634,
+              517,
+              650,
+              531
+            ]
+          },
+          {
+            "source": [
+              550,
+              550,
+              590,
+              590
+            ],
+            "render": [
+              621,
+              544,
+              637,
+              558
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-33-burgundy-beanie",
+        "status": "pass",
+        "observation": "Selected corresponding visible diffuse material regions, including shoe toe material. Numerical measurement pending; not an approval.",
+        "patches": [
+          {
+            "source": [
+              430,
+              230,
+              470,
+              270
+            ],
+            "render": [
+              485,
+              83,
+              510,
+              100
+            ]
+          },
+          {
+            "source": [
+              550,
+              350,
+              590,
+              390
+            ],
+            "render": [
+              460,
+              102,
+              480,
+              118
+            ]
+          },
+          {
+            "source": [
+              480,
+              730,
+              520,
+              770
+            ],
+            "render": [
+              525,
+              111,
+              545,
+              124
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalog-raw-34-cream-snow-boots",
+        "status": "pass",
+        "observation": "Independent correction: compare smooth upper toe panels on both boots, excluding darker sidewall, toe bumper, seams, sole and fleece. Prior reports retained; thresholds unchanged.",
+        "patches": [
+          {
+            "source": [
+              190,
+              626,
+              224,
+              650
+            ],
+            "render": [
+              402,
+              886,
+              423,
+              898
+            ]
+          },
+          {
+            "source": [
+              465,
+              743,
+              498,
+              766
+            ],
+            "render": [
+              545,
+              885,
+              566,
+              897
+            ]
+          },
+          {
+            "source": [
+              430,
+              774,
+              463,
+              797
+            ],
+            "render": [
+              559,
+              897,
+              579,
+              909
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "prior_report": "model-looks/color-review/reports/daae513dc229bb3a57fe8701.json"
+}
