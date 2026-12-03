@@ -2,6 +2,9 @@
 const WEATHER_POLICY = {
   "version": "comfort-v2",
   "sock_compensation_c": 3,
+  "conditional_winter_min_c": -15,
+  "conditional_winter_margin_c": 3,
+  "conditional_winter_max_wind_kph": 25,
   "types": [
     [
       "outer",

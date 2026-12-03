@@ -14,9 +14,22 @@ function comfortMatches(g,kind){const k=comfortKind(g),warm=g.profile?.style_att
 // Unknown water resistance is not a confirmed failure. Conditional short wet-weather use
 // is offered only with a registered umbrella, above freezing, without snow or strong wind.
 function rainAdaptationAllowed(w){return w?.raining&&!w.snowing&&Number.isFinite(w.temperature_c)&&w.temperature_c>0&&Number.isFinite(w.feels_like_c??w.temperature_c)&&(w.feels_like_c??w.temperature_c)>-5&&Number(w.wind_kph||0)<25&&![56,57,65,66,67,71,73,75,77,82,85,86,95,96,99].includes(w.weather_code)&&w.rain_adaptation_safe!==false;}
+// A provisional winter outfit can be shown with explicit conditions, never certified
+// by its photograph. Keep the generation preflight strict and do not alter passports.
+function winterAdaptationAllowed(ids,wardrobe,w,errors){
+ const t=w?.feels_like_c??w?.temperature_c;
+ if(!Number.isFinite(t)||t>-5||t<WEATHER_POLICY.conditional_winter_min_c||w.raining||w.snowing||Number(w.wind_kph||0)>=WEATHER_POLICY.conditional_winter_max_wind_kph)return false;
+ const items=ids.map(id=>wardrobe.find(g=>g.id===id)).filter(Boolean);
+ const rows=items.map(g=>[g,weatherPassport(g)]),outer=rows.filter(([,p])=>p.role==='outer'),shoes=rows.filter(([,p])=>p.role==='shoe');
+ const eligible=p=>p.min!==null&&p.max!==null&&p.points>=3&&(p.source==='confirmed'?t>=p.min:p.source==='type_estimate'&&t>=p.min-WEATHER_POLICY.conditional_winter_margin_c);
+ if(outer.length!==1||!shoes.length||![...outer,...shoes].every(([,p])=>eligible(p)))return false;
+ if(!['head','hands','neck'].every(kind=>items.some(g=>comfortMatches(g,kind))))return false;
+ return errors.every(code=>{if(['missing_legs','missing_socks'].includes(code))return true;const [kind,id]=code.split(':'),row=[...outer,...shoes].find(([g])=>g.id===id);return !!row&&row[1].source==='type_estimate'&&['estimated_temperature','unverified_extreme_cold'].includes(kind)&&eligible(row[1])&&(w.max_feels_like_c??t)<=row[1].max;});
+}
 function homeWeatherAssessment(ids,wardrobe,w,prefs={}){
  const errors=weatherPreflight(ids,wardrobe,w,prefs),q=assessComfort(ids,wardrobe,w,prefs);
  if(!errors.length)return {status:q.requirements.some(x=>x.hidden&&x.status!=='included')?'conditional':'ready',issues:[],umbrella_id:null};
+ if(winterAdaptationAllowed(ids,wardrobe,w,errors))return {status:'conditional',issues:errors,umbrella_id:null,cold_adaptation:true};
  const umbrella=wardrobe.find(g=>g.availability==='available'&&/зонт/i.test(comfortKind(g)));
  if(rainAdaptationAllowed(w)&&umbrella&&errors.every(code=>{const [kind,id]=code.split(':'),g=wardrobe.find(x=>x.id===id);return kind==='unknown_precipitation'&&g&&(!/лофер|босонож|сандал|туфл|балетк|кед|кроссов/i.test(comfortKind(g))&&['outer','shoe'].includes(weatherPassport(g).role));}))return {status:'conditional',issues:errors,umbrella_id:umbrella.id};
  return {status:'blocked',issues:errors,umbrella_id:null};

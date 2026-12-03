@@ -60,7 +60,7 @@ test('fallback style worker ignores stale weather and garment results',async()=>
 
 test('main and background style engine load identical versioned weather scripts',()=>{
  const html=read('index.html'),worker=read('style-worker.js'),store=read('store.js');
- const revision='comfort-v2-7';
+ const revision='comfort-v2-8';
  for(const file of ['weather-policy.js','comfort.js','style-expert.js']){
    assert.ok(html.includes(file+'?v='+revision),file);
    assert.ok(worker.includes(file+'?v='+revision),file);
@@ -105,6 +105,16 @@ test('current and hourly providers preserve precipitation intensity and invalida
  assert.ok(app.includes('weather_code:c.weather_code,rain_adaptation_safe:Number.isFinite(c.weather_code)'));
  assert.ok(day.includes('weather_code:code,rain_adaptation_safe:Number.isFinite(code)'));
  assert.ok(day.includes('h.weather_code[i]'));
- assert.ok(html.includes('app.js?v=comfort-v2-7'));
- assert.ok(html.includes('outfit-library.js?v=comfort-v2-7'));
+ assert.ok(html.includes('app.js?v=comfort-v2-8'));
+ assert.ok(html.includes('outfit-library.js?v=comfort-v2-8'));
+});
+
+test('winter-ready layered outfits may be conditional down to minus 15 without inventing garment ratings',()=>{
+ const {homeWeatherAssessment,weatherPreflight,weatherPassport}=new Function(read('weather-policy.js')+'\n'+read('comfort.js')+'\nreturn {homeWeatherAssessment,weatherPreflight,weatherPassport}')();
+ const gs=[make('t','Свитер','Верх'),make('j','Джинсы','Низ'),make('o','Пуховик','Верхняя одежда'),make('s','Зимние дутики','Обувь'),make('h','Шапка','Аксессуар'),make('n','Шарф','Аксессуар'),make('g','Варежки','Аксессуар')],ids=gs.map(g=>g.id),w={temperature_c:-15};
+ const q=homeWeatherAssessment(ids,gs,w);assert.equal(q.status,'conditional');assert.equal(q.cold_adaptation,true);assert.ok(q.issues.includes('missing_legs')&&q.issues.includes('missing_socks'));assert.equal(weatherPassport(gs[2]).min,-12);assert.ok(weatherPreflight(ids,gs,w).length);
+ for(const extra of [{temperature_c:-16},{temperature_c:-20},{snowing:true},{raining:true},{wind_kph:25}])assert.equal(homeWeatherAssessment(ids,gs,{...w,...extra}).status,'blocked');
+ assert.equal(homeWeatherAssessment(ids.filter(x=>x!=='h'),gs,w).status,'blocked');
+ gs[3]=make('s','Сапоги','Обувь');assert.equal(homeWeatherAssessment(ids,gs,w).status,'blocked');
+ gs[3]=make('s','Зимние дутики','Обувь');gs[2]=make('o','Пуховик','Верхняя одежда',{temperature_confirmed:true,temperature_range:{min_c:-12,max_c:15}});assert.equal(homeWeatherAssessment(ids,gs,w).status,'blocked');
 });
