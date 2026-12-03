@@ -152,7 +152,7 @@ function homeCandidateRows(plan,w,scene){
 // Fill multiple distinct weather-ready bases; footwear belongs to both scenes.
 const HOME_READY_TARGET=6;
 function homeDraftsFromRows(rows,plan,w,scene,limit=HOME_READY_TARGET){
- const found=[],seen=new Set(),baseSeen=new Set(),ctx=recommendationContext(plan),wardrobe=state.garments.filter(g=>g.availability==='available'&&catalogUsable(g));
+ const found=[],seen=new Set(),baseSeen=new Set(),coreCounts=new Map(),ctx=recommendationContext(plan),wardrobe=state.garments.filter(g=>g.availability==='available'&&catalogUsable(g));
  if(scene==='outdoor'&&!homeWeatherKnown(w))return found;
  for(const p of rows){
   const base=pairedBase(p.garment_ids),shoe=base.find(id=>getBy('garments',id)?.profile?.category==='Обувь');
@@ -166,6 +166,8 @@ function homeDraftsFromRows(rows,plan,w,scene,limit=HOME_READY_TARGET){
   }
   for(const candidateBase of bases){
    const baseKey=outfitKey(candidateBase);if(baseSeen.has(baseKey))continue;
+   const core=outfitKey(candidateBase.filter(id=>!['Обувь','Сумка'].includes(getBy('garments',id)?.profile?.category)));
+   if((coreCounts.get(core)||0)>=2)continue;
    const variants=scene==='indoor'?[candidateBase]:[...(baseKey===outfitKey(base)?[p.garment_ids]:[]),...pairedLayerOptions(candidateBase,w,wardrobe).map(x=>x.ids)];
    for(const initial of variants){
     const q=scene==='outdoor'?comfortForLook(initial,w):{missing:[],additions:[]};
@@ -179,7 +181,7 @@ function homeDraftsFromRows(rows,plan,w,scene,limit=HOME_READY_TARGET){
     if(scene==='outdoor'&&(!renderEligible(actualBase)||!pairedCompatible(actualBase,ids)))continue;
     if(scene==='outdoor'&&!rankRegistry([{garment_ids:actualBase,rendered:null}],ctx)[0]?.recommendation?.exact?.quality_passed)continue;
     found.push({...p,...assessment,garment_ids:ids,rendered:null,complete:true,quality_passed:true,pair_base_ids:actualBase,pair_scene:scene,weather_context:scene==='outdoor'?w:null,weather_additions:q.additions.filter(x=>x.hidden),source_key:key,note:'Подходящий состав из вашего гардероба. Фото пока не готово.'});
-    baseSeen.add(baseKey);break;
+    baseSeen.add(baseKey);coreCounts.set(core,(coreCounts.get(core)||0)+1);break;
    }
    if(found.length>=limit)return found;
   }
@@ -242,7 +244,7 @@ function queueHomeCandidates(candidates){
  if(local||state.preferences?.outfit_generation_mode!=='auto'||!autoRenderAvailable())return 0;
  const budget=state.outfit_budget,failed=new Set(budget?.failed_source_keys||[]),pending=[...outfitJobs.values()].filter(j=>j.status==='queued').length;
  let room=Math.min(HOME_READY_TARGET,Math.max(0,budgetRoom()-pending)),count=0;
- for(const p of candidates){
+ for(const p of [...candidates].sort((a,b)=>Number(!!matchingRender(b.pair_base_ids||b.garment_ids,null))-Number(!!matchingRender(a.pair_base_ids||a.garment_ids,null)))){
   if(room<=0||!p?.quality_passed||!renderEligible(p.garment_ids))continue;
   const base=p.pair_base_ids||pairedBase(p.garment_ids);
   let job=p;
