@@ -12,7 +12,7 @@ const run=new Function('fetch',rules+'\n'+forecastCode+'\n'+envelopeCode+`
  return async()=>{await fetchDayWeather(city,true);return {forecast:dayForecast,current:weather,weatherAt,todayComfortWeather}};
  `)(fetch);
 (async()=>{
- const {forecast:f,current:w,weatherAt,todayComfortWeather}=await run()();
+ const {forecast:f,current:w,weatherAt,todayComfortWeather}=await run();
  assert.equal(f.source,'Open-Meteo');assert.match(f.current_time,/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/);
  assert.ok(Number.isFinite(w.temperature_c)&&Number.isFinite(w.feels_like_c)&&Number.isFinite(w.wind_kph));
  assert.ok(f.hours.length>=23);assert.ok(f.hours.every(x=>Number.isFinite(x.weather.temperature_c)&&Number.isFinite(x.weather.feels_like_c)));
