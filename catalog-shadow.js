@@ -92,17 +92,17 @@ function applyOutfitContact(img){
  if(val===undefined){try{const h=288,w=Math.max(1,Math.round(h*img.naturalWidth/img.naturalHeight)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);const geo=outfitContactGeometry(ctx.getImageData(0,0,w,h).data,w,h);val=geo?'url("data:image/svg+xml,'+encodeURIComponent(outfitContactSvg(geo))+'")':null;if(outfitShadowCache.size>=128)outfitShadowCache.clear();outfitShadowCache.set(key,val)}catch{return}}
  if(val){img.style.setProperty('--outfit-contact-shadow',val);img.classList.add('outfit-contact-ready')}
 }
-// The shadow is decorative: only process visible loaded images, one per idle task.
-// Never scan every gallery image on the main thread during scrolling.
+// Decorative effects are computed only for visible loaded images, one per idle task.
+// No retained references to detached gallery nodes and no work in a hidden tab.
 if(typeof document!=='undefined'){
- const pending=new Set(),selector='.ready-look-image img,.collection-image:not(.reference-image) img,.person-preview img,img.outfit-detail-photo';
+ const selector='.ready-look-image img,.collection-image:not(.reference-image) img,.person-preview img,img.outfit-detail-photo';
  let scheduled=false;
  const visible=img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth};
  const idle=fn=>typeof requestIdleCallback==='function'?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,80);
- function schedule(){if(scheduled||document.hidden||!pending.size)return;scheduled=true;idle(()=>{scheduled=false;if(document.hidden)return;let next=null;for(const img of pending){pending.delete(img);if(img.isConnected&&visible(img)){next=img;break}}if(next)applyOutfitContact(next);schedule()})}
- const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){pending.add(entry.target);observer.unobserve(entry.target)}}schedule()}):null;
- function enqueue(img){if(!img.matches(selector)||!img.complete||!img.naturalWidth||img.dataset.outfitShadow===(img.currentSrc||img.src))return;if(observer)observer.observe(img);else if(visible(img)){pending.add(img);schedule()}}
- document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)enqueue(e.target)},true);
- document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll(selector).forEach(enqueue),{once:true});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.querySelectorAll(selector).forEach(enqueue);schedule()}});
+ function schedule(){if(scheduled||document.hidden)return;scheduled=true;idle(()=>{scheduled=false;if(document.hidden)return;const next=Array.from(document.querySelectorAll(selector)).find(img=>img.complete&&img.naturalWidth&&img.dataset.outfitShadow!==(img.currentSrc||img.src)&&visible(img));if(next){applyOutfitContact(next);schedule()}})}
+ document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.matches(selector))schedule()},true);
+ document.addEventListener('DOMContentLoaded',schedule,{once:true});
+ document.addEventListener('scroll',schedule,{capture:true,passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
 }
