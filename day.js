@@ -7,13 +7,14 @@ function selectedPlan(){const a=plansToday();return a.find(x=>x.id===daySelectio
 let dayTestWeather=null;
 const DAY_WEATHER_TTL=30*60*1000,DAY_WEATHER_REFRESH=15*60*1000;
 let dayWeatherObservedAt=0,dayWeatherValue=null,dayWeatherMode='city',dayWeatherRefreshing=false,dayWeatherTimer=null;
+function dayWeatherCity(){return String(state.profile?.home_city||'').trim()||(demo?'Санкт-Петербург':'')}
 function noteDayWeather(value,observedAt=Date.now(),mode='city'){dayWeatherValue=value;dayWeatherObservedAt=observedAt;dayWeatherMode=mode}
 function syncDayWeather(){if(weather&&weather!==dayWeatherValue){dayForecast=null;noteDayWeather(weather,Date.now(),'geo')}}
 function freshDayWeather(){syncDayWeather();return dayWeatherObservedAt>0&&Date.now()-dayWeatherObservedAt<DAY_WEATHER_TTL?weather:null}
 function currentForecast(){return freshDayWeather()?dayForecast:null}
 function weatherAt(plan){if(dayTestWeather)return dayTestWeather;if(!state.preferences.use_weather&&!demo)return null;const current=freshDayWeather(),fc=dayForecast;if(!current||!fc||!plan?.time||!fc.current_time)return current;const hour=fc.current_time.slice(0,13)+':00',target=fc.current_time.slice(0,10)+'T'+plan.time.slice(0,2)+':00';if(target<=hour)return current;return (fc.hours||[]).find(x=>x.time===target)?.weather||current}
-function todayComfortWeather(plan){if(dayTestWeather)return dayTestWeather;const current=weatherAt(null),fc=currentForecast();if(!current||!fc)return current;const hours=(fc.hours||[]).filter(h=>fc.current_time&&h.time>fc.current_time.slice(0,13)+':00'&&h.time.startsWith(fc.current_time.slice(0,10)));return weatherEnvelope([current,weatherAt(plan),...hours.map(h=>h.weather)].filter(Boolean))}
-async function refreshWeatherIfNeeded(){if(section!=='today'||dayWeatherRefreshing||(!demo&&!state.preferences.use_weather))return;syncDayWeather();if(dayWeatherObservedAt&&Date.now()-dayWeatherObservedAt<DAY_WEATHER_REFRESH)return;dayWeatherRefreshing=true;try{if(dayWeatherMode==='geo')await getWeather();else if(state.profile.home_city)await fetchDayWeather(state.profile.home_city,true)}catch{/* Do not recommend outdoor looks from expired data. */}finally{dayWeatherRefreshing=false;if(!freshDayWeather()&&section==='today'){dayKey='';render()}}}
+function todayComfortWeather(plan){if(dayTestWeather)return dayTestWeather;const current=weatherAt(null);if(!current)return null;return weatherEnvelope([current,weatherAt(plan)].filter(Boolean))}
+async function refreshWeatherIfNeeded(){if(section!=='today'||dayWeatherRefreshing||(!demo&&!state.preferences.use_weather))return;syncDayWeather();if(dayWeatherObservedAt&&Date.now()-dayWeatherObservedAt<DAY_WEATHER_REFRESH)return;dayWeatherRefreshing=true;try{if(dayWeatherMode==='geo')await getWeather();else if(dayWeatherCity())await fetchDayWeather(dayWeatherCity(),true)}catch{/* Do not recommend outdoor looks from expired data. */}finally{dayWeatherRefreshing=false;if(!freshDayWeather()&&section==='today'){dayKey='';render()}}}
 function startDayWeatherRefresh(){if(dayWeatherTimer!==null)return;dayWeatherTimer=setInterval(()=>void refreshWeatherIfNeeded(),30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshWeatherIfNeeded()});window.addEventListener('focus',()=>void refreshWeatherIfNeeded())}
 function planPrompt(plan){return plan?[plan.title,plan.kind,plan.place,plan.time].filter(Boolean).join(' · '):'На каждый день'}
 function readyLook(p){return p&&p.garment_ids?.length&&p.garment_ids.every(id=>getBy('garments',id)?.availability==='available'&&catalogUsable(getBy('garments',id)))}
@@ -26,7 +27,7 @@ async function refreshDayLooks(){dayKey='';if(!local)await refreshOutfitLibrary(
 function thumbnailLook(p){const r=matchingRender(p.garment_ids,p.rendered);return r?'<img class="look-photo" src="'+esc(r.image_uri)+'" alt="Визуализация образа">':''}
 function dayHome(){
  const plan=selectedPlan();if(!dayBusy)localDayLooks();
- const w=weatherAt(plan),fc=dayTestWeather?null:currentForecast(),current=dayTestWeather||freshDayWeather(),city=dayTestWeather?'Тест':fc?.city||state.profile.home_city||'Ваш город';
+ const w=weatherAt(plan),fc=dayTestWeather?null:currentForecast(),current=dayTestWeather||freshDayWeather(),city=dayTestWeather?'Тест':fc?.city||dayWeatherCity()||'Указать город';
  const dateLabel=new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',weekday:'long'}).format(new Date());
  const upper=todayOutfitSection();
  return '<div class="day-top"><div class="day-date">'+esc(dateLabel)+'</div>'+weatherCompact(current,city,fc)+'</div>'+upper+dayPlansSection()+seasonalIntro()+'<div id="day-context-advice">'+dayContextAdvice(dayVisibleLooks[dayCurrentIndex()])+'</div>';
@@ -54,8 +55,8 @@ function weatherDegrees(v){return Number.isFinite(v)?Math.round(v)+'°':'—'}
 function weatherRain(fc,w){const values=(fc?.hours||[]).filter(h=>!fc?.current_time||h.time>=fc.current_time.slice(0,13)+':00').map(h=>h.weather?.precipitation_probability).filter(Number.isFinite);if(Number.isFinite(w?.precipitation_probability))values.push(w.precipitation_probability);return values.length?Math.max(...values):null}
 function weatherCompact(w,city,fc){const [label,path]=weatherCondition(w),rain=weatherRain(fc,w);return '<button class="day-weather" data-action="day-weather" aria-label="'+esc(city+', '+label+', '+weatherDegrees(w?.temperature_c)+', ощущается '+weatherDegrees(w?.feels_like_c)+(rain!==null?', осадки до '+rain+'%':''))+'">'+icon(path)+'<span class="weather-city">'+esc(city)+'</span><strong>'+esc(weatherDegrees(w?.temperature_c))+'</strong>'+ (Number.isFinite(w?.feels_like_c)?'<small class="weather-feels">ощущается '+esc(weatherDegrees(w.feels_like_c))+'</small>':'')+(rain!==null?'<span class="weather-rain" title="Максимальная вероятность осадков до конца дня">'+icon('M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12Z')+rain+'%</span>':'')+'</button>'}
 function weatherDialog(){
- const fc=dayTestWeather?null:currentForecast(),w=dayTestWeather||freshDayWeather(),city=dayTestWeather?'Тестовый прогноз':fc?.city||state.profile.home_city||'Ваш город',rain=weatherRain(fc,w),[label,path]=weatherCondition(w);
- const form='<details class="weather-settings" '+(!w?'open':'')+'><summary>Изменить город</summary><form id="day-weather-form"><label>Город</label><input name="city" required value="'+esc(state.profile.home_city||'')+'" placeholder="Санкт-Петербург"><button type="submit" class="primary">Получить прогноз</button></form>'+button('Моё местоположение','weather','quiet')+'</details>';
+ const fc=dayTestWeather?null:currentForecast(),w=dayTestWeather||freshDayWeather(),city=dayTestWeather?'Тестовый прогноз':fc?.city||dayWeatherCity()||'Указать город',rain=weatherRain(fc,w),[label,path]=weatherCondition(w);
+ const form='<details class="weather-settings" '+(!w?'open':'')+'><summary>Изменить город</summary><form id="day-weather-form"><label>Город</label><input name="city" required value="'+esc(dayWeatherCity())+'" placeholder="Санкт-Петербург"><button type="submit" class="primary">Получить прогноз</button></form>'+button('Моё местоположение','weather','quiet')+'</details>';
  const metric=(name,value)=>'<div><span>'+esc(name)+'</span><strong>'+esc(value)+'</strong></div>';
  const hours=(fc?.hours||[]).filter(h=>!fc?.current_time||h.time>=fc.current_time.slice(0,13)+':00');
  const hourly=hours.length?'<h3>По часам</h3><div class="weather-hourly">'+hours.map(h=>{const x=h.weather,[desc,p]=weatherCondition(x);return '<div><span>'+esc(h.time.slice(11,16))+'</span>'+icon(p)+'<strong>'+esc(weatherDegrees(x.temperature_c))+'</strong><span>'+esc(Number.isFinite(x.precipitation_probability)?x.precipitation_probability+'%':'—')+'</span><span class="sr-only">'+esc(desc)+'</span></div>'}).join('')+'</div>':'';
@@ -74,7 +75,7 @@ async function fetchDayWeather(city,automatic=false){
 function integrationsView(){const caps=state.integration_status||{};const services=[['Стилист и рекомендации','GigaChat / YandexGPT / совместимый API','text'],['Анализ фото','Мультимодальный провайдер','vision'],['Каталожные фото','Графический провайдер','catalog'],['Виртуальная примерка','Графический провайдер','tryon'],['Погода','Open-Meteo / Яндекс Погода','weather']];modal('Интеграции','<div class="integration-list">'+services.map(([title,desc,key])=>'<div><strong>'+title+'</strong><small>'+desc+'</small><span>'+esc(caps[key]?.configured?'Настроено · '+caps[key].provider:key==='weather'&&local?'Open-Meteo · тестовый режим':'Не подключено')+'</span></div>').join('')+'</div><p class="note">Ключи хранятся на сервере. Настройка провайдера не означает подтверждённое качество. Платные запросы не выполняются автоматически.</p>')}
 async function initDay(){startDayWeatherRefresh();if(local){state.day_plans=state.day_plans||[]}else{state.day_plans=await api('/day-plans');state.integration_status=await api('/integrations/status')}}
 
-async function restoreDayWeather(){const city=state.profile.home_city;if(!city||(!demo&&!state.preferences.use_weather))return;let cached=state.weather_cache;if(local)try{const small=JSON.parse(localStorage.getItem(STORAGE+'-weather')||'null');if(small&&(!cached||small.savedAt>cached.savedAt))cached=small}catch{}if(cached?.city===city&&Date.now()-cached.savedAt<30*60*1000&&cached.forecast?.date===date()&&Number.isFinite(cached.forecast?.current?.weather_code)&&cached.forecast?.hours?.some(h=>Number.isFinite(h.weather?.precipitation_probability))){dayForecast=cached.forecast;weather=dayForecast.current;noteDayWeather(weather,cached.savedAt);dayKey='';render();return}try{await fetchDayWeather(city,true)}catch{/* No fabricated weather, no blocking startup. */}}
+async function restoreDayWeather(){const city=dayWeatherCity();if(!city||(!demo&&!state.preferences.use_weather))return;let cached=state.weather_cache;if(local)try{const small=JSON.parse(localStorage.getItem(STORAGE+'-weather')||'null');if(small&&(!cached||small.savedAt>cached.savedAt))cached=small}catch{}if(cached?.city===city&&Date.now()-cached.savedAt<30*60*1000&&cached.forecast?.date===date()&&Number.isFinite(cached.forecast?.current?.weather_code)&&cached.forecast?.hours?.some(h=>Number.isFinite(h.weather?.precipitation_probability))){dayForecast=cached.forecast;weather=dayForecast.current;noteDayWeather(weather,cached.savedAt);dayKey='';render();return}try{await fetchDayWeather(city,true)}catch{/* No fabricated weather, no blocking startup. */}}
 
 function dayRenderCards(){dayLooks.forEach(p=>requestOutfitRender(p));const shown=new Set(publishedLookOptions().map(p=>outfitKey(p.garment_ids)));const ready=dayLooks.map((p,i)=>shown.has(outfitKey(p.garment_ids))?'':readyOutfitCard(p,'day-open:'+i)).filter(Boolean),drafts=dayLooks.map((p,i)=>matchingRender(p.garment_ids,p.rendered)?'':draftOutfitRow(p,'day-open:'+i)).filter(Boolean);return (ready.length?'<div class="ready-look-grid">'+ready.join('')+'</div>':'<p class="note">'+(shown.size?'Готовые образы выше. Отдельная визуализация под планы и погоду пока недоступна.':'Нет проверенных визуализаций для сегодняшних планов.')+'</p>')+(drafts.length?'<details class="style-drafts"><summary>Черновики · '+drafts.length+'</summary>'+drafts.join('')+'</details>':'')}
 
@@ -104,13 +105,14 @@ function selectTodayPairs(rows,w,wardrobe,plan=selectedPlan(),scene=dayScene||'o
 }
 
 const daySceneChoices=new Map();
+function homeIndoorPlan(plan){return !!plan&&String(plan.place||'').trim()==='В помещении'}
 function selectHomePairs(rows,w,wardrobe,plan){
- const outside=selectTodayPairs(rows,w,wardrobe,plan,'outdoor').pairs,inside=selectTodayPairs(rows,w,wardrobe,plan,'indoor').pairs;
- const byKey=new Map(outside.map(p=>[p.key,p]));
- for(const p of inside)if(!byKey.has(p.key))byKey.set(p.key,p);
- return [...byKey.values()];
+ const outside=selectTodayPairs(rows,w,wardrobe,plan,'outdoor').pairs;
+ if(!homeIndoorPlan(plan))return outside;
+ const inside=selectTodayPairs(rows,w,wardrobe,plan,'indoor').pairs;
+ return inside;
 }
-function homeSceneForPair(pair){const preferred=daySceneChoices.get(pair.key);return preferred&&pair[preferred]?preferred:pair.outdoor?'outdoor':'indoor'}
+function homeSceneForPair(pair){const preferred=daySceneChoices.get(pair.key);return preferred&&pair[preferred]?preferred:homeIndoorPlan(selectedPlan())&&pair.indoor?'indoor':pair.outdoor?'outdoor':'indoor'}
 function homeVisiblePair(pair){const scene=homeSceneForPair(pair),p=pair[scene];return {...p,pairKey:pair.key,pair_base_ids:pair.base,pair_scene:scene,contextMatched:true,title:pair.indoor?.title||pair.outdoor?.title||'Образ',garment_ids:p.garment_ids,unavailable:false}}
 function homeSceneSwitch(pair,scene){
  const paths={outdoor:'M12 3L6 11h3l-5 7h7v4h2v-4h7l-5-7h3L12 3z',indoor:'M3 11l9-8 9 8M5 10v11h14V10M9 21v-7h6v7'};
@@ -129,12 +131,12 @@ function homeSetPairScene(value){
 }
 function todayOutfitSection(){
  const plan=selectedPlan(),w=todayComfortWeather(plan),rows=publishedLookOptions();dayPairs=selectHomePairs(rows,w,state.garments,plan);
- const outdoorReady=dayPairs.some(p=>p.outdoor);
- const fallback=!outdoorReady?recommendationDraft(plan,w,'outdoor'):null,missing=!outdoorReady&&!fallback?incompleteWeatherLook(plan,w):null;
+ const scene=homeIndoorPlan(plan)?'indoor':'outdoor',ready=dayPairs.some(p=>p[scene]);
+ const fallback=!ready?recommendationDraft(plan,w,scene):null,missing=!ready&&!fallback&&scene==='outdoor'?incompleteWeatherLook(plan,w):null;
  if(fallback){homeCoverageQueue(fallback);const i=dayPairs.findIndex(p=>p.key===pairedKey(fallback.garment_ids));if(i>0)dayPairs.unshift(...dayPairs.splice(i,1));}
  if(!dayPairs.some(p=>p.key===daySelectedPairKey))daySelectedPairKey=dayPairs[0]?.key||null;
  dayVisibleLooks=dayPairs.map(homeVisiblePair);
- const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':homeCoverageMarkup(plan,w,'outdoor',fallback,missing);
+ const cards=dayVisibleLooks.length?'<div id="day-carousel" class="ready-look-grid" data-count="'+dayVisibleLooks.length+'" aria-label="Галерея образов">'+dayVisibleLooks.map((p,i)=>dayOutfitCard(p,i)).join('')+'</div>':homeCoverageMarkup(plan,w,scene,fallback,missing);
  const current=dayVisibleLooks[dayCurrentIndex()];
  return '<section class="day-section home-published"><div class="section-title"><h1>Что наденем сегодня?</h1>'+button('Все луки','look:library','quiet')+'</div>'+cards+(current?'<div class="day-outfit-details" id="day-outfit-details" data-index="'+dayCurrentIndex()+'">'+dayOutfitDescription(current,dayCurrentIndex())+'</div>':'')+'<div id="day-wardrobe-gaps">'+(current?homeCoverageMarkup(plan,w,'outdoor',null,current,false):'')+'</div></section>';
 }
@@ -337,7 +339,7 @@ function fitDayCarousel(restore=false){
  track.style.setProperty('--day-track-width',width+'px');
  track.style.setProperty('--day-card-width',width+'px');
  const captionHeight=Math.max(0,...cards.map(c=>(c.querySelector('.day-card-caption')||c.querySelector('.day-card-title'))?.getBoundingClientRect().height||0));
- const photoHeight=room>=260?Math.max(1,Math.floor(Math.min(width*1.5,room-captionHeight-bottomGap))):Math.floor(width*1.5);
+ const photoHeight=room>=260?Math.max(1,Math.floor(room-captionHeight-bottomGap)):Math.floor(width*1.5);
  track.style.setProperty('--day-photo-height',photoHeight+'px');
  track.classList.remove('has-next-preview');
  if(restore){const index=Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey));track.scrollTo({left:daySnapOffset(track,cards,index),behavior:'instant'})}
@@ -347,3 +349,4 @@ function scheduleDayCarousel(restore=true){cancelAnimationFrame(dayCarouselFrame
 document.addEventListener('scroll',e=>{if(e.target.id==='day-carousel')updateDayCarousel(e.target)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-day-step]');if(!b)return;const track=dayCarouselTrack();if(!track)return;const cards=dayCarouselCards(track),n=Math.max(0,Math.min(cards.length-1,Math.max(0,dayPairs.findIndex(p=>p.key===daySelectedPairKey))+Number(b.dataset.dayStep)));if(!cards[n])return;track.scrollTo({left:daySnapOffset(track,cards,n),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
 window.addEventListener('resize',()=>scheduleDayCarousel(true),{passive:true});
+window.visualViewport?.addEventListener('resize',()=>scheduleDayCarousel(true),{passive:true});
