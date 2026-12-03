@@ -36,7 +36,7 @@ function fillStyleEstimates(p){const a=p.style_attributes||{},out={...a,evidence
 // Paired outfit policy v1: only removable outdoor layers may differ.
 function pairedKind(g){return String((g?.profile?.subtype||'')+' '+(g?.name||'')).toLowerCase()}
 function pairedOuter(g){return g?.profile?.category==='Верхняя одежда'&&!/блейзер|жакет|пиджак/i.test(pairedKind(g))}
-function pairedAccessory(g){return /^аксессуар/i.test(g?.profile?.category||'')&&/шапка|бини|шарф|перчат|вареж|ушанк|балаклав/i.test(pairedKind(g))}
+function pairedAccessory(g){return /^аксессуар/i.test(g?.profile?.category||'')&&/шапка|бини|шарф|перчат|вареж|ушанк|балаклав|зонт/i.test(pairedKind(g))}
 function pairedBase(ids){return ids.filter(id=>{const g=getBy('garments',id);return g&&!pairedOuter(g)&&!pairedAccessory(g)})}
 function pairedKey(ids){return outfitKey(pairedBase(ids))}
 function pairedCompatible(inside,outside){return !!inside?.length&&inside.every(id=>outside.includes(id))&&pairedKey(inside)===pairedKey(outside)&&outside.every(id=>inside.includes(id)||pairedOuter(getBy('garments',id))||pairedAccessory(getBy('garments',id)))}
@@ -46,7 +46,8 @@ function pairedLayerOptions(base,w,wardrobe){
  const color=g=>String(g?.profile?.primary_color||'').toLowerCase();
  const neutral=c=>/черн|сер|бел|молоч|беж|корич|крем|кэмел|графит/.test(c);
  const score=g=>garments.reduce((n,b)=>n+(color(g)===color(b)?2:neutral(color(g))||neutral(color(b))?1:0),0);
- return wardrobe.filter(g=>g.availability==='available'&&catalogUsable(g)&&pairedOuter(g)&&!base.includes(g.id)).map(g=>({ids:[...base,g.id],score:score(g)})).filter(p=>renderEligible(p.ids)&&pairedCompatible(base,p.ids)&&pairedWeatherOK(p.ids,w)).sort((a,b)=>b.score-a.score||outfitKey(a.ids).localeCompare(outfitKey(b.ids)));
+ const umbrella=w?.raining&&!w.snowing&&Number(w.wind_kph||0)<35?wardrobe.find(g=>g.availability==='available'&&catalogUsable(g)&&/зонт/i.test(pairedKind(g))):null;
+ return wardrobe.filter(g=>g.availability==='available'&&catalogUsable(g)&&pairedOuter(g)&&!base.includes(g.id)).flatMap(g=>{const ids=[...base,g.id],rank=score(g);return [{ids,score:rank},...(umbrella&&!ids.includes(umbrella.id)?[{ids:[...ids,umbrella.id],score:rank-.1}]:[])]}).filter(p=>renderEligible(p.ids)&&pairedCompatible(base,p.ids)&&pairedWeatherOK(p.ids,w)).sort((a,b)=>b.score-a.score||outfitKey(a.ids).localeCompare(outfitKey(b.ids)));
 }
 function buildPairedOutfits(rows,w,wardrobe=[]){
  const groups=new Map(),valid=p=>p&&p.complete!==false&&renderEligible(p.garment_ids),photo=p=>!!p&&!!matchingRender(p.garment_ids,p.rendered);
