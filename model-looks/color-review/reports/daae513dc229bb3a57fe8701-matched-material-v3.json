@@ -1,0 +1,667 @@
+{
+  "version": 2,
+  "passed": false,
+  "items": [
+    {
+      "id": "catalog-raw-06-cream-knit",
+      "observation": "Correct insufficient sample area using enlarged neckline crop; three non-overlapping rectangles entirely within visible sweater triangle under scarf, excluding zipper and scarf. Source material patches unchanged. Thresholds unchanged.",
+      "patches": [
+        {
+          "source": [
+            445,
+            290,
+            475,
+            320
+          ],
+          "render": [
+            491,
+            254,
+            501,
+            260
+          ],
+          "source_lab": [
+            85.19,
+            0.96,
+            9.69
+          ],
+          "render_lab": [
+            62.46,
+            2.33,
+            12.04
+          ],
+          "delta_e76": 22.89,
+          "delta_l": 22.72,
+          "delta_chroma": 2.52
+        },
+        {
+          "source": [
+            505,
+            300,
+            535,
+            330
+          ],
+          "render": [
+            506,
+            254,
+            516,
+            260
+          ],
+          "source_lab": [
+            84.92,
+            0.95,
+            9.74
+          ],
+          "render_lab": [
+            73.27,
+            3.35,
+            12.76
+          ],
+          "delta_e76": 12.27,
+          "delta_l": 11.65,
+          "delta_chroma": 3.41
+        },
+        {
+          "source": [
+            545,
+            310,
+            575,
+            340
+          ],
+          "render": [
+            499,
+            261,
+            509,
+            267
+          ],
+          "source_lab": [
+            83.93,
+            0.87,
+            9.74
+          ],
+          "render_lab": [
+            81.37,
+            3.08,
+            9.69
+          ],
+          "delta_e76": 3.39,
+          "delta_l": 2.57,
+          "delta_chroma": 0.39
+        }
+      ],
+      "median_delta_e76": 12.27,
+      "median_delta_l": 11.65,
+      "median_delta_ab": 2.72,
+      "status": "review",
+      "decision": "color_difference_requires_review"
+    },
+    {
+      "id": "catalog-raw-10-olive-puffer",
+      "observation": "Selected corresponding visible diffuse material regions, including shoe toe material. Numerical measurement pending; not an approval.",
+      "patches": [
+        {
+          "source": [
+            340,
+            405,
+            380,
+            445
+          ],
+          "render": [
+            455,
+            300,
+            480,
+            315
+          ],
+          "source_lab": [
+            32.74,
+            -3.07,
+            11.98
+          ],
+          "render_lab": [
+            27.8,
+            -0.75,
+            7.26
+          ],
+          "delta_e76": 7.22,
+          "delta_l": 4.94,
+          "delta_chroma": 5.07
+        },
+        {
+          "source": [
+            620,
+            520,
+            660,
+            560
+          ],
+          "render": [
+            530,
+            380,
+            555,
+            395
+          ],
+          "source_lab": [
+            29.89,
+            -2.95,
+            11.06
+          ],
+          "render_lab": [
+            32.36,
+            -0.6,
+            7.87
+          ],
+          "delta_e76": 4.66,
+          "delta_l": 2.47,
+          "delta_chroma": 3.55
+        },
+        {
+          "source": [
+            390,
+            765,
+            430,
+            800
+          ],
+          "render": [
+            395,
+            440,
+            420,
+            455
+          ],
+          "source_lab": [
+            29.45,
+            -2.45,
+            10.58
+          ],
+          "render_lab": [
+            24.25,
+            -1.29,
+            7.41
+          ],
+          "delta_e76": 6.21,
+          "delta_l": 5.2,
+          "delta_chroma": 3.34
+        }
+      ],
+      "median_delta_e76": 6.21,
+      "median_delta_l": 4.94,
+      "median_delta_ab": 3.96,
+      "status": "pass",
+      "decision": "all_patches"
+    },
+    {
+      "id": "catalog-raw-12-light-jeans",
+      "observation": "Independent correction of second patch: compare diffuse front thigh to diffuse front thigh, excluding the fold near inner seam. First and third patches unchanged.",
+      "patches": [
+        {
+          "source": [
+            360,
+            440,
+            410,
+            480
+          ],
+          "render": [
+            420,
+            520,
+            445,
+            540
+          ],
+          "source_lab": [
+            73.56,
+            -2.83,
+            -8.48
+          ],
+          "render_lab": [
+            69.46,
+            -1.2,
+            -9.74
+          ],
+          "delta_e76": 4.59,
+          "delta_l": 4.1,
+          "delta_chroma": 0.87
+        },
+        {
+          "source": [
+            605,
+            475,
+            655,
+            515
+          ],
+          "render": [
+            568,
+            500,
+            594,
+            520
+          ],
+          "source_lab": [
+            76.27,
+            -2.58,
+            -7.27
+          ],
+          "render_lab": [
+            69.58,
+            -1.2,
+            -9.79
+          ],
+          "delta_e76": 7.28,
+          "delta_l": 6.69,
+          "delta_chroma": 2.14
+        },
+        {
+          "source": [
+            610,
+            690,
+            660,
+            730
+          ],
+          "render": [
+            540,
+            705,
+            565,
+            725
+          ],
+          "source_lab": [
+            64.73,
+            -3.58,
+            -13.84
+          ],
+          "render_lab": [
+            59.71,
+            -0.71,
+            -11.15
+          ],
+          "delta_e76": 6.38,
+          "delta_l": 5.02,
+          "delta_chroma": 3.13
+        }
+      ],
+      "median_delta_e76": 6.38,
+      "median_delta_l": 5.02,
+      "median_delta_ab": 2.87,
+      "status": "pass",
+      "decision": "all_patches"
+    },
+    {
+      "id": "catalog-raw-25-cream-scarf",
+      "observation": "Selected corresponding visible diffuse material regions, including shoe toe material. Numerical measurement pending; not an approval.",
+      "patches": [
+        {
+          "source": [
+            260,
+            480,
+            295,
+            515
+          ],
+          "render": [
+            390,
+            250,
+            410,
+            265
+          ],
+          "source_lab": [
+            81.04,
+            3.97,
+            15.48
+          ],
+          "render_lab": [
+            81.88,
+            3.48,
+            10.9
+          ],
+          "delta_e76": 4.68,
+          "delta_l": 0.84,
+          "delta_chroma": 4.54
+        },
+        {
+          "source": [
+            310,
+            535,
+            345,
+            570
+          ],
+          "render": [
+            392,
+            291,
+            412,
+            307
+          ],
+          "source_lab": [
+            87.92,
+            2.89,
+            12.39
+          ],
+          "render_lab": [
+            86.85,
+            2.14,
+            10.18
+          ],
+          "delta_e76": 2.56,
+          "delta_l": 1.06,
+          "delta_chroma": 2.32
+        },
+        {
+          "source": [
+            680,
+            610,
+            715,
+            645
+          ],
+          "render": [
+            583,
+            281,
+            603,
+            297
+          ],
+          "source_lab": [
+            78.42,
+            4.6,
+            17.31
+          ],
+          "render_lab": [
+            89.45,
+            1.75,
+            9.52
+          ],
+          "delta_e76": 13.8,
+          "delta_l": 11.03,
+          "delta_chroma": 8.23
+        }
+      ],
+      "median_delta_e76": 4.68,
+      "median_delta_l": 1.06,
+      "median_delta_ab": 4.61,
+      "status": "pass",
+      "decision": "bounded_local_lightness_variation"
+    },
+    {
+      "id": "catalog-raw-31-cream-mittens",
+      "observation": "Selected corresponding visible diffuse material regions, including shoe toe material. Numerical measurement pending; not an approval.",
+      "patches": [
+        {
+          "source": [
+            300,
+            400,
+            340,
+            440
+          ],
+          "render": [
+            334,
+            512,
+            350,
+            526
+          ],
+          "source_lab": [
+            87.24,
+            1.31,
+            10.37
+          ],
+          "render_lab": [
+            83.98,
+            2.11,
+            8.19
+          ],
+          "delta_e76": 4.01,
+          "delta_l": 3.27,
+          "delta_chroma": 1.99
+        },
+        {
+          "source": [
+            580,
+            440,
+            620,
+            480
+          ],
+          "render": [
+            634,
+            517,
+            650,
+            531
+          ],
+          "source_lab": [
+            88.44,
+            1.09,
+            8.65
+          ],
+          "render_lab": [
+            86.91,
+            2.3,
+            8.09
+          ],
+          "delta_e76": 2.03,
+          "delta_l": 1.53,
+          "delta_chroma": 0.31
+        },
+        {
+          "source": [
+            550,
+            550,
+            590,
+            590
+          ],
+          "render": [
+            621,
+            544,
+            637,
+            558
+          ],
+          "source_lab": [
+            87.33,
+            1.25,
+            9.33
+          ],
+          "render_lab": [
+            83.48,
+            2.19,
+            8.73
+          ],
+          "delta_e76": 4.01,
+          "delta_l": 3.85,
+          "delta_chroma": 0.41
+        }
+      ],
+      "median_delta_e76": 4.01,
+      "median_delta_l": 3.27,
+      "median_delta_ab": 1.33,
+      "status": "pass",
+      "decision": "all_patches"
+    },
+    {
+      "id": "catalog-raw-33-burgundy-beanie",
+      "observation": "Selected corresponding visible diffuse material regions, including shoe toe material. Numerical measurement pending; not an approval.",
+      "patches": [
+        {
+          "source": [
+            430,
+            230,
+            470,
+            270
+          ],
+          "render": [
+            485,
+            83,
+            510,
+            100
+          ],
+          "source_lab": [
+            14.23,
+            25.04,
+            6.1
+          ],
+          "render_lab": [
+            18.64,
+            23.5,
+            4.29
+          ],
+          "delta_e76": 5.01,
+          "delta_l": 4.41,
+          "delta_chroma": 1.88
+        },
+        {
+          "source": [
+            550,
+            350,
+            590,
+            390
+          ],
+          "render": [
+            460,
+            102,
+            480,
+            118
+          ],
+          "source_lab": [
+            12.59,
+            24.1,
+            6.46
+          ],
+          "render_lab": [
+            13.75,
+            20.8,
+            4.93
+          ],
+          "delta_e76": 3.81,
+          "delta_l": 1.16,
+          "delta_chroma": 3.57
+        },
+        {
+          "source": [
+            480,
+            730,
+            520,
+            770
+          ],
+          "render": [
+            525,
+            111,
+            545,
+            124
+          ],
+          "source_lab": [
+            19.11,
+            28.62,
+            5.61
+          ],
+          "render_lab": [
+            16.68,
+            22.78,
+            4.9
+          ],
+          "delta_e76": 6.37,
+          "delta_l": 2.43,
+          "delta_chroma": 5.87
+        }
+      ],
+      "median_delta_e76": 5.01,
+      "median_delta_l": 2.43,
+      "median_delta_ab": 3.64,
+      "status": "pass",
+      "decision": "all_patches"
+    },
+    {
+      "id": "catalog-raw-34-cream-snow-boots",
+      "observation": "Independent correction: compare smooth upper toe panels on both boots, excluding darker sidewall, toe bumper, seams, sole and fleece. Prior reports retained; thresholds unchanged.",
+      "patches": [
+        {
+          "source": [
+            190,
+            626,
+            224,
+            650
+          ],
+          "render": [
+            402,
+            886,
+            423,
+            898
+          ],
+          "source_lab": [
+            82.18,
+            3.25,
+            12.63
+          ],
+          "render_lab": [
+            83.77,
+            2.14,
+            7.45
+          ],
+          "delta_e76": 5.54,
+          "delta_l": 1.59,
+          "delta_chroma": 5.3
+        },
+        {
+          "source": [
+            465,
+            743,
+            498,
+            766
+          ],
+          "render": [
+            545,
+            885,
+            566,
+            897
+          ],
+          "source_lab": [
+            83.87,
+            3.55,
+            12.97
+          ],
+          "render_lab": [
+            86.38,
+            2.14,
+            8.43
+          ],
+          "delta_e76": 5.38,
+          "delta_l": 2.51,
+          "delta_chroma": 4.75
+        },
+        {
+          "source": [
+            430,
+            774,
+            463,
+            797
+          ],
+          "render": [
+            559,
+            897,
+            579,
+            909
+          ],
+          "source_lab": [
+            85.05,
+            2.5,
+            12.54
+          ],
+          "render_lab": [
+            88.6,
+            2.09,
+            7.36
+          ],
+          "delta_e76": 6.29,
+          "delta_l": 3.56,
+          "delta_chroma": 5.13
+        }
+      ],
+      "median_delta_e76": 5.54,
+      "median_delta_l": 2.51,
+      "median_delta_ab": 5.2,
+      "status": "pass",
+      "decision": "all_patches"
+    }
+  ],
+  "reasons": [
+    "catalog-raw-06-cream-knit: review color difference"
+  ],
+  "thresholds": {
+    "pass_delta_e76": 12.0,
+    "review_delta_e76": 18.0,
+    "pass_delta_l": 10.0,
+    "pass_delta_chroma": 9.0,
+    "local_outlier_max_delta_e76": 15,
+    "local_outlier_max_delta_l": 15,
+    "same_chromaticity_max_delta_l": 12,
+    "same_chromaticity_max_delta_ab": 4
+  },
+  "method": "sRGB D65 CIELAB, three separate opaque diffuse patches, robust consensus with bounded lightness variation; no unbounded lighting correction",
+  "job_id": "Зимний север-outdoor",
+  "source_key": "[[\"catalog-raw-06-cream-knit\",\"093b05078061129047dd650fd028dabf22b10c69\"],[\"catalog-raw-10-olive-puffer\",\"080b0d44cffbcdc778c8ce20fcbf7a78046febf9\"],[\"catalog-raw-12-light-jeans\",\"10c2a62d31235cc85cd29bdcc39981461416de84\"],[\"catalog-raw-25-cream-scarf\",\"52441437c882083a134774efddf68b4c8a8b960a\"],[\"catalog-raw-31-cream-mittens\",\"58a295162424812a94bf5cfb05a70b501beb7d68\"],[\"catalog-raw-33-burgundy-beanie\",\"26f8b44d5b44c493825c0e3854199e7019269077\"],[\"catalog-raw-34-cream-snow-boots\",\"698d7e5e100c07e1404e81b6bf0c6225e56d2354\"]]",
+  "image_sha256": "daae513dc229bb3a57fe870123d2bd4f6748c53af8cca531374827ad1edcb5e3"
+}
