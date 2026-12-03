@@ -286,18 +286,28 @@ function homePreviewPhoto(plan,w,scene,target){
  const options=rows.filter(p=>{const r=matchingRender(p.garment_ids,p.rendered);if(!r||!renderEligible(p.garment_ids))return false;const tag=r.review?.pair_scene||r.scene;return scene==='outdoor'?tag==='outdoor'&&homeWeatherKnown(w)&&outfitWeatherReady(p.garment_ids,w):tag==='indoor'||(!tag&&outfitKey(p.garment_ids)===pairedKey(p.garment_ids))});
  return options.filter(p=>!ids.length||pairedKey(ids)===pairedKey(p.garment_ids)||p.garment_ids.filter(id=>wanted.has(id)).length>=Math.ceil(Math.min(ids.length,p.garment_ids.length)*.6)).sort((a,b)=>score(b)-score(a))[0]||null;
 }
+
+function homeArchivePreview(plan,w,scene,target){
+ if(scene!=='outdoor'||!homeWeatherKnown(w))return null;
+ const wardrobe=state.garments.filter(g=>catalogUsable(g)),wanted=new Set(target?.garment_ids||[]);
+ const rows=rankRegistry(expandedReadyRegistry(publishedLookOptions()),recommendationContext(plan));
+ return rows.filter(p=>{const r=matchingRender(p.garment_ids,p.rendered);return r&&renderEligible(p.garment_ids)&&(r.review?.pair_scene||r.scene)==='outdoor'})
+ .map(p=>{const errors=weatherPreflight(p.garment_ids,wardrobe,w,state.preferences);const overlap=p.garment_ids.filter(id=>wanted.has(id)).length;const severe=errors.filter(e=>/^(precipitation:|confirmed_temperature:|unverified_extreme_cold:|outerwear$|warm_layer$|footwear$|missing_)/.test(e)).length;return {p,score:severe*100+errors.length*10-overlap*.1}})
+ .sort((a,b)=>a.score-b.score)[0]?.p||null;
+}
 function homeCoverageMarkup(plan,w,scene,draft,partial,showGap=true){
  if(!showGap)return '';
- const p=draft||partial,gaps=homeGapAdvice(plan,w,scene,p);
+ const p=draft||partial;
  if(draft)homeCoverageQueue(draft);
- const preview=showGap&&p?homePreviewPhoto(plan,w,scene,p):null;
+ const qualified=homePreviewPhoto(plan,w,scene,p),preview=qualified||homeArchivePreview(plan,w,scene,p);
  const image=preview?matchingRender(preview.garment_ids,preview.rendered):null;
+ const archive=!!image&&!qualified, gaps=homeGapAdvice(plan,w,scene,archive?preview:p);
  if(showGap)homeFallbackGaps=gaps;
  const help=homeGapHelp(gaps,'fallback');
- const card=image?'<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="'+(draft?'day-draft-open':'day-weather-gap')+'"><img src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Образ')+'"></button>'+help+'</div><h3 class="day-card-title">'+esc(preview.title||'Образ')+'</h3></article>':'';
+ const card=image?'<article class="ready-look-card"><div class="home-ready-visual"><button class="ready-look-image" data-action="home-gaps:fallback"><img src="'+esc(image.image_uri)+'" alt="'+esc(preview.title||'Образ')+'"></button>'+help+(archive?'<span class="home-archive-label">Не по погоде</span>':'')+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(preview.title||'Образ')+'</h3></div></article>':'';
  const placeholder=showGap&&!card?'<article class="ready-look-card"><div class="home-ready-visual"><div class="ready-look-image home-photo-placeholder" role="img" aria-label="Фото образа недоступно">'+icon('M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8h.01')+'</div>'+help+'</div><div class="day-card-caption"><h3 class="day-card-title">'+esc(draft?.title||partial?.title||'Образ на сегодня')+'</h3></div></article>':'';
  const visual=(card||placeholder)?'<div id="day-carousel" class="ready-look-grid" data-count="1" data-preview="true" data-scene="'+scene+'" aria-label="Образ">'+ (card||placeholder)+'</div>':'';
- const pending=draft&&showGap?'<div class="home-outfit-status"><span>Состав подходит · фото ещё не готово</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нет готового образа по погоде</span></div>':'';
+ const pending=archive?'':draft&&showGap?'<div class="home-outfit-status"><span>Состав подходит · фото ещё не готово</span>'+button('Состав образа','day-draft-open','quiet')+'</div>':showGap&&partial?'<div class="home-outfit-status"><span>Нет готового образа по погоде</span></div>':'';
  return visual+pending+(!image&&showGap&&scene==='outdoor'&&!homeWeatherKnown(w)?button('Уточнить погоду','day-weather','quiet'):'');
 }
 function dayOutfitCard(p,i){
