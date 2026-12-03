@@ -230,7 +230,7 @@ const HOME_GAP_COPY={
  bottom:['Низ','Добавить низ','Низ','']
 };
 function homeGapCopy(g){return HOME_GAP_COPY[g.key]||[g.reason,'Добавить вещь','','']}
-function homeGapButton(g){if(g.garment_id)return '<button type="button" class="home-gap-add quiet" data-action="garment:'+esc(g.garment_id)+'">Уточнить характеристики</button>';if(g.owned||g.detail)return '';return '<button type="button" class="home-gap-add quiet" data-action="home-add:'+esc(g.key)+'">'+esc(homeGapCopy(g)[1])+'</button>'}
+function homeGapButton(g){if(g.garment_id)return '<button type="button" class="home-gap-add quiet" data-action="home-weather-edit:'+esc(g.garment_id)+'">Уточнить характеристики</button>';if(g.owned||g.detail)return '';return '<button type="button" class="home-gap-add quiet" data-action="home-add:'+esc(g.key)+'">'+esc(homeGapCopy(g)[1])+'</button>'}
 
 const HOME_GAP_TIPS={
  umbrella:'Сегодня дождь, а в гардеробе пока нет зонта. Не помешало бы добавить, правда?',
