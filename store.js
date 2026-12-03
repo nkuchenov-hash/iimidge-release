@@ -47,9 +47,10 @@ async function loadLocal(){
   const old=oldSnapshot();let dbRecord=null;try{storageDb=await openStorage();dbRecord=asSnapshot(await snapshotIO());storageMode='indexeddb'}catch{storageDb?.close();storageDb=null}
   const latest=[old,dbRecord].filter(Boolean).sort((a,b)=>b.savedAt-a.savedAt)[0];if(latest)state={...defaults(),...latest.data};else if(demo)state=rawDemoState();
   const before=startupAdmissionStamp(state);enforceCatalogAdmission(state);if(demo)applyAcceptedCatalog23(state);
+  const winterSeeded=demo&&seedWinterUploads(state);
   const storageSeeded=demo&&seedDemoStorage(state);
   // Do not rewrite an unchanged snapshot on startup.
-  if(storageSeeded||!latest||latest===old||before!==startupAdmissionStamp(state))await persist();else storageIndicator();
+  if(winterSeeded||storageSeeded||!latest||latest===old||before!==startupAdmissionStamp(state))await persist();else storageIndicator();
 }
 
 async function load(){if(local){await loadLocal();state.outfit_plans=state.outfit_plans||[];state.outfit_processed=state.outfit_processed||{};return}let b=await api('/app/bootstrap');let [garments,closets,looks,collections,planner,wear]=await Promise.all(['/garments','/closets','/looks','/look-collections','/planner','/wear-log'].map(p=>api(p)));state={...state,...b,garments,closets,looks,collections,planner,wear};await refreshOutfitLibrary()}

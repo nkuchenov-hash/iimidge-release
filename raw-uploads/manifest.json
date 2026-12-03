@@ -184,5 +184,41 @@
     "filename": "31-cream-mittens.webp",
     "label": "Молочные варежки",
     "scene": "На кровати"
+  },
+  {
+    "id": "raw-32-black-umbrella",
+    "filename": "32-black-umbrella.webp",
+    "label": "Чёрный зонт",
+    "scene": "На скамье в прихожей"
+  },
+  {
+    "id": "raw-33-burgundy-beanie",
+    "filename": "33-burgundy-beanie.webp",
+    "label": "Бордовая вязаная шапка",
+    "scene": "На стуле"
+  },
+  {
+    "id": "raw-34-cream-snow-boots",
+    "filename": "34-cream-snow-boots.webp",
+    "label": "Молочные зимние дутики",
+    "scene": "На коврике"
+  },
+  {
+    "id": "raw-35-winter-chelsea-boots",
+    "filename": "35-winter-chelsea-boots.webp",
+    "label": "Утеплённые челси",
+    "scene": "В прихожей"
+  },
+  {
+    "id": "raw-36-black-insulated-lace-up-boots",
+    "filename": "36-black-insulated-lace-up-boots.webp",
+    "label": "Чёрные зимние ботинки",
+    "scene": "В прихожей"
+  },
+  {
+    "id": "raw-37-black-beanie",
+    "filename": "37-black-beanie.webp",
+    "label": "Чёрная вязаная шапка",
+    "scene": "На кровати"
   }
 ]
