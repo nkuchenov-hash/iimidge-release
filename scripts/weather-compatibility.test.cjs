@@ -37,3 +37,23 @@ test('forecast selects every hour through planned event, not only endpoints',()=
  const evaluate=new Function('fc','now','weatherEnvelope','plan','const dayTestWeather=null,state={preferences:{use_weather:true}},demo=false,dayForecast=fc,freshDayWeather=()=>now,currentForecast=()=>fc;'+code+';return {at:weatherAt(plan),envelope:todayComfortWeather(plan)}');
  const r=evaluate(forecast,now,env,{time:'13:00'});assert.equal(r.at.temperature_c,8);assert.equal(r.envelope.feels_like_c,0);assert.equal(r.envelope.max_feels_like_c,13);assert.equal(r.envelope.raining,true);assert.equal(evaluate(forecast,now,env,{time:'17:00'}).envelope,null);
 });
+
+test('fallback style worker ignores stale weather and garment results',async()=>{
+ const store=read('store.js'),day=read('day.js');
+ const input=store.slice(store.indexOf('function styleInput('),store.indexOf('function styleRefresh('));
+ const search=day.slice(day.indexOf('let homeFreshJob=null'),day.indexOf('function recommendationDraft('));
+ const code=input+'\n'+search+`
+ const state={garments:[{id:'coat',name:'Пальто',availability:'available',profile:{weather_confirmed:false}}],preferences:{},profile:{appearance:{}}};
+ const catalogUsable=()=>true,document={hidden:false},planPrompt=()=> 'Прогулка',section='today',jobs=[],renders=[];
+ const render=()=>renders.push(homeFreshJob.rows);
+ const queueStyle=(input,key)=>new Promise(resolve=>jobs.push({input,key,resolve}));
+ return {state,jobs,renders,call:w=>homeFreshCandidates({},w,'outdoor')};
+ `;
+ const x=new Function(code)(),warm={temperature_c:10},cold={temperature_c:-5};
+ assert.deepEqual(x.call(warm),[]);assert.deepEqual(x.call(warm),[]);assert.equal(x.jobs.length,1);
+ x.call(cold);assert.equal(x.jobs.length,2);
+ x.jobs[0].resolve([{garment_ids:['wrong-warm']}]);await Promise.resolve();assert.equal(x.renders.length,0);
+ x.jobs[1].resolve([{garment_ids:['cold']}]);await Promise.resolve();assert.deepEqual(x.call(cold),[{garment_ids:['cold']}]);
+ x.state.garments[0].profile.weather_confirmed=true;x.call(cold);assert.equal(x.jobs.length,3);assert.notEqual(x.jobs[1].key,x.jobs[2].key);
+ x.state.garments[0].availability='laundry';x.call(cold);assert.equal(x.jobs.length,4);assert.deepEqual(x.jobs[3].input.garments,[]);
+});
