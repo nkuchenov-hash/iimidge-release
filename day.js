@@ -300,9 +300,9 @@ function homeCheckCopy(g,w){
  const t=w?.feels_like_c??w?.temperature_c,degree=Number.isFinite(t)?(t>0?'+':'')+Math.round(t)+' °C':'такую температуру';
  const questions=[],limits=[];
  if(kinds.has('confirmed_temperature'))limits.push('Подтверждённый температурный диапазон не подходит.');
- else if(['unknown_temperature','estimated_temperature','unverified_extreme_cold'].some(k=>kinds.has(k)))questions.push('Подходит для '+degree+'?');
+ else if(['unknown_temperature','estimated_temperature','unverified_extreme_cold'].some(k=>kinds.has(k)))questions.push('Тепло при '+degree+'?');
  if(kinds.has('precipitation'))limits.push('По сохранённым данным вещь не защищает от осадков.');
- else if(kinds.has('unknown_precipitation'))questions.push(w?.snowing?'Защищает от снега?':'Защищает от дождя?');
+ else if(kinds.has('unknown_precipitation'))questions.push(w?.snowing?'Есть защита от снега?':'Есть защита от дождя?');
  if(kinds.has('wind'))limits.push('По сохранённым данным вещь не защищает от сильного ветра.');
  else if(kinds.has('unknown_wind'))questions.push('Защищает от сильного ветра?');
  const known=['confirmed_temperature','unknown_temperature','estimated_temperature','unverified_extreme_cold','precipitation','unknown_precipitation','wind','unknown_wind'];
@@ -312,10 +312,13 @@ function homeCheckCopy(g,w){
 function homeAdviceDialog(gaps,w,wardrobe){
  const groups=homeAdviceGroups(gaps,wardrobe);
  const section=(title,rows)=>rows.length?'<section class="home-advice-section"><h3>'+esc(title)+'</h3>'+rows.join('')+'</section>':'';
- const checks=groups.checks.map(g=>'<div class="home-gap-suggestion"><div class="home-advice-copy"><strong>'+esc(g.garment?.name||g.title)+'</strong><p>'+esc(homeCheckCopy(g,w))+'</p>'+homeGapButton(g)+'</div></div>');
- const additions=groups.add.map(g=>'<div class="home-gap-suggestion"><div class="home-advice-copy"><strong>'+esc(homeGapCopy(g)[0])+'</strong><p>'+esc(homeGapTip(g))+'</p>'+homeGapButton(g)+'</div></div>');
- const notes=groups.other.map(g=>'<div class="home-gap-suggestion"><p>'+esc(homeGapTip(g))+'</p></div>');
- return '<div class="home-gap-dialog">'+section('Уточним характеристики',checks)+section('Можно добавить',additions)+section('Ещё стоит учесть',notes)+'</div>';
+ const chevron='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+ const row=(title,description,visual,action,label)=>'<button type="button" class="home-advice-row" data-action="'+esc(action)+'" aria-label="'+esc(label+': '+title)+'"><span class="home-advice-thumb">'+visual+'</span><span class="home-advice-copy"><strong>'+esc(title)+'</strong><span class="home-advice-detail">'+esc(description)+'</span></span><span class="home-advice-action">'+esc(label)+chevron+'</span></button>';
+ const checks=groups.checks.map(g=>row(g.garment?.name||g.title,homeCheckCopy(g,w),g.garment?photo(g.garment):'', 'home-check:'+g.garment_id,'Уточнить'));
+ const additions=groups.add.map(g=>row(homeGapCopy(g)[0],g.key==='umbrella'?'В гардеробе пока нет. Сегодня пригодится.':homeGapTip(g),'<span class="home-advice-plus" aria-hidden="true">+</span>','home-add:'+g.key,'Добавить'));
+ const notes=groups.other.map(g=>'<div class="home-advice-note">'+esc(homeGapTip(g))+'</div>');
+ const t=w?.feels_like_c??w?.temperature_c,parts=[w?.raining?'Дождь':w?.snowing?'Снег':'',Number.isFinite(t)?'Ощущается '+(t>0?'+':'')+Math.round(t)+' °C':''].filter(Boolean);
+ return '<div class="home-gap-dialog">'+(parts.length?'<div class="home-advice-weather">'+esc(parts.join(' · '))+'</div>':'')+section('Проверить вещи',checks)+section('Дополнить гардероб',additions)+section('Учесть',notes)+'</div>';
 }
 function homeOpenGaps(index){
  const p=dayVisibleLooks[Number(index)],pair=dayPairs[Number(index)];
