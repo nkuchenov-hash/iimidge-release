@@ -47,29 +47,32 @@ function weatherPassport(g){
 }
 function weatherPreflight(ids,wardrobe,w,prefs={},includeAccessories=true){
  const t=w?.feels_like_c??w?.temperature_c;if(!Number.isFinite(t))return ['unknown_weather'];
+ const hottest=Math.max(t,Number.isFinite(w.max_feels_like_c)?w.max_feels_like_c:t);
  const shift=Math.max(-2,Math.min(2,Number(prefs.cold_sensitivity)||0))*2,wet=!!(w.raining||w.snowing),wind=Number(w.wind_kph)||0;
  const items=ids.map(id=>wardrobe.find(g=>g.id===id)).filter(Boolean);
- if(items.length!==ids.length)return ['missing_garment'];
+ if(items.length!==ids.length||new Set(ids).size!==ids.length||items.some(g=>g.availability!=='available'))return ['missing_garment'];
  const rows=items.map(g=>[g,weatherPassport(g)]),coats=rows.filter(([,p])=>p.role==='outer'),shoes=rows.filter(([,p])=>p.role==='shoe'),torso=rows.filter(([,p])=>['outer','base','middle','dress','top'].includes(p.role));
  const errors=[];
  if(includeAccessories){const q=assessComfort(ids,wardrobe,w,prefs);for(const x of q.requirements)if(x.status==='missing'||x.status==='available'&&!x.hidden)errors.push('missing_'+x.kind)}
- if(coats.length>1||t<15+shift&&!coats.length||t>=22&&coats.length)errors.push('outerwear');
+ if(coats.length>1||t<15+shift&&!coats.length||hottest>=22&&coats.length)errors.push('outerwear');
  const points=torso.reduce((sum,[,p])=>sum+p.points,0),required=t<=-10+shift?6:t<=0+shift?5:t<=5+shift?4:t<15+shift?3:1;
- if(points<required)errors.push('warm_layer');if(t>=25&&points>=3)errors.push('heat');if(!shoes.length)errors.push('footwear');
+ if(points<required)errors.push('warm_layer');if(hottest>=25&&points>=3)errors.push('heat');if(!shoes.length)errors.push('footwear');
+ const umbrella=w.raining&&!w.snowing&&wind<35&&items.some(g=>/зонт/i.test(comfortKind(g)));if(wet&&!coats.length&&!umbrella)errors.push('missing_rain_protection');
  for(const [g,p] of [...coats,...shoes]){
   if(p.min===null||p.max===null)errors.push('unknown_temperature:'+g.id);
-  else if(t<p.min||t>p.max)errors.push((p.source==='confirmed'?'confirmed_temperature:':'estimated_temperature:')+g.id);
-  if(wet&&(p.rain!=='yes'||/лофер|босонож|сандал/i.test(comfortKind(g))))errors.push((p.rain==='unknown'?'unknown_precipitation:':'precipitation:')+g.id);
+  else if(t<p.min||hottest>p.max)errors.push((p.source==='confirmed'?'confirmed_temperature:':'estimated_temperature:')+g.id);
+  if(wet&&!(umbrella&&p.role==='outer')&&(p.rain!=='yes'||/лофер|босонож|сандал/i.test(comfortKind(g))))errors.push((p.rain==='unknown'?'unknown_precipitation:':'precipitation:')+g.id);
   if(wind>=35&&p.role==='outer'&&p.wind!=='yes')errors.push((p.wind==='unknown'?'unknown_wind:':'wind:')+g.id);
   if(t<=-15&&p.source!=='confirmed')errors.push('unverified_extreme_cold:'+g.id);
  }
- for(const [g,p] of torso)if(p.role!=='outer'&&!coats.length&&!torso.some(([,x])=>x!==p&&x.role==='middle')&&p.source==='confirmed'&&(t<p.min||t>p.max))errors.push('confirmed_temperature:'+g.id);
+ for(const [g,p] of torso)if(p.role!=='outer'&&!coats.length&&!torso.some(([,x])=>x!==p&&x.role==='middle')&&p.source==='confirmed'&&(t<p.min||hottest>p.max))errors.push('confirmed_temperature:'+g.id);
  return [...new Set(errors)];
 }
 
 function weatherFailureText(code,wardrobe){
  const [kind,id]=code.split(':'),g=wardrobe.find(g=>g.id===id),name=g?.name||'Вещь';
  const labels={unknown_temperature:'Не знаем, для какой температуры подходит «'+name+'». Уточним?',confirmed_temperature:'«'+name+'» не подходит для такой температуры.',estimated_temperature:'По предварительной оценке «'+name+'» не рассчитана на такую температуру.',unknown_precipitation:'Не знаем, защищает ли «'+name+'» от осадков. Уточним?',precipitation:'«'+name+'» не защищает от осадков.',unknown_wind:'Не знаем, защищает ли «'+name+'» от сильного ветра.',wind:'«'+name+'» не защищает от сильного ветра.',unverified_extreme_cold:'Для сильного мороза нужно подтвердить температурный диапазон вещи «'+name+'».',outerwear:'Нужен наружный слой по погоде.',warm_layer:'Слои одежды пока не дают достаточной защиты от холода.',heat:'В этом комплекте может быть слишком жарко.',footwear:'Нужна подходящая обувь.',unknown_weather:'Сначала уточним погоду.',missing_garment:'Некоторые вещи недоступны.'};
+ if(kind==='missing_rain_protection')return 'Сегодня осадки. Нужен зонт или подходящий наружный слой.';
  if(kind.startsWith('missing_'))return (comfortTypes.find(x=>x[0]===kind.slice(8))?.[1]||'Защитный слой')+' — требуется по погоде.';
  return labels[kind]||'Нужно уточнить совместимость с погодой.';
 }
