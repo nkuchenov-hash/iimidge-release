@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T08:07:25.451764+00:00",
+  "checked_at": "2026-12-04T06:42:47.216154+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
@@ -17,39 +17,207 @@
   "articles": [
     {
       "source": "Vogue",
-      "title": "MM6 Maison Margiela Pre-Fall 2027 Menswear",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027-menswear/mm6-maison-martin-margiela",
-      "published_at": "2026-12-02T08:05:58+00:00"
+      "title": "Roberto Cavalli Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/roberto-cavalli",
+      "published_at": "2026-12-04T06:38:32+00:00"
     },
     {
       "source": "Vogue",
-      "title": "MM6 Maison Margiela Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/mm6-maison-martin-margiela",
-      "published_at": "2026-12-02T08:05:58+00:00"
+      "title": "Dolce & Gabbana Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/dolce-gabbana",
+      "published_at": "2026-12-04T06:38:32+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Diesel Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/diesel",
-      "published_at": "2026-12-02T08:05:58+00:00"
+      "title": "LaPointe Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/sally-lapointe",
+      "published_at": "2026-12-04T06:38:32+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Brett Johnson Fall 2027 Menswear",
-      "url": "https://www.vogue.com/fashion-shows/fall-2027-menswear/brett-johnson",
-      "published_at": "2026-12-02T08:05:58+00:00"
+      "title": "Frederick Anderson Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/frederick-anderson",
+      "published_at": "2026-12-04T06:38:32+00:00"
     },
     {
       "source": "Vogue",
-      "title": "“It Goes in Waves”: Sarah Mower and Nicole Phelps on the Recent Surge of Female Creative Director Appointments",
-      "url": "https://www.vogue.com/article/it-goes-in-waves-sarah-mower-and-nicole-phelps-on-the-recent-surge-of-female-creative-director-appointments",
-      "published_at": "2026-12-02T05:50:00+00:00"
+      "title": "Veronica Beard Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/veronica-beard",
+      "published_at": "2026-12-04T06:38:32+00:00"
     },
     {
       "source": "Vogue",
-      "title": "How Ski Season Became a Year-Round Fashion Opportunity",
-      "url": "https://www.vogue.com/article/how-ski-season-became-a-year-round-fashion-opportunity",
-      "published_at": "2026-12-02T05:30:00+00:00"
+      "title": "Cinq à Sept Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/cinq-a-sept",
+      "published_at": "2026-12-04T06:38:32+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Lanvin Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/lanvin",
+      "published_at": "2026-12-04T06:38:32+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Etro Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/etro",
+      "published_at": "2026-12-04T06:38:32+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Erdem Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/erdem",
+      "published_at": "2026-12-04T06:38:32+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "“You Can Feel the Buzz”: How Dublin Is Prepping for Dior",
+      "url": "https://www.vogue.com/article/you-can-feel-the-buzz-how-dublin-is-prepping-for-dior",
+      "published_at": "2026-12-04T05:30:00+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "Are the Tech CEOs OK?",
+      "url": "https://www.gq.com/story/pavel-durov-telegram-tank-top",
+      "published_at": "2026-12-03T22:22:58+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Hamish Bowles Remembers Carolyne Roehm",
+      "url": "https://www.vogue.com/article/hamish-bowles-remembers-carolyne-roehm",
+      "published_at": "2026-12-03T21:38:03+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Best Menswear Deals of the Week",
+      "url": "https://www.gq.com/gallery/sale-grab-bag-12-03-2026",
+      "published_at": "2026-12-03T21:04:57+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Quality Time! Luxe Watches for a Cozy Game Night",
+      "url": "https://www.vogue.com/article/quality-time-luxe-watches-for-a-cozy-game-night",
+      "published_at": "2026-12-03T20:00:00+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "Timothée Chalamet Definitely Has a Favorite Color",
+      "url": "https://www.gq.com/story/timothee-chalamet-loves-pink-dune-part-three-premiere-12-3-26",
+      "published_at": "2026-12-03T19:31:38+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion pulse: Italy - September 2026",
+      "url": "https://fashionunited.com/press/business/fashion-pulse-italy-september-2026/2026120376133",
+      "published_at": "2026-12-03T17:20:10+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Swimming pool water or Tiffany blue? How Aqua Splash, Pantone’s Colour of the Year 2027, is already used in fashion",
+      "url": "https://fashionunited.com/news/fashion/swimming-pool-water-or-tiffany-blue-how-aqua-splash-pantones-colour-of-the-year-2027-is-already-used-in-fashion/2026120376093",
+      "published_at": "2026-12-03T17:00:11+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Season’s Most Elegant Coat Belongs to John Turturro’s Fictional Pickpocket",
+      "url": "https://www.gq.com/story/only-living-pickpocket-in-new-york-costumes-john-turturro-12-3-2026",
+      "published_at": "2026-12-03T16:49:04+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion pulse: Spain - October 2026",
+      "url": "https://fashionunited.com/news/business/fashion-pulse-spain-october-2026/2026120376132",
+      "published_at": "2026-12-03T16:20:39+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "How to build muscle: Katsiaryna Zakamornaya shares her advice for women",
+      "url": "https://fashionunited.com/news/fashion/how-to-build-muscle-katsiaryna-zakamornaya-shares-her-advice-for-women/2026120376131",
+      "published_at": "2026-12-03T16:03:59+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "These Dune-Inspired Boots Are Built to Traverse Real-Life Deserts",
+      "url": "https://www.gq.com/story/dune-vivobarefoot-boots-12-3-2026",
+      "published_at": "2026-12-03T15:28:13+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Stone Island presents colour-changing 3-Phase Reactive jacket worn by Fakemink",
+      "url": "https://fashionunited.com/press/fashion/stone-island-presents-colour-changing-3-phase-reactive-jacket-worn-by-fakemink/2026120376129",
+      "published_at": "2026-12-03T15:11:32+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Brad Pitt's God's True Cashmere launches first clothing collaboration with Moncler",
+      "url": "https://fashionunited.com/news/fashion/brad-pitts-gods-true-cashmere-launches-first-clothing-collaboration-with-moncler/2026120376126",
+      "published_at": "2026-12-03T14:34:36+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion pulse: France - October 2026",
+      "url": "https://fashionunited.com/press/business/fashion-pulse-france-october-2026/2026120376123",
+      "published_at": "2026-12-03T13:48:17+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Caleres profit rises on brand portfolio gains despite Famous Footwear decline",
+      "url": "https://fashionunited.com/news/business/caleres-profit-rises-on-brand-portfolio-gains-despite-famous-footwear-decline/2026120376115",
+      "published_at": "2026-12-03T12:17:57+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion pulse: Germany - October 2026",
+      "url": "https://fashionunited.com/news/business/fashion-pulse-germany-october-2026/2026120376116",
+      "published_at": "2026-12-03T12:07:54+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Recover partners with France's Cepovett to bring recycled cotton to workwear",
+      "url": "https://fashionunited.com/news/business/recover-partners-with-frances-cepovett-to-bring-recycled-cotton-to-workwear/2026120376113",
+      "published_at": "2026-12-03T11:47:36+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Justin Bieber's fashion brand Skylrk expands into consumer tech with nationwide Target launch",
+      "url": "https://fashionunited.com/news/fashion/justin-biebers-fashion-brand-skylrk-expands-into-consumer-tech-with-nationwide-target-launch/2026120376111",
+      "published_at": "2026-12-03T10:25:38+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion pulse: Netherlands - October 2026",
+      "url": "https://fashionunited.com/press/business/fashion-pulse-netherlands-october-2026/2026120376108",
+      "published_at": "2026-12-03T09:48:26+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "15 Affordable Fleeces That Will Keep Your Winter Fits Cooking",
+      "url": "https://www.gq.com/story/affordable-fleeces-under-200-dollars",
+      "published_at": "2026-12-02T21:39:22+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "14 Best Men's High-Waisted Pants 2026, According to GQ Editors",
+      "url": "https://www.gq.com/gallery/best-high-waisted-pants",
+      "published_at": "2026-12-02T21:06:30+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Biggest Men’s Fashion Trends and Style Moments of 2026",
+      "url": "https://www.gq.com/story/the-biggest-mens-fashion-trends-and-style-moments-of-2026",
+      "published_at": "2026-12-02T13:00:00+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The 21 Biggest Fits of 2026",
+      "url": "https://www.gq.com/story/best-celebrity-outfits-of-2026",
+      "published_at": "2026-12-02T13:00:00+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "7 Styling Tricks That Took Over Menswear in 2026",
+      "url": "https://www.gq.com/story/styling-tricks-taking-over-menswear-2026",
+      "published_at": "2026-12-02T13:00:00+00:00"
     },
     {
       "source": "GQ",
@@ -58,178 +226,10 @@
       "published_at": "2026-12-01T21:13:28+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "What Vogue Editors Bought and Loved This Month",
-      "url": "https://www.vogue.com/article/what-vogue-editors-purchased",
-      "published_at": "2026-12-01T20:52:54+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Kink Has Officially Entered the Interior Design Chat",
-      "url": "https://www.vogue.com/article/kink-bdsm-trend-interior-design",
-      "published_at": "2026-12-01T19:12:08+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion pulse: Slovakia - Q3 2026",
-      "url": "https://fashionunited.com/press/business/fashion-pulse-slovakia-q3-2026/2026120176049",
-      "published_at": "2026-12-01T18:17:48+00:00"
-    },
-    {
       "source": "GQ",
       "title": "Yohji Yamamoto on His Daily Routine, New Book of Drawings, and Dressing Carolyn Bessette Kennedy",
       "url": "https://www.gq.com/story/yohji-yamamoto-drawings-interview-12-01-2026",
       "published_at": "2026-12-01T17:35:18+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "These GTA VI Players Can’t Stop Sharing Fit Pics",
-      "url": "https://www.gq.com/story/gta-vi-fit-pics-12-01-2026",
-      "published_at": "2026-12-01T17:32:08+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "‘Cliff Booth’ Made Me Long for My Old Man",
-      "url": "https://www.gq.com/story/cliff-booth-peter-weller",
-      "published_at": "2026-12-01T17:03:45+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Hunter Schafer Is Method Dressing for a Movie She’s Not In",
-      "url": "https://www.vogue.com/article/hunter-schafer-aslan-method-dressing-2026-12-01",
-      "published_at": "2026-12-01T17:03:10+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "5 Vogue Editors Show Us How to Style Balenciaga’s Le City Bag",
-      "url": "https://www.vogue.com/article/vogue-editors-balenciaga-le-city-25th-anniversary",
-      "published_at": "2026-12-01T17:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Claudia Schiffer Does Mother-of-the-Debutante Dressing at Le Bal",
-      "url": "https://www.vogue.com/article/claudia-schiffer-does-mother-of-the-debutante-dressing-at-le-bal-2026-12-1",
-      "published_at": "2026-12-01T16:50:13+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "McQueen Appoints Virginia Burlina as Creative Director",
-      "url": "https://www.vogue.com/article/mcqueen-appoints-virginia-burlina-as-creative-director",
-      "published_at": "2026-12-01T16:45:29+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion pulse: Vietnam - Q3 2026",
-      "url": "https://fashionunited.com/press/business/fashion-pulse-vietnam-q3-2026/2026120176047",
-      "published_at": "2026-12-01T16:02:39+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion pulse: Greece - Q3 2026",
-      "url": "https://fashionunited.com/press/business/fashion-pulse-greece-q3-2026/2026120176046",
-      "published_at": "2026-12-01T15:46:38+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion pulse: South Africa - Q3 2026",
-      "url": "https://fashionunited.com/press/business/fashion-pulse-south-africa-q3-2026/2026120176045",
-      "published_at": "2026-12-01T15:35:56+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "How to Style Long Hair",
-      "url": "https://www.gq.com/story/how-to-style-long-hair",
-      "published_at": "2026-12-01T15:00:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Apparel Alliance sets seven priorities to reduce sustainability burden in fashion",
-      "url": "https://fashionunited.com/news/business/apparel-alliance-sets-seven-priorities-to-reduce-sustainability-burden-in-fashion/2026120176038",
-      "published_at": "2026-12-01T15:00:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Colin McDowell, fashion historian, dies at 90",
-      "url": "https://fashionunited.com/news/people/colin-mcdowell-fashion-historian-dies-at-90/2026120176041",
-      "published_at": "2026-12-01T14:12:22+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "What do product and supply chain jobs in fashion actually involve? From first sample to shop floor",
-      "url": "https://fashionunited.com/news/people/what-do-product-and-supply-chain-jobs-in-fashion-actually-involve-from-first-sample-to-shop-floor/2026120176039",
-      "published_at": "2026-12-01T12:44:28+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Relex acquires Autone: How it plans to win fashion merchandisers in Europe and North America",
-      "url": "https://fashionunited.com/news/business/relex-acquires-autone-how-it-plans-to-win-fashion-merchandisers-in-europe-and-north-america/2026120176031",
-      "published_at": "2026-12-01T12:30:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion pulse: Czechia - Q3 2026",
-      "url": "https://fashionunited.com/press/business/fashion-pulse-czechia-q3-2026/2026120176037",
-      "published_at": "2026-12-01T11:55:55+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "What is Pantone's Color of the Year 2027? Meet Aqua Splash",
-      "url": "https://fashionunited.com/news/fashion/what-is-pantones-color-of-the-year-2027-meet-aqua-splash/2026120176035",
-      "published_at": "2026-12-01T11:35:43+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion brands discarded 1,480 tonnes of unsold stock, first EU disclosures show",
-      "url": "https://fashionunited.com/news/business/fashion-brands-discarded-1-480-tonnes-of-unsold-stock-first-eu-disclosures-show/2026120176032",
-      "published_at": "2026-12-01T10:15:55+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion pulse: Chile - Q3 2026",
-      "url": "https://fashionunited.com/press/business/fashion-pulse-chile-q3-2026/2026120176025",
-      "published_at": "2026-12-01T08:36:55+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The J.Crew Cyber Monday 2026 Sale Is Flat-Out Absurd With Up To 40% Off",
-      "url": "https://www.gq.com/story/jcrew-cyber-monday-sale-11-30-2026",
-      "published_at": "2026-11-30T22:10:12+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The 42 Best Cyber Monday Sneaker Dea ls of 2026",
-      "url": "https://www.gq.com/story/cyber-monday-sneaker-deals-11-30-2026",
-      "published_at": "2026-11-30T22:03:03+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "40+ Huckberry Cyber Monday 2026 Deals to Help You Get Outside",
-      "url": "https://www.gq.com/story/huckberry-cyber-monday-sale-11-30-2026",
-      "published_at": "2026-11-30T21:53:51+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "Madewell Cyber Monday Sale 2026: 40% Off Jeans, Knits, and More",
-      "url": "https://www.gq.com/story/madewell-black-friday-sale-11-30-2026",
-      "published_at": "2026-11-30T21:10:00+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "Cyber Monday 2026 Is a Good Time to Buy a Great Suit",
-      "url": "https://www.gq.com/story/cyber-monday-suits-on-sale-11-30-2026",
-      "published_at": "2026-11-30T20:50:01+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "Ralph Lauren Cyber Monday Sale 2026: Up to 40% Off This Polofest",
-      "url": "https://www.gq.com/gallery/ralph-lauren-cyber-monday-sale-11-30-2026",
-      "published_at": "2026-11-30T20:20:00+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The 40+ Best Banana Republic Cyber Monday 2026 Deals",
-      "url": "https://www.gq.com/story/banana-republic-cyber-monday-sale-11-30-2026",
-      "published_at": "2026-11-30T20:00:26+00:00"
     }
   ]
 }
