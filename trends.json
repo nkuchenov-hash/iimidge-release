@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T20:58:14.488707+00:00",
+  "checked_at": "2026-12-10T22:43:39.023714+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
@@ -7,7 +7,7 @@
     },
     "GQ": {
       "status": "ok",
-      "count": 10
+      "count": 12
     },
     "FashionUnited": {
       "status": "ok",
@@ -17,147 +17,201 @@
   "articles": [
     {
       "source": "Vogue",
-      "title": "Nahmias Pre-Fall 2027 Menswear",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027-menswear/nahmias",
-      "published_at": "2026-12-09T20:55:16+00:00"
+      "title": "Adam Lippes Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/adam-lippes",
+      "published_at": "2026-12-10T22:38:46+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Zendaya Brings McQueen’s Legendary Armadillo Boots Out of the Archive",
-      "url": "https://www.vogue.com/article/zendaya-alexander-mcqueen-armadillo-boots-dune-part-3-2026-12-09",
-      "published_at": "2026-12-09T20:34:52+00:00"
+      "title": "Markarian Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/markarian",
+      "published_at": "2026-12-10T22:38:46+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Princess Diana’s Revenge Dress and Lalanne’s Menagerie Took Center Stage at Sotheby’s Creators and Collectors Dinner",
-      "url": "https://www.vogue.com/slideshow/princess-dianas-revenge-dress-sothebys-creators-and-collectors-dinner",
-      "published_at": "2026-12-09T19:31:43+00:00"
+      "title": "Huishan Zhang Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/huishan-zhang",
+      "published_at": "2026-12-10T22:38:46+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "Best Swim Trunks for Men 2026: 15 Editor-Tested Picks",
+      "url": "https://www.gq.com/story/the-best-swim-trunks-for-men",
+      "published_at": "2026-12-10T22:37:18+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Best Menswear Deals of the Week",
+      "url": "https://www.gq.com/gallery/sale-grab-bag-12-10-2026",
+      "published_at": "2026-12-10T22:14:03+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Here’s What Happened Inside the Room at Princess Diana’s Record-Shattering Revenge Dress Sale",
-      "url": "https://www.vogue.com/article/princess-diana-revenge-dress-auction-inside-the-room-eyewitness-report",
-      "published_at": "2026-12-09T18:21:34+00:00"
+      "title": "Chanel and Fendi Agree—Fellini Café Is Where They Want to Grab a Cup of Coffee",
+      "url": "https://www.vogue.com/article/fellini-cafe-franco-noriega",
+      "published_at": "2026-12-10T22:06:09+00:00"
     },
     {
       "source": "Vogue",
-      "title": "A Very Crafty Christmas: Kate Middleton Makes DIY Wreaths in a Festive Forest Green Coat",
-      "url": "https://www.vogue.com/article/kate-middleton-christmas-wreathmaking-12-09-2026",
-      "published_at": "2026-12-09T18:07:24+00:00"
+      "title": "Proof That Fashion Was Space-Obsessed Before NASA’s New Telescope",
+      "url": "https://www.vogue.com/article/the-best-space-inspired-looks-from-the-runway",
+      "published_at": "2026-12-10T20:52:58+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "15 Best Slippers for Men 2026: Reviewed by Style Editors",
+      "url": "https://www.gq.com/story/best-slippers-for-men",
+      "published_at": "2026-12-10T20:47:36+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "My Packing Style: Designer Suzie Kondi",
+      "url": "https://www.vogue.com/article/packing-style-suzie-kondi",
+      "published_at": "2026-12-10T19:20:52+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Is This Kim Kardashian’s Wildest Kelly Yet?",
+      "url": "https://www.vogue.com/article/kim-kardashian-silver-hermes-kelly-2026-12-10",
+      "published_at": "2026-12-10T18:42:22+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Anne Carson Accepted Her Nobel Prize in White Tie, Tails, and Red Cowboy Boots",
+      "url": "https://www.vogue.com/article/anne-carson-accepted-her-nobel-prize-in-white-tie-and-tails-2026-12-10",
+      "published_at": "2026-12-10T18:05:12+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Register to Attend | Vogue Business’s 2027 Fashion Predictions",
+      "url": "https://www.vogue.com/article/vogue-businesss-2027-fashion-predictions-live-webinar",
+      "published_at": "2026-12-10T17:49:51+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "What It’s Like to Date a Guy Who Really Cares About Clothes",
+      "url": "https://www.gq.com/story/dating-men-obsessed-with-clothes",
+      "published_at": "2026-12-10T17:30:11+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Are Monaco’s Royal Twins the Best-Dressed 12-Year-Olds on the Riviera?",
+      "url": "https://www.vogue.com/article/monaco-prince-jacques-princess-gabriella-12-birthday-outfits-2026-12-10",
+      "published_at": "2026-12-10T17:16:29+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Everything to Know About the 2027 Met Gala: Theme, Hosts and More",
+      "url": "https://www.vogue.com/article/everything-to-know-met-gala",
+      "published_at": "2026-12-10T17:15:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "66 Runway Looks That Suit the 2027 Met Gala Dress Code, “Simply Extraordinary”",
+      "url": "https://www.vogue.com/article/2027-met-gala-dress-code-inspired-runway-looks",
+      "published_at": "2026-12-10T17:01:36+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "New Era, Adidas and Nike among top opposers as US clothing trademark filings climb",
+      "url": "https://fashionunited.com/news/business/new-era-adidas-and-nike-among-top-opposers-as-us-clothing-trademark-filings-climb/2026121076252",
+      "published_at": "2026-12-10T16:00:00+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Met Gala 2027: Margot Robbie, Jacob Elordi, Audra McDonald and Magic Johnson named co-chairs",
+      "url": "https://fashionunited.com/news/fashion/met-gala-2027-margot-robbie-jacob-elordi-audra-mcdonald-and-magic-johnson-named-co-chairs/2026121076265",
+      "published_at": "2026-12-10T15:27:32+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Rent the Runway appoints Chris Teufel as chief technology officer",
+      "url": "https://fashionunited.com/news/people/rent-the-runway-appoints-chris-teufel-as-chief-technology-officer/2026121076261",
+      "published_at": "2026-12-10T14:45:00+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Moncler teams up with FAO Schwarz to celebrate shared New York history",
+      "url": "https://fashionunited.com/news/fashion/moncler-teams-up-with-fao-schwarz-to-celebrate-shared-new-york-history/2026121076262",
+      "published_at": "2026-12-10T14:26:12+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The 74 Biggest Fits at GQ’s Men of the Year 2026 Parties Around the World",
+      "url": "https://www.gq.com/gallery/best-dressed-global-men-of-the-year-2026",
+      "published_at": "2026-12-10T14:00:00+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Rent the Runway tops Q3 guidance, plans wider rollout of luxury handbags",
+      "url": "https://fashionunited.com/news/business/rent-the-runway-tops-q3-guidance-plans-wider-rollout-of-luxury-handbags/2026121076260",
+      "published_at": "2026-12-10T13:51:40+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "12 Pairs of Dress Shoes Built to Party All Night",
+      "url": "https://www.gq.com/story/scene-stealing-shoes-for-your-consideration",
+      "published_at": "2026-12-10T13:00:00+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Italian mill Candiani develops Merino wool denim in collaboration with Woolmark",
+      "url": "https://fashionunited.com/news/fashion/italian-mill-candiani-develops-merino-wool-denim-in-collaboration-with-woolmark/2026121076256",
+      "published_at": "2026-12-10T12:20:36+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Gentle Monster unveils 'Intelligent Eyewear' collection featuring Google Gemini AI",
+      "url": "https://fashionunited.com/news/fashion/gentle-monster-unveils-intelligent-eyewear-collection-featuring-google-gemini-ai/2026121076255",
+      "published_at": "2026-12-10T12:06:48+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Inside Target's 'Emily in Paris' collection with costume designer Marylin Fitoussi",
+      "url": "https://fashionunited.com/news/fashion/inside-targets-emily-in-paris-collection-with-costume-designer-marylin-fitoussi/2026121076250",
+      "published_at": "2026-12-10T09:02:50+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Art House Education Dubai promotes cross-disciplinary tuition for fashion and design applicants",
+      "url": "https://fashionunited.com/education/news/art-house-education-dubai-promotes-cross-disciplinary-tuition-for-fashion-and-design-applicants/2026121076247",
+      "published_at": "2026-12-10T09:00:00+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Retrospective honors late fashion trailblazer Virgil Abloh",
+      "url": "https://fashionunited.com/news/culture/retrospective-honors-late-fashion-trailblazer-virgil-abloh/2026121076249",
+      "published_at": "2026-12-10T08:25:16+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion by Informa expands 2027 trade calendar with technology and entrepreneurship summits",
+      "url": "https://fashionunited.com/education/schools/fashion-by-informa-expands-2027-trade-calendar-with-technology-and-entrepreneurship-summits/2026121076246",
+      "published_at": "2026-12-10T08:23:09+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Bridging Fashion and Digital Media at Vogue College of Fashion",
+      "url": "https://fashionunited.com/education/schools/bridging-fashion-and-digital-media-at-vogue-college-of-fashion/2026121076235",
+      "published_at": "2026-12-10T08:15:00+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "30 Winter Coats for Every Circle of Hellish Weather",
+      "url": "https://www.gq.com/story/best-mens-winter-coats",
+      "published_at": "2026-12-09T21:51:19+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "Tyler, the Creator Made the Supreme Box Logo Feel Fresh Again",
+      "url": "https://www.gq.com/story/tyler-the-creator-supreme-cap-12-9-2026",
+      "published_at": "2026-12-09T21:40:21+00:00"
     },
     {
       "source": "GQ",
       "title": "Steal This David Corenswet Look for Your Next Holiday Party",
       "url": "https://www.gq.com/story/david-corenswet-tweed-jacket-holiday-party-outfit-12-9-2026",
       "published_at": "2026-12-09T17:11:15+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Even Victoria Beckham’s Kelly Is Getting Into the Holiday Spirit",
-      "url": "https://www.vogue.com/article/victoria-beckham-kelly-teddy-holiday-spirit-2026-12-09",
-      "published_at": "2026-12-09T17:07:57+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Video: Princess Diana's iconic revenge dress returns to auction at Sotheby's",
-      "url": "https://fashionunited.com/news/video/video-princess-dianas-iconic-revenge-dress-returns-to-auction-at-sothebys/2026120976239",
-      "published_at": "2026-12-09T15:35:38+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Olymp Signature builds fall/winter 2027 collection around 'The Blue Hour'",
-      "url": "https://fashionunited.com/news/fashion/olymp-signature-builds-fall-winter-2027-collection-around-the-blue-hour/2026120976238",
-      "published_at": "2026-12-09T15:08:55+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Lily Collins and Ashley Park Say a Big, Ballgowned Au Revoir to “Emily in Paris”",
-      "url": "https://www.vogue.com/article/lily-collins-and-ashley-park-emily-in-paris-premiere-ballgowns-2026-12-09",
-      "published_at": "2026-12-09T14:09:35+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "The Row crosses 100 percent resale value as Goyard tops Rebag ranking",
-      "url": "https://fashionunited.com/news/fashion/the-row-crosses-100-percent-resale-value-as-goyard-tops-rebag-ranking/2026120976212",
-      "published_at": "2026-12-09T14:00:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Podcast: Why fashion leaders must address worker exploitation in the AI supply chain",
-      "url": "https://fashionunited.com/news/podcast/podcast-why-fashion-leaders-must-address-worker-exploitation-in-the-ai-supply-chain/2026120976237",
-      "published_at": "2026-12-09T13:53:40+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Brand Radar: St. Agni - the Australian brand building a minimalist wardrobe from Byron Bay",
-      "url": "https://fashionunited.com/news/fashion/brand-radar-st-agni-the-australian-brand-building-a-minimalist-wardrobe-from-byron-bay/2026120976234",
-      "published_at": "2026-12-09T13:30:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Australian Fashion Council proposes 4.5 million AUD clothing smart factory",
-      "url": "https://fashionunited.com/news/business/australian-fashion-council-proposes-4-5-million-aud-clothing-smart-factory/2026120976230",
-      "published_at": "2026-12-09T11:02:09+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "The Best Crossbody Bags Are Designed for Life on the Go",
-      "url": "https://www.vogue.com/slideshow/best-crossbody-bag",
-      "published_at": "2026-12-09T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Vogue’s Favorite Runway Shows of 2026",
-      "url": "https://www.vogue.com/article/vogues-favorite-runway-shows-of-2026",
-      "published_at": "2026-12-09T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Here’s What Vogue Staffers Hope Will Trend in 2027",
-      "url": "https://www.vogue.com/article/heres-what-vogue-staffers-hope-will-trend-in-2027",
-      "published_at": "2026-12-09T11:00:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Woolrich spotlights heritage outerwear with 'Iconic Winter Jackets' selection",
-      "url": "https://fashionunited.com/press/fashion/woolrich-spotlights-heritage-outerwear-with-iconic-winter-jackets-selection/2026120976229",
-      "published_at": "2026-12-09T10:36:32+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Uber Eats partners with Leap to bring fashion brands to on-demand shopping",
-      "url": "https://fashionunited.com/news/business/uber-eats-partners-with-leap-to-bring-fashion-brands-to-on-demand-shopping/2026120976228",
-      "published_at": "2026-12-09T10:05:01+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "How fashion brands can turn their archives into tools for customer engagement",
-      "url": "https://fashionunited.com/news/fashion/how-fashion-brands-can-turn-their-archives-into-tools-for-customer-engagement/2026120976189",
-      "published_at": "2026-12-09T06:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Bourgeois Label Balzac Is Paris’s Next Affordable Luxury Export",
-      "url": "https://www.vogue.com/article/bourgeois-label-balzac-is-pariss-next-affordable-luxury-export",
-      "published_at": "2026-12-09T05:30:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "The Menswear Brand That Charges a $12,000 Membership Fee",
-      "url": "https://www.vogue.com/article/the-menswear-brand-that-charges-a-dollar12000-membership-fee",
-      "published_at": "2026-12-09T05:30:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Michael Kors releases exclusive holiday eyewear styles with GlassesUSA.com",
-      "url": "https://fashionunited.com/news/fashion/michael-kors-releases-exclusive-holiday-eyewear-styles-with-glassesusa-com/2026120976222",
-      "published_at": "2026-12-09T05:14:06+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Lululemon exits footwear as third-quarter revenue falls 9 percent",
-      "url": "https://fashionunited.com/news/business/lululemon-exits-footwear-as-third-quarter-revenue-falls-9-percent/2026120976220",
-      "published_at": "2026-12-09T04:57:59+00:00"
     },
     {
       "source": "GQ",
@@ -176,48 +230,6 @@
       "title": "7 Proper Shoes That Should Replace Your Sneakers in 2027",
       "url": "https://www.gq.com/story/7-shoes-that-should-replace-your-sneakers-in-2027",
       "published_at": "2026-12-08T20:50:36+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "What Dior’s Dublin Show Meant to Ireland",
-      "url": "https://www.gq.com/story/dior-dublin-prefall-2027-jonathan-anderson",
-      "published_at": "2026-12-08T20:08:27+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "You Can Now Buy $60 Barneys Sweaters at Costco",
-      "url": "https://www.gq.com/story/barneys-is-at-costco-now-12-8-2026",
-      "published_at": "2026-12-08T20:07:53+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion pulse: New Zealand - October 2026",
-      "url": "https://fashionunited.com/news/business/fashion-pulse-new-zealand-october-2026/2026120876213",
-      "published_at": "2026-12-08T16:58:20+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "How Nike Gyakusou Predicted the Future of Running Gear",
-      "url": "https://www.gq.com/story/nike-gyakusou-jun-takahashi-revival-12-8-2026",
-      "published_at": "2026-12-08T15:52:51+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "AJ Dybantsa Made His MSG Debut in Head-to-Toe Margiela",
-      "url": "https://www.gq.com/story/aj-dybantsa-msg-margiela-12-7-2026",
-      "published_at": "2026-12-07T20:51:39+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "What Jensen Huang’s ‘Demure’ Suits Tell Us About His Crisis PR Strategy",
-      "url": "https://www.gq.com/story/jensen-huang-congress-suits-12-7-2026",
-      "published_at": "2026-12-07T20:00:00+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "Are You Ready for the Heeled Running Sneaker?",
-      "url": "https://www.gq.com/story/satisfy-running-roadie-cowboy-boot-heeled-sneaker",
-      "published_at": "2026-12-07T19:11:59+00:00"
     }
   ]
 }
