@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T22:10:58.294064+00:00",
+  "checked_at": "2026-12-13T21:35:57.326444+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
@@ -17,27 +17,51 @@
   "articles": [
     {
       "source": "Vogue",
-      "title": "Heirlome Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/heirlome",
-      "published_at": "2026-12-12T22:09:09+00:00"
+      "title": "The Best Dressed Stars of the Week Nailed Gutsy Glamour",
+      "url": "https://www.vogue.com/slideshow/10-best-dressed-stars-zendaya-kate-middleton-kendall-jenner",
+      "published_at": "2026-12-13T19:02:15+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Ashlyn Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/ashlyn",
-      "published_at": "2026-12-12T22:09:09+00:00"
+      "title": "Angelina Jolie Touches Down in Mumbai With a Tribute to Indian Fashion",
+      "url": "https://www.vogue.com/article/angelina-jolie-time-100-gala-indian-fashion",
+      "published_at": "2026-12-13T16:46:56+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "From cotton mills to Diana's revenge dress: who is Jorge Yarur?",
+      "url": "https://fashionunited.com/news/people/from-cotton-mills-to-dianas-revenge-dress-who-is-jorge-yarur/2026121376290",
+      "published_at": "2026-12-13T15:35:25+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion pulse: Lithuania - October 2026",
+      "url": "https://fashionunited.com/press/business/fashion-pulse-lithuania-october-2026/2026121376289",
+      "published_at": "2026-12-13T15:01:21+00:00"
     },
     {
       "source": "Vogue",
-      "title": "LoveShackFancy Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/loveshackfancy",
-      "published_at": "2026-12-12T22:09:09+00:00"
+      "title": "An ’80s Princess Diana Is Our Cocktail Watch Muse This Party Season",
+      "url": "https://www.vogue.com/article/princess-diana-80s-cocktail-watch-trend-party-season",
+      "published_at": "2026-12-13T11:19:31+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Fforme Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/fforme",
-      "published_at": "2026-12-12T22:09:09+00:00"
+      "title": "Tommy’s Take on the Power of a Good Suit",
+      "url": "https://www.vogue.com/article/tommy-tons-take",
+      "published_at": "2026-12-13T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "What Vogue Editors Are Wearing to Travel for the Holidays",
+      "url": "https://www.vogue.com/article/vogue-editors-travel-outfit-ideas",
+      "published_at": "2026-12-13T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Hailey Bieber and Kendall Jenner Agree: ’Tis the Season for Statement Sleeves",
+      "url": "https://www.vogue.com/article/hailey-bieber-and-kendall-jenner-season-for-statement-sleeves-2026-12-13",
+      "published_at": "2026-12-13T09:52:06+00:00"
     },
     {
       "source": "Vogue",
@@ -80,18 +104,6 @@
       "title": "New year, new exhibitions: Upcoming fashion exhibitions in 2027",
       "url": "https://fashionunited.com/news/culture/new-year-new-exhibitions-upcoming-fashion-exhibitions-in-2027/2026121276231",
       "published_at": "2026-12-12T06:00:53+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Statement Earrings, Little Silk Pouches and Shimmer! What Vogue Editors Are Wearing to Their Holiday Parties",
-      "url": "https://www.vogue.com/article/vogue-editors-holiday-party-dressing",
-      "published_at": "2026-12-11T22:42:47+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "We Shopped the Barneys New York Costco Partnership",
-      "url": "https://www.vogue.com/article/barneys-new-york-costco",
-      "published_at": "2026-12-11T22:28:02+00:00"
     },
     {
       "source": "GQ",
@@ -176,18 +188,6 @@
       "title": "British Fashion Council and Pandora launch BFC Jewellery Fund: Who can apply and when",
       "url": "https://fashionunited.com/news/business/british-fashion-council-and-pandora-launch-bfc-jewellery-fund-who-can-apply-and-when/2026121176275",
       "published_at": "2026-12-11T09:48:47+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Lauren Sánchez Bezos and Stacey Bendet discuss fashion's sustainability challenge at FIT",
-      "url": "https://fashionunited.com/news/fashion/lauren-sanchez-bezos-and-stacey-bendet-discuss-fashions-sustainability-challenge-at-fit/2026121176274",
-      "published_at": "2026-12-11T09:38:06+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Which denim fits and washes will drive retailers' FW27 orders?",
-      "url": "https://fashionunited.com/news/fashion/which-denim-fits-and-washes-will-drive-retailers-fw27-orders/2026121176273",
-      "published_at": "2026-12-11T09:15:24+00:00"
     },
     {
       "source": "GQ",
