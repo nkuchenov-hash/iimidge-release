@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T21:35:57.326444+00:00",
+  "checked_at": "2026-12-15T01:43:13.378179+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
@@ -17,15 +17,165 @@
   "articles": [
     {
       "source": "Vogue",
-      "title": "The Best Dressed Stars of the Week Nailed Gutsy Glamour",
-      "url": "https://www.vogue.com/slideshow/10-best-dressed-stars-zendaya-kate-middleton-kendall-jenner",
-      "published_at": "2026-12-13T19:02:15+00:00"
+      "title": "Ferragamo Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/salvatore-ferragamo",
+      "published_at": "2026-12-15T01:42:58+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Angelina Jolie Touches Down in Mumbai With a Tribute to Indian Fashion",
-      "url": "https://www.vogue.com/article/angelina-jolie-time-100-gala-indian-fashion",
-      "published_at": "2026-12-13T16:46:56+00:00"
+      "title": "Lela Rose Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/lela-rose",
+      "published_at": "2026-12-15T01:42:58+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Monse Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/monse",
+      "published_at": "2026-12-15T01:42:58+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "13 Best Men's Toiletry Bags of 2026: Toss That Flimsy Ziploc",
+      "url": "https://www.gq.com/story/best-mens-toiletry-bags",
+      "published_at": "2026-12-14T23:05:06+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "16 Best Joggers for Men 2026: For Gym and Recovery Days",
+      "url": "https://www.gq.com/story/best-joggers-for-men",
+      "published_at": "2026-12-14T21:11:27+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Nithya Raman’s Custom Swearing-In Outfit Came From an Iconic LA Tailor",
+      "url": "https://www.vogue.com/article/nithya-ramans-custom-swearing-in-outfit-came-from-an-iconic-la-tailor",
+      "published_at": "2026-12-14T20:14:46+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Finnish President Suit-Mogged the Rest of the G20",
+      "url": "https://www.gq.com/story/g20-style-president-alexander-stubb-suits-12-14-2026",
+      "published_at": "2026-12-14T20:12:20+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "What Would Blair Waldorf Wear in 2027? We Have Some Ideas",
+      "url": "https://www.vogue.com/slideshow/what-would-blair-waldorf-would-wear-in-2027",
+      "published_at": "2026-12-14T19:52:34+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "These Were the Best Red Carpet Looks of 2026 (and the Most Talked About)",
+      "url": "https://www.vogue.com/article/best-and-most-memorable-red-carpet-looks-2026",
+      "published_at": "2026-12-14T19:32:53+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Only Feel-Good Thing in 'The Hunger Games: Sunrise on the Reaping' Is the Workwear",
+      "url": "https://www.gq.com/story/hunger-games-sunrise-on-the-reaping-menswear-costumes",
+      "published_at": "2026-12-14T19:18:06+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "The Woman Who Kept Jackie Kennedy’s Fashion Secrets—and Ignored All the Films About Her",
+      "url": "https://www.vogue.com/article/letizia-mowinckel-jackie-kennedy-sothebys",
+      "published_at": "2026-12-14T19:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "A Danielle Frankel Dress and a Vintage Bronco Set the Scene for This Texas Ranch Wedding",
+      "url": "https://www.vogue.com/slideshow/katie-hickman-and-carter-keating-wedding",
+      "published_at": "2026-12-14T17:44:43+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "8 Shearling Jacket Outfits to Snuggle Up in This Winter",
+      "url": "https://www.vogue.com/article/shearling-coat-jacket-outfits",
+      "published_at": "2026-12-14T17:41:26+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "How to Wash a Puffer Jacket (And Actually Keep It Puffy)",
+      "url": "https://www.gq.com/story/how-to-wash-a-puffer-jacket-2026",
+      "published_at": "2026-12-14T17:38:47+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Archives as asset class: what auctions mean for fashion brands",
+      "url": "https://fashionunited.com/news/business/archives-as-asset-class-what-auctions-mean-for-fashion-brands/2026121476308",
+      "published_at": "2026-12-14T17:13:20+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "40 Gifts for Dads Who Swear They Don’t Want Anything 2026",
+      "url": "https://www.gq.com/story/best-gifts-for-dad",
+      "published_at": "2026-12-14T16:24:08+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "From the Brooklyn Museum to Arrakis: The Story Behind Zendaya’s Iris van Herpen Dress",
+      "url": "https://www.vogue.com/article/zendaya-iris-van-herpen-dress-brooklyn-museum-2026-12-14",
+      "published_at": "2026-12-14T15:43:52+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Veruschka, Valentino Garavani, Bob Mackie and All the Fashion Figures We Lost in 2026",
+      "url": "https://www.vogue.com/article/veruschka-valentino-garavani-bob-mackie-and-all-the-fashion-figures-we-lost-in-2026",
+      "published_at": "2026-12-14T14:58:55+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Who’s Showing at Milan Fashion Week Men’s Fall/Winter 2027?",
+      "url": "https://www.vogue.com/article/whos-showing-at-milan-fashion-week-mens-fall-winter-2027",
+      "published_at": "2026-12-14T14:29:01+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Maison de Sabré unveils 15,900-dollar invitation-only handbag",
+      "url": "https://fashionunited.com/news/fashion/maison-de-sabre-unveils-15-900-dollar-invitation-only-handbag/2026121476258",
+      "published_at": "2026-12-14T14:00:00+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Woolrich to make runway debut at Milan Fashion Week Men's",
+      "url": "https://fashionunited.com/press/fashion/woolrich-to-make-runway-debut-at-milan-fashion-week-mens/2026121476306",
+      "published_at": "2026-12-14T13:57:37+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Daniel Hechter plans Batman and Superman watch collection for India",
+      "url": "https://fashionunited.com/press/fashion/daniel-hechter-plans-batman-and-superman-watch-collection-for-india/2026121476305",
+      "published_at": "2026-12-14T13:32:57+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "After the ballet flat: the runway wants wedges, shoppers want kitten heels",
+      "url": "https://fashionunited.com/news/fashion/after-the-ballet-flat-the-runway-wants-wedges-shoppers-want-kitten-heels/2026121476288",
+      "published_at": "2026-12-14T13:00:54+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Lycra Company brings sock and seamless trends for 2027/2028 to Istanbul",
+      "url": "https://fashionunited.com/news/business/lycra-company-brings-sock-and-seamless-trends-for-2027-2028-to-istanbul/2026121476304",
+      "published_at": "2026-12-14T12:38:51+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Stella McCartney, Bottega Veneta and Vivienne Westwood named as winners of PETA Fashion Awards",
+      "url": "https://fashionunited.com/news/fashion/stella-mccartney-bottega-veneta-and-vivienne-westwood-named-as-winners-of-peta-fashion-awards/2026121476298",
+      "published_at": "2026-12-14T10:38:44+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Olymp brings relaxed fits, bigger collars and elastane-free stretch to fall/winter 2027",
+      "url": "https://fashionunited.com/news/fashion/olymp-brings-relaxed-fits-bigger-collars-and-elastane-free-stretch-to-fall-winter-2027/2026121476297",
+      "published_at": "2026-12-14T10:15:46+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Field of Study by Pacsun unveils debut collaboration with Dickies",
+      "url": "https://fashionunited.com/news/fashion/field-of-study-by-pacsun-unveils-debut-collaboration-with-dickies/2026121476294",
+      "published_at": "2026-12-14T05:14:49+00:00"
     },
     {
       "source": "FashionUnited",
@@ -38,66 +188,6 @@
       "title": "Fashion pulse: Lithuania - October 2026",
       "url": "https://fashionunited.com/press/business/fashion-pulse-lithuania-october-2026/2026121376289",
       "published_at": "2026-12-13T15:01:21+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "An ’80s Princess Diana Is Our Cocktail Watch Muse This Party Season",
-      "url": "https://www.vogue.com/article/princess-diana-80s-cocktail-watch-trend-party-season",
-      "published_at": "2026-12-13T11:19:31+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Tommy’s Take on the Power of a Good Suit",
-      "url": "https://www.vogue.com/article/tommy-tons-take",
-      "published_at": "2026-12-13T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "What Vogue Editors Are Wearing to Travel for the Holidays",
-      "url": "https://www.vogue.com/article/vogue-editors-travel-outfit-ideas",
-      "published_at": "2026-12-13T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Hailey Bieber and Kendall Jenner Agree: ’Tis the Season for Statement Sleeves",
-      "url": "https://www.vogue.com/article/hailey-bieber-and-kendall-jenner-season-for-statement-sleeves-2026-12-13",
-      "published_at": "2026-12-13T09:52:06+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Zendaya and Timothée Chalamet Leave Arrakis and Enter The Matrix",
-      "url": "https://www.vogue.com/article/zendaya-and-timothee-chalamet-leave-arrakis-and-enter-the-matrix-2026-12-12",
-      "published_at": "2026-12-12T17:08:38+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Skip Cherry or Burgundy, This Is the Perfect Holiday Red Nail Polish",
-      "url": "https://www.vogue.com/article/brickhouse-red-nails-trend",
-      "published_at": "2026-12-12T12:18:09+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Meghan Markle Puts a Royal Spin on Pumpkin Spice Latte Dressing",
-      "url": "https://www.vogue.com/article/meghan-markle-puts-a-royal-spin-on-pumpkin-spice-latte-dressing-2026-12-12",
-      "published_at": "2026-12-12T12:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Nobody Does High-Low Dressing Quite Like Crown Princess Victoria of Sweden",
-      "url": "https://www.vogue.com/article/high-low-dressing-crown-princess-victoria-of-sweden-2026-12-12",
-      "published_at": "2026-12-12T11:53:50+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "It’s Sweater Weather! Get Cozy the Street Style Way",
-      "url": "https://www.vogue.com/article/its-sweater-weather-get-cozy-the-street-style-way",
-      "published_at": "2026-12-12T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Blake Lively Wears Every Shade of Chocolate in the Box",
-      "url": "https://www.vogue.com/article/blake-lively-wears-every-shade-of-chocolate-in-the-box-2026-12-12",
-      "published_at": "2026-12-12T10:41:22+00:00"
     },
     {
       "source": "FashionUnited",
@@ -136,100 +226,10 @@
       "published_at": "2026-12-11T17:23:14+00:00"
     },
     {
-      "source": "FashionUnited",
-      "title": "Inside Bynde's bet on British craftsmanship: Fewer bags, better made",
-      "url": "https://fashionunited.com/news/business/inside-byndes-bet-on-british-craftsmanship-fewer-bags-better-made/2026121176286",
-      "published_at": "2026-12-11T17:00:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion pulse: Bulgaria - October 2026",
-      "url": "https://fashionunited.com/press/business/fashion-pulse-bulgaria-october-2026/2026121176287",
-      "published_at": "2026-12-11T14:37:36+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Being extra is taking on new forms in fashion",
-      "url": "https://fashionunited.com/news/fashion/being-extra-is-taking-on-new-forms-in-fashion/2026121176284",
-      "published_at": "2026-12-11T13:45:49+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Brand Radar: Mori - from baby sleepwear brand to growing childrenswear group",
-      "url": "https://fashionunited.com/news/fashion/brand-radar-mori-from-baby-sleepwear-brand-to-growing-childrenswear-group/2026121176263",
-      "published_at": "2026-12-11T13:45:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Stone Island previews spring/summer 2027 with hand-decoloured leather jacket worn by James Blake",
-      "url": "https://fashionunited.com/press/fashion/stone-island-previews-spring-summer-2027-with-hand-decoloured-leather-jacket-worn-by-james-blake/2026121176280",
-      "published_at": "2026-12-11T12:08:17+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fabra Comunicación takes over Ugg communications in Spain",
-      "url": "https://fashionunited.com/press/fashion/fabra-comunicacion-takes-over-ugg-communications-in-spain/2026121176279",
-      "published_at": "2026-12-11T11:21:15+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Timberland revisits archive silhouettes for fall/winter 2027",
-      "url": "https://fashionunited.com/press/fashion/timberland-revisits-archive-silhouettes-for-fall-winter-2027/2026121176277",
-      "published_at": "2026-12-11T10:16:50+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Jins and Jasper Morrison reunite for titanium eyewear collection",
-      "url": "https://fashionunited.com/news/fashion/jins-and-jasper-morrison-reunite-for-titanium-eyewear-collection/2026121176276",
-      "published_at": "2026-12-11T10:00:02+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "British Fashion Council and Pandora launch BFC Jewellery Fund: Who can apply and when",
-      "url": "https://fashionunited.com/news/business/british-fashion-council-and-pandora-launch-bfc-jewellery-fund-who-can-apply-and-when/2026121176275",
-      "published_at": "2026-12-11T09:48:47+00:00"
-    },
-    {
       "source": "GQ",
       "title": "Best Swim Trunks for Men 2026: 15 Editor-Tested Picks",
       "url": "https://www.gq.com/story/the-best-swim-trunks-for-men",
       "published_at": "2026-12-10T22:37:18+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The Best Menswear Deals of the Week",
-      "url": "https://www.gq.com/gallery/sale-grab-bag-12-10-2026",
-      "published_at": "2026-12-10T22:14:03+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "15 Best Slippers for Men 2026: Reviewed by Style Editors",
-      "url": "https://www.gq.com/story/best-slippers-for-men",
-      "published_at": "2026-12-10T20:47:36+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "What It’s Like to Date a Guy Who Really Cares About Clothes",
-      "url": "https://www.gq.com/story/dating-men-obsessed-with-clothes",
-      "published_at": "2026-12-10T17:30:11+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The 74 Biggest Fits at GQ’s Men of the Year 2026 Parties Around the World",
-      "url": "https://www.gq.com/gallery/best-dressed-global-men-of-the-year-2026",
-      "published_at": "2026-12-10T14:00:00+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "12 Pairs of Dress Shoes Built to Party All Night",
-      "url": "https://www.gq.com/story/scene-stealing-shoes-for-your-consideration",
-      "published_at": "2026-12-10T13:00:00+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "30 Winter Coats for Every Circle of Hellish Weather",
-      "url": "https://www.gq.com/story/best-mens-winter-coats",
-      "published_at": "2026-12-09T21:51:19+00:00"
     }
   ]
 }
