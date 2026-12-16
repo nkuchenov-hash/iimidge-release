@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T02:19:54.157130+00:00",
+  "checked_at": "2026-12-16T17:14:24.321810+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
@@ -17,15 +17,105 @@
   "articles": [
     {
       "source": "Vogue",
-      "title": "Rachel Comey Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/rachel-comey",
-      "published_at": "2026-12-16T02:15:45+00:00"
+      "title": "Reem Acra Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/reem-acra",
+      "published_at": "2026-12-16T17:10:55+00:00"
     },
     {
       "source": "Vogue",
-      "title": "The New JW Anderson Store Is Not About Fashion, It’s About Living a Beautiful Life",
-      "url": "https://www.vogue.com/article/jw-anderson-store-new-york",
-      "published_at": "2026-12-15T21:43:51+00:00"
+      "title": "Max Mara Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/max-mara",
+      "published_at": "2026-12-16T17:10:55+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "TWP Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/twp",
+      "published_at": "2026-12-16T17:10:55+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Rachel Comey Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/rachel-comey",
+      "published_at": "2026-12-16T17:10:55+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "3 Ways to Style Coach’s Chelsea Shoulder Bag",
+      "url": "https://www.vogue.com/article/3-ways-to-style-coach-chelsea-handbag",
+      "published_at": "2026-12-16T16:55:59+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Rihanna Makes Weather Confusion Look Utterly Fabulous",
+      "url": "https://www.vogue.com/article/rihanna-weather-confusion-accessories-2026-12-16",
+      "published_at": "2026-12-16T16:53:16+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "LLOYD makes its Pitti Uomo debut with Fall/Winter 2027 men's collection",
+      "url": "https://fashionunited.com/news/fashion/lloyd-makes-its-pitti-uomo-debut-with-fall-winter-2027-mens-collection/2026121676344",
+      "published_at": "2026-12-16T13:29:01+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "AMFI alumna Bo van Gestel designs stagewear for singer Kehlani",
+      "url": "https://fashionunited.com/education/schools/amfi-alumna-bo-van-gestel-designs-stagewear-for-singer-kehlani/2026121676342",
+      "published_at": "2026-12-16T12:28:10+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "From Creativity to Business Strategy: Upskilling with Vogue College of Fashion",
+      "url": "https://fashionunited.com/education/schools/from-creativity-to-business-strategy-upskilling-with-vogue-college-of-fashion/2026121676340",
+      "published_at": "2026-12-16T11:55:31+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "23 Fashion Girl-Approved Wedding Brands to Shop for Your Big Day",
+      "url": "https://www.vogue.com/article/fashion-girl-wedding-brands",
+      "published_at": "2026-12-16T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "What People Really Bought in 2026, According to Independent Boutiques Across the US",
+      "url": "https://www.vogue.com/article/what-people-really-bought-in-2026-according-to-independent-boutiques-across-the-us",
+      "published_at": "2026-12-16T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Heidi Klum and Lou Samuel Do Mother-Daughter Monochrome Dressing With a Festive Twist",
+      "url": "https://www.vogue.com/article/heidi-klum-and-lou-samuel-mother-daughter-monochrome-festive-dressing-2026-12-16",
+      "published_at": "2026-12-16T10:13:07+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Kate Moss Enters Her Kate Middleton Era",
+      "url": "https://www.vogue.com/article/kate-moss-enters-her-kate-middleton-era-2026-12-16",
+      "published_at": "2026-12-16T10:01:14+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Alessandro Michele Is Not Leaving Valentino. His Next Couture Show for the Brand Will Be in July",
+      "url": "https://www.vogue.com/article/alessandro-michele-is-not-leaving-valentino-his-next-couture-show-for-the-brand-will-be-in-july",
+      "published_at": "2026-12-16T09:50:40+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Fashion’s Biggest Business Lessons of 2026",
+      "url": "https://www.vogue.com/article/fashions-biggest-business-lessons-of-2026",
+      "published_at": "2026-12-16T05:30:00+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion brand Von Dutch expands US retail presence with first NYC location",
+      "url": "https://fashionunited.com/news/retail/fashion-brand-von-dutch-expands-us-retail-presence-with-first-nyc-location/2026121676333",
+      "published_at": "2026-12-16T05:15:04+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion leadership changes in 2026 and what they mean for 2027",
+      "url": "https://fashionunited.com/news/people/fashion-leadership-changes-in-2026-and-what-they-mean-for-2027/2026121676264",
+      "published_at": "2026-12-16T05:00:04+00:00"
     },
     {
       "source": "GQ",
@@ -34,70 +124,16 @@
       "published_at": "2026-12-15T20:39:42+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "Lily-Rose Depp Goes Full Cruella de Vil in Brand-New Chanel",
-      "url": "https://www.vogue.com/article/lily-rose-depp-brand-new-chanel-metiers-dart-2027-werwulf-2026-12-15",
-      "published_at": "2026-12-15T19:48:34+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "20+ Designer Travel Bags for All Your 2027 Adventures",
-      "url": "https://www.vogue.com/slideshow/best-designer-travel-bags",
-      "published_at": "2026-12-15T19:31:12+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Inside 'Emily in Paris: The Last Runway,' the Final Fête of the Netflix Hit Series",
-      "url": "https://www.vogue.com/article/inside-emily-in-paris-the-last-runway-the-final-fete-of-the-netflix-hit-series",
-      "published_at": "2026-12-15T18:56:33+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Austin Butler and Michael B. Jordan Are Already Our 2028 Crushes",
-      "url": "https://www.vogue.com/article/austin-butler-michael-b-jordan-miami-vice-85",
-      "published_at": "2026-12-15T18:53:03+00:00"
-    },
-    {
       "source": "GQ",
       "title": "Brad Pitt Is Selling $500 Bass Pro Shop Hats",
       "url": "https://www.gq.com/story/brad-pitt-gods-true-cashmere-bass-pro-shops-12-15-2026",
       "published_at": "2026-12-15T18:08:51+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "Zendaya’s Body Is the Outfit—Kind Of",
-      "url": "https://www.vogue.com/article/zendaya-issey-miyake-breastplate-dune-part-three",
-      "published_at": "2026-12-15T17:57:20+00:00"
-    },
-    {
       "source": "GQ",
       "title": "The Young Men Who Worship the Crown and the Whale",
       "url": "https://www.gq.com/story/peter-millar-vs-vineyard-vines-trend",
       "published_at": "2026-12-15T17:47:41+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "How ‘Mrs. Dalloway’ Teaches Us the Power of Hats",
-      "url": "https://www.vogue.com/article/mrs-dalloway-virginia-woolf-hats",
-      "published_at": "2026-12-15T17:02:25+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Rihanna Elevates a Pair of Humble Sweatpants (With Help From Phoebe Philo)",
-      "url": "https://www.vogue.com/article/rihanna-elevates-sweatpants-2026-12-15",
-      "published_at": "2026-12-15T16:25:25+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "These Vogue-Approved Totes Are the Best Work Bags for Women",
-      "url": "https://www.vogue.com/article/best-work-bags-for-women",
-      "published_at": "2026-12-15T16:07:17+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Half-Sandals, McQueen Armadillos, Summer Boots: The Year in Shoes",
-      "url": "https://www.vogue.com/article/year-in-shoes-2026",
-      "published_at": "2026-12-15T15:38:53+00:00"
     },
     {
       "source": "GQ",
@@ -125,15 +161,15 @@
     },
     {
       "source": "FashionUnited",
+      "title": "German footwear brand Pammys expands into US",
+      "url": "https://fashionunited.com/news/business/german-footwear-brand-pammys-expands-into-us/2026121576329",
+      "published_at": "2026-12-15T13:50:33+00:00"
+    },
+    {
+      "source": "FashionUnited",
       "title": "Istituto Marangoni Miami integrates artificial intelligence into fashion education to teach critical editing",
       "url": "https://fashionunited.com/education/news/istituto-marangoni-miami-integrates-artificial-intelligence-into-fashion-education-to-teach-critical-editing/2026121576324",
       "published_at": "2026-12-15T13:47:35+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "10+ Best Handbags of 2026— Go-To Purses for Work, Weekends & More",
-      "url": "https://www.vogue.com/article/everyday-handbags",
-      "published_at": "2026-12-15T13:29:41+00:00"
     },
     {
       "source": "FashionUnited",
@@ -152,18 +188,6 @@
       "title": "Max Mara resort 2028 collection to be presented in Vienna on June 1",
       "url": "https://fashionunited.com/news/fashion/max-mara-resort-2028-collection-to-be-presented-in-vienna-on-june-1/2026121576315",
       "published_at": "2026-12-15T07:54:37+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "US-India interim trade agreement to boost fashion, apparel, and luxury exports",
-      "url": "https://fashionunited.com/news/business/us-india-interim-trade-agreement-to-boost-fashion-apparel-and-luxury-exports/2026121576314",
-      "published_at": "2026-12-15T05:46:18+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "G2 Esports and One Piece partner for second collaborative streetwear capsule",
-      "url": "https://fashionunited.com/news/fashion/g2-esports-and-one-piece-partner-for-second-collaborative-streetwear-capsule/2026121576311",
-      "published_at": "2026-12-15T05:18:31+00:00"
     },
     {
       "source": "GQ",
@@ -196,34 +220,10 @@
       "published_at": "2026-12-14T17:38:47+00:00"
     },
     {
-      "source": "FashionUnited",
-      "title": "Archives as asset class: what auctions mean for fashion brands",
-      "url": "https://fashionunited.com/news/business/archives-as-asset-class-what-auctions-mean-for-fashion-brands/2026121476308",
-      "published_at": "2026-12-14T17:13:20+00:00"
-    },
-    {
       "source": "GQ",
       "title": "40 Gifts for Dads Who Swear They Don’t Want Anything 2026",
       "url": "https://www.gq.com/story/best-gifts-for-dad",
       "published_at": "2026-12-14T16:24:08+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion Brand Closed announces departure of longtime product chief Gordon Giers",
-      "url": "https://fashionunited.com/news/people/fashion-brand-closed-announces-departure-of-longtime-product-chief-gordon-giers/2026121476310",
-      "published_at": "2026-12-14T16:01:14+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Maison de Sabré unveils 15,900-dollar invitation-only handbag",
-      "url": "https://fashionunited.com/news/fashion/maison-de-sabre-unveils-15-900-dollar-invitation-only-handbag/2026121476258",
-      "published_at": "2026-12-14T14:00:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Woolrich to make runway debut at Milan Fashion Week Men's",
-      "url": "https://fashionunited.com/press/fashion/woolrich-to-make-runway-debut-at-milan-fashion-week-mens/2026121476306",
-      "published_at": "2026-12-14T13:57:37+00:00"
     },
     {
       "source": "GQ",
