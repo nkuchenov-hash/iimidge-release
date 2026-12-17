@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T17:14:24.321810+00:00",
+  "checked_at": "2026-12-17T13:03:47.240140+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
@@ -17,39 +17,111 @@
   "articles": [
     {
       "source": "Vogue",
+      "title": "Ganni Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/ganni",
+      "published_at": "2026-12-17T12:58:38+00:00"
+    },
+    {
+      "source": "Vogue",
       "title": "Reem Acra Pre-Fall 2027",
       "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/reem-acra",
-      "published_at": "2026-12-16T17:10:55+00:00"
+      "published_at": "2026-12-17T12:58:38+00:00"
     },
     {
       "source": "Vogue",
       "title": "Max Mara Pre-Fall 2027",
       "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/max-mara",
-      "published_at": "2026-12-16T17:10:55+00:00"
+      "published_at": "2026-12-17T12:58:38+00:00"
     },
     {
       "source": "Vogue",
-      "title": "TWP Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/twp",
-      "published_at": "2026-12-16T17:10:55+00:00"
+      "title": "10 Major Travel Trends That Will Shape 2027",
+      "url": "https://www.vogue.com/article/2027-travel-trends",
+      "published_at": "2026-12-17T12:23:24+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Rachel Comey Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/rachel-comey",
-      "published_at": "2026-12-16T17:10:55+00:00"
+      "title": "On the Podcast: ‘Artificial’ Star Ike Barinholtz Believes AI Is Trending the Wrong Way",
+      "url": "https://www.vogue.com/article/on-the-podcast-ike-barinholtz-believes-ai-is-trending-the-wrong-way",
+      "published_at": "2026-12-17T11:30:00+00:00"
     },
     {
       "source": "Vogue",
-      "title": "3 Ways to Style Coach’s Chelsea Shoulder Bag",
-      "url": "https://www.vogue.com/article/3-ways-to-style-coach-chelsea-handbag",
-      "published_at": "2026-12-16T16:55:59+00:00"
+      "title": "The Story Behind Elizabeth Taylor’s Ruby Ring, a Christmas Present From Richard Burton",
+      "url": "https://www.vogue.com/article/elizabeth-taylor-ruby-ring-christmas-present-from-richard-burton",
+      "published_at": "2026-12-17T11:00:00+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Rihanna Makes Weather Confusion Look Utterly Fabulous",
-      "url": "https://www.vogue.com/article/rihanna-weather-confusion-accessories-2026-12-16",
-      "published_at": "2026-12-16T16:53:16+00:00"
+      "title": "7 Travel Outfits for Every Itinerary, Trip, and Style",
+      "url": "https://www.vogue.com/article/travel-outfit-ideas",
+      "published_at": "2026-12-17T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Zara’s New Arrivals Are Full of Winter’s Staples and Season’s Biggest Trends",
+      "url": "https://www.vogue.com/article/best-zara-finds",
+      "published_at": "2026-12-17T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Can Fashion Filter Out Microplastics?",
+      "url": "https://www.vogue.com/article/can-fashion-filter-out-microplastics",
+      "published_at": "2026-12-17T10:30:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "For Sustainable Fashion, 2026 Was a Year of Contradictions",
+      "url": "https://www.vogue.com/article/for-sustainable-fashion-2026-was-a-year-of-contradictions",
+      "published_at": "2026-12-17T10:30:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Margot Robbie Goes a Little Left Bank in the West Village",
+      "url": "https://www.vogue.com/article/margot-robbie-goes-a-little-left-bank-in-the-west-village-2026-12-17",
+      "published_at": "2026-12-17T09:26:33+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Kylie Jenner’s New York Winter Essentials? Cutout Boots and the Biggest Birkin Imaginable",
+      "url": "https://www.vogue.com/article/kylie-jenner-new-york-winter-essentials-cutout-boots-and-the-biggest-birkin-imaginable-2026-12-17",
+      "published_at": "2026-12-17T09:05:07+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "US apparel spending stagnates in 2026 as fashion resale surges 22 percent - Report",
+      "url": "https://fashionunited.com/news/retail/us-apparel-spending-stagnates-in-2026-as-fashion-resale-surges-22-percent-report/2026121776355",
+      "published_at": "2026-12-17T04:51:10+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "There’s a New Beanie in Town",
+      "url": "https://www.gq.com/story/structured-hat-beanie-trend",
+      "published_at": "2026-12-16T20:23:21+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Vermilion red-orange heats up the runway ahead of 2028",
+      "url": "https://fashionunited.com/news/fashion/vermilion-red-orange-heats-up-the-runway-ahead-of-2028/2026121676343",
+      "published_at": "2026-12-16T17:00:06+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "French sportswear brand Salomon opens eighth US store in Beverly Hills",
+      "url": "https://fashionunited.com/news/retail/french-sportswear-brand-salomon-opens-eighth-us-store-in-beverly-hills/2026121676353",
+      "published_at": "2026-12-16T15:36:44+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Gigi Hadid gives first look at how Wrangler x Miu Miu Upcycled jeans can be worn",
+      "url": "https://fashionunited.com/press/fashion/gigi-hadid-gives-first-look-at-how-wrangler-x-miu-miu-upcycled-jeans-can-be-worn/2026121676349",
+      "published_at": "2026-12-16T15:03:44+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Burberry presents largest brand exhibition in its history in Shanghai to celebrate 170th anniversary",
+      "url": "https://fashionunited.com/press/fashion/burberry-presents-largest-brand-exhibition-in-its-history-in-shanghai-to-celebrate-170th-anniversary/2026121676348",
+      "published_at": "2026-12-16T14:47:08+00:00"
     },
     {
       "source": "FashionUnited",
@@ -68,42 +140,6 @@
       "title": "From Creativity to Business Strategy: Upskilling with Vogue College of Fashion",
       "url": "https://fashionunited.com/education/schools/from-creativity-to-business-strategy-upskilling-with-vogue-college-of-fashion/2026121676340",
       "published_at": "2026-12-16T11:55:31+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "23 Fashion Girl-Approved Wedding Brands to Shop for Your Big Day",
-      "url": "https://www.vogue.com/article/fashion-girl-wedding-brands",
-      "published_at": "2026-12-16T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "What People Really Bought in 2026, According to Independent Boutiques Across the US",
-      "url": "https://www.vogue.com/article/what-people-really-bought-in-2026-according-to-independent-boutiques-across-the-us",
-      "published_at": "2026-12-16T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Heidi Klum and Lou Samuel Do Mother-Daughter Monochrome Dressing With a Festive Twist",
-      "url": "https://www.vogue.com/article/heidi-klum-and-lou-samuel-mother-daughter-monochrome-festive-dressing-2026-12-16",
-      "published_at": "2026-12-16T10:13:07+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Kate Moss Enters Her Kate Middleton Era",
-      "url": "https://www.vogue.com/article/kate-moss-enters-her-kate-middleton-era-2026-12-16",
-      "published_at": "2026-12-16T10:01:14+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Alessandro Michele Is Not Leaving Valentino. His Next Couture Show for the Brand Will Be in July",
-      "url": "https://www.vogue.com/article/alessandro-michele-is-not-leaving-valentino-his-next-couture-show-for-the-brand-will-be-in-july",
-      "published_at": "2026-12-16T09:50:40+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Fashion’s Biggest Business Lessons of 2026",
-      "url": "https://www.vogue.com/article/fashions-biggest-business-lessons-of-2026",
-      "published_at": "2026-12-16T05:30:00+00:00"
     },
     {
       "source": "FashionUnited",
@@ -160,36 +196,6 @@
       "published_at": "2026-12-15T13:57:12+00:00"
     },
     {
-      "source": "FashionUnited",
-      "title": "German footwear brand Pammys expands into US",
-      "url": "https://fashionunited.com/news/business/german-footwear-brand-pammys-expands-into-us/2026121576329",
-      "published_at": "2026-12-15T13:50:33+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Istituto Marangoni Miami integrates artificial intelligence into fashion education to teach critical editing",
-      "url": "https://fashionunited.com/education/news/istituto-marangoni-miami-integrates-artificial-intelligence-into-fashion-education-to-teach-critical-editing/2026121576324",
-      "published_at": "2026-12-15T13:47:35+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "AMFI Fashion & Design Grad Show January 2027",
-      "url": "https://fashionunited.com/education/schools/amfi-fashion-design-grad-show-january-2027/2026121576319",
-      "published_at": "2026-12-15T11:00:29+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Adidas and Puma stock fall as sportswear market reacts to profit Warning",
-      "url": "https://fashionunited.com/news/business/adidas-and-puma-stock-fall-as-sportswear-market-reacts-to-profit-warning/2026121576316",
-      "published_at": "2026-12-15T08:51:30+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Max Mara resort 2028 collection to be presented in Vienna on June 1",
-      "url": "https://fashionunited.com/news/fashion/max-mara-resort-2028-collection-to-be-presented-in-vienna-on-june-1/2026121576315",
-      "published_at": "2026-12-15T07:54:37+00:00"
-    },
-    {
       "source": "GQ",
       "title": "13 Best Men's Toiletry Bags of 2026: Toss That Flimsy Ziploc",
       "url": "https://www.gq.com/story/best-mens-toiletry-bags",
@@ -224,12 +230,6 @@
       "title": "40 Gifts for Dads Who Swear They Don’t Want Anything 2026",
       "url": "https://www.gq.com/story/best-gifts-for-dad",
       "published_at": "2026-12-14T16:24:08+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The Room That Virgil Built",
-      "url": "https://www.gq.com/story/virgil-abloh-the-codes-nyc-12-11-2026",
-      "published_at": "2026-12-11T20:57:49+00:00"
     }
   ]
 }
