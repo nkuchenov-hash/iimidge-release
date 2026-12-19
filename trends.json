@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T12:45:06.078612+00:00",
+  "checked_at": "2026-12-19T12:06:34.142415+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
@@ -16,10 +16,124 @@
   },
   "articles": [
     {
+      "source": "Vogue",
+      "title": "By Malene Birger Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/by-malene-birger",
+      "published_at": "2026-12-19T12:01:27+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Elisabetta Franchi Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/elisabetta-franchi",
+      "published_at": "2026-12-19T12:01:27+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Ermanno Scervino Resort 2027",
+      "url": "https://www.vogue.com/fashion-shows/resort-2027/ermanno-scervino",
+      "published_at": "2026-12-19T12:01:27+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Maria McManus Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/maria-mcmanus",
+      "published_at": "2026-12-19T12:01:27+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Ferrari Pre-Fall 2027",
+      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/ferrari",
+      "published_at": "2026-12-19T12:01:27+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "What Emily Should Actually Wear in Paris, According to the Street-Style Set",
+      "url": "https://www.vogue.com/article/what-emily-should-actually-wear-in-paris-according-to-the-street-style-set",
+      "published_at": "2026-12-19T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Gigi Hadid Joins the Red Boot Brigade",
+      "url": "https://www.vogue.com/article/red-boots-winter-trend",
+      "published_at": "2026-12-18T21:07:28+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The 16 Best New Menswear Items to Buy This Week",
+      "url": "https://www.gq.com/gallery/best-new-menswear-to-buy-this-week-12-18-26",
+      "published_at": "2026-12-18T19:41:58+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "Jacob Elordi and Kendall Jenner Take Aspen in His-And-Hers Arc’teryx",
+      "url": "https://www.gq.com/story/jacob-elordi-kendall-jenner-in-matching-arcteryx",
+      "published_at": "2026-12-18T18:47:46+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Shop Our Favorite Celebrity Looks of the Week",
+      "url": "https://www.vogue.com/article/best-celebrity-outfits",
+      "published_at": "2026-12-18T17:43:04+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "15 Best Raglan Coats 2027: Relaxed, Refined, and Roomy",
+      "url": "https://www.gq.com/gallery/best-raglan-coats",
+      "published_at": "2026-12-18T17:30:48+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Watch World’s Biggest Trends, Collabs, and Headlines of 2026",
+      "url": "https://www.gq.com/story/biggest-watch-trends-news-collaborations-2026",
+      "published_at": "2026-12-18T17:17:41+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "15 Best Gym Bags of 2027: Schlep Your Sweaty Gear in Style",
+      "url": "https://www.gq.com/story/best-gym-bags",
+      "published_at": "2026-12-18T17:10:27+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "An Exclusive Flip Through Louisa Jacobson’s Fit Pic Camera Roll",
+      "url": "https://www.gq.com/story/louisa-jacobson-style-interview-12-18-2026",
+      "published_at": "2026-12-18T17:07:09+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Kendall Jenner and Jacob Elordi Take Their Couple Style to the Slopes",
+      "url": "https://www.vogue.com/article/kendall-jenner-and-jacob-elordi-take-their-couple-style-to-the-slopes-2026-12-18",
+      "published_at": "2026-12-18T15:58:12+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Brand Radar: Bevza – the Ukrainian brand building womenswear on symbols",
+      "url": "https://fashionunited.com/news/fashion/brand-radar-bevza-the-ukrainian-brand-building-womenswear-on-symbols/2026121876396",
+      "published_at": "2026-12-18T15:49:32+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Kylie Jenner Is Training to Become an ‘SNL’ WAG",
+      "url": "https://www.vogue.com/article/kylie-jenner-snl-wag-2026-12-18",
+      "published_at": "2026-12-18T15:22:38+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "SMART urges US to push Mexico to open its market to American secondhand clothing",
+      "url": "https://fashionunited.com/news/business/smart-urges-us-to-push-mexico-to-open-its-market-to-american-secondhand-clothing/2026121876387",
+      "published_at": "2026-12-18T13:00:00+00:00"
+    },
+    {
       "source": "GQ",
       "title": "16 Best Leather Jackets for Men 2027, According to GQ Editors",
       "url": "https://www.gq.com/story/the-best-leather-jackets-for-men",
       "published_at": "2026-12-18T12:27:13+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Ganni draws on diary pages for pre-fall 2027 collection 'Dear Diary'",
+      "url": "https://fashionunited.com/press/fashion/ganni-draws-on-diary-pages-for-pre-fall-2027-collection-dear-diary/2026121876390",
+      "published_at": "2026-12-18T12:00:58+00:00"
     },
     {
       "source": "Vogue",
@@ -28,10 +142,10 @@
       "published_at": "2026-12-18T11:49:56+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "Revisiting Billie Eilish’s Singular Style, From 2017 to Now",
-      "url": "https://www.vogue.com/slideshow/billie-eilish-style-evolution",
-      "published_at": "2026-12-18T11:00:00+00:00"
+      "source": "FashionUnited",
+      "title": "bugatti menswear fall/winter 2027/28: Generous silhouettes and Italian craftsmanship",
+      "url": "https://fashionunited.com/news/fashion/bugatti-menswear-fall-winter-2027-28-generous-silhouettes-and-italian-craftsmanship/2026121876388",
+      "published_at": "2026-12-18T11:00:39+00:00"
     },
     {
       "source": "Vogue",
@@ -40,58 +154,34 @@
       "published_at": "2026-12-18T11:00:00+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "3 Winter Wedding Styling Ideas We’re Copying from Vogue Brides",
-      "url": "https://www.vogue.com/article/winter-wedding-dress-styling-ideas",
-      "published_at": "2026-12-18T11:00:00+00:00"
+      "source": "FashionUnited",
+      "title": "Dressler introduces a new silhouette for fall/winter 2027/28",
+      "url": "https://fashionunited.com/news/fashion/dressler-introduces-a-new-silhouette-for-fall-winter-2027-28/2026121876384",
+      "published_at": "2026-12-18T10:29:44+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "The Most-Read Vogue Runway Stories of 2026",
-      "url": "https://www.vogue.com/article/the-most-read-vogue-runway-stories-of-2026",
-      "published_at": "2026-12-18T11:00:00+00:00"
+      "source": "FashionUnited",
+      "title": "Select Studio spotlights shirts for autumn/winter 2027/28",
+      "url": "https://fashionunited.com/press/fashion/select-studio-spotlights-shirts-for-autumn-winter-2027-28/2026121876383",
+      "published_at": "2026-12-18T10:03:18+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "The Paris Men’s and Haute Couture Calendars Are Here",
-      "url": "https://www.vogue.com/article/the-paris-mens-and-haute-couture-calendars-are-here",
-      "published_at": "2026-12-18T11:00:00+00:00"
+      "source": "FashionUnited",
+      "title": "My Jewellery focuses on strong wholesale partnerships with brand experience at the core",
+      "url": "https://fashionunited.com/news/fashion/my-jewellery-focuses-on-strong-wholesale-partnerships-with-brand-experience-at-the-core/2026121876382",
+      "published_at": "2026-12-18T09:43:27+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "The Vogue Business Beauty Trend Tracker",
-      "url": "https://www.vogue.com/article/the-vogue-business-beauty-tracker",
-      "published_at": "2026-12-18T10:30:00+00:00"
+      "source": "FashionUnited",
+      "title": "How is the football shirt turning into a fashion piece?",
+      "url": "https://fashionunited.com/news/fashion/how-is-the-football-shirt-turning-into-a-fashion-piece/2026121876379",
+      "published_at": "2026-12-18T08:27:54+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "Queen Letizia Has an Unexpected Take on Christmas Red",
-      "url": "https://www.vogue.com/article/queen-letizia-has-an-unexpected-take-on-christmas-red-2026-12-18",
-      "published_at": "2026-12-18T09:52:02+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "One It Coat, Two It Bags—Just Another Winter’s Day for Jennifer Lawrence",
-      "url": "https://www.vogue.com/article/one-it-coat-two-it-bags-just-another-winters-day-for-jennifer-lawrence-2026-12-18",
-      "published_at": "2026-12-18T09:31:30+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Back From Arrakis, Zendaya Gets Cozy for Some Christmas Shopping",
-      "url": "https://www.vogue.com/article/zendaya-gets-cozy-for-some-christmas-shopping-2026-12-18",
-      "published_at": "2026-12-18T09:17:15+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "The Business of Santa with Max Allen and Elliott Adcock",
-      "url": "https://www.vogue.com/article/the-business-of-santa-with-max-allen-and-elliott-adcock",
-      "published_at": "2026-12-18T05:30:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Gift Guides: How How to Make Them in the Age of AI, Affiliates and Abundance",
-      "url": "https://www.vogue.com/article/how-to-make-a-gift-guide-in-the-age-of-ai-affiliates-and-abundance",
-      "published_at": "2026-12-18T05:30:00+00:00"
+      "source": "FashionUnited",
+      "title": "Former Ulta Beauty chief executive David Kimbell joins American Eagle Outfitters board",
+      "url": "https://fashionunited.com/news/people/former-ulta-beauty-chief-executive-david-kimbell-joins-american-eagle-outfitters-board/2026121876375",
+      "published_at": "2026-12-18T05:30:36+00:00"
     },
     {
       "source": "GQ",
@@ -130,106 +220,16 @@
       "published_at": "2026-12-17T12:27:25+00:00"
     },
     {
-      "source": "FashionUnited",
-      "title": "US apparel spending stagnates in 2026 as fashion resale surges 22 percent - Report",
-      "url": "https://fashionunited.com/news/retail/us-apparel-spending-stagnates-in-2026-as-fashion-resale-surges-22-percent-report/2026121776355",
-      "published_at": "2026-12-17T04:51:10+00:00"
-    },
-    {
       "source": "GQ",
       "title": "There’s a New Beanie in Town",
       "url": "https://www.gq.com/story/structured-hat-beanie-trend",
       "published_at": "2026-12-16T20:23:21+00:00"
     },
     {
-      "source": "FashionUnited",
-      "title": "Vermilion red-orange heats up the runway ahead of 2028",
-      "url": "https://fashionunited.com/news/fashion/vermilion-red-orange-heats-up-the-runway-ahead-of-2028/2026121676343",
-      "published_at": "2026-12-16T17:00:06+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "French sportswear brand Salomon opens eighth US store in Beverly Hills",
-      "url": "https://fashionunited.com/news/retail/french-sportswear-brand-salomon-opens-eighth-us-store-in-beverly-hills/2026121676353",
-      "published_at": "2026-12-16T15:36:44+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Gigi Hadid gives first look at how Wrangler x Miu Miu Upcycled jeans can be worn",
-      "url": "https://fashionunited.com/press/fashion/gigi-hadid-gives-first-look-at-how-wrangler-x-miu-miu-upcycled-jeans-can-be-worn/2026121676349",
-      "published_at": "2026-12-16T15:03:44+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Burberry presents largest brand exhibition in its history in Shanghai to celebrate 170th anniversary",
-      "url": "https://fashionunited.com/press/fashion/burberry-presents-largest-brand-exhibition-in-its-history-in-shanghai-to-celebrate-170th-anniversary/2026121676348",
-      "published_at": "2026-12-16T14:47:08+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "LLOYD makes its Pitti Uomo debut with Fall/Winter 2027 men's collection",
-      "url": "https://fashionunited.com/news/fashion/lloyd-makes-its-pitti-uomo-debut-with-fall-winter-2027-mens-collection/2026121676344",
-      "published_at": "2026-12-16T13:29:01+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "AMFI alumna Bo van Gestel designs stagewear for singer Kehlani",
-      "url": "https://fashionunited.com/education/schools/amfi-alumna-bo-van-gestel-designs-stagewear-for-singer-kehlani/2026121676342",
-      "published_at": "2026-12-16T12:28:10+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "From Creativity to Business Strategy: Upskilling with Vogue College of Fashion",
-      "url": "https://fashionunited.com/education/schools/from-creativity-to-business-strategy-upskilling-with-vogue-college-of-fashion/2026121676340",
-      "published_at": "2026-12-16T11:55:31+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion brand Von Dutch expands US retail presence with first NYC location",
-      "url": "https://fashionunited.com/news/retail/fashion-brand-von-dutch-expands-us-retail-presence-with-first-nyc-location/2026121676333",
-      "published_at": "2026-12-16T05:15:04+00:00"
-    },
-    {
       "source": "GQ",
       "title": "11 Best Men's Shearling Coat 2026, According to GQ Editors",
       "url": "https://www.gq.com/story/best-mens-shearling-coat",
       "published_at": "2026-12-15T20:39:42+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "Brad Pitt Is Selling $500 Bass Pro Shop Hats",
-      "url": "https://www.gq.com/story/brad-pitt-gods-true-cashmere-bass-pro-shops-12-15-2026",
-      "published_at": "2026-12-15T18:08:51+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The Young Men Who Worship the Crown and the Whale",
-      "url": "https://www.gq.com/story/peter-millar-vs-vineyard-vines-trend",
-      "published_at": "2026-12-15T17:47:41+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "Are Straight Men Dating Trans Women? I Went on Hinge to Find Out.",
-      "url": "https://www.gq.com/story/straight-men-trans-women-hinge-experiment",
-      "published_at": "2026-12-15T15:00:00+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "Italy’s Smoothest Jackets Just Got a Brawny American Makeover",
-      "url": "https://www.gq.com/story/valstar-phipps-collaboration-12-15-2026",
-      "published_at": "2026-12-15T14:15:26+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "13 Best Men's Toiletry Bags of 2026: Toss That Flimsy Ziploc",
-      "url": "https://www.gq.com/story/best-mens-toiletry-bags",
-      "published_at": "2026-12-14T23:05:06+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "16 Best Joggers for Men 2026: For Gym and Recovery Days",
-      "url": "https://www.gq.com/story/best-joggers-for-men",
-      "published_at": "2026-12-14T21:11:27+00:00"
     }
   ]
 }
