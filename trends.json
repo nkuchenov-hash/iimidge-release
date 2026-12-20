@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-19T12:06:34.142415+00:00",
+  "checked_at": "2026-12-20T12:15:43.152309+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
-      "count": 12
+      "count": 10
     },
     "GQ": {
       "status": "ok",
@@ -19,37 +19,49 @@
       "source": "Vogue",
       "title": "By Malene Birger Pre-Fall 2027",
       "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/by-malene-birger",
-      "published_at": "2026-12-19T12:01:27+00:00"
+      "published_at": "2026-12-20T12:12:33+00:00"
     },
     {
       "source": "Vogue",
       "title": "Elisabetta Franchi Pre-Fall 2027",
       "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/elisabetta-franchi",
-      "published_at": "2026-12-19T12:01:27+00:00"
+      "published_at": "2026-12-20T12:12:33+00:00"
     },
     {
       "source": "Vogue",
       "title": "Ermanno Scervino Resort 2027",
       "url": "https://www.vogue.com/fashion-shows/resort-2027/ermanno-scervino",
-      "published_at": "2026-12-19T12:01:27+00:00"
+      "published_at": "2026-12-20T12:12:33+00:00"
     },
     {
       "source": "Vogue",
       "title": "Maria McManus Pre-Fall 2027",
       "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/maria-mcmanus",
-      "published_at": "2026-12-19T12:01:27+00:00"
+      "published_at": "2026-12-20T12:12:33+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Ferrari Pre-Fall 2027",
-      "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/ferrari",
-      "published_at": "2026-12-19T12:01:27+00:00"
+      "title": "The Hot List: 20 Must-Have Pieces, According to Instagram’s Favorite Fashion Sourcer",
+      "url": "https://www.vogue.com/article/the-hot-list-with-gab-waller",
+      "published_at": "2026-12-20T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Blake Lively’s Winter Handbags Are Not for the Faint of Heart",
+      "url": "https://www.vogue.com/article/blake-lively-winter-handbags-are-not-for-the-faint-of-heart-2026-12-19",
+      "published_at": "2026-12-19T18:04:52+00:00"
     },
     {
       "source": "Vogue",
       "title": "What Emily Should Actually Wear in Paris, According to the Street-Style Set",
       "url": "https://www.vogue.com/article/what-emily-should-actually-wear-in-paris-according-to-the-street-style-set",
       "published_at": "2026-12-19T11:00:00+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Book recommendations for 2027, according to fashion's leaders",
+      "url": "https://fashionunited.com/news/culture/book-recommendations-for-2027-according-to-fashions-leaders/2026121976368",
+      "published_at": "2026-12-19T05:00:00+00:00"
     },
     {
       "source": "Vogue",
@@ -112,12 +124,6 @@
       "published_at": "2026-12-18T15:49:32+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "Kylie Jenner Is Training to Become an ‘SNL’ WAG",
-      "url": "https://www.vogue.com/article/kylie-jenner-snl-wag-2026-12-18",
-      "published_at": "2026-12-18T15:22:38+00:00"
-    },
-    {
       "source": "FashionUnited",
       "title": "SMART urges US to push Mexico to open its market to American secondhand clothing",
       "url": "https://fashionunited.com/news/business/smart-urges-us-to-push-mexico-to-open-its-market-to-american-secondhand-clothing/2026121876387",
@@ -136,22 +142,10 @@
       "published_at": "2026-12-18T12:00:58+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "The Vogue Business TikTok Trend Tracker",
-      "url": "https://www.vogue.com/article/the-vogue-business-tiktok-trend-tracker",
-      "published_at": "2026-12-18T11:49:56+00:00"
-    },
-    {
       "source": "FashionUnited",
       "title": "bugatti menswear fall/winter 2027/28: Generous silhouettes and Italian craftsmanship",
       "url": "https://fashionunited.com/news/fashion/bugatti-menswear-fall-winter-2027-28-generous-silhouettes-and-italian-craftsmanship/2026121876388",
       "published_at": "2026-12-18T11:00:39+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "What Did You Buy in 2026? The Year’s 26 Top-Shopped Items in Review",
-      "url": "https://www.vogue.com/article/top-of-the-shopping-carts-2026",
-      "published_at": "2026-12-18T11:00:00+00:00"
     },
     {
       "source": "FashionUnited",
@@ -212,12 +206,6 @@
       "title": "St. John Is Making Menswear Now, Courtesy of Humberto Leon",
       "url": "https://www.gq.com/story/st-john-unisex-menswear-humberto-leon-interview-exclusive",
       "published_at": "2026-12-17T15:00:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Top Fashion Influencer: Emma Sarano",
-      "url": "https://fashionunited.com/news/fashion/top-fashion-influencer-emma-sarano/2026121776366",
-      "published_at": "2026-12-17T12:27:25+00:00"
     },
     {
       "source": "GQ",
