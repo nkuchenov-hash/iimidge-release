@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T13:48:26.318238+00:00",
+  "checked_at": "2026-12-24T13:53:24.362517+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
@@ -17,21 +17,141 @@
   "articles": [
     {
       "source": "Vogue",
+      "title": "Romeo Gigli Spring 1996 Ready-to-Wear",
+      "url": "https://www.vogue.com/fashion-shows/spring-1996-ready-to-wear/romeo-gigli",
+      "published_at": "2026-12-24T13:52:56+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Masu Fall 2027 Menswear",
+      "url": "https://www.vogue.com/fashion-shows/fall-2027-menswear/masu",
+      "published_at": "2026-12-24T13:52:56+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "64 Short Haircuts for Women, As Seen on Celebrities",
+      "url": "https://www.vogue.com/slideshow/short-hairstyles-for-women-2026",
+      "published_at": "2026-12-24T13:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
       "title": "Ten Books That Inspired the 2026 Runways to Read This Holiday Break",
       "url": "https://www.vogue.com/article/ten-books-that-inspired-the-2026-runways-to-read-this-holiday-break",
-      "published_at": "2026-12-23T13:00:00+00:00"
+      "published_at": "2026-12-24T13:00:00+00:00"
     },
     {
       "source": "Vogue",
-      "title": "When He’s Not on a Runway, You Can Find Male Model Simon Nessman On His Boat",
-      "url": "https://www.vogue.com/article/simon-nessman-model-interview-2026-12-18",
-      "published_at": "2026-12-23T13:00:00+00:00"
+      "title": "The 10 Stylish Celebrities Vogue Readers Couldn’t Get Enough of in 2026",
+      "url": "https://www.vogue.com/article/vogue-readers-10-favorite-stylish-celebrities-2026",
+      "published_at": "2026-12-24T13:00:00+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "14 Best Gym Shoes for Every Kind of Workout Tested First Hand (2027)",
+      "url": "https://www.gq.com/story/the-best-gym-shoes-for-every-workout",
+      "published_at": "2026-12-24T11:30:00+00:00"
     },
     {
       "source": "Vogue",
-      "title": "French Bangs: The Effortlessly Chic Hair Trend to Try for 2027",
-      "url": "https://www.vogue.com/article/french-bangs",
-      "published_at": "2026-12-23T13:00:00+00:00"
+      "title": "15+ Best Matching Sweatsuits for Women to Shop Now",
+      "url": "https://www.vogue.com/article/matching-sweatsuits-athleisure",
+      "published_at": "2026-12-24T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "The 5 Biggest Red Carpet Trends Of 2026",
+      "url": "https://www.vogue.com/article/the-5-biggest-red-carpet-trends-of-2026",
+      "published_at": "2026-12-24T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "The Best Shopping in NYC, According to Vogue Staffers",
+      "url": "https://www.vogue.com/article/the-best-shopping-in-nyc-according-to-vogue-staffers",
+      "published_at": "2026-12-24T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Shop Our Favorite Celebrity Looks of the Week",
+      "url": "https://www.vogue.com/article/best-celebrity-outfits",
+      "published_at": "2026-12-24T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "All of Princess Diana’s Best Christmas Day Looks",
+      "url": "https://www.vogue.com/slideshow/princess-diana-christmas-day-looks",
+      "published_at": "2026-12-24T10:01:37+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "‘Emily in Paris’’s Costume Designer on the Show’s Grand Finale",
+      "url": "https://www.vogue.com/article/emily-in-paris-season-six-costumes",
+      "published_at": "2026-12-24T06:46:21+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Inside brand book clubs: fashion in search of connection",
+      "url": "https://fashionunited.com/news/culture/inside-brand-book-clubs-fashion-in-search-of-connection/2026122476452",
+      "published_at": "2026-12-24T06:00:56+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Fashion on screen: The most influential films and series of 2026",
+      "url": "https://fashionunited.com/news/culture/fashion-on-screen-the-most-influential-films-and-series-of-2026/2026122476300",
+      "published_at": "2026-12-24T06:00:21+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Bluestar Alliance signs license agreement for Hurley menswear categories in the US and Canada",
+      "url": "https://fashionunited.com/news/business/bluestar-alliance-signs-license-agreement-for-hurley-menswear-categories-in-the-us-and-canada/2026122476456",
+      "published_at": "2026-12-24T05:58:12+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "How US consumers shopped in 2026: Shein report highlights demand for versatile fashion and value",
+      "url": "https://fashionunited.com/news/retail/how-us-consumers-shopped-in-2026-shein-report-highlights-demand-for-versatile-fashion-and-value/2026122476455",
+      "published_at": "2026-12-24T05:29:20+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "The Results Are In: These Were 2026’s Top-Shopped Handbags",
+      "url": "https://www.vogue.com/top-shopped-handbags-2026",
+      "published_at": "2026-12-23T22:14:04+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "Clint Eastwood’s 12 Greatest Style Moments",
+      "url": "https://www.gq.com/gallery/clint-eastwood-style-moments-12-23-2026",
+      "published_at": "2026-12-23T19:46:20+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Best Winter Clothes for Men 2027, According to GQ Editors",
+      "url": "https://www.gq.com/story/winter-clothes-for-men",
+      "published_at": "2026-12-23T19:00:48+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "Heated Rivalry’s Costume Department Wrapped Season 2 With Custom Shane-and-Ilya Slippers",
+      "url": "https://www.gq.com/story/heated-rivalry-season-2-costume-wrap-gift-shoes",
+      "published_at": "2026-12-23T18:22:44+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Real-Life Wardrobe of Robert Eggers, Who Goes Full Gorpcore on Set",
+      "url": "https://www.gq.com/story/real-life-wardrobe-robert-eggers",
+      "published_at": "2026-12-23T14:00:00+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "The Best Men's Cardigan Sweaters 2027: Tested and Reviewed",
+      "url": "https://www.gq.com/story/the-best-cardigan-sweaters",
+      "published_at": "2026-12-23T14:00:00+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Guess takes its winter collections to three Alpine resorts",
+      "url": "https://fashionunited.com/press/fashion/guess-takes-its-winter-collections-to-three-alpine-resorts/2026122376451",
+      "published_at": "2026-12-23T13:37:32+00:00"
     },
     {
       "source": "GQ",
@@ -46,40 +166,10 @@
       "published_at": "2026-12-23T13:00:00+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "Let the 2027 Pre-Fall Collections Inspire Your Next Holiday ’Fit",
-      "url": "https://www.vogue.com/article/let-the-2027-pre-fall-collections-inspire-your-next-holiday-fit",
-      "published_at": "2026-12-23T12:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Vogue Editor’s Pick Their Favorite Street Style Photo of 2026",
-      "url": "https://www.vogue.com/article/vogue-editors-pick-their-favorite-street-style-photo-of-2026",
-      "published_at": "2026-12-23T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "10 Iconic ’90s Airport Outfits to Re-create",
-      "url": "https://www.vogue.com/article/90s-airport-outfits",
-      "published_at": "2026-12-23T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "3 Ways To Fête The Season—With Free People",
-      "url": "https://www.vogue.com/article/free-people-holiday-outfit-ideas",
-      "published_at": "2026-12-23T11:00:00+00:00"
-    },
-    {
       "source": "FashionUnited",
       "title": "Karen Millen returns to bridal with new collection ‘The Art of Forever’",
       "url": "https://fashionunited.com/news/fashion/karen-millen-returns-to-bridal-with-new-collection-the-art-of-forever/2026122376449",
       "published_at": "2026-12-23T10:39:09+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Nobody Wore Denim Quite Like Clint Eastwood",
-      "url": "https://www.vogue.com/article/the-enduring-cool-of-clint-eastwoods-denim-2026-12-23",
-      "published_at": "2026-12-23T09:05:18+00:00"
     },
     {
       "source": "FashionUnited",
@@ -88,22 +178,10 @@
       "published_at": "2026-12-23T08:49:51+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "A$AP Rocky Chanel-ifies Christmas Dressing",
-      "url": "https://www.vogue.com/article/asap-rocky-chanel-ifies-christmas-dressing-2026-12-23",
-      "published_at": "2026-12-23T08:12:49+00:00"
-    },
-    {
       "source": "FashionUnited",
       "title": "FashionUnited's most-read articles of 2026",
       "url": "https://fashionunited.com/news/fashion/fashionuniteds-most-read-articles-of-2026/2026122376190",
       "published_at": "2026-12-23T06:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "The Most-Read Vogue Business Stories of 2026",
-      "url": "https://www.vogue.com/article/the-most-read-vogue-business-stories-of-2026",
-      "published_at": "2026-12-23T05:30:00+00:00"
     },
     {
       "source": "GQ",
@@ -116,12 +194,6 @@
       "title": "30 Best Jewelry Brands for Men 2027, According to GQ Editors",
       "url": "https://www.gq.com/story/best-mens-jewelry-brands",
       "published_at": "2026-12-22T21:21:25+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Kendall Jenner, Jacob Elordi, Dakota Johnson, and MGK Do Double-Date Style in Aspen",
-      "url": "https://www.vogue.com/article/kendall-jenner-jacob-elordi-dakota-johnson-mgk-double-date",
-      "published_at": "2026-12-22T20:00:00+00:00"
     },
     {
       "source": "FashionUnited",
@@ -142,18 +214,6 @@
       "published_at": "2026-12-22T16:34:58+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "Nicole Kidman and Daughter Sunday Rose Perfect the Art of Travel Style",
-      "url": "https://www.vogue.com/article/nicole-kidman-sunday-rose-travel-style",
-      "published_at": "2026-12-22T15:48:42+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "19 Best Men's Puffer Jackets 2027, According to GQ Editors",
-      "url": "https://www.gq.com/story/the-best-puffer-jackets",
-      "published_at": "2026-12-22T15:33:06+00:00"
-    },
-    {
       "source": "FashionUnited",
       "title": "Citizens of Humanity Group appoints Tony Lee and Tim Yang to lead menswear",
       "url": "https://fashionunited.com/news/people/citizens-of-humanity-group-appoints-tony-lee-and-tim-yang-to-lead-menswear/2026122276441",
@@ -170,66 +230,6 @@
       "title": "European Footwear Confederation names Marek Górecki as next president",
       "url": "https://fashionunited.com/news/people/european-footwear-confederation-names-marek-gorecki-as-next-president/2026122276438",
       "published_at": "2026-12-22T09:15:50+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Barbed wire lingerie and a RIMOWA bag: work by third-year students at Artemis Academie",
-      "url": "https://fashionunited.com/education/schools/barbed-wire-lingerie-and-a-rimowa-bag-work-by-third-year-students-at-artemis-academie/2026122276437",
-      "published_at": "2026-12-22T08:57:54+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "How artificial intelligence reshaped fashion education in 2026",
-      "url": "https://fashionunited.com/education/news/how-artificial-intelligence-reshaped-fashion-education-in-2026/2026122276414",
-      "published_at": "2026-12-22T08:00:00+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "How fashion retailers can prepare for Ramadan and Eid al-Fitr",
-      "url": "https://fashionunited.com/news/fashion/how-fashion-retailers-can-prepare-for-ramadan-and-eid-al-fitr/2026122276422",
-      "published_at": "2026-12-22T06:00:20+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Laundry by Shelli Segal enters outerwear licensing partnership with Comint Apparel Group",
-      "url": "https://fashionunited.com/news/business/laundry-by-shelli-segal-enters-outerwear-licensing-partnership-with-comint-apparel-group/2026122276432",
-      "published_at": "2026-12-22T05:39:35+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "12 Best Winter Boots for Men 2027: Tested and Reviewed by Style Editors",
-      "url": "https://www.gq.com/story/the-best-winter-boots",
-      "published_at": "2026-12-21T22:23:19+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "Finally, an Air Jordan for Cowboys",
-      "url": "https://www.gq.com/story/air-jordan-4-bin-23-wild-west-12-21-2026",
-      "published_at": "2026-12-21T20:04:46+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "16 Best Hiking Shoes for Men 2027, According to GQ Editors",
-      "url": "https://www.gq.com/story/best-hiking-shoes-for-men",
-      "published_at": "2026-12-21T19:25:39+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Fashion logistics 2026: Chokepoints, wage unrest and the push closer to home",
-      "url": "https://fashionunited.com/news/business/fashion-logistics-2026-chokepoints-wage-unrest-and-the-push-closer-to-home/2026122176411",
-      "published_at": "2026-12-21T17:00:35+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The 10 Best Pants of 2026",
-      "url": "https://www.gq.com/story/10-best-mens-pants-of-2025",
-      "published_at": "2026-12-21T16:56:08+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The 16 Best New Menswear Items to Buy This Week",
-      "url": "https://www.gq.com/gallery/best-new-menswear-to-buy-this-week-12-18-26",
-      "published_at": "2026-12-18T19:41:58+00:00"
     }
   ]
 }
