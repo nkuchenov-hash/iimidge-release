@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T13:53:24.362517+00:00",
+  "checked_at": "2026-12-25T13:46:39.137909+00:00",
   "sources": {
     "Vogue": {
       "status": "ok",
@@ -16,76 +16,106 @@
   },
   "articles": [
     {
+      "source": "FashionUnited",
+      "title": "What fashion leaders told FashionUnited in 2026: A year of reinvention in their own words",
+      "url": "https://fashionunited.com/news/business/what-fashion-leaders-told-fashionunited-in-2026-a-year-of-reinvention-in-their-own-words/2026122576407",
+      "published_at": "2026-12-25T17:00:17+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "Romeo Gigli Spring 1999 Ready-to-Wear",
+      "url": "https://www.vogue.com/fashion-shows/spring-1999-ready-to-wear/romeo-gigli",
+      "published_at": "2026-12-25T13:42:25+00:00"
+    },
+    {
       "source": "Vogue",
       "title": "Romeo Gigli Spring 1996 Ready-to-Wear",
       "url": "https://www.vogue.com/fashion-shows/spring-1996-ready-to-wear/romeo-gigli",
-      "published_at": "2026-12-24T13:52:56+00:00"
+      "published_at": "2026-12-25T13:42:25+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Masu Fall 2027 Menswear",
-      "url": "https://www.vogue.com/fashion-shows/fall-2027-menswear/masu",
-      "published_at": "2026-12-24T13:52:56+00:00"
+      "title": "Like Mother, Like Daughter: Kate Middleton and Princess Charlotte Bring Festive Polish to Christmas at Sandringham",
+      "url": "https://www.vogue.com/article/kate-middleton-princess-charlotte-festive-polish-christmas-at-sandringham",
+      "published_at": "2026-12-25T12:15:18+00:00"
     },
     {
       "source": "Vogue",
-      "title": "64 Short Haircuts for Women, As Seen on Celebrities",
-      "url": "https://www.vogue.com/slideshow/short-hairstyles-for-women-2026",
-      "published_at": "2026-12-24T13:00:00+00:00"
+      "title": "Every Outfit Kate Middleton Has Worn on Christmas Day",
+      "url": "https://www.vogue.com/slideshow/kate-middleton-christmas-day-looks",
+      "published_at": "2026-12-25T11:13:43+00:00"
     },
     {
       "source": "Vogue",
-      "title": "Ten Books That Inspired the 2026 Runways to Read This Holiday Break",
-      "url": "https://www.vogue.com/article/ten-books-that-inspired-the-2026-runways-to-read-this-holiday-break",
-      "published_at": "2026-12-24T13:00:00+00:00"
+      "title": "The Best Activewear Brands to Know and Shop in 2027",
+      "url": "https://www.vogue.com/article/best-activewear",
+      "published_at": "2026-12-25T11:00:00+00:00"
     },
     {
       "source": "Vogue",
-      "title": "The 10 Stylish Celebrities Vogue Readers Couldn’t Get Enough of in 2026",
-      "url": "https://www.vogue.com/article/vogue-readers-10-favorite-stylish-celebrities-2026",
-      "published_at": "2026-12-24T13:00:00+00:00"
+      "title": "How the Costumes of ‘Coward’ Transformed Military Supplies Into Dresses",
+      "url": "https://www.vogue.com/article/how-coward-turned-the-materials-of-war-into-ingenious-costumes",
+      "published_at": "2026-12-25T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "The Most-Saved Vogue Runway Images of 2026",
+      "url": "https://www.vogue.com/slideshow/the-most-saved-images-of-2026",
+      "published_at": "2026-12-25T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "The 43 Best Celebrity Front Row Moments of the Year",
+      "url": "https://www.vogue.com/slideshow/best-front-row-fashion-moments-of-2026",
+      "published_at": "2026-12-25T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "The Best Gucci Handbags (and Their Histories) to Shop Right Now, From the Jackie to the Borsetto",
+      "url": "https://www.vogue.com/article/gucci-handbags",
+      "published_at": "2026-12-25T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "From the Archives: Vogue’s Most Festive and Fashionable Holiday Covers",
+      "url": "https://www.vogue.com/slideshow/from-the-archives-vogues-most-festive-holiday-covers",
+      "published_at": "2026-12-25T11:00:00+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "The ‘Hobby Holiday’ Is Here—Why Travelers Are Planning Trips Around Their Passions",
+      "url": "https://www.vogue.com/article/hobby-holidays-trend",
+      "published_at": "2026-12-25T10:56:57+00:00"
+    },
+    {
+      "source": "Vogue",
+      "title": "The Meaning Behind Meghan Markle’s Great British Style Reset",
+      "url": "https://www.vogue.com/article/the-meaning-behind-meghan-markles-great-british-wardrobe-reset",
+      "published_at": "2026-12-25T10:33:58+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Brand Radar: Siedrés – the Turkish brand bringing print-led womenswear to stores",
+      "url": "https://fashionunited.com/news/fashion/brand-radar-siedres-the-turkish-brand-bringing-print-led-womenswear-to-stores/2026122476463",
+      "published_at": "2026-12-24T15:23:49+00:00"
+    },
+    {
+      "source": "GQ",
+      "title": "Adidas Made Timothée Chalamet Custom 'Dune' Boots",
+      "url": "https://www.gq.com/story/adidas-sand-walker-boot-timothee-chalamet-12-24-2026",
+      "published_at": "2026-12-24T15:00:34+00:00"
+    },
+    {
+      "source": "FashionUnited",
+      "title": "Brown, lace and polka dots: Which 2026 trends people actually wore",
+      "url": "https://fashionunited.com/news/fashion/brown-lace-and-polka-dots-which-2026-trends-people-actually-wore/2026122476462",
+      "published_at": "2026-12-24T14:50:30+00:00"
     },
     {
       "source": "GQ",
       "title": "14 Best Gym Shoes for Every Kind of Workout Tested First Hand (2027)",
       "url": "https://www.gq.com/story/the-best-gym-shoes-for-every-workout",
       "published_at": "2026-12-24T11:30:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "15+ Best Matching Sweatsuits for Women to Shop Now",
-      "url": "https://www.vogue.com/article/matching-sweatsuits-athleisure",
-      "published_at": "2026-12-24T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "The 5 Biggest Red Carpet Trends Of 2026",
-      "url": "https://www.vogue.com/article/the-5-biggest-red-carpet-trends-of-2026",
-      "published_at": "2026-12-24T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "The Best Shopping in NYC, According to Vogue Staffers",
-      "url": "https://www.vogue.com/article/the-best-shopping-in-nyc-according-to-vogue-staffers",
-      "published_at": "2026-12-24T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "Shop Our Favorite Celebrity Looks of the Week",
-      "url": "https://www.vogue.com/article/best-celebrity-outfits",
-      "published_at": "2026-12-24T11:00:00+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "All of Princess Diana’s Best Christmas Day Looks",
-      "url": "https://www.vogue.com/slideshow/princess-diana-christmas-day-looks",
-      "published_at": "2026-12-24T10:01:37+00:00"
-    },
-    {
-      "source": "Vogue",
-      "title": "‘Emily in Paris’’s Costume Designer on the Show’s Grand Finale",
-      "url": "https://www.vogue.com/article/emily-in-paris-season-six-costumes",
-      "published_at": "2026-12-24T06:46:21+00:00"
     },
     {
       "source": "FashionUnited",
@@ -112,12 +142,6 @@
       "published_at": "2026-12-24T05:29:20+00:00"
     },
     {
-      "source": "Vogue",
-      "title": "The Results Are In: These Were 2026’s Top-Shopped Handbags",
-      "url": "https://www.vogue.com/top-shopped-handbags-2026",
-      "published_at": "2026-12-23T22:14:04+00:00"
-    },
-    {
       "source": "GQ",
       "title": "Clint Eastwood’s 12 Greatest Style Moments",
       "url": "https://www.gq.com/gallery/clint-eastwood-style-moments-12-23-2026",
@@ -137,14 +161,14 @@
     },
     {
       "source": "GQ",
-      "title": "The Real-Life Wardrobe of Robert Eggers, Who Goes Full Gorpcore on Set",
-      "url": "https://www.gq.com/story/real-life-wardrobe-robert-eggers",
+      "title": "The Best Men's Cardigan Sweaters 2027: Tested and Reviewed",
+      "url": "https://www.gq.com/story/the-best-cardigan-sweaters",
       "published_at": "2026-12-23T14:00:00+00:00"
     },
     {
       "source": "GQ",
-      "title": "The Best Men's Cardigan Sweaters 2027: Tested and Reviewed",
-      "url": "https://www.gq.com/story/the-best-cardigan-sweaters",
+      "title": "The Real-Life Wardrobe of Robert Eggers, Who Goes Full Gorpcore on Set",
+      "url": "https://www.gq.com/story/real-life-wardrobe-robert-eggers",
       "published_at": "2026-12-23T14:00:00+00:00"
     },
     {
@@ -206,30 +230,6 @@
       "title": "11 Best Topcoats for Men 2027, According to Chilly GQ Editors",
       "url": "https://www.gq.com/story/best-mens-topcoats",
       "published_at": "2026-12-22T17:14:11+00:00"
-    },
-    {
-      "source": "GQ",
-      "title": "The Stories Behind 10 of the Rarest Vintage Rolling Stones Tees",
-      "url": "https://www.gq.com/story/rolling-stones-vintage-tees-max-bittle-collection-tour",
-      "published_at": "2026-12-22T16:34:58+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Citizens of Humanity Group appoints Tony Lee and Tim Yang to lead menswear",
-      "url": "https://fashionunited.com/news/people/citizens-of-humanity-group-appoints-tony-lee-and-tim-yang-to-lead-menswear/2026122276441",
-      "published_at": "2026-12-22T12:38:01+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "Ernesto Naranjo wins the 2026 Vogue Fashion Fund, becoming the seventh IED Madrid alumnus to receive this award",
-      "url": "https://fashionunited.com/education/schools/ernesto-naranjo-wins-the-2026-vogue-fashion-fund-becoming-the-seventh-ied-madrid-alumnus-to-receive-this-award/2026122276439",
-      "published_at": "2026-12-22T09:58:50+00:00"
-    },
-    {
-      "source": "FashionUnited",
-      "title": "European Footwear Confederation names Marek Górecki as next president",
-      "url": "https://fashionunited.com/news/people/european-footwear-confederation-names-marek-gorecki-as-next-president/2026122276438",
-      "published_at": "2026-12-22T09:15:50+00:00"
     }
   ]
 }
